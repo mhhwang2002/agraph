@@ -1,0 +1,38 @@
+{
+  "validation": {
+    "scenarios": 56,
+    "steps": 441,
+    "requiredOperations": 18,
+    "status": "FIXTURE VALIDATION ONLY"
+  },
+  "targets": [],
+  "selfTest": {
+    "checkerSelfTests": 10,
+    "status": "PASS (synthetic checker tests only; no AGraph target executed)"
+  },
+  "crossLanguageGate": false,
+  "crossLanguageReason": "Both Python and JavaScript real-target traces required",
+  "targetStatus": "NOT RUN",
+  "envelopeValidation": {
+    "status": "PASS",
+    "validator": "jsonschema Draft202012Validator",
+    "scope": "fixture envelope only"
+  },
+  "nodeParseValidation": {
+    "status": "PASS",
+    "scenarios": 56,
+    "steps": 441,
+    "float64TagsChecked": 19,
+    "negativeSurrogateStringOccurrences": 2,
+    "scope": "JSON parse and descriptor inspection only"
+  },
+  "baselineSHA256": {
+    "FORMAL_MODEL.md": "cc54edaaddb7300a21cb53825ad6e0a87f0fbfbd18b6663675fe83c6eebcbc26",
+    "DESIGN_PRINCIPLES.md": "bd29aa330ce6fff28fb5af72c1989770891b19be120a6ec28f90279eb62afd09",
+    "APPLICATION_GENERATOR_SPECIFICATION.md": "efb68eeb73808669be73ae054daebea65b84209f8d2096ae593aaba97f48ecc4",
+    "SCHEMA_SPECIFICATION.md": "7005925cbe3098acd150047bd3622d1908d90d9a3dd441be62abf604a8ac1629",
+    "API_CONTRACT.md": "bfbaf6a56e797e7bf51a152bd3952f135772e96e53de34f0b6ab3c5dc835a77b",
+    "INTERCHANGE_FORMAT.md": "cd6885b7429efd8ba9ac73f7deb304e9349ace5d27c55b959372f8760590857b"
+  },
+  "fixtureSHA256": "a1156abd61374146ffb7dfcf96b7a34f6903f635aa51ff065d169cc2be5a237d"
+}

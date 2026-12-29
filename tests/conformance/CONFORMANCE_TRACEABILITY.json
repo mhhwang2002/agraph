@@ -1,0 +1,3605 @@
+{
+  "version": "1.0-draft.1",
+  "register": [
+    {
+      "id": "C-01",
+      "source": "formal",
+      "requirement": "\ub3d9\uc77c Graph \ub0b4 Vertex/Edge ID \ucda9\ub3cc \u2014 \uc911\ubcf5 Entity \uac70\ubd80",
+      "earliestOrPrimaryPhase": "P1",
+      "relatedP1Fixtures": [
+        "CT-003"
+      ],
+      "coverage": "related-P1-partial-or-full-review-required",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-02",
+      "source": "formal",
+      "requirement": "Namespace\uac00 \ub2e4\ub978 \ub3d9\uc77c local ID \u2014 \ub450 Entity \ubaa8\ub450 \ubcf4\uc874",
+      "earliestOrPrimaryPhase": "P1",
+      "relatedP1Fixtures": [
+        "CT-003",
+        "CT-005"
+      ],
+      "coverage": "related-P1-partial-or-full-review-required",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-03",
+      "source": "formal",
+      "requirement": "\ub450 \ud300\uc758 Attribute\uac00 \ub2e4\ub978 \ubcd1\ub82c \uacbd\uae30 \u2014 \uc11c\ub85c \ub2e4\ub978 \ub450 Edge\uc640 \uc18d\uc131 \ubcf4\uc874",
+      "earliestOrPrimaryPhase": "P1",
+      "relatedP1Fixtures": [
+        "CT-016"
+      ],
+      "coverage": "related-P1-partial-or-full-review-required",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-04",
+      "source": "formal",
+      "requirement": "Vertex/Edge\uc758 \ub124 \uac00\uc9c0 \uc5f0\uacb0 \uc870\ud569 \u2014 General Profile\uc5d0\uc11c ID\uc640 \ub05d\uc810 \ucc38\uc870 \ubcf4\uc874",
+      "earliestOrPrimaryPhase": "P1",
+      "relatedP1Fixtures": [
+        "CT-010",
+        "CT-056"
+      ],
+      "coverage": "related-P1-partial-or-full-review-required",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-05",
+      "source": "formal",
+      "requirement": "Edge source/target integrity \u2014 complete graph\uc5d0 \uc874\uc7ac\ud558\uc9c0 \uc54a\ub294 \ub05d\uc810 \uac70\ubd80",
+      "earliestOrPrimaryPhase": "P1",
+      "relatedP1Fixtures": [
+        "CT-012"
+      ],
+      "coverage": "related-P1-partial-or-full-review-required",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-06",
+      "source": "formal",
+      "requirement": "null vs absent, list order, typed number \u2014 DP-14 \ubc0f DP-23\uc758 \uac12 \uc758\ubbf8 \ubcf4\uc874",
+      "earliestOrPrimaryPhase": "P1",
+      "relatedP1Fixtures": [
+        "CT-018",
+        "CT-019",
+        "CT-029"
+      ],
+      "coverage": "related-P1-partial-or-full-review-required",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-07",
+      "source": "formal",
+      "requirement": "JS\u2192Canonical\u2192Python\u2192Canonical\u2192JS \u2014 ID-preserving equivalence",
+      "earliestOrPrimaryPhase": "P2",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-08",
+      "source": "formal",
+      "requirement": "Python\u2192MongoDB\u2192Python \u2014 ID-preserving equivalence",
+      "earliestOrPrimaryPhase": "P5",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-09",
+      "source": "formal",
+      "requirement": "DB\u2192Python\u2192JS\uc640 DB\u2192JS \uc758\ubbf8 \ube44\uad50 \u2014 \uc9c0\uc6d0 \ubc94\uc704 \ub0b4 \uacbd\ub85c \ub3c5\ub9bd\uc131",
+      "earliestOrPrimaryPhase": "P5",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-10",
+      "source": "formal",
+      "requirement": "Projection and partial graph \u2014 \uc120\ud0dd\ud55c scope\ub9cc \ubcf4\uc874\ud558\uba70 \ub204\ub77d\uc744 \uc804\uccb4 \uc0ad\uc81c\ub85c \ud574\uc11d\ud558\uc9c0 \uc54a\uc74c",
+      "earliestOrPrimaryPhase": "P4",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-11",
+      "source": "formal",
+      "requirement": "Default deletion dependency closure \u2014 \uae30\ubcf8 Cascade; \ucd5c\uc18c \uad6c\uc870\uc801 \uc0ad\uc81c \uc9d1\ud569 \uc81c\uac70",
+      "earliestOrPrimaryPhase": "P1",
+      "relatedP1Fixtures": [
+        "CT-036",
+        "CT-037",
+        "CT-038"
+      ],
+      "coverage": "related-P1-partial-or-full-review-required",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-12",
+      "source": "formal",
+      "requirement": "Two clients update same revision \u2014 \uc815\uc758\ub41c \ucda9\ub3cc \ucc98\ub9ac \ub610\ub294 \uba85\uc2dc\uc801 \uc2e4\ud328",
+      "earliestOrPrimaryPhase": "P6",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-13",
+      "source": "formal",
+      "requirement": "Storage migration without rekeying \u2014 logical IDs\uc640 \ub05d\uc810 \ubcf4\uc874",
+      "earliestOrPrimaryPhase": "P5",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-14",
+      "source": "formal",
+      "requirement": "SOCS domain regression and adapted examples \u2014 API/\ubc18\ud658 \ud0c0\uc785/\uc608\uc678 \ubcc0\uacbd \ubc0f \uc0ac\ub840 \ud638\ucd9c\ubd80 \uc218\uc815 \ud5c8\uc6a9; \uae30\uc900 DEVS/\uc2dc\ubbac\ub808\uc774\uc158 \ubc0f \ucd5c\uc801\ud654 \uacc4\uc0b0 \uc815\ud655\uc131 \uac80\uc99d, \uae30\ub300 \uacb0\uacfc \uc784\uc758 \uc644\ud654 \uae08\uc9c0",
+      "earliestOrPrimaryPhase": "P3",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-15",
+      "source": "formal",
+      "requirement": "Vertex-only profile \u2014 \uae30\uc874 \ud638\ucd9c\uc740 Vertex \ub05d\uc810\ub9cc \ud5c8\uc6a9\ud558\uba70 \uc0c8 Edge \ub05d\uc810 \uc785\ub825\uc744 \uba85\uc2dc\uc801\uc73c\ub85c \uac70\ubd80",
+      "earliestOrPrimaryPhase": "P1",
+      "relatedP1Fixtures": [
+        "CT-011"
+      ],
+      "coverage": "related-P1-partial-or-full-review-required",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-16",
+      "source": "formal",
+      "requirement": "Legacy Vertex/Edge ID collision \u2014 \ucda9\ub3cc \uc5c6\ub294 ID \ub300\uc751 \ubc0f \uae30\uc874 \ucc38\uc870 \ubcf4\uc874",
+      "earliestOrPrimaryPhase": "P3",
+      "relatedP1Fixtures": [
+        "CT-003"
+      ],
+      "coverage": "related-P1-partial-or-full-review-required",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-17",
+      "source": "formal",
+      "requirement": "Vertex Self-loop, directed cycle \u2014 \uae30\uc874 \uc21c\ud658 \ubc0f Self-loop \ub3d9\uc791 \ubcf4\uc874",
+      "earliestOrPrimaryPhase": "P1",
+      "relatedP1Fixtures": [
+        "CT-011",
+        "CT-015"
+      ],
+      "coverage": "related-P1-partial-or-full-review-required",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-18",
+      "source": "formal",
+      "requirement": "Non-cyclic Edge dependency; loop on another Edge \u2014 ID\uc640 \ub05d\uc810 \ubcf4\uc874; \uc815\uc0c1 \uc0dd\uc131 \ubc0f \ubcc0\ud658",
+      "earliestOrPrimaryPhase": "P1",
+      "relatedP1Fixtures": [
+        "CT-010",
+        "CT-056"
+      ],
+      "coverage": "related-P1-partial-or-full-review-required",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-19",
+      "source": "formal",
+      "requirement": "Self-reference and circular edge dependency \u2014 \ucd08\uae30 \uad6c\ud604\uc5d0\uc11c \uba85\uc2dc\uc801\uc73c\ub85c \uac70\ubd80; \ucd94\uc0c1 \ubaa8\ub378\uc5d0\uc11c\ub294 \uc720\ud6a8",
+      "earliestOrPrimaryPhase": "P1",
+      "relatedP1Fixtures": [
+        "CT-012",
+        "CT-013"
+      ],
+      "coverage": "related-P1-partial-or-full-review-required",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-20",
+      "source": "formal",
+      "requirement": "\ub3d9\uc77c \ub05d\uc810 \ubc0f \ub3d9\ub4f1\ud55c \uc804\uccb4 Attribute \u2014 \ub2e4\ub978 ID\ub85c \uc911\ubcf5 \ub4f1\ub85d \ubd88\uac00",
+      "earliestOrPrimaryPhase": "P1",
+      "relatedP1Fixtures": [
+        "CT-016",
+        "CT-017",
+        "CT-018",
+        "CT-053"
+      ],
+      "coverage": "related-P1-partial-or-full-review-required",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-21",
+      "source": "formal",
+      "requirement": "Update creates duplicate edge content \u2014 Reject; \uc774\uc804 Graph \ubc0f \ucc38\uc870 \uc0c1\ud0dc \ubcf4\uc874",
+      "earliestOrPrimaryPhase": "P1",
+      "relatedP1Fixtures": [
+        "CT-032",
+        "CT-033"
+      ],
+      "coverage": "related-P1-partial-or-full-review-required",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-22",
+      "source": "formal",
+      "requirement": "Explicit edge merge \u2014 \uba85\uc2dc\uc801 \uc694\uccad\uacfc \ubb34\uacb0\uc131 \uac80\uc99d; \uc554\ubb35\uc801 \ubcd1\ud569 \uc5c6\uc74c",
+      "earliestOrPrimaryPhase": "optional",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-23",
+      "source": "formal",
+      "requirement": "Legacy identical edges \u2014 \uc0ac\uc6a9 \uc0ac\ub840 \uc870\uc0ac; \uc2e0\uaddc \uc911\ubcf5 Reject\uc5d0 \ub9de\ucd98 \uba85\uc2dc\uc801 Migration/\ud638\ucd9c\ubd80 \uc218\uc815 \ubc0f \ub3c4\uba54\uc778 \uc815\ud655\uc131 \uac80\uc99d",
+      "earliestOrPrimaryPhase": "P3",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-24",
+      "source": "formal",
+      "requirement": "Entity ID immutability \u2014 Attribute/\ub05d\uc810/\ubb3c\ub9ac\uc801 \uc800\uc7a5 \uc704\uce58 \ubcc0\uacbd \ud6c4 \ub3d9\uc77c ID \uc720\uc9c0",
+      "earliestOrPrimaryPhase": "P1",
+      "relatedP1Fixtures": [
+        "CT-028",
+        "CT-050"
+      ],
+      "coverage": "related-P1-partial-or-full-review-required",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-25",
+      "source": "formal",
+      "requirement": "Deleted or merged ID reuse \u2014 \uc0c8 Entity\uc5d0 \uacfc\uac70 ID \ud560\ub2f9 \uc2dc \uac70\ubd80",
+      "earliestOrPrimaryPhase": "P1",
+      "relatedP1Fixtures": [
+        "CT-006"
+      ],
+      "coverage": "related-P1-partial-or-full-review-required",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-26",
+      "source": "formal",
+      "requirement": "Persistent ID non-reuse \u2014 \uc7ac\uc2dc\uc791 \ubc0f Migration \uc774\ud6c4\uc5d0\ub3c4 \uacfc\uac70 ID \uc7ac\uc0ac\uc6a9 \ubd88\uac00",
+      "earliestOrPrimaryPhase": "P5",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-27",
+      "source": "formal",
+      "requirement": "Graph merge and ID mapping \u2014 \uc6d0\ubcf8 ID \uc720\uc9c0; \ub300\uc0c1 ID \uacf5\uac04 \ubc0f \uc774\ub825\uc5d0 \ucda9\ub3cc \uc5c6\uc74c",
+      "earliestOrPrimaryPhase": "optional",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-28",
+      "source": "formal",
+      "requirement": "Legacy ID lifecycle \u2014 \uc0ad\uc81c \ud6c4 \uc7ac\ub4f1\ub85d \ubc0f Snapshot/Restore\uc758 \uc2e0\uaddc \uacf5\ub9ac\u00b7\uba85\uc2dc\uc801 \ubcc0\ud658 \ubc0f \uacc4\uc0b0 \uc815\ud655\uc131 \uac80\uc99d",
+      "earliestOrPrimaryPhase": "P3",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-29",
+      "source": "formal",
+      "requirement": "Candidate generator collision \u2014 \ud65c\uc131 \ub610\ub294 \uc0ad\uc81c ID \ud6c4\ubcf4 \ucda9\ub3cc \uc2dc \uc2e0\uaddc \ud560\ub2f9 \uac70\ubd80 \ub610\ub294 \uc548\uc804\ud55c \uc7ac\uc0dd\uc131",
+      "earliestOrPrimaryPhase": "P1",
+      "relatedP1Fixtures": [
+        "CT-007",
+        "CT-008",
+        "CT-009"
+      ],
+      "coverage": "related-P1-partial-or-full-review-required",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-30",
+      "source": "formal",
+      "requirement": "Concurrent ID allocation \u2014 \ub3d9\uc77c Graph\uc758 \ub3d9\uc77c ID\uc5d0 \ub300\ud574 \ud558\ub098\uc758 \uc2e0\uaddc \ud560\ub2f9\ub9cc \uc131\uacf5",
+      "earliestOrPrimaryPhase": "P5",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-31",
+      "source": "formal",
+      "requirement": "Edge-to-Edge cascade \u2014 \ucc38\uc870\ud558\ub294 \ubaa8\ub4e0 Edge \uc7ac\uadc0 \uc0ad\uc81c; \ub098\uba38\uc9c0 \ub05d\uc810 \ubcf4\uc874",
+      "earliestOrPrimaryPhase": "P1",
+      "relatedP1Fixtures": [
+        "CT-036",
+        "CT-037"
+      ],
+      "coverage": "related-P1-partial-or-full-review-required",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-32",
+      "source": "formal",
+      "requirement": "Cascade with ordinary loops and cycles \u2014 \ubc29\ubb38 ID \uc911\ubcf5 \uc5c6\uc774 \uc885\ub8cc; \uc9c1\uc811 \ucc38\uc870\ud558\uc9c0 \uc54a\ub294 Entity \ubcf4\uc874",
+      "earliestOrPrimaryPhase": "P1",
+      "relatedP1Fixtures": [
+        "CT-015",
+        "CT-038"
+      ],
+      "coverage": "related-P1-partial-or-full-review-required",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-33",
+      "source": "formal",
+      "requirement": "Cascade in cyclic Edge references \u2014 \ucd94\uc0c1 \ubaa8\ub378\uc758 \ucd5c\uc18c closure \uac80\uc99d; \uc2e4\uc81c cyclic profile \uad6c\ud604 \uc2dc \uac80\uc99d",
+      "earliestOrPrimaryPhase": "optional",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-34",
+      "source": "formal",
+      "requirement": "Atomic cascade and concurrent changes \u2014 \uc644\uc804 commit \ub610\ub294 \uae30\uc874 \uc0c1\ud0dc \uc720\uc9c0; \ucd5c\uc2e0 \ucc38\uc870 \uac80\uc99d",
+      "earliestOrPrimaryPhase": "P4",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-35",
+      "source": "formal",
+      "requirement": "Cascade followed by ID allocation \u2014 \uc81c\uac70\ud55c \ubaa8\ub4e0 Entity ID \uc7ac\uc0ac\uc6a9 \uac70\ubd80",
+      "earliestOrPrimaryPhase": "P1",
+      "relatedP1Fixtures": [
+        "CT-006",
+        "CT-036"
+      ],
+      "coverage": "related-P1-partial-or-full-review-required",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-36",
+      "source": "formal",
+      "requirement": "Numeric equality across storage types \u2014 10\uacfc 10.0 \ub3d9\uc77c; 1\uacfc true, \uc22b\uc790\uc640 \ubb38\uc790\uc5f4\uc740 \uc0c1\uc774",
+      "earliestOrPrimaryPhase": "P1",
+      "relatedP1Fixtures": [
+        "CT-017",
+        "CT-019",
+        "CT-020"
+      ],
+      "coverage": "related-P1-partial-or-full-review-required",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-37",
+      "source": "formal",
+      "requirement": "Safe integer and floating-point limits \u2014 \uc548\uc804 \uc815\uc218 \uacbd\uacc4 \ubcf4\uc874; \ud5c8\uc6a9 \ubc94\uc704 \ubc97\uc5b4\ub09c \uc815\uc218 \ub610\ub294 \ube44\uc720\ud55c \uae30\ubcf8 Portable \uac12 \uac70\ubd80",
+      "earliestOrPrimaryPhase": "P1",
+      "relatedP1Fixtures": [
+        "CT-020",
+        "CT-021"
+      ],
+      "coverage": "related-P1-partial-or-full-review-required",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-38",
+      "source": "formal",
+      "requirement": "Recursive attribute equality \u2014 List \uc21c\uc11c \ubcf4\uc874, Map key \uc21c\uc11c \ubb34\uc2dc, \uc911\ucca9 \uc22b\uc790 \ub3d9\ub4f1\uc131",
+      "earliestOrPrimaryPhase": "P1",
+      "relatedP1Fixtures": [
+        "CT-018",
+        "CT-019"
+      ],
+      "coverage": "related-P1-partial-or-full-review-required",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-39",
+      "source": "formal",
+      "requirement": "DateTime portability \u2014 UTC \ubc00\ub9ac\ucd08 \uc2dc\uc810 \ubcf4\uc874; \ubaa8\ud638\ud55c \uc2dc\uac04\uacfc \ubb34\ub2e8 \uc815\ubc00\ub3c4 \uc190\uc2e4 \uac70\ubd80",
+      "earliestOrPrimaryPhase": "P1",
+      "relatedP1Fixtures": [
+        "CT-022",
+        "CT-023"
+      ],
+      "coverage": "related-P1-partial-or-full-review-required",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-40",
+      "source": "formal",
+      "requirement": "Duplicate edge with different numeric representation \u2014 cost 10\uacfc cost 10.0\uc744 \uac16\ub294 \ub3d9\uc77c \ub05d\uc810 Edge\uc758 \uc911\ubcf5 \ub4f1\ub85d \ubc0f \ubcc0\uacbd \uac70\ubd80",
+      "earliestOrPrimaryPhase": "P1",
+      "relatedP1Fixtures": [
+        "CT-017",
+        "CT-032"
+      ],
+      "coverage": "related-P1-partial-or-full-review-required",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-41",
+      "source": "formal",
+      "requirement": "Runtime-only attribute conversion \u2014 \uc9c0\uc6d0 codec, \uba85\uc2dc\uc801 projection \ub610\ub294 \uc624\ub958; \uc554\ubb35\uc801 \ub370\uc774\ud130 \uc190\uc2e4 \uc5c6\uc74c",
+      "earliestOrPrimaryPhase": "P3",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-42",
+      "source": "formal",
+      "requirement": "Explicit relationship creation \u2014 \uad00\uacc4\ub97c Source/Destination \ubc0f \ub3c5\ub9bd Attribute\ub97c \uac16\ub294 Edge\ub85c\ub9cc \ub4f1\ub85d",
+      "earliestOrPrimaryPhase": "P1",
+      "relatedP1Fixtures": [
+        "CT-010"
+      ],
+      "coverage": "related-P1-partial-or-full-review-required",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-43",
+      "source": "formal",
+      "requirement": "Logical reference in Attribute or nested value \u2014 \uba85\uc2dc\uc801 \ub17c\ub9ac\uc801 Entity \ucc38\uc870 Attribute \uac70\ubd80; Edge\ub85c \ud45c\ud604",
+      "earliestOrPrimaryPhase": "P1",
+      "relatedP1Fixtures": [
+        "CT-025"
+      ],
+      "coverage": "related-P1-partial-or-full-review-required",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-44",
+      "source": "formal",
+      "requirement": "Scalar equal to an Entity ID \u2014 \ubb38\uc790\uc5f4\u00b7\uc22b\uc790 \ub370\uc774\ud130 \uac12 \ubcf4\uc874; \uc790\ub3d9 \uad00\uacc4 \ud574\uc11d \ub610\ub294 \uc0ad\uc81c \uc804\ud30c \uc5c6\uc74c",
+      "earliestOrPrimaryPhase": "P1",
+      "relatedP1Fixtures": [
+        "CT-024",
+        "CT-025"
+      ],
+      "coverage": "related-P1-partial-or-full-review-required",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-45",
+      "source": "formal",
+      "requirement": "ID mapping and structural isomorphism \u2014 Entity ID \ubc0f Edge \ub05d\uc810 \ub9e4\ud551; Attribute \uac12 \ub3d9\ub4f1\uc131 \ubcf4\uc874",
+      "earliestOrPrimaryPhase": "optional",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-46",
+      "source": "formal",
+      "requirement": "Legacy foreign-key/reference migration \u2014 \uba85\uc2dc\uc801 \uaddc\uce59\uc73c\ub85c Edge \ubcc0\ud658; \uc6d0\ubcf8 \ub17c\ub9ac \uc758\ubbf8 \ubc0f \uc751\uc6a9 \uacc4\uc0b0 \uc815\ud655\uc131 \uac80\uc99d",
+      "earliestOrPrimaryPhase": "P3",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-47",
+      "source": "formal",
+      "requirement": "Untyped core and opt-in typed profile \u2014 Core\uc5d0\uc11c Type \uc5c6\ub294 Entity \ud5c8\uc6a9; \uc120\ud0dd\uc801 Schema/Type \ubc0f SOCS \uacc4\uc0b0 \uc815\ud655\uc131 \uac80\uc99d",
+      "earliestOrPrimaryPhase": "P1",
+      "relatedP1Fixtures": [
+        "CT-049"
+      ],
+      "coverage": "related-P1-partial-or-full-review-required",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-48",
+      "source": "formal",
+      "requirement": "Type-as-Attribute and parallel edges \u2014 Type\ub9cc \ub2e4\ub978 Edge \ud5c8\uc6a9, \uac19\uc740 Type \ubc0f \uc804\uccb4 Attribute\uc758 \ub3d9\ub4f1\ud55c Edge \uc911\ubcf5 Reject",
+      "earliestOrPrimaryPhase": "P1",
+      "relatedP1Fixtures": [
+        "CT-016"
+      ],
+      "coverage": "related-P1-partial-or-full-review-required",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-49",
+      "source": "formal",
+      "requirement": "Attribute schema validation \u2014 \ud544\uc218 key \ub204\ub77d, \uc798\ubabb\ub41c \uac12 \ud0c0\uc785/\ubc94\uc704\ub294 Reject; \uc120\uc5b8\ud55c \ucd94\uac00 key \ubc0f null \uc815\ucc45 \uc900\uc218",
+      "earliestOrPrimaryPhase": "P4",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-50",
+      "source": "formal",
+      "requirement": "Edge endpoint schema validation \u2014 \uc120\uc5b8\ub41c Source/Destination Kind/Type \uc870\ud569\ub9cc \ud5c8\uc6a9; Edge \ub05d\uc810\ub3c4 \ud45c\ud604 \uac00\ub2a5",
+      "earliestOrPrimaryPhase": "P4",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-51",
+      "source": "formal",
+      "requirement": "Schema-constrained mutation \u2014 \ud5c8\uc6a9\ub41c Type/Attribute/\ub05d\uc810 \ubcc0\uacbd\uc774 Schema \ub610\ub294 \uae30\uc874 Edge \uc720\uc77c\uc131\uc744 \uc704\ubc18\ud558\uba74 Reject",
+      "earliestOrPrimaryPhase": "P4",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-52",
+      "source": "formal",
+      "requirement": "Cross-platform schema consistency \u2014 \ub3d9\uc77c\ud55c Domain Schema \uacc4\uc57d\uc5d0\uc11c Client, Server, \uc800\uc7a5 \uacc4\uce35\uc758 \uc758\ubbf8\uc801 \uac80\uc99d \uacb0\uacfc \uc77c\uce58; \ubd80\ubd84 \uac80\uc99d\uc740 \uc644\uc804 \uac80\uc99d\uacfc \uad6c\ubcc4",
+      "earliestOrPrimaryPhase": "P4",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-53",
+      "source": "formal",
+      "requirement": "Typed representation transformation \u2014 Type Attribute \ubcf4\uc874; \uc644\uc804\ud55c typed \uacc4\uc57d\uacfc \ubc84\uc804\uc758 \uc758\ubbf8 \ubcf4\uc874",
+      "earliestOrPrimaryPhase": "P4",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-54",
+      "source": "formal",
+      "requirement": "Explicit valid ChangeType \u2014 \ub3d9\uc77c ID, Kind\uc640 \uc804\uccb4 \uc5f0\uacb0 \uad00\uacc4\ub97c \ubcf4\uc874\ud558\uace0 \uc0c8 Type\ub9cc \ubcc0\uacbd",
+      "earliestOrPrimaryPhase": "P4",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-55",
+      "source": "formal",
+      "requirement": "Reclassification with attribute patch \u2014 \uc0c8 Type\uacfc \uba85\uc2dc\uc801\uc73c\ub85c \uc694\uccad\ud55c Attribute \ubcc0\uacbd\uc744 \ud558\ub098\uc758 \uc6d0\uc790 \uc5f0\uc0b0\uc73c\ub85c \uc801\uc6a9",
+      "earliestOrPrimaryPhase": "P4",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-56",
+      "source": "formal",
+      "requirement": "Invalid related edge schema \u2014 Vertex/Edge Type \ubcc0\uacbd\uc5d0 \ub530\ub978 \uad00\ub828 Edge \ub05d\uc810 Schema \uc704\ubc18 Reject; \uae30\uc874 Graph \uc720\uc9c0",
+      "earliestOrPrimaryPhase": "P4",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-57",
+      "source": "formal",
+      "requirement": "Edge duplication by ChangeType \u2014 \ubcc0\uacbd \ud6c4 \uae30\uc874 Edge\uc640 \uc804\uccb4 \ub0b4\uc6a9\uc774 \ub3d9\ub4f1\ud558\uba74 Reject; \uc790\ub3d9 Merge \uc5c6\uc74c",
+      "earliestOrPrimaryPhase": "P4",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-58",
+      "source": "formal",
+      "requirement": "Restricted type mutation and rollback \u2014 \uc751\uc6a9 \uc815\ucc45\uc0c1 \uae08\uc9c0, \uac80\uc99d/commit \uc2e4\ud328 \uc2dc \uae30\uc874 Type, \uc18d\uc131, \uad6c\uc870 \ubcf4\uc874; \uc790\ub3d9 \uc0ad\uc81c\u00b7\uc218\uc815 \uc5c6\uc74c",
+      "earliestOrPrimaryPhase": "P4",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-59",
+      "source": "formal",
+      "requirement": "Typed entry point and legacy \u2014 Typed profile\uc5d0\uc11c \uac80\uc99d \uc6b0\ud68c \ubd88\uac00; \ube44\uc120\uc5b8 \uc77c\ubc18 type Attribute\uc758 \uc758\ubbf8 \ubcf4\ud638 \ubc0f API \uac1c\uc815 \ud5c8\uc6a9",
+      "earliestOrPrimaryPhase": "P4",
+      "relatedP1Fixtures": [
+        "CT-049"
+      ],
+      "coverage": "related-P1-partial-or-full-review-required",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-60",
+      "source": "formal",
+      "requirement": "Full graph validation at commit \u2014 \ubd80\ubd84 Client\uc5d0\uc11c \ubcf4\uc774\uc9c0 \uc54a\ub294 \uad00\ub828 Edge \ubc0f \ub3d9\uc2dc \ubcc0\uacbd\uc744 \ucd5c\uc885 \uc77c\uad00 \uc0c1\ud0dc\uc5d0\uc11c \uac80\uc99d",
+      "earliestOrPrimaryPhase": "P4",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-61",
+      "source": "formal",
+      "requirement": "Published schema version immutable \u2014 \ubc1c\ud589 \uacc4\uc57d \uc9c1\uc811 \ubcc0\uacbd \ubd88\ud5c8; \uc0c8 Version \uc815\uc758; \uc774\uc804 \uacc4\uc57d \ubcf4\uc874",
+      "earliestOrPrimaryPhase": "P4",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-62",
+      "source": "formal",
+      "requirement": "Compatible schema activation \u2014 \ub370\uc774\ud130 \ubcc0\uacbd \uc5c6\uc774 \uc804\uccb4 \uac80\uc99d \ud1b5\uacfc \ud6c4 \uc0c8 \uacc4\uc57d \ud65c\uc131\ud654",
+      "earliestOrPrimaryPhase": "P4",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-63",
+      "source": "formal",
+      "requirement": "Breaking schema but valid current graph \u2014 \uc2e4\uc81c Graph\uac00 \uc0c8 \uacc4\uc57d\uc744 \ub9cc\uc871\ud558\uba74 Migration \uc5c6\uc774 \ud65c\uc131\ud654 \uac00\ub2a5",
+      "earliestOrPrimaryPhase": "P4",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-64",
+      "source": "formal",
+      "requirement": "Invalid existing entities and edges \u2014 \uc0c8 \uacc4\uc57d \uc704\ubc18 \uc2dc \ud65c\uc131\ud654 Reject; \uae30\uc874 Graph\uc640 \uacc4\uc57d \uc720\uc9c0; \uc790\ub3d9 \uc0ad\uc81c/\ubcc0\ud658 \uae08\uc9c0",
+      "earliestOrPrimaryPhase": "P4",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-65",
+      "source": "formal",
+      "requirement": "Atomic explicit schema migration \u2014 \uba85\uc2dc\uc801 Migration \uacb0\uacfc\uc640 \uc0c8 Schema\ub97c \ud558\ub098\uc758 \ub17c\ub9ac commit\uc73c\ub85c \uc801\uc6a9; \uae30\uc874 ID \ubc0f \uacf5\ub9ac \uc900\uc218",
+      "earliestOrPrimaryPhase": "P4",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-66",
+      "source": "formal",
+      "requirement": "Migration/activation failure \u2014 \uc2e4\ud328 \uc2dc \uc774\uc804 Schema \ubc0f Graph, ID \uc774\ub825 \ubcf4\uc874",
+      "earliestOrPrimaryPhase": "P4",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-67",
+      "source": "formal",
+      "requirement": "Single active contract and consistent validation \u2014 \ucd08\uae30 Graph\ub2f9 \ud558\ub098\uc758 \ud65c\uc131 Schema Version; \ubd80\ubd84 Client \uac80\uc99d\ub9cc\uc73c\ub85c \ud65c\uc131\ud654 \ubd88\uac00; \ub3d9\uc2dc \ubcc0\uacbd \uc7ac\uac80\uc99d \ub610\ub294 \ucda9\ub3cc",
+      "earliestOrPrimaryPhase": "P4",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-68",
+      "source": "formal",
+      "requirement": "Typed representation schema version \u2014 \ud65c\uc131 Domain Schema \uacc4\uc57d\uc744 \uad50\ud658 \ud615\uc2dd Version\uacfc \uad6c\ubcc4\ud558\uace0 \ubd88\ubcc0 \uc815\uc758\uc758 \uac80\uc99d \uc758\ubbf8\ub97c \ubcf4\uc874",
+      "earliestOrPrimaryPhase": "P4",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-69",
+      "source": "formal",
+      "requirement": "Optional cardinality / direction \u2014 Schema\uc5d0 \ubbf8\uc120\uc5b8\ud558\uba74 0..*; Incoming\uacfc Outgoing \ub3c5\ub9bd \uac80\uc99d; Vertex \ubc0f Edge \uc801\uc6a9",
+      "earliestOrPrimaryPhase": "P4",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-70",
+      "source": "formal",
+      "requirement": "Count mode and parallel edges \u2014 Edge count\uc640 distinct \uc0c1\ub300 Entity count \uad6c\ubcc4; Self-loop \ubc29\ud5a5\ubcc4 \ud55c \ubc88; Type\ubcc4 \ud544\ud130\ub9c1",
+      "earliestOrPrimaryPhase": "P4",
+      "relatedP1Fixtures": [
+        "CT-041"
+      ],
+      "coverage": "related-P1-partial-or-full-review-required",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-71",
+      "source": "formal",
+      "requirement": "Min/max and pair cardinality \u2014 \ubc94\uc704 \uacbd\uacc4 \ud1b5\uacfc; \uc704\ubc18 Reject; \uba85\uc2dc\uc801 \uc30d\ubcc4 multiplicity \uc81c\uc57d \uac80\uc99d",
+      "earliestOrPrimaryPhase": "P4",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-72",
+      "source": "formal",
+      "requirement": "Minimum and atomic creation \u2014 \uc5ec\ub7ec Edge \uc0dd\uc131 \ud3ec\ud568 \ubcf5\ud569 \uc5f0\uc0b0\uc758 \ucd5c\uc885 Graph\ub97c \uac80\uc99d; \ubbf8\ub2ec Commit Reject",
+      "earliestOrPrimaryPhase": "P4",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-73",
+      "source": "formal",
+      "requirement": "Cascade/cardinality conflict \u2014 \uc0b4\uc544 \uc788\ub294 Entity\uc758 Cardinality \uc704\ubc18 \uc2dc \uc0ad\uc81c \uc804\uccb4 Reject; \uae30\uc874 Graph \ubcf4\uc874",
+      "earliestOrPrimaryPhase": "P4",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-74",
+      "source": "formal",
+      "requirement": "Reconnect/type change/merge \u2014 \uad00\uacc4 \uc218\uc5d0 \uc601\ud5a5\uc744 \uc8fc\ub294 \ubaa8\ub4e0 \ubcc0\uacbd \uacb0\uacfc\ub97c \uac80\uc99d; \uc790\ub3d9 \ubcf4\uc815 \uae08\uc9c0",
+      "earliestOrPrimaryPhase": "P4",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-75",
+      "source": "formal",
+      "requirement": "Cardinality schema evolution \u2014 \uc0c8 Schema Version \ubc0f \uc804\uccb4 \uac80\uc99d/\uba85\uc2dc\uc801 Migration; \uc2e4\ud328 \uc2dc \uc774\uc804 \uc0c1\ud0dc \uc720\uc9c0",
+      "earliestOrPrimaryPhase": "P4",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-76",
+      "source": "formal",
+      "requirement": "Authoritative concurrent validation \u2014 \ubd80\ubd84 Client Graph\ub85c \uc804\uccb4 \uac80\uc99d \ud655\uc815 \uae08\uc9c0; \ub3d9\uc2dc Max \uc704\ubc18 \ubc29\uc9c0; \ucda9\ub3cc Reject",
+      "earliestOrPrimaryPhase": "P4",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-77",
+      "source": "formal",
+      "requirement": "Successful atomic multi-operation \u2014 \ud558\ub098\uc758 Transaction\uc5d0\uc11c \ubaa8\ub4e0 \ud6c4\ubcf4 \uc5f0\uc0b0\uc744 \uc131\uacf5\uc801\uc73c\ub85c \uc801\uc6a9\ud558\uace0 \uc720\ud6a8\ud55c \ucd5c\uc885 Graph\ub97c \ud55c \ubc88\uc5d0 \ud655\uc815",
+      "earliestOrPrimaryPhase": "P4",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-78",
+      "source": "formal",
+      "requirement": "Failed elementary operation / rollback \u2014 \uc911\uac04 \uc5f0\uc0b0 \uc2e4\ud328 \uc2dc \ud574\ub2f9 Transaction\uc758 \ubcc0\uacbd \ubbf8\ud655\uc815; \uae30\uc874 \ud655\uc815 \uc0c1\ud0dc\uc640 \ud655\uc815 ID \uc774\ub825 \ubcf4\uc874",
+      "earliestOrPrimaryPhase": "P4",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-79",
+      "source": "formal",
+      "requirement": "Core-valid candidate \u2014 \uc911\uac04 \ud6c4\ubcf4\uc758 ID \uc911\ubcf5, \ub204\ub77d \ub05d\uc810, \uae08\uc9c0\ub41c Attribute \ubc0f \ub3d9\uc77c Edge \uc911\ubcf5 Reject; \uac1c\ubcc4 \uacf5\ub9ac \uc6b0\ud68c \ubd88\uac00",
+      "earliestOrPrimaryPhase": "P4",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-80",
+      "source": "formal",
+      "requirement": "Deferred domain validation \u2014 \uc77c\uc2dc\uc801 Schema/Cardinality \ubbf8\ucda9\uc871 \ud6c4\ubcf4\ub294 \ud5c8\uc6a9; \ucd5c\uc885 \uc704\ubc18 \uc2dc \uc804\uccb4 Reject; \ub2e8\ub3c5 \uc5f0\uc0b0\uc740 \ubc14\ub85c \uc804\uccb4 \uac80\uc99d",
+      "earliestOrPrimaryPhase": "P4",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-81",
+      "source": "formal",
+      "requirement": "Isolation and concurrent commit \u2014 \ubbf8\ud655\uc815 \ud6c4\ubcf4\ub294 \uc678\ubd80\uc758 \ud655\uc815 Graph\ub85c \ubcf4\uc774\uc9c0 \uc54a\uc74c; \ub3d9\uc2dc \ubcc0\uacbd\uc73c\ub85c Max/ID \uc720\uc77c\uc131 \uc6b0\ud68c \uae08\uc9c0",
+      "earliestOrPrimaryPhase": "P4",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-82",
+      "source": "formal",
+      "requirement": "Cross-representation transaction \u2014 \uac19\uc740 \ud655\uc815 Revision/Schema\uc758 \uc644\uc804 \ud45c\ud604\uc740 \uc758\ubbf8 \uc77c\uce58; \uc2e4\ud328\ud55c \uc694\uccad\uc744 \ud655\uc815 \ubcc0\uacbd\uc73c\ub85c \uacf5\uac1c\ud558\uc9c0 \uc54a\uc74c",
+      "earliestOrPrimaryPhase": "P4",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-83",
+      "source": "formal",
+      "requirement": "Correctness and scoped durability \u2014 SOCS \uacc4\uc0b0 \uc815\ud655\uc131 \ud68c\uadc0 \uac80\uc99d; Memory-only\uc640 \uc601\uc18d \ubcf5\uad6c \uacc4\uc57d \uad6c\ubd84; \ud55c \ub17c\ub9ac Graph \ub0b4 \uc6d0\uc790\uc131",
+      "earliestOrPrimaryPhase": "P3",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-84",
+      "source": "formal",
+      "requirement": "Endpoint-closed partial graph \u2014 \uc120\ud0dd Edge\uc758 \uc591 \ub05d\uc810 \uc7ac\uadc0 \ud3ec\ud568; ID, Kind, \uad00\uacc4 \ubc0f \uc804\uccb4 Attribute \uadf8\ub300\ub85c \ubcf4\uc874",
+      "earliestOrPrimaryPhase": "P4",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-85",
+      "source": "formal",
+      "requirement": "Minimum closure and fixed point \u2014 \ud3ec\ud568, \ub2e8\uc870\uc131, \uba71\ub4f1\uc131 \ubc0f \ucd5c\uc18c\uc131; Self-loop/\uc774\ub860\uc801 \ucc38\uc870 cycle\uc5d0\uc11c \uc885\ub8cc; DP-17 \uad6c\ud604 \ubc94\uc704 \uc900\uc218",
+      "earliestOrPrimaryPhase": "P4",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-86",
+      "source": "formal",
+      "requirement": "No implicit neighborhood expansion \u2014 \uc120\ud0dd Edge \ub05d\uc810 \uc678 \ub2e4\ub978 Edge \uc790\ub3d9 \ub85c\ub4dc \uae08\uc9c0; query-driven traversal\uacfc \uad6c\ubcc4",
+      "earliestOrPrimaryPhase": "P4",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-87",
+      "source": "formal",
+      "requirement": "Partial View versus canonical Graph \u2014 \ub204\ub77d \ub05d\uc810 \ub610\ub294 \uc77c\ubd80 Attribute\uc758 \uacb0\uacfc\ub294 View/\uc624\ub958; \uac00\uc9dc Entity \ubc0f \ub204\ub77d \uac12\uc758 \uc784\uc758 \ud574\uc11d \uae08\uc9c0",
+      "earliestOrPrimaryPhase": "P4",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-88",
+      "source": "formal",
+      "requirement": "Domain constraint with incomplete information \u2014 Valid/Invalid/Unknown \uad6c\ubd84; \ub3d9\uc77c Revision\uc758 \uad00\ucc30 \ud558\ud55c \ubc0f \uc54c\ub824\uc9c4 \uc644\uc804\uc131; Unknown\uc73c\ub85c Commit \uc2b9\uc778 \uae08\uc9c0",
+      "earliestOrPrimaryPhase": "P4",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-89",
+      "source": "formal",
+      "requirement": "Origin identity, revision and scope \u2014 \ubd80\ubd84 \ud45c\ud604\uc758 \ucd9c\ucc98, Revision \ubc0f \ubc94\uc704 \uba85\uc2dc; \ub204\ub77d Entity/Edge\ub97c \uc0ad\uc81c\ub85c \ud574\uc11d\ud558\uac70\ub098 \uc804\uccb4 \uad50\uccb4\ud558\uc9c0 \uc54a\uc74c",
+      "earliestOrPrimaryPhase": "P4",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-90",
+      "source": "formal",
+      "requirement": "Authorization and authoritative mutation \u2014 Closure\ub85c \ube44\uacf5\uac1c \uc815\ubcf4 \ub178\ucd9c \uae08\uc9c0; \uad8c\uc704 \uc788\ub294 \uc0c1\ud0dc\uc758 Cascade/Schema/ID \uac80\uc99d; SOCS \uc120\ud0dd \uae30\ub2a5 \ub3c5\ub9bd",
+      "earliestOrPrimaryPhase": "P4",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-91",
+      "source": "formal",
+      "requirement": "Read-only query / result types \u2014 \uc6d0\ubcf8 Entity/\uad00\uacc4/Attribute/Schema/ID \uc774\ub825 \ubcc0\uacbd \uc5c6\uc74c; scalar, Entity, Path, Graph, View \uacb0\uacfc \uc758\ubbf8 \uad6c\ubcc4",
+      "earliestOrPrimaryPhase": "P1",
+      "relatedP1Fixtures": [
+        "CT-027",
+        "CT-042"
+      ],
+      "coverage": "related-P1-partial-or-full-review-required",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-92",
+      "source": "formal",
+      "requirement": "Selection and type/value predicates \u2014 Vertex/Edge \uacf5\ud1b5 \ud544\ud130; \uc120\ud0dd\uc801 Type, Attribute \uac12 \uc758\ubbf8, \ub204\ub77d/Null/\ubd80\ubd84 \uc815\ubcf4 \uad6c\ubcc4",
+      "earliestOrPrimaryPhase": "P1",
+      "relatedP1Fixtures": [
+        "CT-039"
+      ],
+      "coverage": "related-P1-partial-or-full-review-required",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-93",
+      "source": "formal",
+      "requirement": "Derived adjacency and distinct neighbors \u2014 F/B\uac00 Source/Destination\uacfc \uc77c\uce58; Parallel Edge \uac01\uac01 \ubc18\ud658, Neighbor ID \uc911\ubcf5 \uc81c\uac70, Both Edge \uc9d1\ud569 \ubc0f Self-loop \uac80\uc99d",
+      "earliestOrPrimaryPhase": "P1",
+      "relatedP1Fixtures": [
+        "CT-015",
+        "CT-041"
+      ],
+      "coverage": "related-P1-partial-or-full-review-required",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-94",
+      "source": "formal",
+      "requirement": "Edge-to-Edge traversal / endpoint inspection \u2014 Edge Entity\uc5d0 \ub3c4\ub2ec\ud574\ub3c4 \uadf8 \uc790\uc2e0\uc758 Source/Destination\uc73c\ub85c \uc790\ub3d9 \uc774\ub3d9\ud558\uc9c0 \uc54a\uc74c; \uba85\uc2dc\uc801 \ub05d\uc810 \uc870\ud68c",
+      "earliestOrPrimaryPhase": "P1",
+      "relatedP1Fixtures": [
+        "CT-041",
+        "CT-056"
+      ],
+      "coverage": "related-P1-partial-or-full-review-required",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-95",
+      "source": "formal",
+      "requirement": "Multi-hop reachability and filters \u2014 \uc815\ud655\ud55c k-hop\uacfc \ucd5c\ub300 k-hop \uad6c\ubcc4; \ubc29\ud5a5, Edge Type/Attribute \ud544\ud130 \ubc0f \uc885\ub8cc \uc870\uac74 \uac80\uc99d",
+      "earliestOrPrimaryPhase": "P4",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-96",
+      "source": "formal",
+      "requirement": "Walk / trail / simple path identity \u2014 \ubc18\ubcf5 \ubc29\ubb38 \uc815\ucc45, \ud1b5\uacfc Edge ID \ubcf4\uc874 \ubc0f Parallel Edge \uacbd\ub85c \uad6c\ubd84; \uc81c\ud55c \uc5c6\ub294 Walk \uc5f4\uac70\uc758 \ubb34\ud55c \uac00\ub2a5\uc131 \uace0\ub824",
+      "earliestOrPrimaryPhase": "P4",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-97",
+      "source": "formal",
+      "requirement": "Composite GetRankPoint query \u2014 \uac00\uc0c1 \ub2e8\uc2dd Graph\uc758 Forward/Backward PlayedIn \uc870\ud569; \uc0c1\ub300 B/C, \uacbd\uae30 \uc218 2/1, Entity \uc911\ubcf5 \uc81c\uac70",
+      "earliestOrPrimaryPhase": "P4",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-98",
+      "source": "formal",
+      "requirement": "Partial and cross-representation query \u2014 \ub3d9\uc77c \uc6d0\ubcf8 Revision\uc758 \uc870\ud68c \uc758\ubbf8 \ubcf4\uc874; \ubd80\ubd84 \uacb0\uacfc\uc758 scope/\uc644\uc804\uc131, Closure \ubc0f \uad8c\ud55c \uac80\uc99d; SOCS \uacbd\ub85c \uacc4\uc0b0 \uc815\ud655\uc131 \uac80\uc99d",
+      "earliestOrPrimaryPhase": "P4",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-99",
+      "source": "formal",
+      "requirement": "Persistent Graph identity \u2014 \uac19\uc740 \ub17c\ub9ac Graph\uc758 DB/Server/Client, \uc7ac\uc2dc\uc791 \ubc0f Migration\uc5d0\uc11c Graph/Entity ID \ubcf4\uc874; \ub3c5\ub9bd Graph\uc758 \ub3d9\uc77c local ID \uad6c\ubcc4",
+      "earliestOrPrimaryPhase": "P5",
+      "relatedP1Fixtures": [
+        "CT-002",
+        "CT-052"
+      ],
+      "coverage": "related-P1-partial-or-full-review-required",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-100",
+      "source": "formal",
+      "requirement": "Identity vs. revision equality \u2014 \uac19\uc740 g\u00b7\ub2e4\ub978 Revision\uc740 \uac19\uc740 Graph\uc774\uc9c0\ub9cc \ub2e4\ub978 \uc0c1\ud0dc \uc2dd\ubcc4; \ub2e4\ub978 g\u00b7\uac19\uc740 Revision\uc740 \ubcc4\uac1c; Partial scope \uad6c\ubcc4",
+      "earliestOrPrimaryPhase": "P1",
+      "relatedP1Fixtures": [
+        "CT-002",
+        "CT-031",
+        "CT-043",
+        "CT-044",
+        "CT-052"
+      ],
+      "coverage": "related-P1-partial-or-full-review-required",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-101",
+      "source": "formal",
+      "requirement": "Content equality \u2014 \uad6c\uc870\u00b7ID\u00b7\uc804\uccb4 Attribute \ube44\uad50; 10/10.0 \ub3d9\ub4f1, List \uc21c\uc11c \ubcf4\uc874; Index/Cache/\uc800\uc7a5 \uc21c\uc11c \ubb34\uc2dc",
+      "earliestOrPrimaryPhase": "P1",
+      "relatedP1Fixtures": [
+        "CT-043",
+        "CT-044"
+      ],
+      "coverage": "related-P1-partial-or-full-review-required",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-102",
+      "source": "formal",
+      "requirement": "Attribute-preserving isomorphism \u2014 \uc804\ub2e8\uc0ac, Kind, \ubaa8\ub4e0 Edge \ub05d\uc810 \ubc0f \uc804\uccb4 Attribute \ubcf4\uc874; \uc6d0\ubcf8 ID \ubcc0\uacbd \uc5c6\uc74c",
+      "earliestOrPrimaryPhase": "optional",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-103",
+      "source": "formal",
+      "requirement": "Independent graph merge mapping \u2014 \ucda9\ub3cc \uc5c6\ub294 ID \uc720\uc9c0 \uac00\ub2a5; \uba85\uc2dc\uc801 Mapping, Edge-to-Edge \ub05d\uc810 \ub300\uc751, \uc6d0\ubcf8 \ubd88\ubcc0 \ubc0f \ub300\uc0c1 \ud560\ub2f9 \uc774\ub825 \uac80\uc99d",
+      "earliestOrPrimaryPhase": "optional",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-104",
+      "source": "formal",
+      "requirement": "Reconciliation and duplicate relations \u2014 \uc774\ub984/\uc18d\uc131 \uc77c\uce58 Vertex \uc790\ub3d9 \ubcd1\ud569 \uae08\uc9c0; \uba85\uc2dc\uc801 \ub3d9\uc77c\uc131 \ud310\uc815, Edge \uc911\ubcf5 \ubc0f \ubbf8\ud574\uacb0 \uac12 \ucda9\ub3cc Reject",
+      "earliestOrPrimaryPhase": "optional",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-105",
+      "source": "formal",
+      "requirement": "Atomic merge validation \u2014 \ub300\uc0c1 Schema/Cardinality/ID/\uc9c0\uc6d0 Profile \ucd5c\uc885 \uac80\uc99d; \uc2e4\ud328 \uc2dc \uae30\uc874 \ub300\uc0c1\uacfc \uc6d0\ubcf8 \uc0c1\ud0dc \ubc0f \ud560\ub2f9 \uc774\ub825 \uc720\uc9c0",
+      "earliestOrPrimaryPhase": "optional",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-106",
+      "source": "formal",
+      "requirement": "Snapshot, fork and sync \u2014 Snapshot \uc6d0\ubcf8/Revision \uae30\ub85d, \ub3c5\ub9bd Fork \uc0c8 Graph ID, Revision \ucda9\ub3cc Reject \uae30\ubcf8 \ubc0f Partial \ub204\ub77d\uc744 \uc0ad\uc81c\ub85c \ud574\uc11d \uae08\uc9c0; SOCS \ubd84\uae30 \uacc4\uc0b0 \uc758\ubbf8 \uac80\uc99d",
+      "earliestOrPrimaryPhase": "P3",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-107",
+      "source": "formal",
+      "requirement": "Canonical layer and JSON contract \u2014 \ucd94\uc0c1 \ubaa8\ub378/\uacf5\ud1b5 Record/\uc2e4\uc81c \uc778\ucf54\ub529 \ubd84\ub9ac; \ubb3c\ub9ac \uc790\ub8cc\uad6c\uc870 \ubc0f \uc9c1\uc811 \ucd5c\uc801\ud654 \uacbd\ub85c\uc640 \ubb34\uad00\ud558\uac8c \ub3d9\uc77c \uc758\ubbf8 \ubcf4\uc874",
+      "earliestOrPrimaryPhase": "P4",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-108",
+      "source": "formal",
+      "requirement": "Unified Entity Record and endpoint order \u2014 \uacf5\ud1b5 ID/Kind/Attribute, Vertex\uc640 Edge \ud544\ub4dc \uad6c\ubd84, Edge-to-Edge \ub05d\uc810 \ubc0f Entity \uc21c\uc11c \ub3c5\ub9bd \ubcf5\uc6d0",
+      "earliestOrPrimaryPhase": "P4",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-109",
+      "source": "formal",
+      "requirement": "Graph metadata and versions \u2014 Graph ID\u00b7Revision\u00b7\ud65c\uc131 Schema/Version\u00b7Value Profile\u00b7Format Version \uad6c\ubcc4; \uc6d0\ubcf8 ID \ubcf4\uc874, Schema \uc790\ub3d9 Migration \uae08\uc9c0",
+      "earliestOrPrimaryPhase": "P4",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-110",
+      "source": "formal",
+      "requirement": "Portable numeric and DateTime codec \u2014 10/10.0 \ub3d9\ub4f1, \ud070 Integer\uc758 \uc554\ubb35 \ubc18\uc62c\ub9bc \uae08\uc9c0; \uc720\ud55c Float64 round-trip \ubc0f DateTime/String \uad6c\ubd84; \ube44\uc9c0\uc6d0 \uac12 Reject",
+      "earliestOrPrimaryPhase": "P2",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-111",
+      "source": "formal",
+      "requirement": "Tagged encoding / Map escape \u2014 \uc77c\ubc18 \uc0ac\uc6a9\uc790 Map\uacfc \ud0c0\uc785 \ud0dc\uadf8 \uad6c\ubd84, \uc911\ucca9 \ub370\uc774\ud130 \ubc0f key \ubcf4\uc874, \ubaa8\ud638\ud558\uac70\ub098 \uc9c0\uc6d0\ud558\uc9c0 \uc54a\ub294 \uc778\ucf54\ub529 Reject",
+      "earliestOrPrimaryPhase": "P2",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-112",
+      "source": "formal",
+      "requirement": "Payload kinds and checkpoint \u2014 Full, Partial, View, Delta, Checkpoint \uad6c\ubd84; \uc6d0\ubcf8 Revision\uacfc scope \ubc0f Checkpoint\uc758 ID \uc774\ub825 \ubcf4\uc7a5; \ub204\ub77d\uc744 \uc0ad\uc81c\ub85c \ud574\uc11d \uae08\uc9c0",
+      "earliestOrPrimaryPhase": "P2",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-113",
+      "source": "formal",
+      "requirement": "Deserialization validation \u2014 ID/\ub05d\uc810/Edge \ub0b4\uc6a9/\uc9c0\uc6d0 Profile \ubc0f \uc801\uc6a9 Schema \uac80\uc99d, Partial Unknown \uad6c\ubd84, \ud30c\uc0dd Index \uc7ac\uad6c\uc131, \uc2e4\ud328 \uc2dc \ubbf8\uacf5\uac1c",
+      "earliestOrPrimaryPhase": "P2",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-114",
+      "source": "formal",
+      "requirement": "Semantic versus byte equality \u2014 Map/Entity \uc21c\uc11c \ubc0f \uc800\uc7a5 \ud45c\ud604\uacfc \ub3c5\ub9bd\uc801\uc778 \uc758\ubbf8 \ubcf4\uc874; Attribute List \uc21c\uc11c \uc720\uc9c0, Byte \ub3d9\uc77c\uc131 \uc694\uad6c\ud558\uc9c0 \uc54a\uc74c",
+      "earliestOrPrimaryPhase": "P2",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-115",
+      "source": "formal",
+      "requirement": "Adapter and legacy identity \u2014 MongoDB \ubb3c\ub9ac \uad6c\uc870 \ubcc0\uacbd\uc5d0 \uc758\ud55c \uc758\ubbf8 \uc190\uc2e4 \uae08\uc9c0; Legacy ID \uac00\uc5ed\uc801 Encoding \ubc0f \ucda9\ub3cc \ubc29\uc9c0; API \ubcc0\uacbd \ud5c8\uc6a9",
+      "earliestOrPrimaryPhase": "P5",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-116",
+      "source": "formal",
+      "requirement": "Common operation contract and language bindings \u2014 \uac19\uc740 \ub17c\ub9ac \uc0c1\ud0dc/\uc635\uc158\uc758 \uc9c0\uc6d0 \uc5f0\uc0b0\uc5d0\uc11c \uc804\uc81c\uc870\uac74\u00b7\uc131\uacf5/\uc2e4\ud328\u00b7\uc0ac\ud6c4\uc870\uac74 \ubc0f \uad00\ucc30 \uacb0\uacfc\uc758 \uc758\ubbf8 \uc77c\uce58; \uad6c\ud604 API \ubc0f \ubb3c\ub9ac \uc790\ub8cc\uad6c\uc870 \uc790\uc720",
+      "earliestOrPrimaryPhase": "P1",
+      "relatedP1Fixtures": [
+        "CT-001",
+        "CT-042",
+        "CT-051"
+      ],
+      "coverage": "related-P1-partial-or-full-review-required",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-117",
+      "source": "formal",
+      "requirement": "AddEdge contract / numeric equality \u2014 \ub3d9\uc77c \ub05d\uc810/weight=10 \ubc0f 10.0 \uc911\ubcf5 Reject, \uae30\uc874 Edge \ubc0f Vertex\uc758 \uc644\uc804\ud55c \ub0b4\uc6a9\u00b7\ud655\uc815 \uc0c1\ud0dc \uc720\uc9c0",
+      "earliestOrPrimaryPhase": "P1",
+      "relatedP1Fixtures": [
+        "CT-017"
+      ],
+      "coverage": "related-P1-partial-or-full-review-required",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-118",
+      "source": "formal",
+      "requirement": "Semantic error classification \u2014 \ub3d9\uc77c \ub2e8\uc77c \uc704\ubc18\uc758 \uacf5\ud1b5 \uc624\ub958 \uc720\ud615 \uc77c\uce58; \uc5b8\uc5b4\ubcc4 Error/Exception/\uc751\ub2f5\uc73c\ub85c \uc804\ub2ec; \ub2e4\uc911 \uc704\ubc18\uc740 \ucd94\ud6c4 \uc815\ud55c \ud5c8\uc6a9 \uacc4\uc57d \uc801\uc6a9",
+      "earliestOrPrimaryPhase": "P1",
+      "relatedP1Fixtures": [
+        "CT-004",
+        "CT-045"
+      ],
+      "coverage": "related-P1-partial-or-full-review-required",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-119",
+      "source": "formal",
+      "requirement": "Rejected vs. validation unknown vs. commit unknown \u2014 \ud655\uc815 \uc2e4\ud328\uc640 \ubd80\ubd84 \uc815\ubcf4 \ubd80\uc871\u00b7\ud655\uc815 \uc5ec\ubd80 \ubbf8\ud655\uc778 \uad6c\ubcc4; \ubb34\ub2e8 \uc131\uacf5 \ub610\ub294 Rollback \ubcf4\uace0 \uae08\uc9c0",
+      "earliestOrPrimaryPhase": "P4",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-120",
+      "source": "formal",
+      "requirement": "Controlled mutation / mutable aliases \u2014 \uc9c1\uc811 Attribute, \uc911\ucca9 List/Map \ubc0f \ub4f1\ub85d\u00b7\uc870\ud68c \ucc38\uc870\ub97c \ud1b5\ud55c \ubb34\uacb0\uc131 \uc6b0\ud68c \uae08\uc9c0; \uad00\ub9ac\ub418\ub294 \ubcc0\uacbd\uc740 DP-29\uc5d0 \ub530\ub984",
+      "earliestOrPrimaryPhase": "P1",
+      "relatedP1Fixtures": [
+        "CT-034",
+        "CT-035"
+      ],
+      "coverage": "related-P1-partial-or-full-review-required",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-121",
+      "source": "formal",
+      "requirement": "Cross-implementation operation traces \u2014 \uacf5\ud1b5 \ucd08\uae30 \uc0c1\ud0dc\uc640 \uc785\ub825\uc5d0\uc11c \uac01 \uc5f0\uc0b0\uc758 \uad00\ucc30 \uacb0\uacfc, \ud655\uc815 \uc0c1\ud0dc, Query \uacb0\uacfc \ubc0f \uba85\uc2dc\uc801 \uc21c\uc11c/ID \uc758\ubbf8 \ubcf4\uc874; \ud5c8\uc6a9\ub41c \ube44\uacb0\uc815\uc801 \uacb0\uacfc \uad6c\ubcc4",
+      "earliestOrPrimaryPhase": "P1",
+      "relatedP1Fixtures": [
+        "CT-051"
+      ],
+      "coverage": "related-P1-partial-or-full-review-required",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-122",
+      "source": "formal",
+      "requirement": "Shared fixture and runner \u2014 \ub3d9\uc77c Test Fixture\ub97c Python/JavaScript/DB Adapter\uc758 Runner\ub85c \ud574\uc11d\ud558\uace0 \uae30\ub300 \uacc4\uc57d\u00b7\uc0c1\ud0dc\ub97c \ube44\uad50; Byte equality\ub97c \uac15\uc81c\ud558\uc9c0 \uc54a\uc74c",
+      "earliestOrPrimaryPhase": "P1",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-123",
+      "source": "formal",
+      "requirement": "Capability and profile declaration \u2014 \uc120\uc5b8 \uae30\ub2a5\uc5d0 \ud574\ub2f9\ud558\ub294 \uc801\ud569\uc131 \uac80\uc99d, \ube44\uc9c0\uc6d0 \uae30\ub2a5 \uba85\uc2dc\uc801 Reject; N/A\uc640 PASS \uad6c\ubcc4, \ucd94\uc0c1 \uae30\ub2a5 \uc804\uccb4\uc758 \uc989\uc2dc \uad6c\ud604\uc744 \uc694\uad6c\ud558\uc9c0 \uc54a\uc74c",
+      "earliestOrPrimaryPhase": "P1",
+      "relatedP1Fixtures": [
+        "CT-001",
+        "CT-013",
+        "CT-014",
+        "CT-046",
+        "CT-047"
+      ],
+      "coverage": "related-P1-partial-or-full-review-required",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-124",
+      "source": "formal",
+      "requirement": "Conformance and domain regression integration gate \u2014 \uc2e0\uaddc \uacc4\uc57d \uac80\uc99d, \uac1c\uc815 \ud638\ucd9c\ubd80/\uc608\uc81c\uc758 SOCS \uacc4\uc0b0 \uc815\ud655\uc131 \ud68c\uadc0 \uac80\uc99d \ud6c4 \ud1b5\ud569 \ud655\uc815. \uc2e4\ud328 \uc2dc \uc218\uc815\u00b7\uc7ac\uac80\uc99d; API\uc758 \ubb34\uc218\uc815 \ud1b5\uacfc \uc694\uad6c \uc5c6\uc74c",
+      "earliestOrPrimaryPhase": "P3",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-125",
+      "source": "formal",
+      "requirement": "Deterministic fixture and ID generation \u2014 \uba85\uc2dc\uc801 ID/\ud1b5\uc81c\ub41c \uc785\ub825 \ub610\ub294 \uba85\uc2dc\uc801 \ub300\uc751\uc73c\ub85c \ube44\uad50; \uc0dd\uc131\uae30 \uc790\uccb4\ub294 \ucd9c\ub825 \ubb38\uc790\uc5f4 \ub3d9\uc77c\uc131 \ub300\uc2e0 \uc720\uc77c\uc131 \ubc0f ID \uc0dd\uc560\uc8fc\uae30 \uac80\uc99d",
+      "earliestOrPrimaryPhase": "P1",
+      "relatedP1Fixtures": [
+        "CT-007",
+        "CT-009"
+      ],
+      "coverage": "related-P1-partial-or-full-review-required",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-126",
+      "source": "formal",
+      "requirement": "Optional persistence and storage abstraction \u2014 Memory-only Graph\uac00 DB \uc5c6\uc774 \ub3d9\uc791; \uc800\uc7a5 \uae30\ub2a5\uc758 \ucc45\uc784\uacfc \uc9c0\uc6d0 \ubc94\uc704 \uba85\uc2dc; \uae30\uc874 SOCS \ub3d9\uc791 \ubcf4\ud638",
+      "earliestOrPrimaryPhase": "P1",
+      "relatedP1Fixtures": [
+        "CT-001"
+      ],
+      "coverage": "related-P1-partial-or-full-review-required",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-127",
+      "source": "formal",
+      "requirement": "Persistent checkpoint round-trip \u2014 \uc9c0\uc6d0\ub418\ub294 Checkpoint\uc758 Graph/Entity ID, \uc804\uccb4 \uad00\uacc4\uc640 Attribute, \ud65c\uc131 Schema, \ud655\uc815 Revision \ubc0f ID \uc0dd\uc560\uc8fc\uae30 \ubcf4\uc7a5 \ubcf5\uc6d0",
+      "earliestOrPrimaryPhase": "P2",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-128",
+      "source": "formal",
+      "requirement": "Storage layouts B and C \u2014 \ubcc4\ub3c4 Vertex/Edge Collection \ubc0f \uacf5\ud1b5 Entity Collection\uc5d0\uc11c \ub3d9\uc77c \ub17c\ub9ac \uc0c1\ud0dc/Query \uc758\ubbf8; \ub2e4\ub978 Collection \uac04 ID \ucda9\ub3cc\uacfc \uc0ad\uc81c ID \uc7ac\uc0ac\uc6a9 Reject",
+      "earliestOrPrimaryPhase": "P5",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-129",
+      "source": "formal",
+      "requirement": "Multi-club / multi-league participation \u2014 \ud558\ub098\uc758 Player P001 \ubc0f \uc138 Participation Edge \uc720\uc9c0; Player \ubcc0\uacbd\uc744 \uc911\ubcf5 \uc800\uc7a5\ud558\uc9c0 \uc54a\uc74c; \ud55c \ucc38\uac00 \uad00\uacc4 \uc0ad\uc81c \ud6c4 Player\uc640 \ub2e4\ub978 \ucc38\uac00 \uad00\uacc4 \ubcf4\uc874",
+      "earliestOrPrimaryPhase": "P5",
+      "relatedP1Fixtures": [
+        "CT-048"
+      ],
+      "coverage": "related-P1-partial-or-full-review-required",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-130",
+      "source": "formal",
+      "requirement": "Logical graph boundary and scope \u2014 \ud1b5\ud569 Graph\uc758 Club/League Partial Graph\uac00 \uc6d0\ubcf8 ID/Revision/closure/scope \ubcf4\uc874; \ub3c5\ub9bd Graph \uac04 \ub3d9\uc77c Player \uc790\ub3d9 \ucd94\ub860 \uae08\uc9c0, \uad8c\ud55c \uc720\uc9c0",
+      "earliestOrPrimaryPhase": "P5",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-131",
+      "source": "formal",
+      "requirement": "Storage index semantics and Edge uniqueness \u2014 FE/BE \uc6d0\ubcf8 incidence\uc640 \uc77c\uad00; Parallel Edge\ub97c src/dst \uc720\uc77c \ud0a4\ub85c \uc624\ud310\ud558\uc9c0 \uc54a\uc74c; \ub3d9\ub4f1 Attribute \uc911\ubcf5 \ubc0f \ub3d9\uc2dc \ucda9\ub3cc \uac70\ubd80",
+      "earliestOrPrimaryPhase": "P5",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-132",
+      "source": "formal",
+      "requirement": "Incremental changes vs full checkpoint \u2014 \uc0dd\uc131/\uc218\uc815/\uc0ad\uc81c\uc640 Metadata/ID \uc774\ub825 \ubcc0\uacbd \uc6d0\uc790 \uc801\uc6a9; \uc0dd\uc131 \ud6c4 \uc0ad\uc81c\ub41c \ud655\uc815 ID \ubcf4\uc7a5; Full Save\uc640 \uac19\uc740 \ub17c\ub9ac \uc0c1\ud0dc",
+      "earliestOrPrimaryPhase": "P5",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-133",
+      "source": "formal",
+      "requirement": "Authoritative atomic commit and concurrency \u2014 \ud6c4\ubcf4\ub294 \ubbf8\ud655\uc815; \uad8c\uc704 \uc788\ub294 \uac80\uc99d/Revision/\uc800\uc7a5\uc774 \uc6d0\uc790\uc801\uc73c\ub85c \uc9c4\ud589; \uc2e4\ud328\u00b7\uacbd\uc7c1\uc73c\ub85c Schema/ID/Edge \uacf5\ub9ac \uc704\ubc18 \uc5c6\uc74c",
+      "earliestOrPrimaryPhase": "P5",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-134",
+      "source": "formal",
+      "requirement": "Recovery and unknown commit outcome \u2014 \uc800\uc7a5 \uc131\uacf5 \ud6c4 Memory \uac31\uc2e0 \uc2e4\ud328/\uc7ac\uc2dc\uc791 \uc2dc DB \ud655\uc815 \uc0c1\ud0dc \ubcf5\uc6d0; \ubbf8\ud655\uc778 Commit\uc744 \uc131\uacf5 \ub610\ub294 Rollback\uc73c\ub85c \uc784\uc758 \ubcf4\uace0 \uae08\uc9c0",
+      "earliestOrPrimaryPhase": "P5",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-135",
+      "source": "formal",
+      "requirement": "Full / partial / lazy loading \u2014 \uc9c0\uc6d0\ud558\ub294 \uc870\ud68c\uac00 revision\u00b7scope\u00b7Endpoint Closure \ubc0f Unknown \uc758\ubbf8 \ubcf4\uc874, \ub204\ub77d\uc744 \uc804\uccb4 \uc0ad\uc81c\ub85c \ucc98\ub9ac \uae08\uc9c0",
+      "earliestOrPrimaryPhase": "P5",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-136",
+      "source": "formal",
+      "requirement": "Storage-independent query semantics \u2014 \uc9c0\uc6d0 \ub3d9\uc77c Query\uac00 Memory\uc640 \uc800\uc7a5 \uc2e4\ud589 \uac04 \ub3d9\ub4f1 \uc758\ubbf8; \uc548\uc804\ud55c fallback \ub610\ub294 \uba85\uc2dc \ube44\uc9c0\uc6d0",
+      "earliestOrPrimaryPhase": "P5",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-137",
+      "source": "formal",
+      "requirement": "B/C conversion and storage migration \u2014 \uac19\uc740 Graph\uc758 \uc800\uc7a5 \ubd84\ud560 \ubcc0\uacbd \ub610\ub294 DB \uad50\uccb4\uc5d0\uc11c ID/Schema/Revision/\ub0b4\uc6a9/\ud560\ub2f9 \uc774\ub825 \ubcf4\uc874; \ubb34\ud6a8 \ubcc0\ud658 Reject, SOCS \uacc4\uc0b0 \uc815\ud655\uc131 \ubc0f \uc120\ud0dd \uae30\ub2a5 \ub3c5\ub9bd\uc131 \uac80\uc99d(DP-16)",
+      "earliestOrPrimaryPhase": "P5",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-138",
+      "source": "formal",
+      "requirement": "Distributed revision and scope identity \u2014 \uac19\uc740 Graph ID\uc758 \uc11c\ub85c \ub2e4\ub978 \uc720\ud6a8 \ud655\uc815 Revision \ubc0f scope \uad6c\ubd84; \uc624\ub798\ub41c \ud45c\ud604\uc744 \ucd5c\uc2e0\uc73c\ub85c \uac04\uc8fc\ud558\uc9c0 \uc54a\uc74c",
+      "earliestOrPrimaryPhase": "P6",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-139",
+      "source": "formal",
+      "requirement": "Ordered authoritative commits \u2014 \ubaa8\ub4e0 \ud655\uc815 \uc0c1\ud0dc\uc758 \uacf5\ub9ac \ubc0f Schema/ID \uc774\ub825 \ubcf4\uc874; \ud655\uc815 \uc2e4\ud328\ub294 \uc774\ub825 \ubd88\ubcc0, \ud6c4\ubcf4 \ube44\uacf5\uac1c",
+      "earliestOrPrimaryPhase": "P6",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-140",
+      "source": "formal",
+      "requirement": "Default optimistic conflict policy \u2014 \ub3d9\uc77c base\uc5d0\uc11c A \ud655\uc815 \ud6c4 B Reject; \ubcc4\uac1c Entity\uc758 \ubcc0\uacbd\ub3c4 \ucd08\uae30 Graph \ub2e8\uc704 \uc815\ucc45\uc5d0 \ub530\ub77c stale \uac80\uc0ac; \uc790\ub3d9 \ubcd1\ud569 \uae08\uc9c0",
+      "earliestOrPrimaryPhase": "P6",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-141",
+      "source": "formal",
+      "requirement": "Snapshot and exact-base delta \u2014 \uc62c\ubc14\ub978 Graph/Revision/schema/scope\uc758 \uc644\uc804\ud55c Delta\ub97c \uc801\uc6a9\ud558\uba74 \ubaa9\ud45c \uc0c1\ud0dc\uc640 \ub3d9\ub4f1; \uc800\uc7a5 \ubcf5\uc81c \uc2dc ID \uc774\ub825 \ubcf4\uc7a5",
+      "earliestOrPrimaryPhase": "P6",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-142",
+      "source": "formal",
+      "requirement": "Gap, reordered or repeated delta \u2014 base \ubd88\uc77c\uce58/\ub204\ub77d\uc744 \ubd80\ubd84 \uc801\uc6a9\ud558\uc9c0 \uc54a\uace0 \uc5f0\uc1c4 \ub610\ub294 \uc7ac\uc870\ud68c; \uc774\ubbf8 \uc801\uc6a9\ud55c \ub3d9\uc77c Delta \uc911\ubcf5 Apply \ubc29\uc9c0",
+      "earliestOrPrimaryPhase": "P6",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-143",
+      "source": "formal",
+      "requirement": "Scoped projection delta and closure \u2014 \uc6d0\ubcf8 \ubcc0\ud654\uac00 \uae30\uc874 scope \ubc16\uc758 Entity \uc9c4\uc785 \ub610\ub294 closure \ubcc0\ud654 \uc720\ubc1c \uc2dc \ud544\uc694\ud55c Record \uc804\uc1a1; \ubd80\ubd84 \uacb0\uacfc \uc6d0\uc790 \uc801\uc6a9",
+      "earliestOrPrimaryPhase": "P6",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-144",
+      "source": "formal",
+      "requirement": "Scope exit versus original deletion \u2014 LeaveScope\ub97c \uc6d0\ubcf8 Cascade/ID \ud3d0\uae30\uc640 \ud63c\ub3d9\ud558\uc9c0 \uc54a\uc74c; Delete/Update/Enter\uc758 \uc758\ubbf8 \ubcf4\uc874",
+      "earliestOrPrimaryPhase": "P6",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-145",
+      "source": "formal",
+      "requirement": "Scope authorization change \u2014 \ub3d9\uc77c \ub370\uc774\ud130 Revision\uc5d0\uc11c\ub3c4 \uad8c\ud55c \ubcc0\uacbd \uc2dc \uac31\uc2e0; \uad8c\ud55c \uc5c6\ub294 \uc815\ubcf4/\uc874\uc7ac/\uc0ad\uc81c \uc774\uc720\uc758 \uc804\uc1a1\u00b7\uc870\ud68c \ucc28\ub2e8",
+      "earliestOrPrimaryPhase": "P7",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-146",
+      "source": "formal",
+      "requirement": "Commit response lost then same retry \u2014 \ud655\uc815 \uc131\uacf5 \uae30\ub85d\uacfc Mutation \uc6d0\uc790 \ubcf4\uc874; \ub3d9\uc77c Request ID \uc7ac\uc2dc\ub3c4\ub294 \uc6d0\ub798 \uacb0\uacfc \ud655\uc778 \ubc0f \uc911\ubcf5 Commit \uae08\uc9c0(stale base\uc5ec\ub3c4 \uae30\uc874 \uc131\uacf5 \ud655\uc778)",
+      "earliestOrPrimaryPhase": "P6",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-147",
+      "source": "formal",
+      "requirement": "Request ID conflict and unknown history \u2014 \uac19\uc740 ID\uc758 \ub2e4\ub978 \uc694\uccad Reject; \uad8c\ud55c \ubcf4\ud638; \uacfc\uac70 \uc2e4\ud589 \uc5ec\ubd80\uac00 \ubbf8\ud655\uc778\uc774\uba74 \uc784\uc758 \uc7ac\uc2e4\ud589/\uc131\uacf5 \ubcf4\uace0 \uae08\uc9c0",
+      "earliestOrPrimaryPhase": "P6",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-148",
+      "source": "formal",
+      "requirement": "Offline pending and reconnect \u2014 Offline \uc77d\uae30 \ubc0f \uc120\ud0dd Pending\uc744 \ud655\uc815 \uc0c1\ud0dc\uc640 \uad6c\ubcc4; \uad8c\uc704 \uc788\ub294 \uac80\uc99d/Commit \uc804 \ud655\uc815 \ubcf4\uace0 \uae08\uc9c0; \uc7ac\uc811\uc18d \uc2dc \uad8c\ud55c/Revision \ud655\uc778",
+      "earliestOrPrimaryPhase": "P6",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-149",
+      "source": "formal",
+      "requirement": "Conditional convergence \u2014 \ucd5c\uc885 \uad8c\uc704 \uc0c1\ud0dc\uc640 scope\uac00 \uc548\uc815\uc801\uc774\uace0 \ub3d9\uae30\ud654\uac00 \uc815\uc0c1 \uc644\ub8cc\ub418\uba74 \ud574\ub2f9 \ud45c\ud604\uc774 \uc758\ubbf8\uc801\uc73c\ub85c \uc218\ub834; \uad8c\uc704 \ubb34\uacb0\uc131 \uc720\uc9c0",
+      "earliestOrPrimaryPhase": "P6",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-150",
+      "source": "formal",
+      "requirement": "Existing applications and transport independence \u2014 \uae30\uc874 Memory-only SOCS/Snapshot/Restore \ubd84\uae30 \ubcf4\ud638; \ub124\ud2b8\uc6cc\ud06c \uae30\ub2a5 \uc9c0\uc6d0 \ubc94\uc704 \ub0b4 \uc758\ubbf8 \ub3d9\uc77c; \ud2b9\uc815 \uc804\uc1a1 \ubc29\uc2dd \uac15\uc81c \uae08\uc9c0",
+      "earliestOrPrimaryPhase": "P6",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-151",
+      "source": "formal",
+      "requirement": "Independent authorization and integrity \u2014 \uad8c\ud55c\uc774 \uc788\uc5b4\ub3c4 \uacf5\ub9ac \uc704\ubc18 Reject, \uc720\ud6a8\ud55c \ud6c4\ubcf4\ub77c\ub3c4 \ubbf8\uc2b9\uc778 \uc694\uccad Reject; Revision/\uc6d0\uc790\uc131 \ubcf4\uc874",
+      "earliestOrPrimaryPhase": "P7",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-152",
+      "source": "formal",
+      "requirement": "Default deny and trusted principal \u2014 \uba85\uc2dc \ud5c8\uc6a9\uc774 \uc5c6\uac70\ub098 \ud310\ub2e8 \ubd88\uac00 \uc2dc \ubcf4\ud638 \uc694\uccad Reject; Client\uac00 \uc8fc\uc7a5\ud558\ub294 Role\ub9cc \uc2e0\ub8b0\ud558\uc9c0 \uc54a\uc74c",
+      "earliestOrPrimaryPhase": "P7",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-153",
+      "source": "formal",
+      "requirement": "Resource and operation scope \u2014 Graph/Type/Entity/Attribute/Operation\ubcc4 \uc2b9\uc778 \ud310\ub2e8; Vertex/Edge \uacf5\ud1b5 Entity, \uc5f0\uacb0\u00b7ID\ub9cc\uc73c\ub85c \uad8c\ud55c \uc790\ub3d9 \ubd80\uc5ec \uae08\uc9c0",
+      "earliestOrPrimaryPhase": "P7",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-154",
+      "source": "formal",
+      "requirement": "Shared Player, Club boundaries \u2014 \ub2e8\uc77c Player ID \ubcf4\uc874; Club A\uc758 \uad8c\ud55c\uc73c\ub85c Club B \uacbd\uae30 \ubc0f \ucc38\uac00 \uad00\uacc4 \ub610\ub294 Global Rating\uc758 \ubb34\ub2e8 \ubcc0\uacbd \ucc28\ub2e8",
+      "earliestOrPrimaryPhase": "P7",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-155",
+      "source": "formal",
+      "requirement": "Relationship-based authorization \u2014 \uc120\uc5b8\ub41c \uad00\uacc4 \ubc29\ud5a5/Type/\uacbd\ub85c\ub85c \ud310\ub2e8; \uc77c\ubc18 Traversal \ubc0f \uad00\uacc4 \uc21c\ud658\uc744 \uad8c\ud55c\uc73c\ub85c \uc790\ub3d9 \ud574\uc11d\ud558\uc9c0 \uc54a\uc74c",
+      "earliestOrPrimaryPhase": "P7",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-156",
+      "source": "formal",
+      "requirement": "Protected policy administration \u2014 \uc790\uc2e0\uc758 Role/Manages Edge \ub4f1\uc758 \ubb34\ub2e8 \uc218\uc815 \ubc0f \ud6c4\ubcf4 \uc815\ucc45\uc5d0 \uc758\ud55c \uc790\uae30 \uc2b9\uc778 Reject",
+      "earliestOrPrimaryPhase": "P7",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-157",
+      "source": "formal",
+      "requirement": "Authorized endpoint closure \u2014 \ubc18\ud658 \uad8c\ud55c \uc5c6\ub294 \ub05d\uc810 \ubc0f \uc758\uc874 Edge \uc7ac\uadc0 \uc81c\uc678; \ud5c8\uc6a9\ub41c \ub2eb\ud78c \uacb0\uacfc \ub610\ub294 \uba85\uc2dc Partial View/Reject; \uac00\uc9dc Record \uae08\uc9c0",
+      "earliestOrPrimaryPhase": "P7",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-158",
+      "source": "formal",
+      "requirement": "Attribute projection and query visibility \u2014 \uc77c\ubd80 Attribute\ub294 Partial View; \ubcf4\ud638 Entity/\uad00\uacc4\ub97c Query/Traversal/\uc9d1\uacc4/\uc624\ub958/Metadata \ub4f1\uc73c\ub85c \ub204\uc124 \uae08\uc9c0",
+      "earliestOrPrimaryPhase": "P7",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-159",
+      "source": "formal",
+      "requirement": "Authorized cascade and transaction effects \u2014 \uc804\uccb4 Cascade \ubc0f \uc2e4\uc81c \ubcf4\ud638 \ud6a8\uacfc\uc758 \uad8c\ud55c \uac80\uc0ac; \ud558\ub098\ub77c\ub3c4 \uac70\ubd80 \uc2dc \uc804\uccb4 \ubcc0\uacbd \ubbf8\ud655\uc815",
+      "earliestOrPrimaryPhase": "P7",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-160",
+      "source": "formal",
+      "requirement": "Current authorization and commit coherence \u2014 \uc2b9\uc778 \ud6c4 \uc815\ucc45\u00b7\uad8c\ud55c\u00b7Revision \ubcc0\uacbd \uc2dc \uc548\uc804\ud55c \uac80\uc99d/\ud655\uc815 \ub610\ub294 Reject; \uc624\ub798\ub41c \uad8c\ud55c \uc0ac\uc6a9 \uae08\uc9c0",
+      "earliestOrPrimaryPhase": "P7",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-161",
+      "source": "formal",
+      "requirement": "Enforcement on all protected paths \u2014 API/Core/Adapter \uc9c1\uc811 \uc811\uadfc, Query/Delta/Export/Retry \uacb0\uacfc \ubc0f \ubcf5\ud569 \uad00\ub9ac Operation\uc744 \ud1b5\ud55c \uc6b0\ud68c \uae08\uc9c0",
+      "earliestOrPrimaryPhase": "P7",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-162",
+      "source": "formal",
+      "requirement": "Optional capability and compatibility \u2014 \uad8c\ud55c \uc9c0\uc6d0 \uc120\uc5b8\uc758 \uc758\ubbf8\ub97c \uacf5\ud1b5 \uac80\uc99d; \uae30\uc874 Memory-only SOCS\uc640 Snapshot/Restore/Optimizer\uc5d0 \uad8c\ud55c \uae30\ub2a5 \uac15\uc81c \uae08\uc9c0",
+      "earliestOrPrimaryPhase": "P7",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-163",
+      "source": "formal",
+      "requirement": "Ordered committed history \u2014 \uac19\uc740 Graph\uc758 \uc131\uacf5 \ud655\uc815 \uc774\ub825 \ubcf4\uc874; \uc2e4\ud328\u00b7\ubbf8\ud655\uc815 \ud6c4\ubcf4\u00b7\uc774\ubbf8 \ud655\uc815\ud55c \ub3d9\uc77c Request \uc7ac\uc2dc\ub3c4\ub294 \uc0c8 \ubcc0\uacbd\uc73c\ub85c \uae30\ub85d\ud558\uc9c0 \uc54a\uc74c",
+      "earliestOrPrimaryPhase": "P7",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-164",
+      "source": "formal",
+      "requirement": "History representation equivalence \u2014 \uac19\uc740 Revision\uc744 Full Snapshot, Delta \uc5f0\uc1c4 \ubc0f Hybrid\ub85c \ubcf5\uc6d0\ud560 \ub54c \uc9c0\uc6d0 Metadata\uc640 \uc758\ubbf8 \ubcf4\uc874",
+      "earliestOrPrimaryPhase": "P7",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-165",
+      "source": "formal",
+      "requirement": "Checkpoint and delta validation \u2014 \uc815\ud655\ud55c Graph/Schema/Base/Target \ubc0f \uc644\uc804\ud55c \uc21c\uc11c \ud655\uc778; \ub204\ub77d\u00b7\uc190\uc0c1\u00b7\ubd88\uc77c\uce58\ub97c \uc815\uc0c1 \ubcf5\uc6d0\uc73c\ub85c \ubcf4\uace0\ud558\uc9c0 \uc54a\uc74c",
+      "earliestOrPrimaryPhase": "P7",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-166",
+      "source": "formal",
+      "requirement": "Audit and committed change coherence \u2014 \uc120\uc5b8\ud55c \ud655\uc815 \ud6a8\uacfc/Actor/Request/Revision/Schema\uc758 \ub300\uc751\uacfc \uc6d0\uc790 \uc815\ud569\uc131; \uc2e4\ud328 Audit\uacfc \ud655\uc815 History \uad6c\ubd84",
+      "earliestOrPrimaryPhase": "P7",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-167",
+      "source": "formal",
+      "requirement": "History retention and authorization \u2014 \uc120\uc5b8\ud55c \ubcf4\uc874 \ubc94\uc704 \ubc0f \ud604\uc7ac \uad8c\ud55c \uc801\uc6a9; \uc774\ub825 \uc815\ub9ac \uc774\ud6c4 \uacfc\uac70 ID\u00b7\uc911\ubcf5 Commit \ubc29\uc9c0 \ubcf4\uc7a5 \uc720\uc9c0",
+      "earliestOrPrimaryPhase": "P7",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-168",
+      "source": "formal",
+      "requirement": "Historical query versus restoration \u2014 \uacfc\uac70 \uc870\ud68c\ub294 \uc77d\uae30 \uc804\uc6a9; \uad8c\uc704 Graph\uc758 \ubcf5\uc6d0\uc740 \uc0c8 \ud655\uc815 Revision\uc73c\ub85c \uc218\ud589, \uc774\uc804 \ud655\uc815 \uc774\ub825 \ubc0f \uc815\uc0c1 Revision \uc2dd\ubcc4 \ubcf4\uc874",
+      "earliestOrPrimaryPhase": "P7",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-169",
+      "source": "formal",
+      "requirement": "Allocation history under restoration \u2014 \ubcf5\uc6d0 \uc774\ud6c4 \ub204\uc801 \ud560\ub2f9 \ubcf4\uc7a5 \ubcf4\uc874; \uacfc\uac70\uc5d0 \ud560\ub2f9\ub41c ID\ub97c \uc2e0\uaddc Entity\uc5d0 \uc7ac\ud560\ub2f9\ud558\uc9c0 \uc54a\uc74c",
+      "earliestOrPrimaryPhase": "P7",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-170",
+      "source": "formal",
+      "requirement": "Explicit same-entity restoration \u2014 \uc9c0\uc6d0 \uc2dc \uc6d0\ub798 Entity\uc784\uc744 \uba85\uc2dc \uac80\uc99d; \ud604\uc7ac Schema/Closure/\uad8c\ud55c\u00b7\uc720\uc77c\uc131 \uac80\uc99d, \uc2e0\uaddc Add\uc640 \uad6c\ubcc4, Merge \uc81c\uac70 Entity \uc790\ub3d9 \ubcf5\uc6d0 \uae08\uc9c0",
+      "earliestOrPrimaryPhase": "P7",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-171",
+      "source": "formal",
+      "requirement": "Compensation and derived data \u2014 \uacbd\uae30 \uc624\ub958 \uc218\uc815 \uc2dc \ub2e4\ub978 \uc815\uc0c1 \uae30\ub85d \ubcf4\uc874 \ubc0f \uc601\ud5a5\uc744 \ubc1b\ub294 \ud30c\uc0dd Ranking \ubcf4\uc815; \uc6d0\uc790 Commit \ub610\ub294 Reject",
+      "earliestOrPrimaryPhase": "P7",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-172",
+      "source": "formal",
+      "requirement": "Replay versus business recomputation \u2014 \uc2e4\uc81c \ud655\uc815 Delta\ub85c \uacfc\uac70 \uc0c1\ud0dc\ub97c \uc7ac\uad6c\uc131; \ubcc0\uacbd\ub41c \uc785\ub825\uc5d0 \ub300\ud55c \uc5c5\ubb34 \uc7ac\uacc4\uc0b0\uc740 \ubcc4\uac1c Operation",
+      "earliestOrPrimaryPhase": "P7",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-173",
+      "source": "formal",
+      "requirement": "Simulation branch compatibility \u2014 \uae30\uc874 SOCS Snapshot/Restore/Optimizer \ubcf4\ud638; \uac00\uc0c1 \ud6c4\ubcf4\ub97c \uad8c\uc704 \uc788\ub294 \ud655\uc815 History\ub85c \uc624\uc778\ud558\uc9c0 \uc54a\uc74c, \ub3c5\ub9bd Fork\uc758 Graph ID \uad6c\ubcc4",
+      "earliestOrPrimaryPhase": "P7",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-174",
+      "source": "formal",
+      "requirement": "Crash recovery and external effects \u2014 \ub9c8\uc9c0\ub9c9 \ubcf5\uad6c \uac00\ub2a5\ud55c \ud655\uc815 \uc0c1\ud0dc/ID/Schema/Revision/\ud544\uc694 Request \uacb0\uacfc \uc7ac\uad6c\uc131; \uc678\ubd80 \ud6a8\uacfc \ubb34\ub2e8 \uc7ac\uc2e4\ud589 \uae08\uc9c0",
+      "earliestOrPrimaryPhase": "P7",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-175",
+      "source": "formal",
+      "requirement": "Incomplete disaster recovery \u2014 Backup \uc774\ud6c4 \uc774\ub825 \uc18c\uc2e4\u00b7\ubbf8\ud655\uc778\uc744 \uc228\uae30\uc9c0 \uc54a\uc74c; ID/Revision/Request \ubcf4\uc7a5 \uc5c6\ub294 \uad8c\uc704 Graph \uc4f0\uae30 \uc7ac\uac1c \uae08\uc9c0",
+      "earliestOrPrimaryPhase": "P7",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-176",
+      "source": "formal",
+      "requirement": "Optional history graph and capability \u2014 History \ud45c\ud604\uacfc \uae30\ub85d \uacbd\uacc4 \ubd84\ub9ac, \uc7ac\uadc0\uc801 \ubb34\ud55c \uae30\ub85d \uae08\uc9c0; \uae30\uc874 Memory-only Core\uc5d0 History/Audit/DB \uac15\uc81c \uae08\uc9c0",
+      "earliestOrPrimaryPhase": "P7",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-177",
+      "source": "formal",
+      "requirement": "Core versus domain invariant boundary \u2014 Endpoint \ub204\ub77d \ub610\ub294 \uc911\ubcf5 Edge\ub294 \uac1c\ubcc4 \ub17c\ub9ac \uc5f0\uc0b0 \uacbd\uacc4\uc5d0\uc11c Reject; \uc120\uc5b8 Schema\uc758 \ucd5c\uc18c Cardinality \ubbf8\ucda9\uc871 \ud6c4\ubcf4\ub294 Transaction \ub0b4\ubd80\ub9cc \ud5c8\uc6a9",
+      "earliestOrPrimaryPhase": "P4",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-178",
+      "source": "formal",
+      "requirement": "Standalone operation and final schema validation \u2014 \ub2e8\ub3c5 \ubcc0\uacbd\uc740 Core\uc640 Schema \ubaa8\ub450 \ub9cc\uc871; \ubcf5\ud569 Transaction\uc758 \ucd5c\uc885 \uc704\ubc18 \uc2dc \ud574\ub2f9 \ubcc0\uacbd \ubbf8\ud655\uc815 \ubc0f \uc774\uc804 \uc0c1\ud0dc \ubcf4\uc874",
+      "earliestOrPrimaryPhase": "P4",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-179",
+      "source": "formal",
+      "requirement": "Logical operation boundary and candidate isolation \u2014 \ubcf5\uc218\uc758 \ub0b4\ubd80 \uc790\ub8cc\uad6c\uc870 \uac31\uc2e0\uc744 \ud558\ub098\uc758 \ub17c\ub9ac \uc5f0\uc0b0\uc73c\ub85c \ucc98\ub9ac \uac00\ub2a5; \uc911\uac04 \ubb3c\ub9ac \uc0c1\ud0dc \ubc0f Schema \ubbf8\ucda9\uc871 \ud6c4\ubcf4\ub97c \ud655\uc815 \uc0c1\ud0dc\ub85c \uacf5\uac1c \uae08\uc9c0",
+      "earliestOrPrimaryPhase": "P4",
+      "relatedP1Fixtures": [
+        "CT-030"
+      ],
+      "coverage": "related-P1-partial-or-full-review-required",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-180",
+      "source": "formal",
+      "requirement": "Legacy differences and explicit redesign \u2014 \uae30\uc874 API/\ub3d9\uc791 \ucc28\uc774 \uc870\uc0ac; \ub3d9\uc77c \ub0b4\uc6a9 Edge \ub4f1\uc758 \ube44\uc801\ud569 \ub3d9\uc791\uc740 \uc2e0\uaddc \uaddc\ubc94\uc5d0 \ub9de\uac8c \ubcc0\uacbd\ud558\uace0 \uba85\uc2dc\uc801 Migration \ubc0f \uacc4\uc0b0 \uc815\ud655\uc131 \uac80\uc99d",
+      "earliestOrPrimaryPhase": "P3",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-181",
+      "source": "formal",
+      "requirement": "Optional compatibility layer / explicit migration \u2014 \ud638\ud658 \uacc4\uce35 \uc120\ud0dd; ID\u00b7\uad00\uacc4\u00b7Attribute \uc758\ubbf8\uc640 \uacc4\uc0b0 \uacb0\uacfc \uac80\uc99d; \ube44\uc801\ud569 \uc0c1\ud0dc\uc758 \uc815\uc0c1 Profile \uc624\uc778 \ubc0f \uc790\ub3d9 \ubcd1\ud569/\uc0ad\uc81c \uae08\uc9c0",
+      "earliestOrPrimaryPhase": "P3",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-182",
+      "source": "formal",
+      "requirement": "Specification-first integration gate \u2014 \uae30\uc874 \uad6c\ud604 \uc9c1\uc811 \uc218\uc815/\uc644\uc804 \uc7ac\uc124\uacc4 \ud5c8\uc6a9; \uc0c8 API \ud638\ucd9c\ubd80\uc640 \ud14c\uc2a4\ud2b8 \uc870\uc815 \uac00\ub2a5. \uc2e0\uaddc Conformance \ubc0f SOCS \ub3c4\uba54\uc778 Regression \ud1b5\uacfc \ud6c4 \ud1b5\ud569 \ud655\uc815; \uae30\ub300 \uacb0\uacfc \uc784\uc758 \uc644\ud654 \uae08\uc9c0",
+      "earliestOrPrimaryPhase": "P3",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-183",
+      "source": "formal",
+      "requirement": "Equality-preserving schema predicates \u2014 \uac19\uc740 Profile \ubc0f Schema\uc5d0\uc11c \ub3d9\ub4f1 Attribute \uac12/Map\uc758 \ud310\uc815 \uc77c\uce58; \uac19\uc740 \uc644\uc804 Graph \ub0b4\uc6a9\uacfc Schema/Version\uc758 \ub17c\ub9ac \ud310\uc815 \uc77c\uce58",
+      "earliestOrPrimaryPhase": "P4",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-184",
+      "source": "formal",
+      "requirement": "Portable Integer and Number predicates \u2014 10/10.0/-3.0 \ub3d9\uc77c Integer \uc218\uc6a9, 10.5\ub294 Number\ub9cc \uc218\uc6a9, Boolean/String/Null \uad6c\ubcc4 \ubc0f \uc548\uc804 \uc815\uc218 \uacbd\uacc4 \ud655\uc778",
+      "earliestOrPrimaryPhase": "P4",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-185",
+      "source": "formal",
+      "requirement": "Representation and codec admission \u2014 \ubc94\uc704 \ubc16 Integer\uc758 \uc554\ubb35 Float \ubc18\uc62c\ub9bc \uae08\uc9c0, \uc190\uc2e4 \uc5c6\ub294 \ud070 \uc720\ud55c Float64\ub294 Number\ub9cc \uc218\uc6a9; \ube44\uc720\ud55c/\ube44\uc9c0\uc6d0 \uc785\ub825 Reject",
+      "earliestOrPrimaryPhase": "P4",
+      "relatedP1Fixtures": [
+        "CT-021"
+      ],
+      "coverage": "related-P1-partial-or-full-review-required",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-186",
+      "source": "formal",
+      "requirement": "Schema-valid duplicate Edge \u2014 \ub3d9\uc77c \ub05d\uc810\uacfc \ub3d9\ub4f1 \uc804\uccb4 Attribute\uc758 10/10.0 Edge \ubaa8\ub450 Integer Schema \ub9cc\uc871, \ub450 \ubc88\uc9f8 Add\ub294 \uc911\ubcf5\uc73c\ub85c Reject",
+      "earliestOrPrimaryPhase": "P4",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-187",
+      "source": "formal",
+      "requirement": "Cross-layer predicate conformance \u2014 Python/JavaScript/Canonical Codec/MongoDB Adapter\uc5d0\uc11c \uc218\uce58 \ubc0f \uc911\ucca9 \uac12\uc758 \uc758\ubbf8 \ubcf4\uc874\uacfc \uac19\uc740 \ub17c\ub9ac Schema \ud310\uc815",
+      "earliestOrPrimaryPhase": "P4",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-188",
+      "source": "formal",
+      "requirement": "Lifetime Kind immutability \u2014 \ub3d9\uc77c Graph/ID\uc758 Vertex-to-Edge \ubc0f Edge-to-Vertex \uc0c1\ud0dc \uc804\uc774 Reject; \ub450 \uc0c1\ud0dc \uac01\uac01 \uc720\ud6a8\ud55c \uacbd\uc6b0\uc5d0\ub3c4 \uac70\ubd80",
+      "earliestOrPrimaryPhase": "P1",
+      "relatedP1Fixtures": [
+        "CT-006",
+        "CT-050"
+      ],
+      "coverage": "related-P1-partial-or-full-review-required",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-189",
+      "source": "formal",
+      "requirement": "Kind-preserving permitted mutations \u2014 \uba85\uc2dc Type \ubcc0\uacbd, Attribute \ubcc0\uacbd, Edge Reconnect\ub294 ID/Kind \ubcf4\uc874; \uc801\uc6a9 \uc81c\uc57d \ud655\uc778",
+      "earliestOrPrimaryPhase": "P1",
+      "relatedP1Fixtures": [
+        "CT-028"
+      ],
+      "coverage": "related-P1-partial-or-full-review-required",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-190",
+      "source": "formal",
+      "requirement": "Kind integrity in migration and delta \u2014 \ub3d9\uc77c Graph ID/Entity ID\uc5d0 \ub300\ud55c Migration/Canonical/Delta\uc758 Kind \ubcf4\uc874; \uc704\uc870 Kind \ubcc0\uacbd Reject",
+      "earliestOrPrimaryPhase": "P2",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-191",
+      "source": "formal",
+      "requirement": "Same-entity restoration and historical Kind \u2014 \uc9c0\uc6d0\ub418\ub294 \ubcf5\uc6d0\uc5d0\uc11c \ucd5c\ucd08 \ud560\ub2f9 Kind\ub97c \ud655\uc778; \ub2e4\ub978 Kind\uc758 \ubcf5\uc6d0 \ubc0f \uc77c\ubc18 Add\uc5d0 \uc758\ud55c \uacfc\uac70 ID \uc7ac\uc0ac\uc6a9 Reject",
+      "earliestOrPrimaryPhase": "P2",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-192",
+      "source": "formal",
+      "requirement": "Explicit replacement with a new ID \u2014 Kind\uac00 \ub2e4\ub978 \uc0c8\ub85c\uc6b4 Entity\ub85c \ub300\uccb4 \uc2dc \ubbf8\ud560\ub2f9 ID \uc0ac\uc6a9; \uad00\uacc4 \uba85\uc2dc\uc801 \uc774\uc804, \uc0ad\uc81c Cascade \ubc0f \uc6d0\uc790\uc131 \uac80\uc99d; \uc790\ub3d9 \uc804\ud658 \uc5c6\uc74c",
+      "earliestOrPrimaryPhase": "P4",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-193",
+      "source": "formal",
+      "requirement": "Sequential swap rejection \u2014 \ub450 Parallel Edge\uc758 cost 10/20 \uad50\ud658\uc5d0\uc11c \uc591\ucabd \uc21c\uc11c\uc758 \uccab \ub3c5\ub9bd SetAttribute\uac00 \uc911\ubcf5 Core \uc704\ubc18\uc73c\ub85c Reject; \uae30\uc874 \uc0c1\ud0dc \ubcf4\uc874",
+      "earliestOrPrimaryPhase": "P1",
+      "relatedP1Fixtures": [
+        "CT-032"
+      ],
+      "coverage": "related-P1-partial-or-full-review-required",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-194",
+      "source": "formal",
+      "requirement": "Atomic batch swap \u2014 \uc9c0\uc6d0 \uc2dc \ud558\ub098\uc758 Batch\ub85c 10/20\uc744 20/10\uc73c\ub85c \uad50\ud658; \uc804\uccb4 Core \uc720\ud6a8, ID/Kind/\ub05d\uc810/\ub098\uba38\uc9c0 Attribute \ubcf4\uc874",
+      "earliestOrPrimaryPhase": "optional",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-195",
+      "source": "formal",
+      "requirement": "Complete candidate uniqueness \u2014 \ubcc0\uacbd \ub300\uc0c1 \ubc16 Edge\uc640\uc758 \ucda9\ub3cc \ubc0f \uc758\ubbf8\uc801\uc73c\ub85c \ub3d9\ub4f1\ud55c Attribute \uc911\ubcf5\uc744 \ud3ec\ud568\ud558\uc5ec Reject; \ubd80\ubd84 \ud6a8\uacfc \uc5c6\uc74c",
+      "earliestOrPrimaryPhase": "P1",
+      "relatedP1Fixtures": [
+        "CT-032",
+        "CT-033"
+      ],
+      "coverage": "related-P1-partial-or-full-review-required",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-196",
+      "source": "formal",
+      "requirement": "Batch and transaction validation boundaries \u2014 Batch \uc644\ub8cc \uc2dc Core \uac80\uc99d, \ub2e8\ub3c5 \ub610\ub294 \uc678\ubd80 Transaction \ucd5c\uc885 Schema \uac80\uc99d; \ubbf8\ucda9\uc871 \ud6c4\ubcf4 \ubc0f \uc911\uac04 \ubb3c\ub9ac \uc0c1\ud0dc \ube44\uacf5\uac1c",
+      "earliestOrPrimaryPhase": "optional",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-197",
+      "source": "formal",
+      "requirement": "Batch capability and atomic physical execution \u2014 \uc9c0\uc6d0 \ubc94\uc704\u00b7\uad8c\ud55c\u00b7\ub3d9\uc2dc\uc131 \uac80\uc99d, \ubb3c\ub9ac \uc2e4\ud328 \uc2dc Batch \uc804\uccb4 \ud6a8\uacfc \uc5c6\uc74c; \uae30\uc874 \uba85\uc2dc\uc801 Merge/Type/Cascade \uaddc\uce59 \uc6b0\ud68c \uae08\uc9c0",
+      "earliestOrPrimaryPhase": "optional",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-198",
+      "source": "formal",
+      "requirement": "Cross-Graph endpoint rejection \u2014 \ub3c5\ub9bd Graph\uc758 qualified endpoint\ub97c \uc9c0\uc815\ud558\uba74 local ID \uc911\ubcf5 \uc5ec\ubd80\ub098 \ubb3c\ub9ac DB \uacf5\uc720 \uc5ec\ubd80\uc640 \ubb34\uad00\ud558\uac8c Reject; \uae30\uc874 \uc0c1\ud0dc \ubcf4\uc874",
+      "earliestOrPrimaryPhase": "P1",
+      "relatedP1Fixtures": [
+        "CT-026",
+        "CT-052"
+      ],
+      "coverage": "related-P1-partial-or-full-review-required",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-199",
+      "source": "formal",
+      "requirement": "Shared player across clubs \u2014 \ud558\ub098\uc758 Graph\uc5d0\uc11c Player\uc640 \ub450 Club\uc758 MemberOf Edge\ub97c \uc720\uc9c0; Player \uc774\ub984\uc758 \ub2e8\uc77c \ubcc0\uacbd \ubc18\uc601, \uac01 \uad00\uacc4 \ub3c5\ub9bd",
+      "earliestOrPrimaryPhase": "P1",
+      "relatedP1Fixtures": [
+        "CT-048"
+      ],
+      "coverage": "related-P1-partial-or-full-review-required",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-200",
+      "source": "formal",
+      "requirement": "Logical boundary / physical layout equivalence \u2014 \ub3d9\uc77c \ub17c\ub9ac Graph\uc758 B/C \ubc0f \uc9c0\uc6d0\ub418\ub294 \ubb3c\ub9ac \ubd84\ud560\uc5d0\uc11c \ub3d9\ub4f1\ud55c ID/\ub05d\uc810/\ub0b4\uc6a9 \ubcf4\uc874; \uac19\uc740 \ubb3c\ub9ac DB\uc758 \ub3c5\ub9bd Graph \uc5f0\uacb0 \uae08\uc9c0",
+      "earliestOrPrimaryPhase": "P5",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-201",
+      "source": "formal",
+      "requirement": "Partitioned atomicity \u2014 \uc9c0\uc6d0\ub418\ub294 \ubd84\ud560 \ub808\uc774\uc544\uc6c3\uc5d0\uc11c \ub2e8\uc77c \uad8c\uc704 \uc788\ub294 Revision \ubc0f \uc6d0\uc790\uc131 \uac80\uc99d; \uc911\uac04 \uc2e4\ud328 \uc2dc \ubd80\ubd84 Commit \ube44\uacf5\uac1c; \ubbf8\uc9c0\uc6d0 \uc5f0\uc0b0 Reject",
+      "earliestOrPrimaryPhase": "P5",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-202",
+      "source": "formal",
+      "requirement": "Explicit reconciliation and scope \u2014 \ub3c5\ub9bd Graph Merge\uc758 \uba85\uc2dc\uc801 ID Mapping, \ub300\uc0c1 Graph \ub0b4 \ub05d\uc810 \uac80\uc99d, \ubbf8\ud574\uacb0 \ucda9\ub3cc Reject; \ubd80\ubd84 \uc870\ud68c \uc6d0\ubcf8 Graph ID \ubcf4\uc874, \uad8c\ud55c/Attribute \ucc38\uc870 \uaddc\uce59 \uc6b0\ud68c \uae08\uc9c0",
+      "earliestOrPrimaryPhase": "optional",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-203",
+      "source": "formal",
+      "requirement": "Permission-limited attribute projection \u2014 \uc77c\ubd80 Attribute\ub9cc \ud5c8\uc6a9\ub41c Entity\ub294 \uc815\uaddc Partial Graph\uac00 \uc544\ub2cc Partial View; \ubbf8\ud45c\uc2dc key \uc874\uc7ac/\uac12/Null \ucd94\ub860 \uae08\uc9c0",
+      "earliestOrPrimaryPhase": "P7",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-204",
+      "source": "formal",
+      "requirement": "Mutation of a restricted view \u2014 \uc774\ub984\uc758 \uba85\uc2dc\uc801 \ubcc0\uacbd\ub9cc \uc218\ud589; \ub204\ub77d email/rank \ubbf8\ubcc0\uacbd, \ubb34\uad8c\ud55c \uc0ad\uc81c/\uc804\uccb4 Replacement \uac70\ubd80",
+      "earliestOrPrimaryPhase": "P7",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-205",
+      "source": "formal",
+      "requirement": "Authorized recursive endpoint closure \u2014 \ubcf4\ud638 \ub05d\uc810 \ubc0f \uc758\uc874 Edge \uc7ac\uadc0 \uc81c\uc678 \ub610\ub294 \uacc4\uc57d\uc0c1 Reject/View; \uc228\uaca8\uc9c4 ID/\uad00\uacc4 \uc218 \ub204\uc124 \uae08\uc9c0; \uc6d0\ubcf8 Graph \uc0ad\uc81c \uc5c6\uc74c",
+      "earliestOrPrimaryPhase": "P7",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-206",
+      "source": "formal",
+      "requirement": "Same revision, changed authorization context \u2014 \uad8c\ud55c \ucca0\ud68c\ub85c \ubcc0\uacbd\ub41c Context \uac80\uc99d; \uac19\uc740 Graph Revision\uc774\uc5b4\ub3c4 \uc774\uc804 \ud45c\ud604 \ubb34\ud6a8\ud654/\uac31\uc2e0/\uc7ac\uc870\ud68c, \ucd94\uac00 \ubcf4\ud638 \uc815\ubcf4 \uc81c\uacf5 \uae08\uc9c0",
+      "earliestOrPrimaryPhase": "P7",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-207",
+      "source": "formal",
+      "requirement": "View context and authoritative mutation \u2014 Graph ID/Revision/Query Scope/Authorization Context \uad6c\ubcc4, \ucd5c\uc2e0 \uad8c\ud55c \ubc0f \uc6d0\ubcf8 \ubb34\uacb0\uc131\u00b7Atomicity \uac80\uc99d, \uc81c\ud55c View\uc758 Checkpoint \uc624\uc778 \uae08\uc9c0",
+      "earliestOrPrimaryPhase": "P7",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-208",
+      "source": "formal",
+      "requirement": "Lifetime identity without state history \u2014 DP-38 \ubbf8\uc9c0\uc6d0 Graph\ub3c4 \uc0ad\uc81c\u00b7\ubcd1\ud569\ub41c ID\uc758 \uc2e0\uaddc Entity \uc7ac\ud560\ub2f9 Reject; \uc804\uccb4 \uacfc\uac70 Record \uc800\uc7a5 \uac15\uc81c \uc5c6\uc74c",
+      "earliestOrPrimaryPhase": "P1",
+      "relatedP1Fixtures": [
+        "CT-006"
+      ],
+      "coverage": "related-P1-partial-or-full-review-required",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-209",
+      "source": "formal",
+      "requirement": "Identity preservation after retention and migration \u2014 History \ub9cc\ub8cc/Compaction, \uc9c0\uc6d0\ub418\ub294 Checkpoint/Migration/\uc7ac\uc2dc\uc791 \ud6c4 \uac19\uc740 Graph\uc758 ID \ube44\uc7ac\uc0ac\uc6a9 \ubc0f \uc6d0\ub798 Kind \ubcf4\uc7a5; \ubcf5\uc6d0 \uc99d\uac70 \ubd88\ucda9\ubd84 \uc2dc \ub3d9\uc77c ID \ubcf5\uc6d0 Reject",
+      "earliestOrPrimaryPhase": "P5",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-210",
+      "source": "formal",
+      "requirement": "Request guarantee independent of Graph history \u2014 DP-36 \uc9c0\uc6d0 \uc2dc State History \ubbf8\uc9c0\uc6d0\uc774\uc5b4\ub3c4 \ub3d9\uc77c Request \uc7ac\uc2dc\ub3c4 \uc911\ubcf5 Commit \ubc29\uc9c0; \uae30\uc874 \uacb0\uacfc\ub9cc \ud604\uc7ac \uad8c\ud55c\uc5d0 \ub530\ub77c \ud655\uc778",
+      "earliestOrPrimaryPhase": "P6",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-211",
+      "source": "formal",
+      "requirement": "Expired or unavailable request outcome \u2014 \uc720\ud6a8\ud55c \uc774\uc804 \uacb0\uacfc\ub97c \ud655\uc778\ud560 \uc218 \uc5c6\uc744 \ub54c \uacfc\uac70 Request\ub97c \uc2e0\uaddc Mutation\uc73c\ub85c \uc7ac\uc2e4\ud589\ud558\uc9c0 \uc54a\uc74c; Reject \ub610\ub294 outcome unknown",
+      "earliestOrPrimaryPhase": "P6",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "C-212",
+      "source": "formal",
+      "requirement": "Recovery and declared capabilities \u2014 \ub3d9\uae30\ud654/\uc601\uc18d \uc9c0\uc6d0 \uacc4\uc57d\uc5d0 \ud544\uc694\ud55c \ud655\uc815 Revision\u00b7ID \ud560\ub2f9\u00b7Request \ubcf4\uc7a5 \ubcf5\uc6d0; \ubd88\ud655\uc2e4\ud558\uba74 \ub3d9\uc77c Graph\uc758 \uad8c\uc704 \uc4f0\uae30 \uc7ac\uac1c \uae08\uc9c0; DP-38 \ubbf8\uc9c0\uc6d0\uc774\uba74 \uc804\uccb4 \uacfc\uac70 \uc0c1\ud0dc \ubcf5\uc6d0 \uac15\uc81c \uc5c6\uc74c",
+      "earliestOrPrimaryPhase": "P7",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "AC-T01",
+      "source": "api",
+      "requirement": "explicit ID \"\"/1/null \uac70\ubd80; \"1\"\uacfc \uba85\uc2dc namespace-qualified string\uc740 \uc11c\ub85c \ub2e4\ub984",
+      "earliestOrPrimaryPhase": "P1",
+      "relatedP1Fixtures": [
+        "CT-002",
+        "CT-003",
+        "CT-004",
+        "CT-005"
+      ],
+      "coverage": "related-P1-partial-or-full-review-required",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "AC-T02",
+      "source": "api",
+      "requirement": "getEntity(missing) = null, hasEntity(missing) = false; removeEntity(missing) Reject",
+      "earliestOrPrimaryPhase": "P1",
+      "relatedP1Fixtures": [
+        "CT-006",
+        "CT-027"
+      ],
+      "coverage": "related-P1-partial-or-full-review-required",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "AC-T03",
+      "source": "api",
+      "requirement": "\ub3d9\uc77c \uac12 update \uc131\uacf5, changed=false, \ub3d9\uc77c Revision",
+      "earliestOrPrimaryPhase": "P1",
+      "relatedP1Fixtures": [
+        "CT-031"
+      ],
+      "coverage": "related-P1-partial-or-full-review-required",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "AC-T04",
+      "source": "api",
+      "requirement": "unknown expectedRevision\uc744 \uc81c\uacf5\ud55c mutation\uc740 REVISION_CONFLICT, \uc774\uc804 \uc0c1\ud0dc \uc720\uc9c0",
+      "earliestOrPrimaryPhase": "P1",
+      "relatedP1Fixtures": [
+        "CT-031",
+        "CT-055"
+      ],
+      "coverage": "related-P1-partial-or-full-review-required",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "AC-T05",
+      "source": "api",
+      "requirement": "patch\uc758 set/remove \uac19\uc740 key \ub610\ub294 \uc911\ubcf5 remove key: INVALID_ARGUMENT",
+      "earliestOrPrimaryPhase": "P1",
+      "relatedP1Fixtures": [
+        "CT-030"
+      ],
+      "coverage": "related-P1-partial-or-full-review-required",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "AC-T06",
+      "source": "api",
+      "requirement": "\uc5c6\ub294 Attribute \uc81c\uac70\ub294 ATTRIBUTE_NOT_FOUND; null \uc124\uc815\uc740 key \uc874\uc7ac",
+      "earliestOrPrimaryPhase": "P1",
+      "relatedP1Fixtures": [
+        "CT-029"
+      ],
+      "coverage": "related-P1-partial-or-full-review-required",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "AC-T07",
+      "source": "api",
+      "requirement": "duplicate Edge \uc0dd\uc131 \uc2e4\ud328 \ud6c4 \uadf8\ub54c\ub9cc \uc2dc\ub3c4\ud55c \ubbf8\ud655\uc815 ID\uc758 \uc815\uc0c1 \uc0c8 \ud560\ub2f9 \ud5c8\uc6a9",
+      "earliestOrPrimaryPhase": "P1",
+      "relatedP1Fixtures": [
+        "CT-017"
+      ],
+      "coverage": "related-P1-partial-or-full-review-required",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "AC-T08",
+      "source": "api",
+      "requirement": "\uc77c\ubc18 Map \ub0b4\ubd80 \"__proto__\" \ubc0f \"$agraph\" key\uac00 \uadf8\ub300\ub85c \uac12\uc73c\ub85c \uc720\uc9c0",
+      "earliestOrPrimaryPhase": "P1",
+      "relatedP1Fixtures": [
+        "CT-024"
+      ],
+      "coverage": "related-P1-partial-or-full-review-required",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "AC-T09",
+      "source": "api",
+      "requirement": "nested input/output \ubcc0\uacbd\uc73c\ub85c \uc6d0\ubcf8 Record\uac00 \ubc14\ub00c\uc9c0 \uc54a\uc74c",
+      "earliestOrPrimaryPhase": "P1",
+      "relatedP1Fixtures": [
+        "CT-034",
+        "CT-035"
+      ],
+      "coverage": "related-P1-partial-or-full-review-required",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "AC-T10",
+      "source": "api",
+      "requirement": "ID Unicode ordering\uc740 scalar order; \uc774\ubaa8\uc9c0/\ube44-BMP \ubb38\uc790 \ud3ec\ud568 fixture",
+      "earliestOrPrimaryPhase": "P1",
+      "relatedP1Fixtures": [
+        "CT-040"
+      ],
+      "coverage": "related-P1-partial-or-full-review-required",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "AC-T11",
+      "source": "api",
+      "requirement": "DateTime timezone \ud45c\ud604 \ub2e4\ub974\uc9c0\ub9cc \ub3d9\uc77c UTC ms\uc774\uba74 \uac12 \ub3d9\ub4f1; String\uacfc\ub294 \ube44\ub3d9\ub4f1",
+      "earliestOrPrimaryPhase": "P1",
+      "relatedP1Fixtures": [
+        "CT-022"
+      ],
+      "coverage": "related-P1-partial-or-full-review-required",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "AC-T12",
+      "source": "api",
+      "requirement": "\ud070 Float64 \uba85\uc2dc \uc785\ub825 \ud5c8\uc6a9, Python unsafe int/JS ambiguous unsafe integral Number\ub294 \uac70\ubd80",
+      "earliestOrPrimaryPhase": "P1",
+      "relatedP1Fixtures": [
+        "CT-020",
+        "CT-021"
+      ],
+      "coverage": "related-P1-partial-or-full-review-required",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "AC-T13",
+      "source": "api",
+      "requirement": "Graph ID \ub3d9\uc77c local key\ub97c \uac00\uc9c4 \ub3c5\ub9bd Graph qualified ref \uac70\ubd80, local key\ub294 \ud638\ucd9c Graph \uae30\uc900",
+      "earliestOrPrimaryPhase": "P1",
+      "relatedP1Fixtures": [
+        "CT-026"
+      ],
+      "coverage": "related-P1-partial-or-full-review-required",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "AC-T14",
+      "source": "api",
+      "requirement": "lookup/validation/ContentEquals \uc804\ud6c4 Revision \ubc0f ledger \ubd88\ubcc0",
+      "earliestOrPrimaryPhase": "P1",
+      "relatedP1Fixtures": [
+        "CT-042"
+      ],
+      "coverage": "related-P1-partial-or-full-review-required",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "AC-T15",
+      "source": "api",
+      "requirement": "\ub3d9\uc77c content\ub97c \uac00\uc9c4 \ub2e4\ub978 Graph\uc758 \uae30\ubcf8 \ube44\uad50\ub294 INCOMPARABLE_ID_SPACE; \uba85\uc2dc compareLocalIds\uc5d0\uc11c true, identity\ub294 \ub2e4\ub984",
+      "earliestOrPrimaryPhase": "P1",
+      "relatedP1Fixtures": [
+        "CT-043",
+        "CT-044"
+      ],
+      "coverage": "related-P1-partial-or-full-review-required",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "AC-T16",
+      "source": "api",
+      "requirement": "\uc9c0\uc6d0\ud558\uc9c0 \uc54a\ub294 Profile/\ud6c4\uc18d operation \ud638\ucd9c \uacb0\uacfc UNSUPPORTED_FEATURE, \uc0c1\ud0dc \ubd88\ubcc0",
+      "earliestOrPrimaryPhase": "P1",
+      "relatedP1Fixtures": [
+        "CT-013",
+        "CT-014",
+        "CT-046",
+        "CT-047"
+      ],
+      "coverage": "related-P1-partial-or-full-review-required",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "AC-T17",
+      "source": "api",
+      "requirement": "\uc0ad\uc81c\ud55c Edge\uc5d0 \uc758\uc874\ud558\ub294 Edge\ub97c \uc7ac\uadc0 \uc0ad\uc81c; surviving vertex/edge \ubc0f \ubc18\ub300\ud3b8 index \ubcf4\uc874",
+      "earliestOrPrimaryPhase": "P1",
+      "relatedP1Fixtures": [
+        "CT-036",
+        "CT-037"
+      ],
+      "coverage": "related-P1-partial-or-full-review-required",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "AC-T18",
+      "source": "api",
+      "requirement": "\uba85\uc2dc ID \ubc18\ubcf5 \ucda9\ub3cc\uc740 \uc7ac\ubc30\uc815\ud558\uc9c0 \uc54a\uc74c; \uc81c\uc5b4\ub41c \uc790\ub3d9 allocator\uac00 \ucda9\ub3cc \uc81c\uc2dc \uc2dc retry/\uba85\uc2dc \uc2e4\ud328",
+      "earliestOrPrimaryPhase": "P1",
+      "relatedP1Fixtures": [
+        "CT-003",
+        "CT-007",
+        "CT-008",
+        "CT-009"
+      ],
+      "coverage": "related-P1-partial-or-full-review-required",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "AC-T19",
+      "source": "api",
+      "requirement": "getEntity \ubc0f \uc131\uacf5 mutation\uc758 \ubc18\ud658 Record/\uc911\ucca9 List/Map\uc740 \uc774\ud6c4 Graph \ubcc0\uacbd\uc73c\ub85c \uac12\uc774 \ub2ec\ub77c\uc9c0\uc9c0 \uc54a\uc74c; detached copy \uc218\uc815\uc740 Graph\uc5d0 \uc601\ud5a5 \uc5c6\uc74c (AC-04)",
+      "earliestOrPrimaryPhase": "P1",
+      "relatedP1Fixtures": [
+        "CT-034"
+      ],
+      "coverage": "related-P1-partial-or-full-review-required",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "AC-T20",
+      "source": "api",
+      "requirement": "ReadResult\uc758 context\uc640 value\ub294 \ub3d9\uc77c \ud655\uc815 \uc0c1\ud0dc\uc5d0 \ub300\uc751\ud558\uace0 MutationResult\uc758 value\ub294 \uacb0\uacfc Revision\uc758 \uc0c1\ud0dc\uc5d0 \ub300\uc751\ud568 (AC-04); Revision token/\uc804\uc774 \uc138\ubd80 \uac80\uc0ac\ub294 AC-06\uc5d0 \ub530\ub984",
+      "earliestOrPrimaryPhase": "P1",
+      "relatedP1Fixtures": [
+        "CT-001",
+        "CT-034",
+        "CT-051"
+      ],
+      "coverage": "related-P1-partial-or-full-review-required",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "AC-T21",
+      "source": "api",
+      "requirement": "\uc2e4\ud328\ud55c Add \ud6c4\ubcf4 ID\ub294 \uc774\ud6c4 \uc720\ud6a8 Add\uc5d0 \uc4f8 \uc218 \uc788\uc74c; \uc774\ubbf8 live/retired\uc778 ID \ucda9\ub3cc\uc740 \uae30\uc874 ledger \uc720\uc9c0 (AC-05)",
+      "earliestOrPrimaryPhase": "P1",
+      "relatedP1Fixtures": [
+        "CT-006",
+        "CT-017",
+        "CT-053"
+      ],
+      "coverage": "related-P1-partial-or-full-review-required",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "AC-T22",
+      "source": "api",
+      "requirement": "\uc131\uacf5 tx\uc5d0\uc11c add \ud6c4 remove\ub41c ID\ub294 retired; rollback\ub41c \uc2e0\uaddc ID\ub294 \uc608\uc57d \ud574\uc81c; \ud6c4\ubcf4 \ub0b4 \uc7ac\ud560\ub2f9 \uae08\uc9c0 (P4, AC-05/13)",
+      "earliestOrPrimaryPhase": "P4",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "AC-T23",
+      "source": "api",
+      "requirement": "no-op patch\ub3c4 expectedRevision \uac80\uc99d; \uc131\uacf5\ud55c \ubcc0\uacbd\ub9cc \uc0c8 token; ledger-only \ubcc0\uacbd\uc740 changed=true (AC-06)",
+      "earliestOrPrimaryPhase": "P1",
+      "relatedP1Fixtures": [
+        "CT-031",
+        "CT-055"
+      ],
+      "coverage": "related-P1-partial-or-full-review-required",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "AC-T24",
+      "source": "api",
+      "requirement": "\ube48 patch \uc815\uc0c1 no-op; set/remove \uacb9\uce68/\uc5c6\ub294 key \uc81c\uac70\ub294 \uc804\uccb4 Reject; null\uacfc missing \uad6c\ubcc4 (AC-07)",
+      "earliestOrPrimaryPhase": "P1",
+      "relatedP1Fixtures": [
+        "CT-028",
+        "CT-029",
+        "CT-030"
+      ],
+      "coverage": "related-P1-partial-or-full-review-required",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "AC-T25",
+      "source": "api",
+      "requirement": "full graph absent\ub294 get null/has false; invalid/foreign key\ub294 \uc624\ub958; partial \uc815\ubcf4 \ubd80\uc871\uc740 Unknown(\ud6c4\uc18d capability) (AC-08)",
+      "earliestOrPrimaryPhase": "P1",
+      "relatedP1Fixtures": [
+        "CT-026",
+        "CT-027"
+      ],
+      "coverage": "related-P1-partial-or-full-review-required",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "AC-T26",
+      "source": "api",
+      "requirement": "attrsEq AND, key missing/null, scalar sorting \ubc0f \ubbf8\uc9c0\uc6d0 predicate Reject (AC-09)",
+      "earliestOrPrimaryPhase": "P1",
+      "relatedP1Fixtures": [
+        "CT-039",
+        "CT-040"
+      ],
+      "coverage": "related-P1-partial-or-full-review-required",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "AC-T27",
+      "source": "api",
+      "requirement": "float64 explicit admission; unpaired surrogate, unsafe integer, out-of-range/fractional-ms DateTime Reject (AC-10)",
+      "earliestOrPrimaryPhase": "P1",
+      "relatedP1Fixtures": [
+        "CT-020",
+        "CT-021",
+        "CT-023"
+      ],
+      "coverage": "related-P1-partial-or-full-review-required",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "AC-T28",
+      "source": "api",
+      "requirement": "\uadf8\ub8f9 \uac04 \uc624\ub958 priority, \ub3d9\uc77c \uadf8\ub8f9 \ud5c8\uc6a9 code, \ud655\uc815 Reject\uc640 Commit Unknown distinction (AC-11; \uc6d0\uaca9 outcome\uc740 P6)",
+      "earliestOrPrimaryPhase": "P1",
+      "relatedP1Fixtures": [
+        "CT-045",
+        "CT-054"
+      ],
+      "coverage": "related-P1-partial-or-full-review-required",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "AC-T29",
+      "source": "api",
+      "requirement": "\uc120\uc5b8 \ubbf8\uc9c0\uc6d0 OP-19/General circular dependency \ud638\ucd9c Reject, \ucd08\uae30 Core state \ubd88\ubcc0 (AC-12)",
+      "earliestOrPrimaryPhase": "P1",
+      "relatedP1Fixtures": [
+        "CT-012",
+        "CT-013",
+        "CT-046"
+      ],
+      "coverage": "related-P1-partial-or-full-review-required",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "AC-T30",
+      "source": "api",
+      "requirement": "Tx staged isolation, read-your-writes, abort/closed handle, rollback, OCC conflict, commit domain validation (P4 AC-13)",
+      "earliestOrPrimaryPhase": "P4",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "AC-T31",
+      "source": "api",
+      "requirement": "Full Graph payload\ub97c writable authority\ub85c \ubb35\uc2dc \uc2b9\uaca9\ud558\uc9c0 \uc54a\uc74c; checkpoint ledger \ubcf5\uc6d0 \ub4a4 retired Add Reject (P2/P5 AC-14)",
+      "earliestOrPrimaryPhase": "P2",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "AC-T32",
+      "source": "api",
+      "requirement": "Runner\uac00 final state\ub9cc \ube44\uad50\ud558\uc9c0 \uc54a\uc74c; \uc9c0\uc6d0 \ubbf8\uc2e4\ud589 NOT RUN / \uc120\ud0dd \ubbf8\uc9c0\uc6d0 N/A / \uc624\ub958 \uc0c1\ud0dc \ubcf4\uc874 \uac80\uc99d (AC-15)",
+      "earliestOrPrimaryPhase": "P1",
+      "relatedP1Fixtures": [
+        "CT-001"
+      ],
+      "coverage": "related-P1-partial-or-full-review-required",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "IF-T01",
+      "source": "interchange",
+      "requirement": "Full Graph example with out-of-order records accepted; GraphId/revision preserved",
+      "earliestOrPrimaryPhase": "P2",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "IF-T02",
+      "source": "interchange",
+      "requirement": "unknown envelope field or wrong formatVersion rejected appropriately",
+      "earliestOrPrimaryPhase": "P2",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "IF-T03",
+      "source": "interchange",
+      "requirement": "same id in vertex and edge list rejected",
+      "earliestOrPrimaryPhase": "P2",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "IF-T04",
+      "source": "interchange",
+      "requirement": "vertex src/dst forbidden; missing edge endpoint rejected",
+      "earliestOrPrimaryPhase": "P2",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "IF-T05",
+      "source": "interchange",
+      "requirement": "Edge-to-Edge accepted in initial-general; cyclic Edge dependency rejected",
+      "earliestOrPrimaryPhase": "P2",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "IF-T06",
+      "source": "interchange",
+      "requirement": "independent Graph ID spaces remain distinct",
+      "earliestOrPrimaryPhase": "P2",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "IF-T07",
+      "source": "interchange",
+      "requirement": "ID \"1\" vs non-string 1 rejected; Unicode no implicit normalization",
+      "earliestOrPrimaryPhase": "P2",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "IF-T08",
+      "source": "interchange",
+      "requirement": "duplicate JSON key and escaped duplicate key rejected, including nested Map",
+      "earliestOrPrimaryPhase": "P2",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "IF-T09",
+      "source": "interchange",
+      "requirement": "reserved $agraph Map escaped; nested tag-map preserves all user keys",
+      "earliestOrPrimaryPhase": "P2",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "IF-T10",
+      "source": "interchange",
+      "requirement": "__proto__ Map data preserved; no prototype side effect",
+      "earliestOrPrimaryPhase": "P2",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "IF-T11",
+      "source": "interchange",
+      "requirement": "Boolean, null, String and missing key remain distinct",
+      "earliestOrPrimaryPhase": "P2",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "IF-T12",
+      "source": "interchange",
+      "requirement": "10 and 10.0 normalized; duplicate Edge after normalization rejected",
+      "earliestOrPrimaryPhase": "P2",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "IF-T13",
+      "source": "interchange",
+      "requirement": "tagged 0.1, 1.5, max finite, subnormal round-trip exact",
+      "earliestOrPrimaryPhase": "P2",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "IF-T14",
+      "source": "interchange",
+      "requirement": "unsafe raw integer, bare decimal/exponent, invalid hex, NaN/Infinity rejected",
+      "earliestOrPrimaryPhase": "P2",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "IF-T15",
+      "source": "interchange",
+      "requirement": "DateTime UTC range/boundary/invalid date/precision tests",
+      "earliestOrPrimaryPhase": "P2",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "IF-T16",
+      "source": "interchange",
+      "requirement": "schema null accepted; unsupported typed reference cannot claim valid authority",
+      "earliestOrPrimaryPhase": "P2",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "IF-T17",
+      "source": "interchange",
+      "requirement": "checkpoint ledger missing live ID or kind mismatch rejected",
+      "earliestOrPrimaryPhase": "P2",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "IF-T18",
+      "source": "interchange",
+      "requirement": "retired ID persists through restore; Rollback-only ID not allocated",
+      "earliestOrPrimaryPhase": "P2",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "IF-T19",
+      "source": "interchange",
+      "requirement": "full import cannot become writable authority automatically",
+      "earliestOrPrimaryPhase": "P2",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "IF-T20",
+      "source": "interchange",
+      "requirement": "partial graph recursive closure, no implicit neighborhood expansion",
+      "earliestOrPrimaryPhase": "P2",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "IF-T21",
+      "source": "interchange",
+      "requirement": "scoped coverage and partial view fields unknown, no fake entity creation",
+      "earliestOrPrimaryPhase": "P2",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "IF-T22",
+      "source": "interchange",
+      "requirement": "Delta wrong graph/base/scope rejected; target state atomic",
+      "earliestOrPrimaryPhase": "P2",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "IF-T23",
+      "source": "interchange",
+      "requirement": "scoped leaveScope does not retire ID or trigger authority deletion",
+      "earliestOrPrimaryPhase": "P2",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "IF-T24",
+      "source": "interchange",
+      "requirement": "full Cascade delta missing dependent edge rejected if closure invalid",
+      "earliestOrPrimaryPhase": "P2",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "IF-T25",
+      "source": "interchange",
+      "requirement": "checkpoint delta records transient committed allocations; ledger-only change retained",
+      "earliestOrPrimaryPhase": "P2",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "IF-T26",
+      "source": "interchange",
+      "requirement": "old checkpoint cannot silently resume same graph authority; incompatible issuer rejected",
+      "earliestOrPrimaryPhase": "P2",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "IF-T27",
+      "source": "interchange",
+      "requirement": "capability state needed but omitted cannot be treated as supported restore",
+      "earliestOrPrimaryPhase": "P2",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "IF-T28",
+      "source": "interchange",
+      "requirement": "mixed list/map/date/float conversion Python\u2013JS in both directions",
+      "earliestOrPrimaryPhase": "P2",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "IF-T29",
+      "source": "interchange",
+      "requirement": "unsupported runtime type, cyclic Attribute container, resource limit fail safely",
+      "earliestOrPrimaryPhase": "P2",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "IF-T30",
+      "source": "interchange",
+      "requirement": "known exact Delta replay no double apply; different delta content with same ID rejected",
+      "earliestOrPrimaryPhase": "P2",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "SS-T01",
+      "source": "schema",
+      "requirement": "No Schema: SOCS existing attrs.type ordinary value",
+      "earliestOrPrimaryPhase": "P4",
+      "relatedP1Fixtures": [
+        "CT-024",
+        "CT-049"
+      ],
+      "coverage": "related-P1-partial-or-full-review-required",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "SS-T02",
+      "source": "schema",
+      "requirement": "optional: missing type allowed; unknown present type rejected",
+      "earliestOrPrimaryPhase": "P4",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "SS-T03",
+      "source": "schema",
+      "requirement": "required: missing/null type rejected; Kind mismatch rejected",
+      "earliestOrPrimaryPhase": "P4",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "SS-T04",
+      "source": "schema",
+      "requirement": "duplicate JSON key / unknown DSL field rejected",
+      "earliestOrPrimaryPhase": "P4",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "SS-T05",
+      "source": "schema",
+      "requirement": "unsupported schema version/profile rejected",
+      "earliestOrPrimaryPhase": "P4",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "SS-T06",
+      "source": "schema",
+      "requirement": "unknown endpoint/transition Type reference rejected at compile",
+      "earliestOrPrimaryPhase": "P4",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "SS-T07",
+      "source": "schema",
+      "requirement": "invalid min/max, duplicate rule id, invalid default/enum rejected",
+      "earliestOrPrimaryPhase": "P4",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "SS-T08",
+      "source": "schema",
+      "requirement": "10 and 10.0 equal Integer predicate result after admission",
+      "earliestOrPrimaryPhase": "P4",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "SS-T09",
+      "source": "schema",
+      "requirement": "Boolean not Number; unsafe integer admission separate",
+      "earliestOrPrimaryPhase": "P4",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "SS-T10",
+      "source": "schema",
+      "requirement": "explicit Float64 2^53 Number valid, Integer invalid",
+      "earliestOrPrimaryPhase": "P4",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "SS-T11",
+      "source": "schema",
+      "requirement": "nullable, missing, required and enum distinguished",
+      "earliestOrPrimaryPhase": "P4",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "SS-T12",
+      "source": "schema",
+      "requirement": "Unicode scalar length, combining mark, emoji parity",
+      "earliestOrPrimaryPhase": "P4",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "SS-T13",
+      "source": "schema",
+      "requirement": "nested Map/List invalid item path diagnostics",
+      "earliestOrPrimaryPhase": "P4",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "SS-T14",
+      "source": "schema",
+      "requirement": "extra attribute forbidden vs allowed; type special key",
+      "earliestOrPrimaryPhase": "P4",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "SS-T15",
+      "source": "schema",
+      "requirement": "default materialized only on typed creation; fresh value copy",
+      "earliestOrPrimaryPhase": "P4",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "SS-T16",
+      "source": "schema",
+      "requirement": "decode, validation, update do not backfill default",
+      "earliestOrPrimaryPhase": "P4",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "SS-T17",
+      "source": "schema",
+      "requirement": "default makes edge content duplicate; Core reject",
+      "earliestOrPrimaryPhase": "P4",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "SS-T18",
+      "source": "schema",
+      "requirement": "valid Player/Sport endpoint pair; invalid swapped pair",
+      "earliestOrPrimaryPhase": "P4",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "SS-T19",
+      "source": "schema",
+      "requirement": "exact pair OR (not independent src/dst OR)",
+      "earliestOrPrimaryPhase": "P4",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "SS-T20",
+      "source": "schema",
+      "requirement": "Edge-to-Edge endpoint valid; disabled Profile reject",
+      "earliestOrPrimaryPhase": "P4",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "SS-T21",
+      "source": "schema",
+      "requirement": "same graph only; cross-graph ref rejected even if ID exists",
+      "earliestOrPrimaryPhase": "P4",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "SS-T22",
+      "source": "schema",
+      "requirement": "Parallel Edges count vs distinct Entity count",
+      "earliestOrPrimaryPhase": "P4",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "SS-T23",
+      "source": "schema",
+      "requirement": "pair limit separate from exact Core duplicate rule",
+      "earliestOrPrimaryPhase": "P4",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "SS-T24",
+      "source": "schema",
+      "requirement": "min/cardinality standalone failure; atomic match build success",
+      "earliestOrPrimaryPhase": "P4",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "SS-T25",
+      "source": "schema",
+      "requirement": "Cascade min violation rejects whole delete and ledger unchanged",
+      "earliestOrPrimaryPhase": "P4",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "SS-T26",
+      "source": "schema",
+      "requirement": "ChangeType preserves ID/Kind, validates incident Edges",
+      "earliestOrPrimaryPhase": "P4",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "SS-T27",
+      "source": "schema",
+      "requirement": "generic type patch denied, explicit forbidden/whitelist checked",
+      "earliestOrPrimaryPhase": "P4",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "SS-T28",
+      "source": "schema",
+      "requirement": "publish same ref same definition idempotent; different reject",
+      "earliestOrPrimaryPhase": "P4",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "SS-T29",
+      "source": "schema",
+      "requirement": "incompatible direct activation keeps existing ref/revision",
+      "earliestOrPrimaryPhase": "P4",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "SS-T30",
+      "source": "schema",
+      "requirement": "explicit migration success commits Graph and schema ref together",
+      "earliestOrPrimaryPhase": "P4",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "SS-T31",
+      "source": "schema",
+      "requirement": "migration or base revision conflict rolls back candidate",
+      "earliestOrPrimaryPhase": "P4",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "SS-T32",
+      "source": "schema",
+      "requirement": "schema-ref change prohibits same-schema v1 delta",
+      "earliestOrPrimaryPhase": "P4",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "SS-T33",
+      "source": "schema",
+      "requirement": "missing projection -> unknown, present null checked",
+      "earliestOrPrimaryPhase": "P4",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "SS-T34",
+      "source": "schema",
+      "requirement": "known max violation vs incomplete min; no unauthorized leak",
+      "earliestOrPrimaryPhase": "P4",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "SS-T35",
+      "source": "schema",
+      "requirement": "Full Graph with definition resolves read-only, no ledger authority",
+      "earliestOrPrimaryPhase": "P4",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "SS-T36",
+      "source": "schema",
+      "requirement": "stale generated manifest rejected; typed and generic APIs parity",
+      "earliestOrPrimaryPhase": "P4",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "SS-T37",
+      "source": "schema",
+      "requirement": "Layout B/C both enforce shared ID and exact semantic validation",
+      "earliestOrPrimaryPhase": "P4",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "SS-T38",
+      "source": "schema",
+      "requirement": "DB commit failure keeps graph, ledger, schema and revision together",
+      "earliestOrPrimaryPhase": "P4",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "SS-T39",
+      "source": "schema",
+      "requirement": "Incremental validator results equal full reference validator",
+      "earliestOrPrimaryPhase": "P4",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "SS-T40",
+      "source": "schema",
+      "requirement": "Two-language name round trip unchanged; same ID and equality",
+      "earliestOrPrimaryPhase": "P4",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "SS-T41",
+      "source": "schema",
+      "requirement": "SinglesMatch participant cardinality: exactly two distinct Players, each pair at most one",
+      "earliestOrPrimaryPhase": "P4",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "SS-T42",
+      "source": "schema",
+      "requirement": "DoublesMatch exactly two distinct teams; each team exactly two distinct Player members",
+      "earliestOrPrimaryPhase": "P4",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "SS-T43",
+      "source": "schema",
+      "requirement": "PlayedIn endpoint pair OR: Player/Singles and Team/Doubles valid; swapped pairs rejected",
+      "earliestOrPrimaryPhase": "P4",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "SS-T44",
+      "source": "schema",
+      "requirement": "MemberOf endpoint Player -> DoublesTeam, duplicate pair rejected even if attrs differ",
+      "earliestOrPrimaryPhase": "P4",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "SS-T45",
+      "source": "schema",
+      "requirement": "DoublesTeam exactly one outgoing PlayedIn; reuse in two Matches rejected",
+      "earliestOrPrimaryPhase": "P4",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "SS-T46",
+      "source": "schema",
+      "requirement": "scores optional when scheduled; present scores must be nonempty ordered list",
+      "earliestOrPrimaryPhase": "P4",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "SS-T47",
+      "source": "schema",
+      "requirement": "scores reject negative, fractional, Boolean, null, unsafe integer; 6 and 6.0 have same meaning",
+      "earliestOrPrimaryPhase": "P4",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "SS-T48",
+      "source": "schema",
+      "requirement": "Completed match missing either side scores: domain action validation Reject",
+      "earliestOrPrimaryPhase": "P4",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "SS-T49",
+      "source": "schema",
+      "requirement": "Completed scores different lengths or unlawful sport scoring: domain action validation Reject",
+      "earliestOrPrimaryPhase": "P4",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "SS-T50",
+      "source": "schema",
+      "requirement": "Player present in both DoublesTeams: structural Schema can pass; domain validation Reject",
+      "earliestOrPrimaryPhase": "P4",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "SS-T51",
+      "source": "schema",
+      "requirement": "Create match and all required teams/participation/member/league edges atomically",
+      "earliestOrPrimaryPhase": "P4",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "SS-T52",
+      "source": "schema",
+      "requirement": "Delete DoublesMatch alone: teamMatch minimum fails; entire transaction and ledger unchanged",
+      "earliestOrPrimaryPhase": "P4",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "SS-T53",
+      "source": "schema",
+      "requirement": "Delete DoublesMatch plus both teams atomically: cascade edges, preserve Player and League IDs",
+      "earliestOrPrimaryPhase": "P4",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "SS-T54",
+      "source": "schema",
+      "requirement": "demo-2 publication immutable; explicit activation and validation, no score defaults or invented scores",
+      "earliestOrPrimaryPhase": "P4",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "AGT-01",
+      "source": "generator",
+      "requirement": "Domain Schema\ub9cc \ub85c\ub4dc, private profile \u2014 \uae30\ubcf8 Entity/Edge UI \uc0dd\uc131",
+      "earliestOrPrimaryPhase": "P6/P7",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "AGT-02",
+      "source": "generator",
+      "requirement": "\uc798\ubabb\ub41c domainSchema reference/version \u2014 Bootstrap \uc2e4\ud328",
+      "earliestOrPrimaryPhase": "P6/P7",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "AGT-03",
+      "source": "generator",
+      "requirement": "Presentation\uc774 \uc874\uc7ac\ud558\uc9c0 \uc54a\ub294 Attribute \uacbd\ub85c\ub97c \uc9c0\uc2dc \u2014 Compile \uac70\ubd80",
+      "earliestOrPrimaryPhase": "P6/P7",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "AGT-04",
+      "source": "generator",
+      "requirement": "Presentation searchFields\uc5d0 \ucf54\ub4dc/\ube44\ubb38\uc790\uc5f4 query \uc9c0\uc815 \u2014 Compile \uac70\ubd80",
+      "earliestOrPrimaryPhase": "P6/P7",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "AGT-05",
+      "source": "generator",
+      "requirement": "Entity\ubfd0 \uc544\ub2c8\ub77c Edge\uc5d0 Attribute \ud3ec\ud568 \u2014 Edge \uc0c1\uc138 \ubc0f \ud3b8\uc9d1\uae30 \uc81c\uacf5",
+      "earliestOrPrimaryPhase": "P6/P7",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "AGT-06",
+      "source": "generator",
+      "requirement": "Edge-to-Edge endpoint\uac00 \uc9c0\uc6d0\ub418\ub294 profile \u2014 \uad00\uacc4 \uc120\ud0dd \ubc0f \uc870\ud68c \uac00\ub2a5",
+      "earliestOrPrimaryPhase": "P6/P7",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "AGT-07",
+      "source": "generator",
+      "requirement": "endpoint\ub098 operation \ubbf8\uc9c0\uc6d0 profile \u2014 \uba85\uc2dc\uc801 unsupported, \uae30\ub2a5 \ube44\ud65c\uc131",
+      "earliestOrPrimaryPhase": "P6/P7",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "AGT-08",
+      "source": "generator",
+      "requirement": "\uac19\uc740 Graph\ub85c \uc601\uc5b4/\ud55c\uad6d\uc5b4 Presentation \uc804\ud658 \u2014 \ub370\uc774\ud130/ID \ubd88\ubcc0",
+      "earliestOrPrimaryPhase": "P6/P7",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "AGT-09",
+      "source": "generator",
+      "requirement": "Presentation\uc5d0\uc11c required field \ub204\ub77d, default \uc5c6\uc74c \u2014 \uc0dd\uc131\uc5d0 \ud544\uc694\ud55c \uc785\ub825 \uc81c\uacf5 \ub610\ub294 create \ucc28\ub2e8",
+      "earliestOrPrimaryPhase": "P6/P7",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "AGT-10",
+      "source": "generator",
+      "requirement": "\ud55c\uae00, \uc601\uc5b4 \ub4f1 \uc6d0\ubcf8 Unicode \ubb38\uc790\uc5f4 \uc800\uc7a5/\uc7ac\ub85c\ub4dc \u2014 \uc6d0\ubcf8 \uc758\ubbf8 \ubcf4\uc874",
+      "earliestOrPrimaryPhase": "P6/P7",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "AGT-11",
+      "source": "generator",
+      "requirement": "10\uacfc 10.0\uc744 \uc11c\ub85c \ub2e4\ub978 \ub450 \ud45c\ud604\uc73c\ub85c \uc785\ub825 \u2014 \uae30\uc874 \uc22b\uc790 \ub3d9\ub4f1\uc131 \uc720\uc9c0",
+      "earliestOrPrimaryPhase": "P6/P7",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "AGT-12",
+      "source": "generator",
+      "requirement": "\uc548\uc804 \ubc94\uc704 \ucd08\uacfc \uc815\uc218, NaN, Infinity \uc785\ub825 \u2014 Core \uaddc\uce59\uc5d0 \ub530\ub77c \uac70\ubd80",
+      "earliestOrPrimaryPhase": "P6/P7",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "AGT-13",
+      "source": "generator",
+      "requirement": "false, null, missing, empty, unknown \uac01\uac01 \ucc98\ub9ac \u2014 \uc0c1\ud0dc \uad6c\ubcc4, \uc554\ubb35\uc801 \uac12 \ubcc0\uacbd \uc5c6\uc74c",
+      "earliestOrPrimaryPhase": "P6/P7",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "AGT-14",
+      "source": "generator",
+      "requirement": "\ubd88\uc644\uc804 \uad00\ucc30 map\uc744 \uc804\uccb4 \uad50\uccb4 \uc2dc\ub3c4 \u2014 \uc548\uc804\ud55c patch \ubbf8\uc9c0\uc6d0\uc774\uba74 \uac70\ubd80",
+      "earliestOrPrimaryPhase": "P6/P7",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "AGT-15",
+      "source": "generator",
+      "requirement": "Entity ID\ub97c \uc218\uc815\ud558\uac70\ub098 Retired ID\ub85c Create \u2014 \uac70\ubd80",
+      "earliestOrPrimaryPhase": "P6/P7",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "AGT-16",
+      "source": "generator",
+      "requirement": "\uc77c\ubc18 form\uc73c\ub85c type \ubcc0\uacbd \u2014 \uac70\ubd80; \uba85\uc2dc\uc801 ChangeType\ub9cc",
+      "earliestOrPrimaryPhase": "P6/P7",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "AGT-17",
+      "source": "generator",
+      "requirement": "endpoint Type \uc704\ubc18 Edge \uc0dd\uc131 \u2014 transaction \uac70\ubd80",
+      "earliestOrPrimaryPhase": "P6/P7",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "AGT-18",
+      "source": "generator",
+      "requirement": "Cross-Graph endpoint \ucc38\uc870 \u2014 \uac70\ubd80",
+      "earliestOrPrimaryPhase": "P6/P7",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "AGT-19",
+      "source": "generator",
+      "requirement": "\ub3d9\uc77c semantic Edge \uc0dd\uc131 \u2014 \uae30\ubcf8 Reject; \uba85\uc2dc\uc801 Merge\ub9cc",
+      "earliestOrPrimaryPhase": "P6/P7",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "AGT-20",
+      "source": "generator",
+      "requirement": "SinglesMatch + \uc815\ud655\ud55c 2 Player \ucc38\uc5ec \ub3d9\uc2dc \uc0dd\uc131 \u2014 atomic commit",
+      "earliestOrPrimaryPhase": "P6/P7",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "AGT-21",
+      "source": "generator",
+      "requirement": "\ucc38\uac00\uc790 1\uba85\uc73c\ub85c SinglesMatch \uc0dd\uc131 \u2014 \uc804\uccb4 rollback",
+      "earliestOrPrimaryPhase": "P6/P7",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "AGT-22",
+      "source": "generator",
+      "requirement": "DoublesMatch \ucc38\uac00 \ud300 2\uac1c\uc774\ub098 Player \uc911\ubcf5 \u2014 \ub4f1\ub85d \uc5c5\ubb34 \uac80\uc99d\uc5d0\uc11c \uac70\ubd80",
+      "earliestOrPrimaryPhase": "P6/P7",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "AGT-23",
+      "source": "generator",
+      "requirement": "Cascade \ud6c4 domain constraint \uc704\ubc18 \u2014 \uc804\uccb4 rollback",
+      "earliestOrPrimaryPhase": "P6/P7",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "AGT-24",
+      "source": "generator",
+      "requirement": "Match \uc0ad\uc81c \u2014 \uba85\uc2dc\uc801 \uc0ad\uc81c\ub418\uc9c0 \uc54a\uc740 \ub2e4\ub978 endpoint Vertex \uc0dd\uc874",
+      "earliestOrPrimaryPhase": "P6/P7",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "AGT-25",
+      "source": "generator",
+      "requirement": "\uad00\uacc4 \ubbf8\ub85c\ub4dc Partial View\uc5d0\uc11c count \uc694\uccad \u2014 unknown \ub610\ub294 \ud5c8\uc6a9\ub41c scope \uacb0\uacfc",
+      "earliestOrPrimaryPhase": "P6/P7",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "AGT-26",
+      "source": "generator",
+      "requirement": "\ucee4\uc11c\uc758 snapshot/revision\uc774 \ubb34\ud6a8 \u2014 stale cursor \uc624\ub958",
+      "earliestOrPrimaryPhase": "P6/P7",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "AGT-27",
+      "source": "generator",
+      "requirement": "list\uc5d0\uc11c \uc228\uaca8\uc9c4 Entity\ub97c \uac80\uc0c9/\uc9d1\uacc4/\uc624\ub958\ub85c \ud0d0\uc9c0 \uc2dc\ub3c4 \u2014 \ube44\uc778\uac00 \uc815\ubcf4 \ub178\ucd9c \uc5c6\uc74c",
+      "earliestOrPrimaryPhase": "P6/P7",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "AGT-28",
+      "source": "generator",
+      "requirement": "\uc571\uc744 public profile\ub85c \uc2e4\ud589, Policy \ub204\ub77d \u2014 \ubc30\ud3ec \ub610\ub294 \uc2e4\ud589 \uac70\ubd80",
+      "earliestOrPrimaryPhase": "P6/P7",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "AGT-29",
+      "source": "generator",
+      "requirement": "\uc228\uae34 \ubc84\ud2bc \ub300\uc2e0 \uc9c1\uc811 mutation API \ud638\ucd9c \u2014 Server \uad8c\ud55c \uaddc\uce59 \uc801\uc6a9",
+      "earliestOrPrimaryPhase": "P6/P7",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "AGT-30",
+      "source": "generator",
+      "requirement": "\ubbf8\uc2b9\uc778 Edge\ub97c \ud3ec\ud568\ud558\ub294 cascade \uc0ad\uc81c \u2014 transaction \uac70\ubd80",
+      "earliestOrPrimaryPhase": "P6/P7",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "AGT-31",
+      "source": "generator",
+      "requirement": "\uc774\uc804 revision \uae30\ubc18\uc758 update \u2014 \ucda9\ub3cc \uac70\ubd80/\uc815\uc758\ub41c conflict \ucc98\ub9ac",
+      "earliestOrPrimaryPhase": "P6/P7",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "AGT-32",
+      "source": "generator",
+      "requirement": "\uc751\ub2f5 \uc720\uc2e4 \ud6c4 \ub3d9\uc77c mutation \uacb0\uacfc\ub97c \ud655\uc778 \u2014 \uc9c0\uc6d0\ub418\ub294 dedup/reconciliation\uc73c\ub85c \ucc98\ub9ac",
+      "earliestOrPrimaryPhase": "P6/P7",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "AGT-33",
+      "source": "generator",
+      "requirement": "role \ubcc0\uacbd \ud6c4 \uc774\uc804 cursor \uc7ac\uc0ac\uc6a9 \u2014 \uad8c\ud55c context \uc7ac\uac80\uc0ac \ubc0f \uac70\ubd80",
+      "earliestOrPrimaryPhase": "P6/P7",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "AGT-34",
+      "source": "generator",
+      "requirement": "FinalizeMatch\uc5d0\uc11c \ub7ad\ud0b9 \uacc4\uc0b0 \uc2e4\ud328 \u2014 score/\uc644\ub8cc \uc0c1\ud0dc/\ub7ad\ud0b9 \ubaa8\ub450 \ubbf8commit",
+      "earliestOrPrimaryPhase": "P6/P7",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "AGT-35",
+      "source": "generator",
+      "requirement": "\ub3d9\uc77c fixture\ub97c Memory \ubc0f Layout B adapter\uc5d0\uc11c \uc2e4\ud589 \u2014 \ub17c\ub9ac\uc801\uc73c\ub85c \ub3d9\ub4f1\ud55c \uacb0\uacfc",
+      "earliestOrPrimaryPhase": "P6/P7",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "AGT-36",
+      "source": "generator",
+      "requirement": "Layout C\uac00 \uc9c0\uc6d0\ub420 \ub54c \ub3d9\uc77c fixture \uc2e4\ud589 \u2014 Layout B\uc640 \uc758\ubbf8 \ub3d9\ub4f1",
+      "earliestOrPrimaryPhase": "P6/P7",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "AGT-37",
+      "source": "generator",
+      "requirement": "\ub3d9\uc77c \uc785\ub825/\ubc84\uc804\uc73c\ub85c code \ub450 \ubc88 \uc0dd\uc131 \u2014 deterministic outputs",
+      "earliestOrPrimaryPhase": "P6/P7",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "AGT-38",
+      "source": "generator",
+      "requirement": "\uc218\ub3d9 \uc218\uc815 generated \ud30c\uc77c\uacfc custom \ud30c\uc77c\uc774 \uc874\uc7ac \u2014 \ucda9\ub3cc \ubcf4\uace0, custom \ubcf4\uc874",
+      "earliestOrPrimaryPhase": "P6/P7",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "AGT-39",
+      "source": "generator",
+      "requirement": "Presentation \ubcc0\uacbd \ubc0f regeneration \u2014 Graph data/identity/revision \uc720\uc9c0",
+      "earliestOrPrimaryPhase": "P6/P7",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "AGT-40",
+      "source": "generator",
+      "requirement": "\uc571\uc774 active schema\uc640 \ub2e4\ub978 version \uc694\uad6c \u2014 \uc790\ub3d9 migration \uc5c6\uc774 \uc2e4\ud589 \uac70\ubd80",
+      "earliestOrPrimaryPhase": "P6/P7",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "AGT-41",
+      "source": "generator",
+      "requirement": "\uad8c\uc704 checkpoint\ub85c \uc0ad\uc81c ID\uac00 \uc788\ub294 Graph \ubcf5\uad6c \u2014 Ledger \ubcf4\uc874 \ubc0f ID \uc7ac\uc0ac\uc6a9 \uac70\ubd80",
+      "earliestOrPrimaryPhase": "P6/P7",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "AGT-42",
+      "source": "generator",
+      "requirement": "Library \ub3d9\uc2dc \ub300\uc5ec 2\uac74 \uc2dc\ub3c4 \u2014 \ud55c \uac74\ub9cc \uc720\ud6a8, \ud65c\uc131 \ub300\uc5ec constraint \ubcf4\uc874",
+      "earliestOrPrimaryPhase": "P6/P7",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "AGT-43",
+      "source": "generator",
+      "requirement": "Album \ub0b4 \ub3d9\uc77c disc/track \ubc88\ud638 \ub450 \ubc88 \uc9c0\uc815 \u2014 \ub4f1\ub85d \uc5c5\ubb34 \uc81c\uc57d\uc73c\ub85c \uac70\ubd80",
+      "earliestOrPrimaryPhase": "P6/P7",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    },
+    {
+      "id": "AGT-44",
+      "source": "generator",
+      "requirement": "\ub3d9\uc77c Runtime\uc5d0\uc11c Sports/Library/Music Schema \uc804\ud658 \u2014 \uacf5\ud1b5 Core \ubcc0\uacbd \uc5c6\uc774 \uae30\ubcf8 UI \uc791\ub3d9",
+      "earliestOrPrimaryPhase": "P6/P7",
+      "relatedP1Fixtures": [],
+      "coverage": "planned-not-authored",
+      "execution": "NOT RUN"
+    }
+  ],
+  "note": "Related fixtures are not a claim of full source-scenario coverage. Execution has not occurred on either target."
+}

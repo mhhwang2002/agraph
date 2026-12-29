@@ -1,1 +1,11 @@
 node_modules/
+
+# Local handoff and development artifacts
+/AGRAPH_LOCAL_HANDOFF/
+__pycache__/
+.pytest_cache/
+.venv/
+node_modules/
+*.pyc
+.env
+.env.*

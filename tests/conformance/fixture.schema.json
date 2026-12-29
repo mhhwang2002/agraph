@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AGraph conformance fixture envelope 1.0-draft.1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["fixtureFormat","fixtureVersion","baseline","requiredOperations","requiredProfiles","requiredValueProfile","scenarios"],
+  "properties": {
+    "fixtureFormat": {"const":"agraph-conformance"},
+    "fixtureVersion": {"const":"1.0-draft.1"},
+    "baseline": {"type":"object","required":["formalModel","apiContract","interchangeFormat","schemaSpecification"],"additionalProperties":{"type":"string"}},
+    "requiredOperations":{"type":"array","items":{"type":"string"},"uniqueItems":true,"minItems":18},
+    "requiredProfiles":{"type":"array","items":{"type":"string"},"uniqueItems":true},
+    "requiredValueProfile":{"const":"portable-v1"},
+    "scenarios":{"type":"array","minItems":1,"items":{"$ref":"#/$defs/scenario"}}
+  },
+  "$defs": {
+    "scenario":{
+      "type":"object","additionalProperties":false,
+      "required":["id","title","references","steps"],
+      "properties":{
+        "id":{"type":"string","pattern":"^CT-[0-9]{3}$"},
+        "title":{"type":"string","minLength":1},
+        "references":{"type":"array","items":{"type":"string"},"uniqueItems":true,"minItems":1},
+        "requiresAbsentCapability":{"type":"string"},
+        "steps":{"type":"array","minItems":1,"items":{"$ref":"#/$defs/step"}}
+      }
+    },
+    "step":{
+      "type":"object","additionalProperties":false,
+      "required":["id","op","graph","args","expect"],
+      "properties":{
+        "id":{"type":"string","pattern":"^s[0-9]{2,}$"},
+        "op":{"type":"string","minLength":1},
+        "graph":{"type":["string","null"]},
+        "args":{"type":"object"},
+        "saveInputAs":{"type":"string"},
+        "saveResultAs":{"type":"string"},
+        "expect":{
+          "type":"object","additionalProperties":false,
+          "required":["result","states"],
+          "properties":{"result":{"$ref":"#/$defs/result"},"states":{"type":"object","additionalProperties":{"$ref":"#/$defs/state"}}}
+        }
+      }
+    },
+    "result":{
+      "oneOf":[
+        {"type":"object","required":["outcome","value"],"properties":{"outcome":{"const":"accepted"},"value":{}}},
+        {"type":"object","required":["outcome","code"],"additionalProperties":false,"properties":{"outcome":{"const":"rejected"},"code":{"oneOf":[{"type":"string"},{"type":"array","minItems":1,"uniqueItems":true,"items":{"type":"string"}}]}}}
+      ]
+    },
+    "state":{
+      "type":"object","additionalProperties":false,
+      "required":["graphId","profile","valueProfile","schema","revision","records","allocated"],
+      "properties":{
+        "graphId":{"type":"string","minLength":1},
+        "profile":{"enum":["initial-general","vertex-only"]},
+        "valueProfile":{"const":"portable-v1"},
+        "schema":{"type":"null"},
+        "revision":{"type":"string","pattern":"^r[0-9]+$"},
+        "records":{"type":"array","items":{"$ref":"#/$defs/record"}},
+        "allocated":{"type":"object","additionalProperties":{"enum":["vertex","edge"]}}
+      }
+    },
+    "record":{
+      "oneOf":[
+        {"type":"object","additionalProperties":false,"required":["id","kind","attrs"],"properties":{"id":{"type":"string","minLength":1},"kind":{"const":"vertex"},"attrs":{"type":"object"}}},
+        {"type":"object","additionalProperties":false,"required":["id","kind","src","dst","attrs"],"properties":{"id":{"type":"string","minLength":1},"kind":{"const":"edge"},"src":{"type":"string","minLength":1},"dst":{"type":"string","minLength":1},"attrs":{"type":"object"}}}
+      ]
+    }
+  }
+}
