@@ -13,7 +13,10 @@ targets = {"python": [sys.executable, "python_adapter.py"],
            "javascript": [sys.argv[1] if len(sys.argv) > 1 else "node", "js_adapter.mjs"]}
 for language, command in targets.items():
     count = 0
-    for case in suite["scenarios"][:6] + suite["scenarios"][9:13]:
+    selected = {f"CT-{i:03d}" for i in range(1, 14)}
+    cases = [case for case in suite["scenarios"] if case["id"] in selected]
+    assert {case["id"] for case in cases} == selected
+    for case in cases:
         # Capability reporting is deferred until the full operation set exists.
         steps = [s for s in case["steps"] if s["op"] != "DescribeCapabilities"]
         inputs = [{k: s[k] for k in ("id", "op", "graph", "args")} for s in steps]

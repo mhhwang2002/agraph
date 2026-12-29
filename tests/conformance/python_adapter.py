@@ -1,5 +1,6 @@
 """Run one structural scenario in a fresh process."""
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -16,15 +17,54 @@ def observe(graph):
         records=records.value, allocated=graph._ledger.copy())
 
 
+class CandidateSequence:
+    """A finite test-only candidate source with observed invocation count."""
+    def __init__(self, candidates):
+        self._candidates = iter(candidates)
+        self.calls = 0
+
+    def __call__(self):
+        self.calls += 1
+        return next(self._candidates)
+
+
+def probe_default_uuid(count):
+    graph, other = AGraph.create(), AGraph.create()
+    graph_ids = [g.info().context["graphId"] for g in (graph, other)]
+    records = [graph.add_vertex().value for _ in range(count)]
+    ids = [r["id"] for r in records]
+    v4 = re.compile(r"[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}", re.IGNORECASE)
+    return dict(validV4=all(v4.fullmatch(i) is not None for i in ids + graph_ids),
+                unique=len(set(ids)) == count,
+                lookupMatches=all(graph.get_entity(r["id"]).value == r for r in records),
+                graphIdsUnique=len(set(graph_ids)) == len(graph_ids))
+
+
 def run(steps):
     graphs = {}
+    generators = {}
     for step in steps:
         op, handle, args = step["op"], step["graph"], step["args"]
         try:
             if op == "CreateGraph":
-                graph = AGraph.create(graph_id=args["graphId"], profile=args.get("profile", "initial-general"))
+                options = {}
+                if "graphId" in args:
+                    options["graph_id"] = args["graphId"]
+                if "profile" in args:
+                    options["profile"] = args["profile"]
+                generator = None
+                if "entityCandidates" in args:
+                    generator = CandidateSequence(args["entityCandidates"])
+                    options["entity_id_generator"] = generator
+                graph = AGraph.create(**options)
                 graphs[handle] = graph
+                if generator is not None:
+                    generators[handle] = generator
                 result = {"value": {"graphId": graph.info().context["graphId"]}}
+            elif op == "ProbeAllocatorCalls":
+                result = {"value": generators[handle].calls}
+            elif op == "ProbeDefaultUuid":
+                result = {"value": probe_default_uuid(args["count"])}
             else:
                 graph = graphs[handle]
                 method = {

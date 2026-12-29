@@ -2,6 +2,35 @@
 
 최신 항목을 위에 추가한다. 날짜, 브랜치 또는 커밋, 변경 범위, 재현 명령, 관찰 결과, 미검증 범위와 후속 문제를 기록한다.
 
+## RUN-002
+
+2026-12-29 · phase-1 · 기준 원격 Commit `379138157505bfcf994f7cfe31a3a7553b155cdd` · SHA를 대조한 Cloud 작업 사본의 미반영 변경 · Linux · Python 3.12.16 · Node.js 24.24.0.
+
+대상: P1-01 ID 할당과 충돌 처리. 이전 fixture의 SHA-256 `a1156abd61374146ffb7dfcf96b7a34f6903f635aa51ff065d169cc2be5a237d` 및 checker는 동일하다. 아래 명령은 Repository root에서 실행한다.
+
+```sh
+python -B tests/structural.py
+node tests/structural.mjs
+python -B tests/id_allocation.py -v
+node --test tests/id_allocation.mjs
+python -B tests/conformance/structural_smoke.py
+(cd tests/conformance && python -B check_conformance.py --self-test)
+```
+
+| 검증 | Python | JavaScript |
+|---|---|---|
+| 기존 추가 구조 테스트 | PASS (exit 0) | PASS (exit 0) |
+| [ID 단위 테스트](../tests/id_allocation.py) / [JS](../tests/id_allocation.mjs) | 8 PASS, 0 FAIL | 8 PASS, 0 FAIL |
+| CT-007 | 6/6 PASS | 6/6 PASS |
+| CT-008 | 6/6 PASS | 6/6 PASS |
+| CT-009 | 1/1 PASS | 1/1 PASS |
+| 기존 구조 부분 검사 (CT-001 일부, CT-002~006 및 CT-010~013) | 71/71 PASS | 71/71 PASS |
+| 구조 부분 검사 합계 (위 CT 합계) | 84/84 PASS | 84/84 PASS |
+
+추가 단위 검증: Graph ID generator 충돌/16회 제한, 16번째 후보 성공 및 17번째 보존, Graph-local scope, live/retired Edge ID의 공통 공간, 명시 ID 시 generator 미호출, 실패한 Edge 생성 후보 재사용, generator 예외/잘못된 값, 동일 Graph mutation 재진입 차단. 각각 actual state 및 revision 비교를 수행한다(해당 Graph 생성 probe 제외).
+
+Checker 자체 테스트 10개 PASS (합성 traces, 실제 전체 conformance 아님). 441단계 중 84단계를 실제 부분 검사기로 확인했으며 나머지 범위, 완전한 capability, full trace 평가 및 cross-language release gate는 NOT RUN / `crossLanguageGate=false`. Windows Local 재실행 및 다중 스레드/분산, P2~P7, SOCS regression은 미검증이다. `VALIDATION_REPORT.json`은 최초 fixture 검증 증거이고 수정하지 않는다. 이 테스트의 구현 상태는 [최신 현황](IMPLEMENTATION_STATUS.md)을 참조한다.
+
 ## DOC-001
 
 2026-12-28 · phase-1 · PowerShell 문서 검사. AGENTS.md, README.md와 관리 문서 4개의 상대 링크 대상 및 앵커, P0~P7 표 행을 확인했다. 결과는 통과다. 문서만 변경하여 Core 테스트는 재실행하지 않았다.

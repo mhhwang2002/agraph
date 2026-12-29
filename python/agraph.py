@@ -5,6 +5,7 @@ from uuid import uuid4
 
 _DEFAULT = object()
 _graph_ids = set()
+_MAX_ID_CANDIDATES = 16
 
 
 class GraphError(ValueError):
@@ -15,6 +16,23 @@ def identifier(value):
     if not isinstance(value, str) or not value or any(0xD800 <= ord(c) <= 0xDFFF for c in value):
         raise GraphError("INVALID_ID")
     return value
+
+
+def _uuid_candidate():
+    return str(uuid4())
+
+
+def _automatic_id(generator, is_allocated):
+    """Select an unallocated candidate without changing committed state."""
+    for _ in range(_MAX_ID_CANDIDATES):
+        try:
+            candidate = identifier(generator())
+        except Exception as exc:
+            # A broken trusted generator cannot provide a safe candidate.
+            raise GraphError("ID_ALLOCATION_FAILED") from exc
+        if not is_allocated(candidate):
+            return candidate
+    raise GraphError("ID_ALLOCATION_FAILED")
 
 
 class AGraph:
@@ -34,16 +52,27 @@ class AGraph:
                                destination=self._records[edge["dst"]]))
 
     @classmethod
-    def create(cls, *, graph_id=_DEFAULT, profile="initial-general"):
-        return cls(graph_id, profile)
+    def create(cls, *, graph_id=_DEFAULT, profile="initial-general",
+               graph_id_generator=_uuid_candidate, entity_id_generator=_uuid_candidate):
+        """Generator callbacks are trusted synchronous local configuration."""
+        return cls(graph_id, profile, graph_id_generator=graph_id_generator,
+                   entity_id_generator=entity_id_generator)
 
-    def __init__(self, graph_id, profile):
+    def __init__(self, graph_id, profile, *, graph_id_generator=_uuid_candidate,
+                 entity_id_generator=_uuid_candidate):
         if profile not in ("initial-general", "vertex-only"):
             raise GraphError("UNSUPPORTED_FEATURE")
-        self._id = str(uuid4()) if graph_id is _DEFAULT else identifier(graph_id)
-        if self._id in _graph_ids:
-            raise GraphError("DUPLICATE_GRAPH_ID")
+        if not callable(graph_id_generator) or not callable(entity_id_generator):
+            raise GraphError("INVALID_ARGUMENT")
+        if graph_id is _DEFAULT:
+            self._id = _automatic_id(graph_id_generator, _graph_ids.__contains__)
+        else:
+            self._id = identifier(graph_id)
+            if self._id in _graph_ids:
+                raise GraphError("DUPLICATE_GRAPH_ID")
         self._profile = profile
+        self._entity_id_generator = entity_id_generator
+        self._allocating = False
         self._records = {}
         self._ledger = {}
         self._revision = str(uuid4())
@@ -87,11 +116,20 @@ class AGraph:
         return self._add(id, attrs, dict(src=identifier(src), dst=identifier(dst)))
 
     def _add(self, key, attrs, endpoints):
-        key = str(uuid4()) if key is _DEFAULT else identifier(key)
-        if key in self._records:
-            raise GraphError("DUPLICATE_ENTITY_ID")
-        if key in self._ledger:
-            raise GraphError("ENTITY_ID_REUSED")
+        if self._allocating:
+            raise GraphError("INVALID_ARGUMENT")
+        if key is _DEFAULT:
+            self._allocating = True
+            try:
+                key = _automatic_id(self._entity_id_generator, lambda i: i in self._ledger)
+            finally:
+                self._allocating = False
+        else:
+            key = identifier(key)
+            if key in self._records:
+                raise GraphError("DUPLICATE_ENTITY_ID")
+            if key in self._ledger:
+                raise GraphError("ENTITY_ID_REUSED")
         if key in endpoints.values():
             raise GraphError("UNSUPPORTED_FEATURE")
         for target in endpoints.values():
@@ -112,6 +150,8 @@ class AGraph:
         return self._commit(self._records | {key: record}, self._ledger | {key: kind}, record)
 
     def remove_entity(self, key):
+        if self._allocating:
+            raise GraphError("INVALID_ARGUMENT")
         if identifier(key) not in self._records:
             raise GraphError("ENTITY_NOT_FOUND")
         deleted = {key}

@@ -2,6 +2,16 @@
 
 새 항목은 위에 추가한다. 결정 번호와 날짜, 상태, 근거, 결정 내용, 영향받는 명세 절과 버전, 구현·테스트 반영 여부를 남긴다. 기존 결정을 바꾸면 이전 번호를 연결한다.
 
+<a id="i-002"></a>
+
+## I-002 · 2026-12-29 · 구현 선택 · 계층별 자동 ID 할당
+
+기존 AC-03/AC-05와 DP-20/21의 의미는 변경하지 않는다. 양 언어에서 Graph ID와 Entity ID에 각각 trusted synchronous candidate generator를 주입한다. 자동 후보의 전체 검사 횟수 상한을 16회로 하고, 명시 ID는 generator를 호출하지 않는다. Graph ID는 해당 프로세스의 등록 집합, Entity ID는 해당 Graph의 확정 Ledger를 검사한다. 후보는 선택만 수행하고 Commit에 성공할 때만 ID와 최초 Kind를 기록한다. 실패한 generator의 내부 호출 횟수를 되돌리지 않는다.
+
+구체 binding의 선택: Python `graph_id_generator` / `entity_id_generator`, JS `graphIdGenerator` / `entityIdGenerator`. 잘못 구성된 non-callable generator는 `INVALID_ARGUMENT`, 후보 생성 예외나 유효하지 않은 자동 후보는 `ID_ALLOCATION_FAILED`로 즉시 Reject한다. 명시 ID의 `INVALID_ID`와 중복 오류는 유지한다. generator callback은 신뢰된 로컬 경계에서 후보를 생성하는 기능만 제공한다. 후보 생성 중 동일 Graph의 현재 mutation 경로 재진입을 차단한다. 기타 권위 변경·외부 효과를 일으키는 callback은 지원 대상이 아니며 다중 스레드/분산 권위 atomicity를 이 구현으로 인증하지 않는다. P1의 동기 단일 권위 범위이다.
+
+실제 호출 횟수는 어댑터의 candidate source에서 측정하며 이전 fixture를 수정하지 않는다. `ProbeDefaultUuid`도 실제 생성·조회로 검증한다. [RUN-002](TEST_REPORT.md#run-002) 참조. 차후 P1-02의 mutation precondition과 오류 우선순위 구현에서 ID 할당 위치를 다시 확인한다.
+
 ## D-002
 
 2026-12-28 · 합의 · D-001의 문서 구성 개정

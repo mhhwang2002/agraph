@@ -1,10 +1,26 @@
 const graphIds = new Set();
+const MAX_ID_CANDIDATES = 16;
+const uuidCandidate = () => crypto.randomUUID();
 export class GraphError extends Error {}
 
 function identifier(value) {
   if (typeof value !== "string" || !value || !value.isWellFormed())
     throw new GraphError("INVALID_ID");
   return value;
+}
+
+// Select an unallocated candidate without changing committed state.
+function automaticId(generator, isAllocated) {
+  for (let attempt = 0; attempt < MAX_ID_CANDIDATES; attempt++) {
+    let candidate;
+    try {
+      candidate = identifier(generator());
+    } catch (cause) {
+      throw new GraphError("ID_ALLOCATION_FAILED", {cause});
+    }
+    if (!isAllocated(candidate)) return candidate;
+  }
+  throw new GraphError("ID_ALLOCATION_FAILED");
 }
 
 // Trusted test bridge returns a detached snapshot.
@@ -16,6 +32,8 @@ export class AGraph {
   #revision = crypto.randomUUID();
   #records = new Map();
   #ledger = new Map();
+  #entityIdGenerator;
+  #allocating = false;
 
   static describeCapabilities() {
     return {apiVersion: "0.1.0", implementationVersion: "0.1.0-dev",
@@ -33,13 +51,22 @@ export class AGraph {
 
   static create(options) { return new AGraph(options); }
 
-  constructor({graphId = crypto.randomUUID(), profile = "initial-general"} = {}) {
+  // Generator callbacks are trusted synchronous local configuration.
+  constructor({graphId, profile = "initial-general",
+    graphIdGenerator = uuidCandidate, entityIdGenerator = uuidCandidate} = {}) {
     if (!["initial-general", "vertex-only"].includes(profile))
       throw new GraphError("UNSUPPORTED_FEATURE");
-    this.#id = identifier(graphId);
-    if (graphIds.has(graphId)) throw new GraphError("DUPLICATE_GRAPH_ID");
+    if (typeof graphIdGenerator !== "function" || typeof entityIdGenerator !== "function")
+      throw new GraphError("INVALID_ARGUMENT");
+    if (graphId === undefined) {
+      this.#id = automaticId(graphIdGenerator, id => graphIds.has(id));
+    } else {
+      this.#id = identifier(graphId);
+      if (graphIds.has(this.#id)) throw new GraphError("DUPLICATE_GRAPH_ID");
+    }
     this.#profile = profile;
-    graphIds.add(graphId);
+    this.#entityIdGenerator = entityIdGenerator;
+    graphIds.add(this.#id);
   }
 
   #read(value) {
@@ -86,10 +113,20 @@ export class AGraph {
     return this.#add(attrs, options, {src: identifier(src), dst: identifier(dst)});
   }
 
-  #add(attrs, {id = crypto.randomUUID()}, endpoints) {
-    identifier(id);
-    if (this.#records.has(id)) throw new GraphError("DUPLICATE_ENTITY_ID");
-    if (this.#ledger.has(id)) throw new GraphError("ENTITY_ID_REUSED");
+  #add(attrs, {id}, endpoints) {
+    if (this.#allocating) throw new GraphError("INVALID_ARGUMENT");
+    if (id === undefined) {
+      this.#allocating = true;
+      try {
+        id = automaticId(this.#entityIdGenerator, key => this.#ledger.has(key));
+      } finally {
+        this.#allocating = false;
+      }
+    } else {
+      identifier(id);
+      if (this.#records.has(id)) throw new GraphError("DUPLICATE_ENTITY_ID");
+      if (this.#ledger.has(id)) throw new GraphError("ENTITY_ID_REUSED");
+    }
     if (id === endpoints.src || id === endpoints.dst) throw new GraphError("UNSUPPORTED_FEATURE");
     for (const key of Object.values(endpoints)) {
       const record = this.#records.get(key);
@@ -111,6 +148,7 @@ export class AGraph {
   }
 
   removeEntity(key) {
+    if (this.#allocating) throw new GraphError("INVALID_ARGUMENT");
     if (!this.#records.has(identifier(key))) throw new GraphError("ENTITY_NOT_FOUND");
     const remaining = new Map(this.#records);
     remaining.delete(key);
