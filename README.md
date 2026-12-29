@@ -1,4 +1,4 @@
-# AGraph Phase 1
+# AGraph — Common Core and Portable Interchange
 
 **[최신 상태와 다음 작업](docs/IMPLEMENTATION_STATUS.md)** · [설계 결정과 명세 변경](docs/DESIGN_DECISIONS.md) · [작업 이력](docs/DEVELOPMENT_LOG.md) · [테스트 보고서](docs/TEST_REPORT.md) · [작업 규칙](AGENTS.md)
 
@@ -6,7 +6,8 @@ AGraph's memory-only common core for Python and JavaScript. P1 implements
 all 18 required operations in API Contract 0.1.0, the initial-general and
 vertex-only structural profiles, and the portable-v1 value profile.
 The Python and Node.js targets pass the shared 56-scenario/441-step fixture
-suite (per language). This is not a claim of P2+ or browser/production conformance.
+suite (per language). P2 implements the initial read-only portable interchange codec. See the
+[interchange tests](tests/interchange/README.md) for its separate verification scope.
 
 ## Run all P1 tests
 
@@ -72,7 +73,7 @@ Use `selectEntities(filter, {order: "id-asc"})` or the earlier
 a plain `{graphId, id}` key object (not as a typed relationship Attribute).
 The explicit Float64 wrapper represents large binary64 values without
 ambiguous unsafe integral Number admission; its `.value` exposes the Number.
-Native JSON stringify is **not** the portable interchange codec (P2).
+Native JSON stringify is **not** the portable interchange codec.
 
 ID allocation uses UUID v4 by default; trusted synchronous generators can be
 injected through `graph_id_generator` / `entity_id_generator` in Python or
@@ -80,6 +81,46 @@ injected through `graph_id_generator` / `entity_id_generator` in Python or
 up to 16 candidate checks. Rejected operations and reads do not advance
 revision; equivalent attribute changes return changed=false. Revision tokens
 are opaque strings, with the local issuer starting at "0".
+
+## Portable Interchange (P2)
+
+Run from the repository root:
+
+```powershell
+python -B tests/interchange/run_interchange.py
+python -B tests/conformance/run_conformance.py
+```
+
+Encode a local authoritative Graph, then inspect a detached read-only snapshot:
+
+```python
+from interchange import encode, decode
+
+wire = encode(g)
+snapshot = decode(wire)
+assert snapshot.graph_id == "Sports"
+assert snapshot.get_entity("A")["attrs"]["name"]["ko"] == "선수 A"
+checkpoint = encode(g, checkpoint=True)
+```
+
+```javascript
+import {encode, decode} from "./javascript/interchange.mjs";
+
+const wire = encode(g);
+const snapshot = decode(wire);
+console.assert(snapshot.graphId === "Sports");
+console.assert(snapshot.getEntity("A").attrs.name.ko === "선수 A");
+const checkpoint = encode(g, {checkpoint: true});
+```
+
+The decoder supports UTF-8 bytes or JSON text and returns a read-only snapshot,
+not a writable AGraph. Full Graph export never contains the allocation ledger.
+Checkpoint export explicitly includes the ledger (including retired IDs),
+revision issuer and capabilities; it is for trusted local use, not a public
+network response. Checkpoint validation and round-trip are supported; authority
+restore, partial graph/view, Delta, schema resolution, and synchronization are
+not supported by this codec. Local input limits: 4 MiB UTF-8 and 64 container
+levels. No byte-level canonicalization or network authorization is claimed.
 
 ## Scope and limitations
 

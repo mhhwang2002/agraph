@@ -1,5 +1,13 @@
 ﻿# AGraph 작업 이력
 
+## 2026-12-29 · P1 GitHub 반영 및 P2 Portable Interchange
+
+- 승인된 P1-02~05를 GitHub `phase-1`에 단일 Commit [f18549fd794da420650d680fa7870e76151f4c84](https://github.com/mhhwang2002/agraph/commit/f18549fd794da420650d680fa7870e76151f4c84)으로 반영. 기존 원격 head `ce395d4`를 확인하고 RUN-003 소스/보고서 해시와 실제 56개/441단계씩 재검증. 18개 staged Blob SHA 모두 일치; 기존 head를 parent로 하여 fast-forward 반영 후 원격 head 및 파일 18개 확인. master 변경 없음.
+- P2는 별도 Cloud mirror 브랜치 `phase-2`에서 Python/JS strict codec, read-only snapshot, checkpoint의 ledger/issuer 보존 및 검증을 구현했다. 명세의 initial minimum에 맞추고 실제 writable restore는 P5로 보류한다. [I-004](DESIGN_DECISIONS.md#i-004).
+- [RUN-004](TEST_REPORT.md#run-004): 84/84 공통 fixture씩, 실제 Core의 Full/Checkpoint 2 export씩, 각 방향 24/24 round trip. P1 회귀 전체 56/56 scenario 및 441/441 단계씩 PASS.
+- 변경 파일: `python/interchange.py`, `javascript/interchange.mjs`, `javascript/agraph.mjs`(codec 내부 도움 함수), `tests/interchange/`(fixture, 두 target, runner, report 및 regression manifest, README), README 및 네 관리 문서, INTERCHANGE_FORMAT.md의 구현 주석. 기존 P1 fixture 및 checker 변경 없음.
+- P2는 현재 Push 전; 검토 및 다음 승인 후 GitHub 반영. 다음 작업: P3의 SOCS 실제 baseline/호출부 분석과 P4 Domain Schema.
+
 ## 2026-12-29 · P1-02~05 구현 및 공통 적합성 gate
 
 - 원격 phase-1 기준 Commit `ce395d4498bf4cbec7e1c5dc4a2fb748e5046c24`의 Cloud mirror에서 작업; 관련 원본 17개 파일의 Blob SHA를 원격과 비교하여 모두 일치 확인.

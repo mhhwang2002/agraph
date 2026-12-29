@@ -4,6 +4,8 @@
 **Proposed wire format:** agraph-json / 1.0  
 **Status:** Phase 0 — Recommended specification for user review; IF-01–IF-12 proposed, not yet user-approved.  
 **Date:** 2026-12-28  
+**Implementation note (2026-12-29):** P2 초기 필수 범위 및 read-only checkpoint codec이 [I-004](DESIGN_DECISIONS.md#i-004)에 따라 구현되었다. [RUN-004](TEST_REPORT.md#run-004)에서 두 runtime의 검증 결과를 확인할 수 있다. 이 주석은 후속 IF 정책 전체의 승인 및 writable restore 지원을 뜻하지 않는다.
+
 **Normative basis:** Formal Model v1.0.1, DP-01–DP-38, API Contract v0.1.0 (AC-01–AC-15).  
 **Initial target:** Portable JSON interchange between Python, JavaScript and future storage adapters.
 
@@ -1115,6 +1117,8 @@ Python/JS에 Decode한 후 E001/E002는 Vertex-like Entity endpoint가 되는 Ed
 | Schema DSL / typed resolver | reference shape defined; P4 |
 | Request History extensions / auth / recovery | P6-P7; not claimed supported by wire 1.0 alone |
 | Runtime value codecs (SOCS) | separate survey and extension |
+
+P2 구현에서는 위 initial minimum과 read-only checkpoint 검증/round-trip까지 수행했다. Checkpoint decode는 권위를 생성하지 않으며 writable restore를 P5로 남긴다. 로컬 codec resource limit은 UTF-8 4 MiB 및 container depth 64다.
 
 이는 DP-16에 따라 실제 필요에 맞춰 단계적으로 구현하기 위한 경계이다. Graph 생성과 API mutation이 동일한 논리 검증을 유지하는지 먼저 확인하고 Codec을 연결한다. 지원하지 않는 payload는 묵시적으로 읽어 성공한 것으로 보고하지 않는다.
 

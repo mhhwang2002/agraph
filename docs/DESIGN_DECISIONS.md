@@ -2,6 +2,18 @@
 
 새 항목은 위에 추가한다. 결정 번호와 날짜, 상태, 근거, 결정 내용, 영향받는 명세 절과 버전, 구현·테스트 반영 여부를 남긴다. 기존 결정을 바꾸면 이전 번호를 연결한다.
 
+<a id="i-004"></a>
+
+## I-004 · 2026-12-29 · 구현 선택 · P2 strict portable codec
+
+IF-01~12 초안의 §15.1 초기 필수 범위를 구현한다. 이번 단계의 구현 승인을 아직 모든 후속 IF 정책의 최종 승인으로 기록하지 않는다. Formal Model과 API Contract, P1 fixture는 변경하지 않는다.
+
+- `agraph-json/1.0`, portable-v1, 초기 두 structural profiles, untyped fullGraph/checkpoint. 바이트 또는 JSON text를 엄격히 읽는다. object 중복 key/escape, safe integer token, Unicode scalar, UTF-8/BOM, 정확한 문법 확인. JS는 string token에만 JSON.parse를 사용한다. 두 런타임의 로컬 한도는 UTF-8 4 MiB, object/array nesting 64 levels. 한도 실패는 INVALID_PAYLOAD.
+- 10.0→10, finite Float64 bits big-endian, -0→0, UTC millisecond DateTime, reserved $agraph map escape 및 __proto__ 등 데이터 key 보존. JS unsafe integral Float64만 명시 wrapper로 복원하며 nonintegral Number는 native로 복원한다.
+- 모든 ID table을 먼저 구성한 후 closure/endpoint, profile, 의미적 Edge 중복과 DAG를 검증한다. ID 순서는 scalar order. 비교는 의미적 정규화이며 byte hash 동등성 계약이 아니다.
+- Python `encode(graph, checkpoint=False)` / `decode(source)`, JS `encode(graph, {checkpoint:false})` / `decode(source)`. Snapshot의 records는 native 값을 포함한 detached copy이며 Graph registry나 권위 mutation API에 등록하지 않는다. Full Graph에서 Ledger를 추정하거나 checkpoint로 승격하지 않는다. Checkpoint export는 명시적 trusted local operation; active 및 retired IDs, 최초 Kind, revision/next 및 초기 빈 capabilities를 보존한다. Checkpoint validation과 read-only round-trip은 지원하되 writable restore는 P5 이후 권위 연속성/배타성 확인과 함께 구현한다. 기존 JS test observer와 별개 codec 전용 Ledger capture를 추가했다.
+- Partial/Delta/Schema resolver/general profile 및 확장 capabilities는 명시 Reject. Snapshot은 최소 관찰 representation이며 전체 Core query surface를 구현하지 않는다. Browser/Windows 실환경, 자원 한계 성능 및 운영 보안은 미인증. [RUN-004](TEST_REPORT.md#run-004) 참조.
+
 <a id="i-003"></a>
 
 ## I-003 · 2026-12-29 · 구현 선택 · P1 공통 값/Reference/Revision 및 검증

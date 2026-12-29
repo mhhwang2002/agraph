@@ -1,0 +1,1229 @@
+{
+  "format": "agraph-interchange-test-v1",
+  "cases": [
+    {
+      "id": "IF-T01-unsorted",
+      "subject": "graph",
+      "wire": "{\"format\":\"agraph-json\",\"formatVersion\":\"1.0\",\"valueProfile\":\"portable-v1\",\"structuralProfile\":\"initial-general\",\"graphId\":\"Sports\",\"revision\":\"opaque:rév-🏓\",\"payloadKind\":\"fullGraph\",\"domainSchema\":null,\"scope\":{\"kind\":\"full\"},\"entities\":[{\"id\":\"edge-2\",\"kind\":\"edge\",\"src\":\"edge-1\",\"dst\":\"B\",\"attrs\":{}},{\"id\":\"edge-1\",\"kind\":\"edge\",\"src\":\"A\",\"dst\":\"B\",\"attrs\":{\"cost\":10}},{\"id\":\"B\",\"kind\":\"vertex\",\"attrs\":{}},{\"id\":\"A\",\"kind\":\"vertex\",\"attrs\":{}}]}",
+      "expected": {
+        "format": "agraph-json",
+        "formatVersion": "1.0",
+        "valueProfile": "portable-v1",
+        "structuralProfile": "initial-general",
+        "graphId": "Sports",
+        "revision": "opaque:rév-🏓",
+        "payloadKind": "fullGraph",
+        "domainSchema": null,
+        "scope": {
+          "kind": "full"
+        },
+        "entities": [
+          {
+            "id": "A",
+            "kind": "vertex",
+            "attrs": {}
+          },
+          {
+            "id": "B",
+            "kind": "vertex",
+            "attrs": {}
+          },
+          {
+            "id": "edge-1",
+            "kind": "edge",
+            "src": "A",
+            "dst": "B",
+            "attrs": {
+              "cost": 10
+            }
+          },
+          {
+            "id": "edge-2",
+            "kind": "edge",
+            "src": "edge-1",
+            "dst": "B",
+            "attrs": {}
+          }
+        ]
+      }
+    },
+    {
+      "id": "IF-T05-vertex-loop-directed-cycle",
+      "subject": "graph",
+      "wire": "{\"format\":\"agraph-json\",\"formatVersion\":\"1.0\",\"valueProfile\":\"portable-v1\",\"structuralProfile\":\"initial-general\",\"graphId\":\"Sports\",\"revision\":\"opaque:rév-🏓\",\"payloadKind\":\"fullGraph\",\"domainSchema\":null,\"scope\":{\"kind\":\"full\"},\"entities\":[{\"id\":\"A\",\"kind\":\"vertex\",\"attrs\":{}},{\"id\":\"B\",\"kind\":\"vertex\",\"attrs\":{}},{\"id\":\"a\",\"kind\":\"edge\",\"src\":\"A\",\"dst\":\"A\",\"attrs\":{}},{\"id\":\"b\",\"kind\":\"edge\",\"src\":\"A\",\"dst\":\"B\",\"attrs\":{}},{\"id\":\"c\",\"kind\":\"edge\",\"src\":\"B\",\"dst\":\"A\",\"attrs\":{}}]}",
+      "expected": {
+        "format": "agraph-json",
+        "formatVersion": "1.0",
+        "valueProfile": "portable-v1",
+        "structuralProfile": "initial-general",
+        "graphId": "Sports",
+        "revision": "opaque:rév-🏓",
+        "payloadKind": "fullGraph",
+        "domainSchema": null,
+        "scope": {
+          "kind": "full"
+        },
+        "entities": [
+          {
+            "id": "A",
+            "kind": "vertex",
+            "attrs": {}
+          },
+          {
+            "id": "B",
+            "kind": "vertex",
+            "attrs": {}
+          },
+          {
+            "id": "a",
+            "kind": "edge",
+            "src": "A",
+            "dst": "A",
+            "attrs": {}
+          },
+          {
+            "id": "b",
+            "kind": "edge",
+            "src": "A",
+            "dst": "B",
+            "attrs": {}
+          },
+          {
+            "id": "c",
+            "kind": "edge",
+            "src": "B",
+            "dst": "A",
+            "attrs": {}
+          }
+        ]
+      }
+    },
+    {
+      "id": "IF-T05-edge-edge",
+      "subject": "graph",
+      "wire": "{\"format\":\"agraph-json\",\"formatVersion\":\"1.0\",\"valueProfile\":\"portable-v1\",\"structuralProfile\":\"initial-general\",\"graphId\":\"Sports\",\"revision\":\"opaque:rév-🏓\",\"payloadKind\":\"fullGraph\",\"domainSchema\":null,\"scope\":{\"kind\":\"full\"},\"entities\":[{\"id\":\"A\",\"kind\":\"vertex\",\"attrs\":{}},{\"id\":\"B\",\"kind\":\"vertex\",\"attrs\":{}},{\"id\":\"a\",\"kind\":\"edge\",\"src\":\"A\",\"dst\":\"B\",\"attrs\":{}},{\"id\":\"b\",\"kind\":\"edge\",\"src\":\"B\",\"dst\":\"A\",\"attrs\":{}},{\"id\":\"c\",\"kind\":\"edge\",\"src\":\"a\",\"dst\":\"b\",\"attrs\":{}}]}",
+      "expected": {
+        "format": "agraph-json",
+        "formatVersion": "1.0",
+        "valueProfile": "portable-v1",
+        "structuralProfile": "initial-general",
+        "graphId": "Sports",
+        "revision": "opaque:rév-🏓",
+        "payloadKind": "fullGraph",
+        "domainSchema": null,
+        "scope": {
+          "kind": "full"
+        },
+        "entities": [
+          {
+            "id": "A",
+            "kind": "vertex",
+            "attrs": {}
+          },
+          {
+            "id": "B",
+            "kind": "vertex",
+            "attrs": {}
+          },
+          {
+            "id": "a",
+            "kind": "edge",
+            "src": "A",
+            "dst": "B",
+            "attrs": {}
+          },
+          {
+            "id": "b",
+            "kind": "edge",
+            "src": "B",
+            "dst": "A",
+            "attrs": {}
+          },
+          {
+            "id": "c",
+            "kind": "edge",
+            "src": "a",
+            "dst": "b",
+            "attrs": {}
+          }
+        ]
+      }
+    },
+    {
+      "id": "IF-T06-independent",
+      "subject": "graph",
+      "wire": "{\"format\":\"agraph-json\",\"formatVersion\":\"1.0\",\"valueProfile\":\"portable-v1\",\"structuralProfile\":\"initial-general\",\"graphId\":\"Reading\",\"revision\":\"opaque:rév-🏓\",\"payloadKind\":\"fullGraph\",\"domainSchema\":null,\"scope\":{\"kind\":\"full\"},\"entities\":[{\"id\":\"A\",\"kind\":\"vertex\",\"attrs\":{}},{\"id\":\"B\",\"kind\":\"vertex\",\"attrs\":{}},{\"id\":\"edge-1\",\"kind\":\"edge\",\"src\":\"A\",\"dst\":\"B\",\"attrs\":{\"cost\":10}},{\"id\":\"edge-2\",\"kind\":\"edge\",\"src\":\"edge-1\",\"dst\":\"B\",\"attrs\":{}}]}",
+      "expected": {
+        "format": "agraph-json",
+        "formatVersion": "1.0",
+        "valueProfile": "portable-v1",
+        "structuralProfile": "initial-general",
+        "graphId": "Reading",
+        "revision": "opaque:rév-🏓",
+        "payloadKind": "fullGraph",
+        "domainSchema": null,
+        "scope": {
+          "kind": "full"
+        },
+        "entities": [
+          {
+            "id": "A",
+            "kind": "vertex",
+            "attrs": {}
+          },
+          {
+            "id": "B",
+            "kind": "vertex",
+            "attrs": {}
+          },
+          {
+            "id": "edge-1",
+            "kind": "edge",
+            "src": "A",
+            "dst": "B",
+            "attrs": {
+              "cost": 10
+            }
+          },
+          {
+            "id": "edge-2",
+            "kind": "edge",
+            "src": "edge-1",
+            "dst": "B",
+            "attrs": {}
+          }
+        ]
+      }
+    },
+    {
+      "id": "IF-T07-unicode-scalar-order",
+      "subject": "graph",
+      "wire": "{\"format\":\"agraph-json\",\"formatVersion\":\"1.0\",\"valueProfile\":\"portable-v1\",\"structuralProfile\":\"initial-general\",\"graphId\":\"Sports\",\"revision\":\"opaque:rév-🏓\",\"payloadKind\":\"fullGraph\",\"domainSchema\":null,\"scope\":{\"kind\":\"full\"},\"entities\":[{\"id\":\"𐀀\",\"kind\":\"vertex\",\"attrs\":{}},{\"id\":\"\",\"kind\":\"vertex\",\"attrs\":{}},{\"id\":\"é\",\"kind\":\"vertex\",\"attrs\":{}},{\"id\":\"é\",\"kind\":\"vertex\",\"attrs\":{}},{\"id\":\"1\",\"kind\":\"vertex\",\"attrs\":{}}]}",
+      "expected": {
+        "format": "agraph-json",
+        "formatVersion": "1.0",
+        "valueProfile": "portable-v1",
+        "structuralProfile": "initial-general",
+        "graphId": "Sports",
+        "revision": "opaque:rév-🏓",
+        "payloadKind": "fullGraph",
+        "domainSchema": null,
+        "scope": {
+          "kind": "full"
+        },
+        "entities": [
+          {
+            "id": "1",
+            "kind": "vertex",
+            "attrs": {}
+          },
+          {
+            "id": "é",
+            "kind": "vertex",
+            "attrs": {}
+          },
+          {
+            "id": "é",
+            "kind": "vertex",
+            "attrs": {}
+          },
+          {
+            "id": "",
+            "kind": "vertex",
+            "attrs": {}
+          },
+          {
+            "id": "𐀀",
+            "kind": "vertex",
+            "attrs": {}
+          }
+        ]
+      }
+    },
+    {
+      "id": "IF-T07-id-whitespace-exact",
+      "subject": "graph",
+      "wire": "{\"format\":\"agraph-json\",\"formatVersion\":\"1.0\",\"valueProfile\":\"portable-v1\",\"structuralProfile\":\"initial-general\",\"graphId\":\" G \",\"revision\":\"r\",\"payloadKind\":\"fullGraph\",\"domainSchema\":null,\"scope\":{\"kind\":\"full\"},\"entities\":[{\"id\":\" \",\"kind\":\"vertex\",\"attrs\":{}}]}",
+      "expected": {
+        "format": "agraph-json",
+        "formatVersion": "1.0",
+        "valueProfile": "portable-v1",
+        "structuralProfile": "initial-general",
+        "graphId": " G ",
+        "revision": "r",
+        "payloadKind": "fullGraph",
+        "domainSchema": null,
+        "scope": {
+          "kind": "full"
+        },
+        "entities": [
+          {
+            "id": " ",
+            "kind": "vertex",
+            "attrs": {}
+          }
+        ]
+      }
+    },
+    {
+      "id": "IF-T02-extra-field",
+      "subject": "graph",
+      "wire": "{\"format\":\"agraph-json\",\"formatVersion\":\"1.0\",\"valueProfile\":\"portable-v1\",\"structuralProfile\":\"initial-general\",\"graphId\":\"Sports\",\"revision\":\"opaque:rév-🏓\",\"payloadKind\":\"fullGraph\",\"domainSchema\":null,\"scope\":{\"kind\":\"full\"},\"entities\":[{\"id\":\"A\",\"kind\":\"vertex\",\"attrs\":{}},{\"id\":\"B\",\"kind\":\"vertex\",\"attrs\":{}},{\"id\":\"edge-1\",\"kind\":\"edge\",\"src\":\"A\",\"dst\":\"B\",\"attrs\":{\"cost\":10}},{\"id\":\"edge-2\",\"kind\":\"edge\",\"src\":\"edge-1\",\"dst\":\"B\",\"attrs\":{}}],\"extra\":1}",
+      "error": "INVALID_PAYLOAD"
+    },
+    {
+      "id": "IF-T02-wrong-version",
+      "subject": "graph",
+      "wire": "{\"format\":\"agraph-json\",\"formatVersion\":\"2.0\",\"valueProfile\":\"portable-v1\",\"structuralProfile\":\"initial-general\",\"graphId\":\"Sports\",\"revision\":\"opaque:rév-🏓\",\"payloadKind\":\"fullGraph\",\"domainSchema\":null,\"scope\":{\"kind\":\"full\"},\"entities\":[{\"id\":\"A\",\"kind\":\"vertex\",\"attrs\":{}},{\"id\":\"B\",\"kind\":\"vertex\",\"attrs\":{}},{\"id\":\"edge-1\",\"kind\":\"edge\",\"src\":\"A\",\"dst\":\"B\",\"attrs\":{\"cost\":10}},{\"id\":\"edge-2\",\"kind\":\"edge\",\"src\":\"edge-1\",\"dst\":\"B\",\"attrs\":{}}]}",
+      "error": "UNSUPPORTED_FEATURE"
+    },
+    {
+      "id": "IF-T02-unsupported-profile",
+      "subject": "graph",
+      "wire": "{\"format\":\"agraph-json\",\"formatVersion\":\"1.0\",\"valueProfile\":\"portable-v1\",\"structuralProfile\":\"general\",\"graphId\":\"Sports\",\"revision\":\"opaque:rév-🏓\",\"payloadKind\":\"fullGraph\",\"domainSchema\":null,\"scope\":{\"kind\":\"full\"},\"entities\":[{\"id\":\"A\",\"kind\":\"vertex\",\"attrs\":{}},{\"id\":\"B\",\"kind\":\"vertex\",\"attrs\":{}},{\"id\":\"edge-1\",\"kind\":\"edge\",\"src\":\"A\",\"dst\":\"B\",\"attrs\":{\"cost\":10}},{\"id\":\"edge-2\",\"kind\":\"edge\",\"src\":\"edge-1\",\"dst\":\"B\",\"attrs\":{}}]}",
+      "error": "UNSUPPORTED_FEATURE"
+    },
+    {
+      "id": "IF-T02-missing-field",
+      "subject": "graph",
+      "wire": "{\"format\":\"agraph-json\",\"formatVersion\":\"1.0\",\"valueProfile\":\"portable-v1\",\"structuralProfile\":\"initial-general\",\"graphId\":\"Sports\",\"revision\":\"opaque:rév-🏓\",\"payloadKind\":\"fullGraph\",\"scope\":{\"kind\":\"full\"},\"entities\":[{\"id\":\"A\",\"kind\":\"vertex\",\"attrs\":{}},{\"id\":\"B\",\"kind\":\"vertex\",\"attrs\":{}},{\"id\":\"edge-1\",\"kind\":\"edge\",\"src\":\"A\",\"dst\":\"B\",\"attrs\":{\"cost\":10}},{\"id\":\"edge-2\",\"kind\":\"edge\",\"src\":\"edge-1\",\"dst\":\"B\",\"attrs\":{}}]}",
+      "error": "INVALID_PAYLOAD"
+    },
+    {
+      "id": "IF-T02-scope",
+      "subject": "graph",
+      "wire": "{\"format\":\"agraph-json\",\"formatVersion\":\"1.0\",\"valueProfile\":\"portable-v1\",\"structuralProfile\":\"initial-general\",\"graphId\":\"Sports\",\"revision\":\"opaque:rév-🏓\",\"payloadKind\":\"fullGraph\",\"domainSchema\":null,\"scope\":{\"kind\":\"scoped\"},\"entities\":[{\"id\":\"A\",\"kind\":\"vertex\",\"attrs\":{}},{\"id\":\"B\",\"kind\":\"vertex\",\"attrs\":{}},{\"id\":\"edge-1\",\"kind\":\"edge\",\"src\":\"A\",\"dst\":\"B\",\"attrs\":{\"cost\":10}},{\"id\":\"edge-2\",\"kind\":\"edge\",\"src\":\"edge-1\",\"dst\":\"B\",\"attrs\":{}}]}",
+      "error": "INVALID_PAYLOAD"
+    },
+    {
+      "id": "IF-T03-duplicate-id",
+      "subject": "graph",
+      "wire": "{\"format\":\"agraph-json\",\"formatVersion\":\"1.0\",\"valueProfile\":\"portable-v1\",\"structuralProfile\":\"initial-general\",\"graphId\":\"Sports\",\"revision\":\"opaque:rév-🏓\",\"payloadKind\":\"fullGraph\",\"domainSchema\":null,\"scope\":{\"kind\":\"full\"},\"entities\":[{\"id\":\"A\",\"kind\":\"vertex\",\"attrs\":{}},{\"id\":\"A\",\"kind\":\"edge\",\"src\":\"A\",\"dst\":\"A\",\"attrs\":{}}]}",
+      "error": "INVALID_PAYLOAD"
+    },
+    {
+      "id": "IF-T04-vertex-endpoint",
+      "subject": "graph",
+      "wire": "{\"format\":\"agraph-json\",\"formatVersion\":\"1.0\",\"valueProfile\":\"portable-v1\",\"structuralProfile\":\"initial-general\",\"graphId\":\"Sports\",\"revision\":\"opaque:rév-🏓\",\"payloadKind\":\"fullGraph\",\"domainSchema\":null,\"scope\":{\"kind\":\"full\"},\"entities\":[{\"id\":\"A\",\"kind\":\"vertex\",\"attrs\":{},\"src\":\"A\"}]}",
+      "error": "INVALID_PAYLOAD"
+    },
+    {
+      "id": "IF-T04-missing-endpoint",
+      "subject": "graph",
+      "wire": "{\"format\":\"agraph-json\",\"formatVersion\":\"1.0\",\"valueProfile\":\"portable-v1\",\"structuralProfile\":\"initial-general\",\"graphId\":\"Sports\",\"revision\":\"opaque:rév-🏓\",\"payloadKind\":\"fullGraph\",\"domainSchema\":null,\"scope\":{\"kind\":\"full\"},\"entities\":[{\"id\":\"A\",\"kind\":\"vertex\",\"attrs\":{}},{\"id\":\"E\",\"kind\":\"edge\",\"src\":\"A\",\"dst\":\"B\",\"attrs\":{}}]}",
+      "error": "INVALID_ENDPOINT"
+    },
+    {
+      "id": "IF-T04-qualified-endpoint",
+      "subject": "graph",
+      "wire": "{\"format\":\"agraph-json\",\"formatVersion\":\"1.0\",\"valueProfile\":\"portable-v1\",\"structuralProfile\":\"initial-general\",\"graphId\":\"Sports\",\"revision\":\"opaque:rév-🏓\",\"payloadKind\":\"fullGraph\",\"domainSchema\":null,\"scope\":{\"kind\":\"full\"},\"entities\":[{\"id\":\"A\",\"kind\":\"vertex\",\"attrs\":{}},{\"id\":\"E\",\"kind\":\"edge\",\"src\":{\"graphId\":\"Sports\",\"id\":\"A\"},\"dst\":\"A\",\"attrs\":{}}]}",
+      "error": "INVALID_PAYLOAD"
+    },
+    {
+      "id": "IF-T05-cycle",
+      "subject": "graph",
+      "wire": "{\"format\":\"agraph-json\",\"formatVersion\":\"1.0\",\"valueProfile\":\"portable-v1\",\"structuralProfile\":\"initial-general\",\"graphId\":\"Sports\",\"revision\":\"opaque:rév-🏓\",\"payloadKind\":\"fullGraph\",\"domainSchema\":null,\"scope\":{\"kind\":\"full\"},\"entities\":[{\"id\":\"A\",\"kind\":\"vertex\",\"attrs\":{}},{\"id\":\"a\",\"kind\":\"edge\",\"src\":\"b\",\"dst\":\"A\",\"attrs\":{}},{\"id\":\"b\",\"kind\":\"edge\",\"src\":\"a\",\"dst\":\"A\",\"attrs\":{}}]}",
+      "error": "UNSUPPORTED_FEATURE"
+    },
+    {
+      "id": "IF-T05-edge-self-ref",
+      "subject": "graph",
+      "wire": "{\"format\":\"agraph-json\",\"formatVersion\":\"1.0\",\"valueProfile\":\"portable-v1\",\"structuralProfile\":\"initial-general\",\"graphId\":\"Sports\",\"revision\":\"opaque:rév-🏓\",\"payloadKind\":\"fullGraph\",\"domainSchema\":null,\"scope\":{\"kind\":\"full\"},\"entities\":[{\"id\":\"A\",\"kind\":\"vertex\",\"attrs\":{}},{\"id\":\"a\",\"kind\":\"edge\",\"src\":\"a\",\"dst\":\"A\",\"attrs\":{}}]}",
+      "error": "UNSUPPORTED_FEATURE"
+    },
+    {
+      "id": "IF-T05-vertex-only",
+      "subject": "graph",
+      "wire": "{\"format\":\"agraph-json\",\"formatVersion\":\"1.0\",\"valueProfile\":\"portable-v1\",\"structuralProfile\":\"vertex-only\",\"graphId\":\"Sports\",\"revision\":\"opaque:rév-🏓\",\"payloadKind\":\"fullGraph\",\"domainSchema\":null,\"scope\":{\"kind\":\"full\"},\"entities\":[{\"id\":\"A\",\"kind\":\"vertex\",\"attrs\":{}},{\"id\":\"B\",\"kind\":\"vertex\",\"attrs\":{}},{\"id\":\"edge-1\",\"kind\":\"edge\",\"src\":\"A\",\"dst\":\"B\",\"attrs\":{\"cost\":10}},{\"id\":\"edge-2\",\"kind\":\"edge\",\"src\":\"edge-1\",\"dst\":\"B\",\"attrs\":{}}]}",
+      "error": "INVALID_ENDPOINT"
+    },
+    {
+      "id": "IF-T07-numeric-id",
+      "subject": "graph",
+      "wire": "{\"format\":\"agraph-json\",\"formatVersion\":\"1.0\",\"valueProfile\":\"portable-v1\",\"structuralProfile\":\"initial-general\",\"graphId\":\"Sports\",\"revision\":\"opaque:rév-🏓\",\"payloadKind\":\"fullGraph\",\"domainSchema\":null,\"scope\":{\"kind\":\"full\"},\"entities\":[{\"id\":1,\"kind\":\"vertex\",\"attrs\":{}}]}",
+      "error": "INVALID_PAYLOAD"
+    },
+    {
+      "id": "IF-T07-empty-id",
+      "subject": "graph",
+      "wire": "{\"format\":\"agraph-json\",\"formatVersion\":\"1.0\",\"valueProfile\":\"portable-v1\",\"structuralProfile\":\"initial-general\",\"graphId\":\"Sports\",\"revision\":\"opaque:rév-🏓\",\"payloadKind\":\"fullGraph\",\"domainSchema\":null,\"scope\":{\"kind\":\"full\"},\"entities\":[{\"id\":\"\",\"kind\":\"vertex\",\"attrs\":{}}]}",
+      "error": "INVALID_ID"
+    },
+    {
+      "id": "IF-T07-empty-revision",
+      "subject": "graph",
+      "wire": "{\"format\":\"agraph-json\",\"formatVersion\":\"1.0\",\"valueProfile\":\"portable-v1\",\"structuralProfile\":\"initial-general\",\"graphId\":\"Sports\",\"revision\":\"\",\"payloadKind\":\"fullGraph\",\"domainSchema\":null,\"scope\":{\"kind\":\"full\"},\"entities\":[{\"id\":\"A\",\"kind\":\"vertex\",\"attrs\":{}},{\"id\":\"B\",\"kind\":\"vertex\",\"attrs\":{}},{\"id\":\"edge-1\",\"kind\":\"edge\",\"src\":\"A\",\"dst\":\"B\",\"attrs\":{\"cost\":10}},{\"id\":\"edge-2\",\"kind\":\"edge\",\"src\":\"edge-1\",\"dst\":\"B\",\"attrs\":{}}]}",
+      "error": "INVALID_PAYLOAD"
+    },
+    {
+      "id": "IF-T08-duplicate-envelope",
+      "subject": "graph",
+      "wire": "{\"format\":\"agraph-json\",\"formatVersion\":\"1.0\",\"valueProfile\":\"portable-v1\",\"structuralProfile\":\"initial-general\",\"graphId\":\"Sports\",\"graphId\":\"Other\",\"revision\":\"opaque:rév-🏓\",\"payloadKind\":\"fullGraph\",\"domainSchema\":null,\"scope\":{\"kind\":\"full\"},\"entities\":[{\"id\":\"A\",\"kind\":\"vertex\",\"attrs\":{}},{\"id\":\"B\",\"kind\":\"vertex\",\"attrs\":{}},{\"id\":\"edge-1\",\"kind\":\"edge\",\"src\":\"A\",\"dst\":\"B\",\"attrs\":{\"cost\":10}},{\"id\":\"edge-2\",\"kind\":\"edge\",\"src\":\"edge-1\",\"dst\":\"B\",\"attrs\":{}}]}",
+      "error": "INVALID_PAYLOAD"
+    },
+    {
+      "id": "IF-T12-duplicate-edge",
+      "subject": "graph",
+      "wire": "{\"format\":\"agraph-json\",\"formatVersion\":\"1.0\",\"valueProfile\":\"portable-v1\",\"structuralProfile\":\"initial-general\",\"graphId\":\"Sports\",\"revision\":\"opaque:rév-🏓\",\"payloadKind\":\"fullGraph\",\"domainSchema\":null,\"scope\":{\"kind\":\"full\"},\"entities\":[{\"id\":\"A\",\"kind\":\"vertex\",\"attrs\":{}},{\"id\":\"e1\",\"kind\":\"edge\",\"src\":\"A\",\"dst\":\"A\",\"attrs\":{\"n\":10}},{\"id\":\"e2\",\"kind\":\"edge\",\"src\":\"A\",\"dst\":\"A\",\"attrs\":{\"n\":{\"$agraph\":\"float64\",\"bits\":\"4024000000000000\"}}}]}",
+      "error": "DUPLICATE_EDGE"
+    },
+    {
+      "id": "IF-T12-duplicate-unordered-map",
+      "subject": "graph",
+      "wire": "{\"format\":\"agraph-json\",\"formatVersion\":\"1.0\",\"valueProfile\":\"portable-v1\",\"structuralProfile\":\"initial-general\",\"graphId\":\"Sports\",\"revision\":\"opaque:rév-🏓\",\"payloadKind\":\"fullGraph\",\"domainSchema\":null,\"scope\":{\"kind\":\"full\"},\"entities\":[{\"id\":\"A\",\"kind\":\"vertex\",\"attrs\":{}},{\"id\":\"e1\",\"kind\":\"edge\",\"src\":\"A\",\"dst\":\"A\",\"attrs\":{\"x\":1,\"y\":2}},{\"id\":\"e2\",\"kind\":\"edge\",\"src\":\"A\",\"dst\":\"A\",\"attrs\":{\"y\":2,\"x\":1}}]}",
+      "error": "DUPLICATE_EDGE"
+    },
+    {
+      "id": "IF-T12-parallel-distinct",
+      "subject": "graph",
+      "wire": "{\"format\":\"agraph-json\",\"formatVersion\":\"1.0\",\"valueProfile\":\"portable-v1\",\"structuralProfile\":\"initial-general\",\"graphId\":\"Sports\",\"revision\":\"opaque:rév-🏓\",\"payloadKind\":\"fullGraph\",\"domainSchema\":null,\"scope\":{\"kind\":\"full\"},\"entities\":[{\"id\":\"A\",\"kind\":\"vertex\",\"attrs\":{}},{\"id\":\"e1\",\"kind\":\"edge\",\"src\":\"A\",\"dst\":\"A\",\"attrs\":{\"n\":1}},{\"id\":\"e2\",\"kind\":\"edge\",\"src\":\"A\",\"dst\":\"A\",\"attrs\":{\"n\":true}},{\"id\":\"e3\",\"kind\":\"edge\",\"src\":\"A\",\"dst\":\"A\",\"attrs\":{\"n\":null}},{\"id\":\"e4\",\"kind\":\"edge\",\"src\":\"A\",\"dst\":\"A\",\"attrs\":{}}]}",
+      "expected": {
+        "format": "agraph-json",
+        "formatVersion": "1.0",
+        "valueProfile": "portable-v1",
+        "structuralProfile": "initial-general",
+        "graphId": "Sports",
+        "revision": "opaque:rév-🏓",
+        "payloadKind": "fullGraph",
+        "domainSchema": null,
+        "scope": {
+          "kind": "full"
+        },
+        "entities": [
+          {
+            "id": "A",
+            "kind": "vertex",
+            "attrs": {}
+          },
+          {
+            "id": "e1",
+            "kind": "edge",
+            "src": "A",
+            "dst": "A",
+            "attrs": {
+              "n": 1
+            }
+          },
+          {
+            "id": "e2",
+            "kind": "edge",
+            "src": "A",
+            "dst": "A",
+            "attrs": {
+              "n": true
+            }
+          },
+          {
+            "id": "e3",
+            "kind": "edge",
+            "src": "A",
+            "dst": "A",
+            "attrs": {
+              "n": null
+            }
+          },
+          {
+            "id": "e4",
+            "kind": "edge",
+            "src": "A",
+            "dst": "A",
+            "attrs": {}
+          }
+        ]
+      }
+    },
+    {
+      "id": "IF-T16-schema",
+      "subject": "graph",
+      "wire": "{\"format\":\"agraph-json\",\"formatVersion\":\"1.0\",\"valueProfile\":\"portable-v1\",\"structuralProfile\":\"initial-general\",\"graphId\":\"Sports\",\"revision\":\"opaque:rév-🏓\",\"payloadKind\":\"fullGraph\",\"domainSchema\":{\"id\":\"Sports\",\"version\":\"1\"},\"scope\":{\"kind\":\"full\"},\"entities\":[{\"id\":\"A\",\"kind\":\"vertex\",\"attrs\":{}},{\"id\":\"B\",\"kind\":\"vertex\",\"attrs\":{}},{\"id\":\"edge-1\",\"kind\":\"edge\",\"src\":\"A\",\"dst\":\"B\",\"attrs\":{\"cost\":10}},{\"id\":\"edge-2\",\"kind\":\"edge\",\"src\":\"edge-1\",\"dst\":\"B\",\"attrs\":{}}]}",
+      "error": "UNSUPPORTED_FEATURE"
+    },
+    {
+      "id": "IF-T16-null-schema-embedded",
+      "subject": "graph",
+      "wire": "{\"format\":\"agraph-json\",\"formatVersion\":\"1.0\",\"valueProfile\":\"portable-v1\",\"structuralProfile\":\"initial-general\",\"graphId\":\"Sports\",\"revision\":\"opaque:rév-🏓\",\"payloadKind\":\"fullGraph\",\"domainSchema\":null,\"scope\":{\"kind\":\"full\"},\"entities\":[{\"id\":\"A\",\"kind\":\"vertex\",\"attrs\":{}},{\"id\":\"B\",\"kind\":\"vertex\",\"attrs\":{}},{\"id\":\"edge-1\",\"kind\":\"edge\",\"src\":\"A\",\"dst\":\"B\",\"attrs\":{\"cost\":10}},{\"id\":\"edge-2\",\"kind\":\"edge\",\"src\":\"edge-1\",\"dst\":\"B\",\"attrs\":{}}],\"schemaDefinition\":{}}",
+      "error": "INVALID_PAYLOAD"
+    },
+    {
+      "id": "IF-T16-attrs-not-map",
+      "subject": "graph",
+      "wire": "{\"format\":\"agraph-json\",\"formatVersion\":\"1.0\",\"valueProfile\":\"portable-v1\",\"structuralProfile\":\"initial-general\",\"graphId\":\"Sports\",\"revision\":\"opaque:rév-🏓\",\"payloadKind\":\"fullGraph\",\"domainSchema\":null,\"scope\":{\"kind\":\"full\"},\"entities\":[{\"id\":\"A\",\"kind\":\"vertex\",\"attrs\":{\"$agraph\":\"datetime\",\"value\":\"2026-12-29T00:00:00.000Z\"}}]}",
+      "error": "INVALID_PAYLOAD"
+    },
+    {
+      "id": "IF-T17-checkpoint-order",
+      "subject": "graph",
+      "wire": "{\"format\":\"agraph-json\",\"formatVersion\":\"1.0\",\"valueProfile\":\"portable-v1\",\"structuralProfile\":\"initial-general\",\"graphId\":\"Sports\",\"revision\":\"22\",\"payloadKind\":\"checkpoint\",\"domainSchema\":null,\"scope\":{\"kind\":\"full\"},\"entities\":[{\"id\":\"A\",\"kind\":\"vertex\",\"attrs\":{}},{\"id\":\"B\",\"kind\":\"vertex\",\"attrs\":{}},{\"id\":\"edge-1\",\"kind\":\"edge\",\"src\":\"A\",\"dst\":\"B\",\"attrs\":{\"cost\":10}},{\"id\":\"edge-2\",\"kind\":\"edge\",\"src\":\"edge-1\",\"dst\":\"B\",\"attrs\":{}}],\"allocationLedger\":{\"strategy\":\"explicit-v1\",\"entries\":[{\"id\":\"retired\",\"kind\":\"edge\"},{\"id\":\"edge-2\",\"kind\":\"edge\"},{\"id\":\"edge-1\",\"kind\":\"edge\"},{\"id\":\"B\",\"kind\":\"vertex\"},{\"id\":\"A\",\"kind\":\"vertex\"}]},\"revisionIssuer\":{\"strategy\":\"local-counter-v1\",\"next\":\"35\"},\"capabilities\":[]}",
+      "expected": {
+        "format": "agraph-json",
+        "formatVersion": "1.0",
+        "valueProfile": "portable-v1",
+        "structuralProfile": "initial-general",
+        "graphId": "Sports",
+        "revision": "22",
+        "payloadKind": "checkpoint",
+        "domainSchema": null,
+        "scope": {
+          "kind": "full"
+        },
+        "entities": [
+          {
+            "id": "A",
+            "kind": "vertex",
+            "attrs": {}
+          },
+          {
+            "id": "B",
+            "kind": "vertex",
+            "attrs": {}
+          },
+          {
+            "id": "edge-1",
+            "kind": "edge",
+            "src": "A",
+            "dst": "B",
+            "attrs": {
+              "cost": 10
+            }
+          },
+          {
+            "id": "edge-2",
+            "kind": "edge",
+            "src": "edge-1",
+            "dst": "B",
+            "attrs": {}
+          }
+        ],
+        "allocationLedger": {
+          "strategy": "explicit-v1",
+          "entries": [
+            {
+              "id": "A",
+              "kind": "vertex"
+            },
+            {
+              "id": "B",
+              "kind": "vertex"
+            },
+            {
+              "id": "edge-1",
+              "kind": "edge"
+            },
+            {
+              "id": "edge-2",
+              "kind": "edge"
+            },
+            {
+              "id": "retired",
+              "kind": "edge"
+            }
+          ]
+        },
+        "revisionIssuer": {
+          "strategy": "local-counter-v1",
+          "next": "35"
+        },
+        "capabilities": []
+      }
+    },
+    {
+      "id": "IF-T17-ledger-missing",
+      "subject": "graph",
+      "wire": "{\"format\":\"agraph-json\",\"formatVersion\":\"1.0\",\"valueProfile\":\"portable-v1\",\"structuralProfile\":\"initial-general\",\"graphId\":\"Sports\",\"revision\":\"22\",\"payloadKind\":\"checkpoint\",\"domainSchema\":null,\"scope\":{\"kind\":\"full\"},\"entities\":[{\"id\":\"A\",\"kind\":\"vertex\",\"attrs\":{}},{\"id\":\"B\",\"kind\":\"vertex\",\"attrs\":{}},{\"id\":\"edge-1\",\"kind\":\"edge\",\"src\":\"A\",\"dst\":\"B\",\"attrs\":{\"cost\":10}},{\"id\":\"edge-2\",\"kind\":\"edge\",\"src\":\"edge-1\",\"dst\":\"B\",\"attrs\":{}}],\"allocationLedger\":{\"strategy\":\"explicit-v1\",\"entries\":[{\"id\":\"B\",\"kind\":\"vertex\"},{\"id\":\"edge-1\",\"kind\":\"edge\"},{\"id\":\"edge-2\",\"kind\":\"edge\"},{\"id\":\"retired\",\"kind\":\"edge\"}]},\"revisionIssuer\":{\"strategy\":\"local-counter-v1\",\"next\":\"35\"},\"capabilities\":[]}",
+      "error": "INVALID_PAYLOAD"
+    },
+    {
+      "id": "IF-T17-ledger-kind",
+      "subject": "graph",
+      "wire": "{\"format\":\"agraph-json\",\"formatVersion\":\"1.0\",\"valueProfile\":\"portable-v1\",\"structuralProfile\":\"initial-general\",\"graphId\":\"Sports\",\"revision\":\"22\",\"payloadKind\":\"checkpoint\",\"domainSchema\":null,\"scope\":{\"kind\":\"full\"},\"entities\":[{\"id\":\"A\",\"kind\":\"vertex\",\"attrs\":{}},{\"id\":\"B\",\"kind\":\"vertex\",\"attrs\":{}},{\"id\":\"edge-1\",\"kind\":\"edge\",\"src\":\"A\",\"dst\":\"B\",\"attrs\":{\"cost\":10}},{\"id\":\"edge-2\",\"kind\":\"edge\",\"src\":\"edge-1\",\"dst\":\"B\",\"attrs\":{}}],\"allocationLedger\":{\"strategy\":\"explicit-v1\",\"entries\":[{\"id\":\"A\",\"kind\":\"edge\"},{\"id\":\"B\",\"kind\":\"vertex\"},{\"id\":\"edge-1\",\"kind\":\"edge\"},{\"id\":\"edge-2\",\"kind\":\"edge\"},{\"id\":\"retired\",\"kind\":\"edge\"}]},\"revisionIssuer\":{\"strategy\":\"local-counter-v1\",\"next\":\"35\"},\"capabilities\":[]}",
+      "error": "INVALID_PAYLOAD"
+    },
+    {
+      "id": "IF-T17-ledger-duplicate",
+      "subject": "graph",
+      "wire": "{\"format\":\"agraph-json\",\"formatVersion\":\"1.0\",\"valueProfile\":\"portable-v1\",\"structuralProfile\":\"initial-general\",\"graphId\":\"Sports\",\"revision\":\"22\",\"payloadKind\":\"checkpoint\",\"domainSchema\":null,\"scope\":{\"kind\":\"full\"},\"entities\":[{\"id\":\"A\",\"kind\":\"vertex\",\"attrs\":{}},{\"id\":\"B\",\"kind\":\"vertex\",\"attrs\":{}},{\"id\":\"edge-1\",\"kind\":\"edge\",\"src\":\"A\",\"dst\":\"B\",\"attrs\":{\"cost\":10}},{\"id\":\"edge-2\",\"kind\":\"edge\",\"src\":\"edge-1\",\"dst\":\"B\",\"attrs\":{}}],\"allocationLedger\":{\"strategy\":\"explicit-v1\",\"entries\":[{\"id\":\"A\",\"kind\":\"vertex\"},{\"id\":\"B\",\"kind\":\"vertex\"},{\"id\":\"edge-1\",\"kind\":\"edge\"},{\"id\":\"edge-2\",\"kind\":\"edge\"},{\"id\":\"retired\",\"kind\":\"edge\"},{\"id\":\"A\",\"kind\":\"vertex\"}]},\"revisionIssuer\":{\"strategy\":\"local-counter-v1\",\"next\":\"35\"},\"capabilities\":[]}",
+      "error": "INVALID_PAYLOAD"
+    },
+    {
+      "id": "IF-T26-next-stale",
+      "subject": "graph",
+      "wire": "{\"format\":\"agraph-json\",\"formatVersion\":\"1.0\",\"valueProfile\":\"portable-v1\",\"structuralProfile\":\"initial-general\",\"graphId\":\"Sports\",\"revision\":\"22\",\"payloadKind\":\"checkpoint\",\"domainSchema\":null,\"scope\":{\"kind\":\"full\"},\"entities\":[{\"id\":\"A\",\"kind\":\"vertex\",\"attrs\":{}},{\"id\":\"B\",\"kind\":\"vertex\",\"attrs\":{}},{\"id\":\"edge-1\",\"kind\":\"edge\",\"src\":\"A\",\"dst\":\"B\",\"attrs\":{\"cost\":10}},{\"id\":\"edge-2\",\"kind\":\"edge\",\"src\":\"edge-1\",\"dst\":\"B\",\"attrs\":{}}],\"allocationLedger\":{\"strategy\":\"explicit-v1\",\"entries\":[{\"id\":\"A\",\"kind\":\"vertex\"},{\"id\":\"B\",\"kind\":\"vertex\"},{\"id\":\"edge-1\",\"kind\":\"edge\"},{\"id\":\"edge-2\",\"kind\":\"edge\"},{\"id\":\"retired\",\"kind\":\"edge\"}]},\"revisionIssuer\":{\"strategy\":\"local-counter-v1\",\"next\":\"22\"},\"capabilities\":[]}",
+      "error": "INVALID_PAYLOAD"
+    },
+    {
+      "id": "IF-T26-leading-zero",
+      "subject": "graph",
+      "wire": "{\"format\":\"agraph-json\",\"formatVersion\":\"1.0\",\"valueProfile\":\"portable-v1\",\"structuralProfile\":\"initial-general\",\"graphId\":\"Sports\",\"revision\":\"22\",\"payloadKind\":\"checkpoint\",\"domainSchema\":null,\"scope\":{\"kind\":\"full\"},\"entities\":[{\"id\":\"A\",\"kind\":\"vertex\",\"attrs\":{}},{\"id\":\"B\",\"kind\":\"vertex\",\"attrs\":{}},{\"id\":\"edge-1\",\"kind\":\"edge\",\"src\":\"A\",\"dst\":\"B\",\"attrs\":{\"cost\":10}},{\"id\":\"edge-2\",\"kind\":\"edge\",\"src\":\"edge-1\",\"dst\":\"B\",\"attrs\":{}}],\"allocationLedger\":{\"strategy\":\"explicit-v1\",\"entries\":[{\"id\":\"A\",\"kind\":\"vertex\"},{\"id\":\"B\",\"kind\":\"vertex\"},{\"id\":\"edge-1\",\"kind\":\"edge\"},{\"id\":\"edge-2\",\"kind\":\"edge\"},{\"id\":\"retired\",\"kind\":\"edge\"}]},\"revisionIssuer\":{\"strategy\":\"local-counter-v1\",\"next\":\"035\"},\"capabilities\":[]}",
+      "error": "INVALID_PAYLOAD"
+    },
+    {
+      "id": "IF-T26-unknown-issuer",
+      "subject": "graph",
+      "wire": "{\"format\":\"agraph-json\",\"formatVersion\":\"1.0\",\"valueProfile\":\"portable-v1\",\"structuralProfile\":\"initial-general\",\"graphId\":\"Sports\",\"revision\":\"22\",\"payloadKind\":\"checkpoint\",\"domainSchema\":null,\"scope\":{\"kind\":\"full\"},\"entities\":[{\"id\":\"A\",\"kind\":\"vertex\",\"attrs\":{}},{\"id\":\"B\",\"kind\":\"vertex\",\"attrs\":{}},{\"id\":\"edge-1\",\"kind\":\"edge\",\"src\":\"A\",\"dst\":\"B\",\"attrs\":{\"cost\":10}},{\"id\":\"edge-2\",\"kind\":\"edge\",\"src\":\"edge-1\",\"dst\":\"B\",\"attrs\":{}}],\"allocationLedger\":{\"strategy\":\"explicit-v1\",\"entries\":[{\"id\":\"A\",\"kind\":\"vertex\"},{\"id\":\"B\",\"kind\":\"vertex\"},{\"id\":\"edge-1\",\"kind\":\"edge\"},{\"id\":\"edge-2\",\"kind\":\"edge\"},{\"id\":\"retired\",\"kind\":\"edge\"}]},\"revisionIssuer\":{\"strategy\":\"foreign\",\"next\":\"35\"},\"capabilities\":[]}",
+      "error": "UNSUPPORTED_FEATURE"
+    },
+    {
+      "id": "IF-T26-large-counter",
+      "subject": "graph",
+      "wire": "{\"format\":\"agraph-json\",\"formatVersion\":\"1.0\",\"valueProfile\":\"portable-v1\",\"structuralProfile\":\"initial-general\",\"graphId\":\"Sports\",\"revision\":\"9999999999999999999999999999999\",\"payloadKind\":\"checkpoint\",\"domainSchema\":null,\"scope\":{\"kind\":\"full\"},\"entities\":[{\"id\":\"A\",\"kind\":\"vertex\",\"attrs\":{}},{\"id\":\"B\",\"kind\":\"vertex\",\"attrs\":{}},{\"id\":\"edge-1\",\"kind\":\"edge\",\"src\":\"A\",\"dst\":\"B\",\"attrs\":{\"cost\":10}},{\"id\":\"edge-2\",\"kind\":\"edge\",\"src\":\"edge-1\",\"dst\":\"B\",\"attrs\":{}}],\"allocationLedger\":{\"strategy\":\"explicit-v1\",\"entries\":[{\"id\":\"A\",\"kind\":\"vertex\"},{\"id\":\"B\",\"kind\":\"vertex\"},{\"id\":\"edge-1\",\"kind\":\"edge\"},{\"id\":\"edge-2\",\"kind\":\"edge\"},{\"id\":\"retired\",\"kind\":\"edge\"}]},\"revisionIssuer\":{\"strategy\":\"local-counter-v1\",\"next\":\"10000000000000000000000000000000\"},\"capabilities\":[]}",
+      "expected": {
+        "format": "agraph-json",
+        "formatVersion": "1.0",
+        "valueProfile": "portable-v1",
+        "structuralProfile": "initial-general",
+        "graphId": "Sports",
+        "revision": "9999999999999999999999999999999",
+        "payloadKind": "checkpoint",
+        "domainSchema": null,
+        "scope": {
+          "kind": "full"
+        },
+        "entities": [
+          {
+            "id": "A",
+            "kind": "vertex",
+            "attrs": {}
+          },
+          {
+            "id": "B",
+            "kind": "vertex",
+            "attrs": {}
+          },
+          {
+            "id": "edge-1",
+            "kind": "edge",
+            "src": "A",
+            "dst": "B",
+            "attrs": {
+              "cost": 10
+            }
+          },
+          {
+            "id": "edge-2",
+            "kind": "edge",
+            "src": "edge-1",
+            "dst": "B",
+            "attrs": {}
+          }
+        ],
+        "allocationLedger": {
+          "strategy": "explicit-v1",
+          "entries": [
+            {
+              "id": "A",
+              "kind": "vertex"
+            },
+            {
+              "id": "B",
+              "kind": "vertex"
+            },
+            {
+              "id": "edge-1",
+              "kind": "edge"
+            },
+            {
+              "id": "edge-2",
+              "kind": "edge"
+            },
+            {
+              "id": "retired",
+              "kind": "edge"
+            }
+          ]
+        },
+        "revisionIssuer": {
+          "strategy": "local-counter-v1",
+          "next": "10000000000000000000000000000000"
+        },
+        "capabilities": []
+      }
+    },
+    {
+      "id": "IF-T27-capability",
+      "subject": "graph",
+      "wire": "{\"format\":\"agraph-json\",\"formatVersion\":\"1.0\",\"valueProfile\":\"portable-v1\",\"structuralProfile\":\"initial-general\",\"graphId\":\"Sports\",\"revision\":\"22\",\"payloadKind\":\"checkpoint\",\"domainSchema\":null,\"scope\":{\"kind\":\"full\"},\"entities\":[{\"id\":\"A\",\"kind\":\"vertex\",\"attrs\":{}},{\"id\":\"B\",\"kind\":\"vertex\",\"attrs\":{}},{\"id\":\"edge-1\",\"kind\":\"edge\",\"src\":\"A\",\"dst\":\"B\",\"attrs\":{\"cost\":10}},{\"id\":\"edge-2\",\"kind\":\"edge\",\"src\":\"edge-1\",\"dst\":\"B\",\"attrs\":{}}],\"allocationLedger\":{\"strategy\":\"explicit-v1\",\"entries\":[{\"id\":\"A\",\"kind\":\"vertex\"},{\"id\":\"B\",\"kind\":\"vertex\"},{\"id\":\"edge-1\",\"kind\":\"edge\"},{\"id\":\"edge-2\",\"kind\":\"edge\"},{\"id\":\"retired\",\"kind\":\"edge\"}]},\"revisionIssuer\":{\"strategy\":\"local-counter-v1\",\"next\":\"35\"},\"capabilities\":[\"history\"]}",
+      "error": "UNSUPPORTED_FEATURE"
+    },
+    {
+      "id": "deferred-partialGraph",
+      "subject": "graph",
+      "wire": "{\"format\":\"agraph-json\",\"formatVersion\":\"1.0\",\"valueProfile\":\"portable-v1\",\"structuralProfile\":\"initial-general\",\"graphId\":\"Sports\",\"revision\":\"opaque:rév-🏓\",\"payloadKind\":\"partialGraph\",\"domainSchema\":null,\"scope\":{\"kind\":\"full\"},\"entities\":[{\"id\":\"A\",\"kind\":\"vertex\",\"attrs\":{}},{\"id\":\"B\",\"kind\":\"vertex\",\"attrs\":{}},{\"id\":\"edge-1\",\"kind\":\"edge\",\"src\":\"A\",\"dst\":\"B\",\"attrs\":{\"cost\":10}},{\"id\":\"edge-2\",\"kind\":\"edge\",\"src\":\"edge-1\",\"dst\":\"B\",\"attrs\":{}}]}",
+      "error": "UNSUPPORTED_FEATURE"
+    },
+    {
+      "id": "deferred-partialView",
+      "subject": "graph",
+      "wire": "{\"format\":\"agraph-json\",\"formatVersion\":\"1.0\",\"valueProfile\":\"portable-v1\",\"structuralProfile\":\"initial-general\",\"graphId\":\"Sports\",\"revision\":\"opaque:rév-🏓\",\"payloadKind\":\"partialView\",\"domainSchema\":null,\"scope\":{\"kind\":\"full\"},\"entities\":[{\"id\":\"A\",\"kind\":\"vertex\",\"attrs\":{}},{\"id\":\"B\",\"kind\":\"vertex\",\"attrs\":{}},{\"id\":\"edge-1\",\"kind\":\"edge\",\"src\":\"A\",\"dst\":\"B\",\"attrs\":{\"cost\":10}},{\"id\":\"edge-2\",\"kind\":\"edge\",\"src\":\"edge-1\",\"dst\":\"B\",\"attrs\":{}}]}",
+      "error": "UNSUPPORTED_FEATURE"
+    },
+    {
+      "id": "deferred-delta",
+      "subject": "graph",
+      "wire": "{\"format\":\"agraph-json\",\"formatVersion\":\"1.0\",\"valueProfile\":\"portable-v1\",\"structuralProfile\":\"initial-general\",\"graphId\":\"Sports\",\"revision\":\"opaque:rév-🏓\",\"payloadKind\":\"delta\",\"domainSchema\":null,\"scope\":{\"kind\":\"full\"},\"entities\":[{\"id\":\"A\",\"kind\":\"vertex\",\"attrs\":{}},{\"id\":\"B\",\"kind\":\"vertex\",\"attrs\":{}},{\"id\":\"edge-1\",\"kind\":\"edge\",\"src\":\"A\",\"dst\":\"B\",\"attrs\":{\"cost\":10}},{\"id\":\"edge-2\",\"kind\":\"edge\",\"src\":\"edge-1\",\"dst\":\"B\",\"attrs\":{}}]}",
+      "error": "UNSUPPORTED_FEATURE"
+    },
+    {
+      "id": "IF-T09-map-escape",
+      "subject": "value",
+      "wire": "{\"$agraph\":\"map\",\"entries\":[[\"value\",\"text\"],[\"$agraph\",\"datetime\"]]}",
+      "expected": {
+        "$agraph": "map",
+        "entries": [
+          [
+            "$agraph",
+            "datetime"
+          ],
+          [
+            "value",
+            "text"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "IF-T09-map-normalize",
+      "subject": "value",
+      "wire": "{\"$agraph\":\"map\",\"entries\":[[\"x\",1]]}",
+      "expected": {
+        "x": 1
+      }
+    },
+    {
+      "id": "IF-T09-nested",
+      "subject": "value",
+      "wire": "{\"$agraph\":\"map\",\"entries\":[[\"$agraph\",{\"$agraph\":\"map\",\"entries\":[[\"$agraph\",false]]}]]}",
+      "expected": {
+        "$agraph": "map",
+        "entries": [
+          [
+            "$agraph",
+            {
+              "$agraph": "map",
+              "entries": [
+                [
+                  "$agraph",
+                  false
+                ]
+              ]
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "id": "IF-T10-prototype",
+      "subject": "value",
+      "wire": "{\"__proto__\":{\"safe\":1},\"constructor\":2,\"prototype\":3}",
+      "expected": {
+        "__proto__": {
+          "safe": 1
+        },
+        "constructor": 2,
+        "prototype": 3
+      }
+    },
+    {
+      "id": "IF-T11-types",
+      "subject": "value",
+      "wire": "[true,false,0,1,null,\"1\",{},{\"x\":null}]",
+      "expected": [
+        true,
+        false,
+        0,
+        1,
+        null,
+        "1",
+        {},
+        {
+          "x": null
+        }
+      ]
+    },
+    {
+      "id": "IF-T12-tagged-safe",
+      "subject": "value",
+      "wire": "{\"$agraph\":\"float64\",\"bits\":\"4024000000000000\"}",
+      "expected": 10
+    },
+    {
+      "id": "IF-T12-negative-zero",
+      "subject": "value",
+      "wire": "{\"$agraph\":\"float64\",\"bits\":\"8000000000000000\"}",
+      "expected": 0
+    },
+    {
+      "id": "IF-T12-safe-boundary",
+      "subject": "value",
+      "wire": "9007199254740991",
+      "expected": 9007199254740991
+    },
+    {
+      "id": "IF-T13-bits",
+      "subject": "value",
+      "wire": "[{\"$agraph\":\"float64\",\"bits\":\"3fb999999999999a\"},{\"$agraph\":\"float64\",\"bits\":\"3ff8000000000000\"},{\"$agraph\":\"float64\",\"bits\":\"4340000000000000\"},{\"$agraph\":\"float64\",\"bits\":\"7fefffffffffffff\"},{\"$agraph\":\"float64\",\"bits\":\"0000000000000001\"}]",
+      "expected": [
+        {
+          "$agraph": "float64",
+          "bits": "3fb999999999999a"
+        },
+        {
+          "$agraph": "float64",
+          "bits": "3ff8000000000000"
+        },
+        {
+          "$agraph": "float64",
+          "bits": "4340000000000000"
+        },
+        {
+          "$agraph": "float64",
+          "bits": "7fefffffffffffff"
+        },
+        {
+          "$agraph": "float64",
+          "bits": "0000000000000001"
+        }
+      ]
+    },
+    {
+      "id": "IF-T15-dates",
+      "subject": "value",
+      "wire": "[{\"$agraph\":\"datetime\",\"value\":\"0001-01-01T00:00:00.000Z\"},{\"$agraph\":\"datetime\",\"value\":\"2024-02-29T23:59:59.999Z\"},{\"$agraph\":\"datetime\",\"value\":\"9999-12-31T23:59:59.999Z\"},\"2024-02-29T23:59:59.999Z\"]",
+      "expected": [
+        {
+          "$agraph": "datetime",
+          "value": "0001-01-01T00:00:00.000Z"
+        },
+        {
+          "$agraph": "datetime",
+          "value": "2024-02-29T23:59:59.999Z"
+        },
+        {
+          "$agraph": "datetime",
+          "value": "9999-12-31T23:59:59.999Z"
+        },
+        "2024-02-29T23:59:59.999Z"
+      ]
+    },
+    {
+      "id": "IF-T28-mixed",
+      "subject": "value",
+      "wire": "{\"list\":[null,{\"nested\":{\"$agraph\":\"datetime\",\"value\":\"2024-02-29T00:00:00.123Z\"}},{\"$agraph\":\"float64\",\"bits\":\"3ff8000000000000\"},\"한글🏓\"]}",
+      "expected": {
+        "list": [
+          null,
+          {
+            "nested": {
+              "$agraph": "datetime",
+              "value": "2024-02-29T00:00:00.123Z"
+            }
+          },
+          {
+            "$agraph": "float64",
+            "bits": "3ff8000000000000"
+          },
+          "한글🏓"
+        ]
+      }
+    },
+    {
+      "id": "IF-T08-duplicate-map",
+      "subject": "value",
+      "wire": "{\"x\":1,\"x\":2}",
+      "error": "INVALID_PAYLOAD"
+    },
+    {
+      "id": "IF-T08-escaped-duplicate",
+      "subject": "value",
+      "wire": "{\"a\":1,\"\\u0061\":2}",
+      "error": "INVALID_PAYLOAD"
+    },
+    {
+      "id": "IF-T08-surrogate",
+      "subject": "value",
+      "wire": "\"\\ud800\"",
+      "error": "INVALID_PAYLOAD"
+    },
+    {
+      "id": "IF-T08-surrogate-key",
+      "subject": "value",
+      "wire": "{\"\\udfff\":1}",
+      "error": "INVALID_PAYLOAD"
+    },
+    {
+      "id": "IF-T08-bom",
+      "subject": "value",
+      "wire": "﻿null",
+      "error": "INVALID_PAYLOAD"
+    },
+    {
+      "id": "IF-T09-duplicate-tagmap",
+      "subject": "value",
+      "wire": "{\"$agraph\":\"map\",\"entries\":[[\"a\",1],[\"a\",2]]}",
+      "error": "INVALID_PAYLOAD"
+    },
+    {
+      "id": "IF-T09-unknown-tag",
+      "subject": "value",
+      "wire": "{\"$agraph\":\"unknown\"}",
+      "error": "INVALID_PAYLOAD"
+    },
+    {
+      "id": "IF-T09-extra-tag-field",
+      "subject": "value",
+      "wire": "{\"$agraph\":\"float64\",\"bits\":\"3ff8000000000000\",\"extra\":1}",
+      "error": "INVALID_PAYLOAD"
+    },
+    {
+      "id": "IF-T14-unsafe",
+      "subject": "value",
+      "wire": "9007199254740992",
+      "error": "INVALID_PAYLOAD"
+    },
+    {
+      "id": "IF-T14-unsafe-negative",
+      "subject": "value",
+      "wire": "-9007199254740993",
+      "error": "INVALID_PAYLOAD"
+    },
+    {
+      "id": "IF-T14-decimal",
+      "subject": "value",
+      "wire": "10.0",
+      "error": "INVALID_PAYLOAD"
+    },
+    {
+      "id": "IF-T14-exponent",
+      "subject": "value",
+      "wire": "1e1",
+      "error": "INVALID_PAYLOAD"
+    },
+    {
+      "id": "IF-T14-leading-zero",
+      "subject": "value",
+      "wire": "01",
+      "error": "INVALID_PAYLOAD"
+    },
+    {
+      "id": "IF-T14-plus",
+      "subject": "value",
+      "wire": "+1",
+      "error": "INVALID_PAYLOAD"
+    },
+    {
+      "id": "IF-T14-nan",
+      "subject": "value",
+      "wire": "NaN",
+      "error": "INVALID_PAYLOAD"
+    },
+    {
+      "id": "IF-T14-infinity",
+      "subject": "value",
+      "wire": "Infinity",
+      "error": "INVALID_PAYLOAD"
+    },
+    {
+      "id": "IF-T14-tag-nan",
+      "subject": "value",
+      "wire": "{\"$agraph\":\"float64\",\"bits\":\"7ff8000000000000\"}",
+      "error": "INVALID_ATTRIBUTE_VALUE"
+    },
+    {
+      "id": "IF-T14-tag-inf",
+      "subject": "value",
+      "wire": "{\"$agraph\":\"float64\",\"bits\":\"7ff0000000000000\"}",
+      "error": "INVALID_ATTRIBUTE_VALUE"
+    },
+    {
+      "id": "IF-T14-bits-invalid",
+      "subject": "value",
+      "wire": "{\"$agraph\":\"float64\",\"bits\":\"3FF8000000000000\"}",
+      "error": "INVALID_PAYLOAD"
+    },
+    {
+      "id": "IF-T15-date-invalid",
+      "subject": "value",
+      "wire": "{\"$agraph\":\"datetime\",\"value\":\"2025-02-29T00:00:00.000Z\"}",
+      "error": "INVALID_ATTRIBUTE_VALUE"
+    },
+    {
+      "id": "IF-T15-date-year-zero",
+      "subject": "value",
+      "wire": "{\"$agraph\":\"datetime\",\"value\":\"0000-01-01T00:00:00.000Z\"}",
+      "error": "INVALID_ATTRIBUTE_VALUE"
+    },
+    {
+      "id": "IF-T15-date-too-precise",
+      "subject": "value",
+      "wire": "{\"$agraph\":\"datetime\",\"value\":\"2026-01-01T00:00:00.0001Z\"}",
+      "error": "INVALID_PAYLOAD"
+    },
+    {
+      "id": "IF-T15-date-offset",
+      "subject": "value",
+      "wire": "{\"$agraph\":\"datetime\",\"value\":\"2026-01-01T00:00:00.000+00:00\"}",
+      "error": "INVALID_PAYLOAD"
+    },
+    {
+      "id": "IF-T29-depth",
+      "subject": "value",
+      "wire": "[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[0]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]",
+      "error": "INVALID_PAYLOAD"
+    },
+    {
+      "id": "IF-T29-trailing",
+      "subject": "value",
+      "wire": "[1,]",
+      "error": "INVALID_PAYLOAD"
+    },
+    {
+      "id": "IF-T08-invalid-utf8",
+      "subject": "value",
+      "wire": "22c0af22",
+      "encoding": "hex",
+      "error": "INVALID_PAYLOAD"
+    },
+    {
+      "id": "IF-T08-bom-bytes",
+      "subject": "value",
+      "wire": "efbbbf6e756c6c",
+      "encoding": "hex",
+      "error": "INVALID_PAYLOAD"
+    },
+    {
+      "id": "IF-T14-raw-negative-zero",
+      "subject": "value",
+      "wire": "-0",
+      "expected": 0
+    },
+    {
+      "id": "IF-T08-valid-surrogate-pair",
+      "subject": "value",
+      "wire": "\"\\ud83c\\udfd3\"",
+      "expected": "🏓"
+    },
+    {
+      "id": "IF-T02-version-wrong-type",
+      "subject": "graph",
+      "wire": "{\"format\": \"agraph-json\", \"formatVersion\": 1, \"valueProfile\": \"portable-v1\", \"structuralProfile\": \"initial-general\", \"graphId\": \"Sports\", \"revision\": \"opaque:rév-🏓\", \"payloadKind\": \"fullGraph\", \"domainSchema\": null, \"scope\": {\"kind\": \"full\"}, \"entities\": [{\"id\": \"edge-2\", \"kind\": \"edge\", \"src\": \"edge-1\", \"dst\": \"B\", \"attrs\": {}}, {\"id\": \"edge-1\", \"kind\": \"edge\", \"src\": \"A\", \"dst\": \"B\", \"attrs\": {\"cost\": 10}}, {\"id\": \"B\", \"kind\": \"vertex\", \"attrs\": {}}, {\"id\": \"A\", \"kind\": \"vertex\", \"attrs\": {}}]}",
+      "error": "INVALID_PAYLOAD"
+    },
+    {
+      "id": "IF-T02-profile-wrong-type",
+      "subject": "graph",
+      "wire": "{\"format\": \"agraph-json\", \"formatVersion\": \"1.0\", \"valueProfile\": \"portable-v1\", \"structuralProfile\": [], \"graphId\": \"Sports\", \"revision\": \"opaque:rév-🏓\", \"payloadKind\": \"fullGraph\", \"domainSchema\": null, \"scope\": {\"kind\": \"full\"}, \"entities\": [{\"id\": \"edge-2\", \"kind\": \"edge\", \"src\": \"edge-1\", \"dst\": \"B\", \"attrs\": {}}, {\"id\": \"edge-1\", \"kind\": \"edge\", \"src\": \"A\", \"dst\": \"B\", \"attrs\": {\"cost\": 10}}, {\"id\": \"B\", \"kind\": \"vertex\", \"attrs\": {}}, {\"id\": \"A\", \"kind\": \"vertex\", \"attrs\": {}}]}",
+      "error": "INVALID_PAYLOAD"
+    },
+    {
+      "id": "IF-T02-kind-unknown",
+      "subject": "graph",
+      "wire": "{\"format\": \"agraph-json\", \"formatVersion\": \"1.0\", \"valueProfile\": \"portable-v1\", \"structuralProfile\": \"initial-general\", \"graphId\": \"Sports\", \"revision\": \"opaque:rév-🏓\", \"payloadKind\": \"new\", \"domainSchema\": null, \"scope\": {\"kind\": \"full\"}, \"entities\": [{\"id\": \"edge-2\", \"kind\": \"edge\", \"src\": \"edge-1\", \"dst\": \"B\", \"attrs\": {}}, {\"id\": \"edge-1\", \"kind\": \"edge\", \"src\": \"A\", \"dst\": \"B\", \"attrs\": {\"cost\": 10}}, {\"id\": \"B\", \"kind\": \"vertex\", \"attrs\": {}}, {\"id\": \"A\", \"kind\": \"vertex\", \"attrs\": {}}]}",
+      "error": "INVALID_PAYLOAD"
+    },
+    {
+      "id": "IF-T02-schema-invalid-shape",
+      "subject": "graph",
+      "wire": "{\"format\": \"agraph-json\", \"formatVersion\": \"1.0\", \"valueProfile\": \"portable-v1\", \"structuralProfile\": \"initial-general\", \"graphId\": \"Sports\", \"revision\": \"opaque:rév-🏓\", \"payloadKind\": \"fullGraph\", \"domainSchema\": {\"id\": \"Valid\"}, \"scope\": {\"kind\": \"full\"}, \"entities\": [{\"id\": \"edge-2\", \"kind\": \"edge\", \"src\": \"edge-1\", \"dst\": \"B\", \"attrs\": {}}, {\"id\": \"edge-1\", \"kind\": \"edge\", \"src\": \"A\", \"dst\": \"B\", \"attrs\": {\"cost\": 10}}, {\"id\": \"B\", \"kind\": \"vertex\", \"attrs\": {}}, {\"id\": \"A\", \"kind\": \"vertex\", \"attrs\": {}}]}",
+      "error": "INVALID_PAYLOAD"
+    }
+  ],
+  "nativeExpected": {
+    "fullGraph": {
+      "format": "agraph-json",
+      "formatVersion": "1.0",
+      "valueProfile": "portable-v1",
+      "structuralProfile": "initial-general",
+      "graphId": "NativeSports",
+      "revision": "7",
+      "payloadKind": "fullGraph",
+      "domainSchema": null,
+      "scope": {
+        "kind": "full"
+      },
+      "entities": [
+        {
+          "id": "P",
+          "kind": "vertex",
+          "attrs": {
+            "$agraph": "map",
+            "entries": [
+              [
+                "$agraph",
+                "ordinary"
+              ],
+              [
+                "__proto__",
+                {
+                  "keep": true
+                }
+              ],
+              [
+                "date",
+                {
+                  "$agraph": "datetime",
+                  "value": "2024-02-29T17:00:00.123Z"
+                }
+              ],
+              [
+                "list",
+                [
+                  10,
+                  true,
+                  null,
+                  {
+                    "$agraph": "float64",
+                    "bits": "3ff8000000000000"
+                  },
+                  {
+                    "$agraph": "float64",
+                    "bits": "4340000000000000"
+                  }
+                ]
+              ],
+              [
+                "name",
+                "홍길동"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "S",
+          "kind": "vertex",
+          "attrs": {}
+        },
+        {
+          "id": "e",
+          "kind": "edge",
+          "src": "P",
+          "dst": "S",
+          "attrs": {
+            "score": 10
+          }
+        },
+        {
+          "id": "e2",
+          "kind": "edge",
+          "src": "e",
+          "dst": "S",
+          "attrs": {}
+        }
+      ]
+    },
+    "checkpoint": {
+      "format": "agraph-json",
+      "formatVersion": "1.0",
+      "valueProfile": "portable-v1",
+      "structuralProfile": "initial-general",
+      "graphId": "NativeSports",
+      "revision": "7",
+      "payloadKind": "checkpoint",
+      "domainSchema": null,
+      "scope": {
+        "kind": "full"
+      },
+      "entities": [
+        {
+          "id": "P",
+          "kind": "vertex",
+          "attrs": {
+            "$agraph": "map",
+            "entries": [
+              [
+                "$agraph",
+                "ordinary"
+              ],
+              [
+                "__proto__",
+                {
+                  "keep": true
+                }
+              ],
+              [
+                "date",
+                {
+                  "$agraph": "datetime",
+                  "value": "2024-02-29T17:00:00.123Z"
+                }
+              ],
+              [
+                "list",
+                [
+                  10,
+                  true,
+                  null,
+                  {
+                    "$agraph": "float64",
+                    "bits": "3ff8000000000000"
+                  },
+                  {
+                    "$agraph": "float64",
+                    "bits": "4340000000000000"
+                  }
+                ]
+              ],
+              [
+                "name",
+                "홍길동"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "S",
+          "kind": "vertex",
+          "attrs": {}
+        },
+        {
+          "id": "e",
+          "kind": "edge",
+          "src": "P",
+          "dst": "S",
+          "attrs": {
+            "score": 10
+          }
+        },
+        {
+          "id": "e2",
+          "kind": "edge",
+          "src": "e",
+          "dst": "S",
+          "attrs": {}
+        }
+      ],
+      "allocationLedger": {
+        "strategy": "explicit-v1",
+        "entries": [
+          {
+            "id": "P",
+            "kind": "vertex"
+          },
+          {
+            "id": "S",
+            "kind": "vertex"
+          },
+          {
+            "id": "e",
+            "kind": "edge"
+          },
+          {
+            "id": "e2",
+            "kind": "edge"
+          },
+          {
+            "id": "old",
+            "kind": "vertex"
+          },
+          {
+            "id": "old-edge",
+            "kind": "edge"
+          }
+        ]
+      },
+      "revisionIssuer": {
+        "strategy": "local-counter-v1",
+        "next": "8"
+      },
+      "capabilities": []
+    }
+  }
+}

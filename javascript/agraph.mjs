@@ -205,6 +205,10 @@ function compareIds(a, b) {
 }
 
 export let observeAllocation; // Detached trusted test evidence, not an API operation.
+// Codec helpers, not network endpoints or new authority operations.
+export const copyPortableValue = value => admit(value);
+export let captureCheckpointLedger;
+export const isLocalGraph = graph => graphValues.has(graph);
 
 export class AGraph {
   #id;
@@ -261,7 +265,13 @@ export class AGraph {
     return this.#read({profile: this.#profile, valueProfile: "portable-v1", schema: null,
       capabilities: AGraph.describeCapabilities(), entityCount, vertexCount: entityCount - edgeCount, edgeCount});
   }
-  static { observeAllocation = graph => Object.fromEntries(graph.#ledger); }
+  static {
+    observeAllocation = graph => Object.fromEntries(graph.#ledger);
+    captureCheckpointLedger = graph => {
+      if (!graphValues.has(graph)) fail("INVALID_ARGUMENT");
+      return [...graph.#ledger].map(([id, kind]) => ({id, kind}));
+    };
+  }
   #mutation(expectedRevision) {
     if (this.#allocating) fail("INVALID_ARGUMENT");
     if (expectedRevision !== undefined && expectedRevision !== this.#revision) fail("REVISION_CONFLICT");

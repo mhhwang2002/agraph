@@ -1,0 +1,31 @@
+{
+  "sharedCasesPerRuntime": 84,
+  "validCases": 22,
+  "invalidCases": 62,
+  "nativeExportsPerRuntime": 2,
+  "localGuards": "PASS",
+  "roundTrips": {
+    "python->javascript->python": 24,
+    "javascript->python->javascript": 24
+  },
+  "crossLanguageGate": true,
+  "fixtureSha256": "1afbfa7c597bbdb59bc2646f59976d4234c98cc1cbf925b9cf8c4828ad9b8498",
+  "python": "3.12.16",
+  "node": "v24.24.0",
+  "platform": "linux",
+  "sourceSha256": {
+    "python/agraph.py": "8824e35c6f5ce5ddb7fda1563cdd39230826594fb4e457246d2ade73c174cf14",
+    "python/interchange.py": "75dcbfbf81cfa3187f9b03e0105a7a0b1b19a989999f8f26b87db0dd0c9e1ca2",
+    "javascript/agraph.mjs": "735772f8a44e5103e7304554a762d0354d3b0c9a860ed599b7afb915ffb64987",
+    "javascript/interchange.mjs": "147b44b351c0315c8bac4b2f38c9efe35018592f5ad5fd7131871edfc0ecfa49",
+    "tests/interchange/python_target.py": "5078e4849978f2b43493457940f1a28e2988e053d5b189e6f3e9d729b613fb9c",
+    "tests/interchange/js_target.mjs": "d857df389bbc69dfaa8b9e4d2853ba117845f59d90cb38daa4b15576fc346309",
+    "tests/interchange/run_interchange.py": "d65eb2a5f7c34b19a6ee71ed88601e4f61e17c04cf9510daaedd7f40df9ad0b4",
+    "tests/interchange/fixtures.json": "1afbfa7c597bbdb59bc2646f59976d4234c98cc1cbf925b9cf8c4828ad9b8498"
+  },
+  "artifactSha256": {
+    "python-actual.json": "53550fd06b5264024a300ecb17970b8bb4b2c160652dabf1a95af508b0ee50bc",
+    "javascript-actual.json": "51518cf94be6c1d2949ebb4b131e9d66083b563792c3f9665489f3931ba89c10",
+    "roundtrips.json": "e7affd54ac2e3308e441174fd6268ed175238a4e9b4d369640e012e8edd395c9"
+  }
+}

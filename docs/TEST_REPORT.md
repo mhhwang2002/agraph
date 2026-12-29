@@ -2,6 +2,31 @@
 
 최신 항목을 위에 추가한다. 날짜, 브랜치 또는 커밋, 변경 범위, 재현 명령, 관찰 결과, 미검증 범위와 후속 문제를 기록한다.
 
+## RUN-004
+
+2026-12-29 · Cloud mirror `phase-2` · 실제 GitHub P1 기준 [f18549f](https://github.com/mhhwang2002/agraph/commit/f18549fd794da420650d680fa7870e76151f4c84) · Linux, Python 3.12.16, Node.js 24.24.0 · P2 변경 Push 전.
+
+```sh
+python -B tests/interchange/run_interchange.py --output /path/to/p2-evidence
+python -B tests/conformance/run_conformance.py --output /path/to/p1-regression
+```
+
+| 검증 | Python | JavaScript |
+|---|---:|---:|
+| P2 공통 정상 입력 | 22/22 | 22/22 |
+| P2 잘못된 입력 및 명시 비지원 Reject | 62/62 | 62/62 |
+| P2 합계 | **84/84** | **84/84** |
+| 실제 Native AGraph Full Graph/Checkpoint export | 2/2 | 2/2 |
+| Native 값, alias, ID 미재사용, Graph registry 및 rollback-only ID guard | PASS | PASS |
+| P1 전체 scenario 회귀 | 56/56 | 56/56 |
+| P1 전체 step 회귀 | 441/441 | 441/441 |
+
+Python→JS→Python 24/24, JS→Python→JS 24/24: 양 방향 경로는 실제 runtime의 encoder output을 다음 runtime 입력으로 전달한다. 22개 정상 fixture와 Native Core export 2개를 각각 독립 기대값과 비교했다. 단순 byte equality가 아니라 타입과 값 및 배열 순서를 구별하는 JSON semantic comparison이다. 두 runtime의 공통 P2 gate와 P1 전체 gate 모두 true. Native Checkpoint에는 old vertex와 old-edge의 retired Ledger가 남고 실패한 never ID는 없다. Snapshot에서 Authority mutation은 불가능하고 동일 Graph의 live authority는 변경되지 않는다. JS Node의 Proxy/accessor 거부 및 두 언어의 크기 제한도 검사했다.
+
+증거: [RUN-004 결과 및 SHA-256](../tests/interchange/P2_RUN_004_REPORT.json), [P1 회귀 manifest](../tests/interchange/P1_REGRESSION_MANIFEST.json), [fixture/runner 설명](../tests/interchange/README.md). Runner는 --output에서 두 actual 결과와 양방향 raw hops를 보존한다. Fixture 또는 P1 checker 기대값을 통과 목적으로 수정하지 않았다. P2 fixture는 이번 단계의 신규 자료다.
+
+미검증: 권위 writable restore 자체, 전체 이론 register, Schema/partial/delta, MongoDB, SOCS, Windows/Browser, 대규모 성능 및 운영 보안. IF-T18은 retired Ledger 보존까지, IF-T26은 issuer 문법/순서까지, IF-T27은 지원되지 않는 capability 거부까지 검증했다. 역사적 권위 연속성은 구조 검사로 증명하지 않는다.
+
 ## RUN-003
 
 2026-12-29 · phase-1 · 원격 기준 Commit `ce395d4498bf4cbec7e1c5dc4a2fb748e5046c24`의 Blob SHA 대조 Cloud 사본 · Linux, Python 3.12.16, Node.js 24.24.0.

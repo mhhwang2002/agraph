@@ -1,0 +1,40 @@
+{
+  "python": "3.12.16",
+  "node": "v24.24.0",
+  "platform": "linux",
+  "targetCommands": {
+    "python": "python -B tests/conformance/python_adapter.py",
+    "javascript": "node tests/conformance/js_adapter.mjs"
+  },
+  "sourceSha256": {
+    "python/agraph.py": "8824e35c6f5ce5ddb7fda1563cdd39230826594fb4e457246d2ade73c174cf14",
+    "javascript/agraph.mjs": "735772f8a44e5103e7304554a762d0354d3b0c9a860ed599b7afb915ffb64987",
+    "tests/structural.py": "ee2b50245f10af090373a94a3cdc37e60227bfe788f537ade9556ccc87c68b9f",
+    "tests/structural.mjs": "f7336ae768fbd8b8dbfa4ae643eb56d6fe506687e0a6cf16166058c5247bbde7",
+    "tests/id_allocation.py": "9fdbd670a5435eb60e9cf632f35a581e8ee1dda4324965b284fb8fab925c88b5",
+    "tests/id_allocation.mjs": "6fc918a116950a5ed9ed3876f75e8a64379618d79ded3460e09eafb46288845e",
+    "tests/core.py": "666a77d06a5c30dcbb465e114d1a4a37b905238865fa74558f5a0d8c8054a53f",
+    "tests/core.mjs": "21147fcce3379852964e4fb905f534a2480af6413980db56128f1f38635ae29a",
+    "tests/conformance/python_adapter.py": "d969a83bd7841546bbfd7b9ca8b12af2b8878f4286ebfbb45e22d1f7f805d26c",
+    "tests/conformance/js_adapter.mjs": "584023eb25bdfe777fcd768d72cb8f390bdd3af4ebfd89c7e820e4f17009e67c",
+    "tests/conformance/structural_smoke.py": "3e0ce55bd11d3451bda36af6f11c41feff1b1b9e75062d455e46c1bc668e9f69",
+    "tests/conformance/check_conformance.py": "354968e9f827ce8c3942be90a28ba8e2b6f45045cbf28059a178c973caaf9b81",
+    "tests/conformance/run_conformance.py": "9eb712adbdf16472f4346650a611252f983c62d82d06ba8f1d3fa5afd8708e67",
+    "tests/conformance/AGRAPH_CORE_TEST_FIXTURES.json": "a1156abd61374146ffb7dfcf96b7a34f6903f635aa51ff065d169cc2be5a237d"
+  },
+  "artifactSha256": {
+    "python-trace.json": "fbfeca3d8ec44b3f1728a58ce5e5d41cf4d560a5627b1ba7602b2d7dc383fbe5",
+    "js-trace.json": "bf75a0f4ef16e58f1b9959b23d90006da266315357f9811d9954ecb2823bf1b3",
+    "report.json": "3d3abbd748ce3b04f0722575d72f6d3820e283f94dfb41272f8766295cf28fa0"
+  },
+  "supplementalCommandsPassed": [
+    "python-structural",
+    "javascript-structural",
+    "python-id-allocation",
+    "javascript-id-allocation",
+    "python-core",
+    "javascript-core",
+    "structural-smoke"
+  ],
+  "crossLanguageGate": true
+}
