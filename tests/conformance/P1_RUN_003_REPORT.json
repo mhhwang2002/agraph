@@ -1,0 +1,482 @@
+{
+  "validation": {
+    "scenarios": 56,
+    "steps": 441,
+    "requiredOperations": 18,
+    "status": "FIXTURE VALIDATION ONLY"
+  },
+  "targets": [
+    {
+      "implementation": "python-agraph-p1",
+      "counts": {
+        "PASS": 56
+      },
+      "releaseGate": true,
+      "scenarios": [
+        {
+          "id": "CT-001",
+          "status": "PASS"
+        },
+        {
+          "id": "CT-002",
+          "status": "PASS"
+        },
+        {
+          "id": "CT-003",
+          "status": "PASS"
+        },
+        {
+          "id": "CT-004",
+          "status": "PASS"
+        },
+        {
+          "id": "CT-005",
+          "status": "PASS"
+        },
+        {
+          "id": "CT-006",
+          "status": "PASS"
+        },
+        {
+          "id": "CT-007",
+          "status": "PASS"
+        },
+        {
+          "id": "CT-008",
+          "status": "PASS"
+        },
+        {
+          "id": "CT-009",
+          "status": "PASS"
+        },
+        {
+          "id": "CT-010",
+          "status": "PASS"
+        },
+        {
+          "id": "CT-011",
+          "status": "PASS"
+        },
+        {
+          "id": "CT-012",
+          "status": "PASS"
+        },
+        {
+          "id": "CT-013",
+          "status": "PASS"
+        },
+        {
+          "id": "CT-014",
+          "status": "PASS"
+        },
+        {
+          "id": "CT-015",
+          "status": "PASS"
+        },
+        {
+          "id": "CT-016",
+          "status": "PASS"
+        },
+        {
+          "id": "CT-017",
+          "status": "PASS"
+        },
+        {
+          "id": "CT-018",
+          "status": "PASS"
+        },
+        {
+          "id": "CT-019",
+          "status": "PASS"
+        },
+        {
+          "id": "CT-020",
+          "status": "PASS"
+        },
+        {
+          "id": "CT-021",
+          "status": "PASS"
+        },
+        {
+          "id": "CT-022",
+          "status": "PASS"
+        },
+        {
+          "id": "CT-023",
+          "status": "PASS"
+        },
+        {
+          "id": "CT-024",
+          "status": "PASS"
+        },
+        {
+          "id": "CT-025",
+          "status": "PASS"
+        },
+        {
+          "id": "CT-026",
+          "status": "PASS"
+        },
+        {
+          "id": "CT-027",
+          "status": "PASS"
+        },
+        {
+          "id": "CT-028",
+          "status": "PASS"
+        },
+        {
+          "id": "CT-029",
+          "status": "PASS"
+        },
+        {
+          "id": "CT-030",
+          "status": "PASS"
+        },
+        {
+          "id": "CT-031",
+          "status": "PASS"
+        },
+        {
+          "id": "CT-032",
+          "status": "PASS"
+        },
+        {
+          "id": "CT-033",
+          "status": "PASS"
+        },
+        {
+          "id": "CT-034",
+          "status": "PASS"
+        },
+        {
+          "id": "CT-035",
+          "status": "PASS"
+        },
+        {
+          "id": "CT-036",
+          "status": "PASS"
+        },
+        {
+          "id": "CT-037",
+          "status": "PASS"
+        },
+        {
+          "id": "CT-038",
+          "status": "PASS"
+        },
+        {
+          "id": "CT-039",
+          "status": "PASS"
+        },
+        {
+          "id": "CT-040",
+          "status": "PASS"
+        },
+        {
+          "id": "CT-041",
+          "status": "PASS"
+        },
+        {
+          "id": "CT-042",
+          "status": "PASS"
+        },
+        {
+          "id": "CT-043",
+          "status": "PASS"
+        },
+        {
+          "id": "CT-044",
+          "status": "PASS"
+        },
+        {
+          "id": "CT-045",
+          "status": "PASS"
+        },
+        {
+          "id": "CT-046",
+          "status": "PASS"
+        },
+        {
+          "id": "CT-047",
+          "status": "PASS"
+        },
+        {
+          "id": "CT-048",
+          "status": "PASS"
+        },
+        {
+          "id": "CT-049",
+          "status": "PASS"
+        },
+        {
+          "id": "CT-050",
+          "status": "PASS"
+        },
+        {
+          "id": "CT-051",
+          "status": "PASS"
+        },
+        {
+          "id": "CT-052",
+          "status": "PASS"
+        },
+        {
+          "id": "CT-053",
+          "status": "PASS"
+        },
+        {
+          "id": "CT-054",
+          "status": "PASS"
+        },
+        {
+          "id": "CT-055",
+          "status": "PASS"
+        },
+        {
+          "id": "CT-056",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "implementation": "javascript-agraph-p1",
+      "counts": {
+        "PASS": 56
+      },
+      "releaseGate": true,
+      "scenarios": [
+        {
+          "id": "CT-001",
+          "status": "PASS"
+        },
+        {
+          "id": "CT-002",
+          "status": "PASS"
+        },
+        {
+          "id": "CT-003",
+          "status": "PASS"
+        },
+        {
+          "id": "CT-004",
+          "status": "PASS"
+        },
+        {
+          "id": "CT-005",
+          "status": "PASS"
+        },
+        {
+          "id": "CT-006",
+          "status": "PASS"
+        },
+        {
+          "id": "CT-007",
+          "status": "PASS"
+        },
+        {
+          "id": "CT-008",
+          "status": "PASS"
+        },
+        {
+          "id": "CT-009",
+          "status": "PASS"
+        },
+        {
+          "id": "CT-010",
+          "status": "PASS"
+        },
+        {
+          "id": "CT-011",
+          "status": "PASS"
+        },
+        {
+          "id": "CT-012",
+          "status": "PASS"
+        },
+        {
+          "id": "CT-013",
+          "status": "PASS"
+        },
+        {
+          "id": "CT-014",
+          "status": "PASS"
+        },
+        {
+          "id": "CT-015",
+          "status": "PASS"
+        },
+        {
+          "id": "CT-016",
+          "status": "PASS"
+        },
+        {
+          "id": "CT-017",
+          "status": "PASS"
+        },
+        {
+          "id": "CT-018",
+          "status": "PASS"
+        },
+        {
+          "id": "CT-019",
+          "status": "PASS"
+        },
+        {
+          "id": "CT-020",
+          "status": "PASS"
+        },
+        {
+          "id": "CT-021",
+          "status": "PASS"
+        },
+        {
+          "id": "CT-022",
+          "status": "PASS"
+        },
+        {
+          "id": "CT-023",
+          "status": "PASS"
+        },
+        {
+          "id": "CT-024",
+          "status": "PASS"
+        },
+        {
+          "id": "CT-025",
+          "status": "PASS"
+        },
+        {
+          "id": "CT-026",
+          "status": "PASS"
+        },
+        {
+          "id": "CT-027",
+          "status": "PASS"
+        },
+        {
+          "id": "CT-028",
+          "status": "PASS"
+        },
+        {
+          "id": "CT-029",
+          "status": "PASS"
+        },
+        {
+          "id": "CT-030",
+          "status": "PASS"
+        },
+        {
+          "id": "CT-031",
+          "status": "PASS"
+        },
+        {
+          "id": "CT-032",
+          "status": "PASS"
+        },
+        {
+          "id": "CT-033",
+          "status": "PASS"
+        },
+        {
+          "id": "CT-034",
+          "status": "PASS"
+        },
+        {
+          "id": "CT-035",
+          "status": "PASS"
+        },
+        {
+          "id": "CT-036",
+          "status": "PASS"
+        },
+        {
+          "id": "CT-037",
+          "status": "PASS"
+        },
+        {
+          "id": "CT-038",
+          "status": "PASS"
+        },
+        {
+          "id": "CT-039",
+          "status": "PASS"
+        },
+        {
+          "id": "CT-040",
+          "status": "PASS"
+        },
+        {
+          "id": "CT-041",
+          "status": "PASS"
+        },
+        {
+          "id": "CT-042",
+          "status": "PASS"
+        },
+        {
+          "id": "CT-043",
+          "status": "PASS"
+        },
+        {
+          "id": "CT-044",
+          "status": "PASS"
+        },
+        {
+          "id": "CT-045",
+          "status": "PASS"
+        },
+        {
+          "id": "CT-046",
+          "status": "PASS"
+        },
+        {
+          "id": "CT-047",
+          "status": "PASS"
+        },
+        {
+          "id": "CT-048",
+          "status": "PASS"
+        },
+        {
+          "id": "CT-049",
+          "status": "PASS"
+        },
+        {
+          "id": "CT-050",
+          "status": "PASS"
+        },
+        {
+          "id": "CT-051",
+          "status": "PASS"
+        },
+        {
+          "id": "CT-052",
+          "status": "PASS"
+        },
+        {
+          "id": "CT-053",
+          "status": "PASS"
+        },
+        {
+          "id": "CT-054",
+          "status": "PASS"
+        },
+        {
+          "id": "CT-055",
+          "status": "PASS"
+        },
+        {
+          "id": "CT-056",
+          "status": "PASS"
+        }
+      ]
+    }
+  ],
+  "selfTest": {
+    "checkerSelfTests": 10,
+    "status": "PASS (synthetic checker tests only; no AGraph target executed)"
+  },
+  "crossLanguageGate": true,
+  "crossLanguageReason": "Trace comparison only; CI must establish distinct Python and JS target provenance"
+}

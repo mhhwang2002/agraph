@@ -2,24 +2,39 @@
 
 Version 1.0-draft.1 | API Contract 0.1.0 | Phase 1
 
-The fixtures specify expected behavior; they are not a Python/JavaScript Core implementation. No actual target trace has been executed. The included checker can validate fixtures, check traces emitted by adapters, or launch an adapter process. Adapter implementation is the next coding task.
+The fixtures specify expected behavior, not an implementation. Real Python and JavaScript adapters now execute the P1 Core. RUN-003 verifies 56 scenarios and 441 steps per target; the original fixture and checker are unchanged. The historical VALIDATION_REPORT.json and CONFORMANCE_TRACEABILITY.json are not runtime results; see the current full checker report and docs/TEST_REPORT.md.
 
 ## Files
 
 - `AGRAPH_CORE_TEST_FIXTURES.json`: 56 independently initialized scenarios, 441 steps; complete expected result and committed state after each step.
 - `fixture.schema.json`: JSON Schema for the *fixture envelope*, not the AGraph wire format. Operation-specific semantics and negative input values are intentionally not constrained by this envelope.
-- `CONFORMANCE_TRACEABILITY.json`: source register (212 C, 32 AC-T, 30 IF-T, 54 SS-T, 44 AGT). Links are related coverage, **not** certification of an entire source row. Status is NOT RUN.
+- `CONFORMANCE_TRACEABILITY.json`: source register (212 C, 32 AC-T, 30 IF-T, 54 SS-T, 44 AGT). Links are related coverage, **not** certification of an entire source row. Original register status is NOT RUN; this is historical traceability, not a blanket certification.
 - `GETRANKPOINT_DEMO2_SCHEMA.json`, `GETRANKPOINT_DEMO2_GRAPH.json`: exact content of the two JSON examples in Schema Specification §15.2 and §15.3; P4 input data only, NOT RUN.
 - `check_conformance.py`: standard-library semantic fixture/trace checker with internal synthetic self-tests.
-- `VALIDATION_REPORT.json`: evidence of fixture/checker validation, not runtime conformance.
+- `VALIDATION_REPORT.json`: historical evidence of fixture/checker validation, not runtime conformance.
+- `P1_RUN_003_REPORT.json`: actual independent checker result for both P1 targets.
+- `P1_RUN_003_MANIFEST.json`: source and full trace SHA-256 hashes, actual runtime versions, runner provenance.
 
 ## Run
 
-From this directory:
+From the repository root, use the complete gate:
+
+```sh
+python -B tests/conformance/run_conformance.py
+# Optional: --node /path/to/node --output /path/to/evidence
+```
+
+This runs both implementations and independent checker, records their source
+and actual trace hashes in manifest.json, and retains the full raw traces. It
+does not rely on target labels alone for provenance: the runner launches distinct
+Python and Node processes using the checked-in adapters and source. It also
+runs regression and supplemental tests before evaluating the gate.
+
+To run individual traces from this directory:
 
 ```sh
 python check_conformance.py --self-test
-# After writing real adapters, each emits JSON to stdout:
+# The real adapters each emit full trace JSON to stdout:
 python python_adapter.py AGRAPH_CORE_TEST_FIXTURES.json > python-trace.json
 node js_adapter.mjs AGRAPH_CORE_TEST_FIXTURES.json > js-trace.json
 python check_conformance.py --trace python-trace.json --trace js-trace.json --report report.json
@@ -27,7 +42,7 @@ python check_conformance.py --trace python-trace.json --trace js-trace.json --re
 python check_conformance.py --run-adapter python python_adapter.py
 ```
 
-No adapter scripts named above are supplied in this kit. They must call the actual implementations, not copy expected results. Exit 0 for successful fixture validation or supplied trace(s) with no FAIL/NOT RUN; 1 for a supplied target with FAIL/NOT RUN; 2 for malformed suite/trace, missing required capability or runner error. CI must check `crossLanguageGate: true` and establish Python/JS provenance; no-target validation is not a release gate.
+The real adapter scripts above run each scenario in a fresh process and pass only operation inputs and probe instructions, never expected results. They independently observe current records, ledger and revisions. Exit 0 for successful fixture validation or supplied trace(s) with no FAIL/NOT RUN; 1 for a supplied target with FAIL/NOT RUN; 2 for malformed suite/trace, missing required capability or runner error. CI must check `crossLanguageGate: true` and establish Python/JS provenance; no-target validation is not a release gate.
 
 ## Operation mapping
 

@@ -16,5 +16,5 @@ assert graph.get_entity("ab").value["attrs"] == {}
 assert set(graph.remove_entity("a").value["deletedIds"]) == {"a", "ab", "child", "nested"}
 assert graph.has_entity("b").value
 assert graph.validate().value["status"] == "valid"
-assert len(AGraph.describe_capabilities()["operations"]) == 11
+assert len(AGraph.describe_capabilities()["operations"]) == 18
 

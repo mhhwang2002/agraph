@@ -1,40 +1,99 @@
-﻿# AGraph Phase 1
+# AGraph Phase 1
 
 **[최신 상태와 다음 작업](docs/IMPLEMENTATION_STATUS.md)** · [설계 결정과 명세 변경](docs/DESIGN_DECISIONS.md) · [작업 이력](docs/DEVELOPMENT_LOG.md) · [테스트 보고서](docs/TEST_REPORT.md) · [작업 규칙](AGENTS.md)
 
-Initial memory-only structural subset. The local repository started on an unborn
-master with no remote, legacy source or runnable baseline tests. Development
-started on phase-1. Original handoff documents and fixtures are unchanged.
+AGraph's memory-only common core for Python and JavaScript. P1 implements
+all 18 required operations in API Contract 0.1.0, the initial-general and
+vertex-only structural profiles, and the portable-v1 value profile.
+The Python and Node.js targets pass the shared 56-scenario/441-step fixture
+suite (per language). This is not a claim of P2+ or browser/production conformance.
 
-Run with Python 3.14 and Node 24 from the repository root.
+## Run all P1 tests
+
+From the repository root (Python 3.12+ and Node.js 24 recommended):
+
+```powershell
+python -B tests/conformance/run_conformance.py
+```
+
+The command runs the structural regression, ID allocation tests, supplemental
+core tests, structural smoke, both full actual-target traces, and the independent
+checker. It exits nonzero on failure and prints the evidence directory. To
+retain evidence at a specific location, add `--output <directory>`. Pass
+`--node <executable>` when Node is not on PATH.
+
+Run individual suites:
 
 ```powershell
 python -B tests/structural.py
 node tests/structural.mjs
 python -B tests/id_allocation.py -v
 node --test tests/id_allocation.mjs
-python -B tests/conformance/structural_smoke.py
-Push-Location tests/conformance
-python check_conformance.py --self-test
-Pop-Location
+python -B tests/core.py -v
+node --test tests/core.mjs
 ```
 
-Pass the Node executable path as the first argument to structural_smoke.py
-if Node is outside PATH. The smoke runner starts isolated processes and passes
-only step inputs over stdin. It checks CT-001 except DescribeCapabilities,
-CT-002 through CT-013 (84 steps per language, including the ID allocation probes). Adapters currently consume
-one scenario per process and do not yet emit full release traces.
+## Python
 
-ID allocation uses UUID v4 by default. Trusted local callers can inject synchronous
-candidate generators using `AGraph.create(entity_id_generator=...)` and
-`AGraph.create({entityIdGenerator: ...})`, respectively. Graph ID generators use
-`graph_id_generator` and `graphIdGenerator`. Omitted IDs retry collisions up to
-16 candidate checks; an explicit ID never triggers the generator. A failed
-allocation or rejected Add does not commit an ID or a new revision. Generator
-callbacks must not mutate the authority or perform external side effects.
+```python
+from agraph import AGraph, EntityRef, date_time
 
-Only empty attribute maps and local string keys are implemented. Validation
-checks identity, incidence and profile only. The portable-v1 label in graph
-metadata identifies the intended profile. Full value support is pending.
-No release gate has passed. Keep allocation observations in trusted tests.
+g = AGraph.create(graph_id="Sports")
+a = g.add_vertex({"name": {"ko": "선수 A", "en": "Player A"}}, id="A")
+b = g.add_vertex({"name": "Club B"}, id="B")
+e = g.add_edge(EntityRef("Sports", "A"), "B", {"type": "MemberOf"}, id="e")
+g.set_attribute("e", "since", date_time("2026-12-29T00:00:00Z"),
+                expected_revision=e.revision)
+assert g.out_edges("A").value[0]["id"] == "e"
+assert g.validate().value["status"] == "valid"
+```
 
+Add the repository's `python/` directory to the import path. Packaging is
+not yet implemented.
+
+## JavaScript
+
+```javascript
+import {AGraph, EntityRef, dateTime, float64} from "./javascript/agraph.mjs";
+
+const g = AGraph.create({graphId: "Sports"});
+g.addVertex({name: {ko: "선수 A", en: "Player A"}}, {id: "A"});
+g.addVertex({name: "Club B"}, {id: "B"});
+const e = g.addEdge(new EntityRef("Sports", "A"), "B", {type: "MemberOf"}, {id: "e"});
+g.setAttribute("e", "since", dateTime("2026-12-29T00:00:00Z"), {expectedRevision: e.revision});
+g.addVertex({measurement: float64(2 ** 53)}, {id: "M"});
+console.assert(g.outEdges("A").value[0].id === "e");
+console.assert(g.validate().value.status === "valid");
+```
+
+Use `selectEntities(filter, {order: "id-asc"})` or the earlier
+`selectEntities({filter, order})` form. Python uses
+`select_entities(filter, order="id-asc")`. EntityRef can also be supplied as
+a plain `{graphId, id}` key object (not as a typed relationship Attribute).
+The explicit Float64 wrapper represents large binary64 values without
+ambiguous unsafe integral Number admission; its `.value` exposes the Number.
+Native JSON stringify is **not** the portable interchange codec (P2).
+
+ID allocation uses UUID v4 by default; trusted synchronous generators can be
+injected through `graph_id_generator` / `entity_id_generator` in Python or
+`graphIdGenerator` / `entityIdGenerator` in JavaScript. Omitted IDs allow
+up to 16 candidate checks. Rejected operations and reads do not advance
+revision; equivalent attribute changes return changed=false. Revision tokens
+are opaque strings, with the local issuer starting at "0".
+
+## Scope and limitations
+
+- Single synchronous local authority; not thread-safe, distributed, or a
+  database transaction engine. General circular Edge dependencies, reconnect,
+  explicit transaction, schema, partial graphs and persistence are deferred.
+- Python accepts exact built-in data dict/list and standard timezone/ZoneInfo
+  datetime instances; JS accepts plain data objects, dense arrays, string-keyed
+  Maps and valid Dates. Both reject unsupported native values and typed refs
+  in attributes. Node rejects Proxy before inspection; browser environments
+  cannot generally identify arbitrary Proxy without invoking traps. Use
+  data-only trusted or parsed inputs in browsers; browser/hostile-script
+  admission is **not certified**. This is not an authorization boundary.
+- The core favors correctness over indexing/large-graph performance; adjacency
+  and duplicate checks are derived from records, with no persisted index.
+- No SOCS regression, MongoDB, network, production security, or application
+  conformance has been performed yet. See the implementation plan.

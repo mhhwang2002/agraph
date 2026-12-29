@@ -2,6 +2,38 @@
 
 최신 항목을 위에 추가한다. 날짜, 브랜치 또는 커밋, 변경 범위, 재현 명령, 관찰 결과, 미검증 범위와 후속 문제를 기록한다.
 
+## RUN-003
+
+2026-12-29 · phase-1 · 원격 기준 Commit `ce395d4498bf4cbec7e1c5dc4a2fb748e5046c24`의 Blob SHA 대조 Cloud 사본 · Linux, Python 3.12.16, Node.js 24.24.0.
+
+대상: P1-02~05 및 P1-01 회귀. 실제 execution evidence는 [독립 checker 보고서](../tests/conformance/P1_RUN_003_REPORT.json)와 [소스 및 trace SHA-256 manifest](../tests/conformance/P1_RUN_003_MANIFEST.json)에 보존한다. 원본 fixture 및 checker SHA-256은 RUN-002와 동일하며 fixture 기대값, checker logic, 이론/규범 명세는 변경하지 않았다.
+
+Repository root에서 재현:
+
+```sh
+python -B tests/conformance/run_conformance.py
+# Optional: --node /path/to/node --output /path/to/evidence
+```
+
+위 실행은 각 언어의 structural.py/.mjs, id_allocation.py/.mjs, core.py/.mjs, structural_smoke.py, 두 full trace 및 원본 독립 checker의 --self-test/--trace를 실제로 호출한다. 각 scenario는 독립 프로세스로 분리하며 어댑터에는 기대값 없이 step inputs만 전달한다. 반환값과 ledger/records/revision은 실제 관찰을 기록한다; fixture의 symbolic revision을 입력용 이전 관찰 token으로 resolve하는 것 외에는 실제 revision을 변경하지 않는다. raw trace와 report의 SHA-256을 manifest에 기록했다. 두 실제 target을 명시적으로 실행하는 runner가 provenance 경계를 제공한다.
+
+| 검증 | Python | JavaScript |
+|---|---:|---:|
+| 기존 구조 회귀 | PASS (exit 0) | PASS (exit 0) |
+| ID Allocation 단위 테스트 | 8/8 | 8/8 |
+| [Core 추가 단위 테스트](../tests/core.py) / [JS](../tests/core.mjs) | 12/12 | 12/12 |
+| 구조 부분 smoke (전체 suite의 subset, 중복 합산하지 않음) | 84/84 | 84/84 |
+| 공통 fixture 전체 scenario | 56/56 PASS | 56/56 PASS |
+| 공통 fixture 실제 step | 441/441 | 441/441 |
+| FAIL / NOT RUN / N/A | 0 / 0 / 0 | 0 / 0 / 0 |
+| 각 target releaseGate | true | true |
+
+독립 checker self-test(합성 trace, 실제 target step 수에 더하지 않음): **10/10 PASS**. 원래 공통 18 operation capability 모두 선언하여 검증. ReconnectEdge, BeginTransaction, general profile absence tests는 실제 UNSUPPORTED_FEATURE 반환을 검사했다. **crossLanguageGate=true** (882 actual target steps, 112 scenario executions), 소스 변경 중 실행 여부 manifest 확인.
+
+추가 검증: qualified scope 전 연산, Revision 우선순위·stale allocator 미호출, 안전 정수/Float64/Boolean의 구분, 잘못된 날짜/offset/sub-ms 및 exact instant, typed ref/순환 값 거부, 별칭 및 Date 복사, 특수 key 안전성, patch/no-op, scalar 정렬·filter, 내용 동등성, 각 언어 seeded random DAG 12개에서 삭제 closure를 독립 fixed-point oracle과 비교. Python은 disposable state fault injection에서 Core violation 및 read-only Validate, JS Node에서는 accessor/Proxy trap 미실행, Map, sparse array, BigInt, symbol 및 미지원/잘못된 호출 형식의 오류를 추가 검증.
+
+미검증/제약: 이 gate는 원본 56개 P1 suite에 한정하며 372 source-register 전체, Windows, 브라우저(native Proxy 탐지 제한 포함), 다중 스레드/분산, 성능/자원 한계, Codec/DB/Schema/SOCS/GetRankPoint 및 실제 보안 release gate는 포함하지 않는다. 동적 browser script 객체를 서버 권위에 그대로 전달하는 것을 금지하는 data-only 입력과 Authorization은 이후 설계에 반영해야 한다. 원본 `VALIDATION_REPORT.json`은 역사적 fixture validation 증거로 유지한다.
+
 ## RUN-002
 
 2026-12-29 · phase-1 · 기준 원격 Commit `379138157505bfcf994f7cfe31a3a7553b155cdd` · SHA를 대조한 Cloud 작업 사본의 미반영 변경 · Linux · Python 3.12.16 · Node.js 24.24.0.

@@ -2,6 +2,18 @@
 
 새 항목은 위에 추가한다. 결정 번호와 날짜, 상태, 근거, 결정 내용, 영향받는 명세 절과 버전, 구현·테스트 반영 여부를 남긴다. 기존 결정을 바꾸면 이전 번호를 연결한다.
 
+<a id="i-003"></a>
+
+## I-003 · 2026-12-29 · 구현 선택 · P1 공통 값/Reference/Revision 및 검증
+
+P1-02~05 구현 선택이며 DP-01~38, API Contract 0.1.0 및 공통 fixture의 기대값을 변경하지 않는다.
+
+- AC-02/06/08/11: qualified key는 명시 EntityRef 또는 정확한 graphId/id map. Python expected_revision / JS expectedRevision은 String token이며 비문자열 option은 INVALID_ARGUMENT (호출 구조), 유효한 비교 token 불일치는 REVISION_CONFLICT. Local issuer는 "0"에서 의미 변경마다 1 증가, Reject/no-op/read에서 보존. ID와 scope → revision → 할당/대상 → 값 및 endpoint → duplicate 순으로 검증한다. GraphError의 code(AGraphError alias 포함)를 공통 결과로 사용.
+- AC-07/10: Python의 built-in dict/list와 aware datetime(timezone/ZoneInfo), JS의 inert plain data object/dense Array/string-keyed Map/valid Date를 지원. 임의 실행 객체, non-finite 값, 잘못된 Unicode, 순환 값 및 명시 EntityRef를 Attribute에서 거부. ordinary graphId/id map은 값이며 암묵적 참조가 아니다. JS float64(number)의 브랜드 불변 wrapper는 모호한 unsafe 정수-valued Number를 명시 Float 의미로 받아들이고, 안전한 정수와 동등성은 수치 기준. date_time/dateTime explicit ISO constructor는 source calendar/offset 및 sub-ms 정확성을 검사(밀리초 뒤 0만 있는 표현 허용). 이는 P2 wire codec이 아니다.
+- 안전성 범위: Node는 native util.types.isProxy로 객체 반사 전 Proxy를 거부하고 accessor를 평가하지 않는다. Browser에서 임의 Proxy trap 없는 판별은 보장할 수 없으므로 parsed/trusted data 경계를 전제로 하며 Browser hostile-object conformance는 주장하지 않는다. Python 사용자 정의 tzinfo/Mapping 등은 실행 위험 때문에 built-in data representation으로 변환해 전달해야 한다. Server 경계는 이후 Codec/Authorization으로 보호해야 한다.
+- AC-09, OP-11~18: adjacency는 별도 인덱스를 저장하지 않고 records에서 계산한다. Cascade는 reverse dependency worklist/visited를 사용해 I-001의 삽입 순서 전제를 제거한다(이 점에서 I-001 구현 선택을 대체). JS 기존 단일 {filter, order} option과 계약의 (filter, options)를 모두 지원. Entity 결과와 삭제 ID의 명시 정렬은 Unicode scalar comparator. ContentEquals는 Graph metadata/Ledger와 분리하고 독립 Graph 비교는 compareLocalIds 명시가 필요하다. Validate는 metadata, identity, ledger, values, incidence/profile, content uniqueness 및 Edge-dependency DAG 검사; adjacency는 derived이다.
+- AC-12/15: OP-01~18을 선언하고 Reconnect/Transaction은 UNSUPPORTED_FEATURE; P1 테스트에서 optional capability를 성공한 것처럼 표시하지 않는다. 실제 두 어댑터는 각 scenario를 별도 프로세스에서 실행해 관찰한 원시 revision과 record/ledger, 입력·반환 alias 및 allocator 호출 근거를 독립 checker에 제공한다. 원래 fixture/checker는 그대로 두고 [RUN-003](TEST_REPORT.md#run-003)에 결과를 기록한다.
+
 <a id="i-002"></a>
 
 ## I-002 · 2026-12-29 · 구현 선택 · 계층별 자동 ID 할당
@@ -29,5 +41,5 @@
 ## 2026-12-28 인수 기준선
 
 - [Formal Model v1.0.1](FORMAL_MODEL.md), [DP-01~38](DESIGN_PRINCIPLES.md), [API Contract v0.1.0](API_CONTRACT.md)을 인수했다. P1 필수 범위는 OP-01~18이다. DP-16에 따라 기존 API 호환은 강제하지 않으며 도메인 정확성 회귀 검증은 유지한다.
-- [Interchange](INTERCHANGE_FORMAT.md), [Schema](SCHEMA_SPECIFICATION.md), [Application Generator](APPLICATION_GENERATOR_SPECIFICATION.md), [Conformance](CONFORMANCE_TEST_SPECIFICATION.md)는 검토 초안이다. 세부 합의는 각 원문과 [최초 인수인계](../AGRAPH_LOCAL_HANDOFF/HANDOFF.md)를 확인한다.
+- [Interchange](INTERCHANGE_FORMAT.md), [Schema](SCHEMA_SPECIFICATION.md), [Application Generator](APPLICATION_GENERATOR_SPECIFICATION.md), [Conformance](CONFORMANCE_TEST_SPECIFICATION.md)는 검토 초안이다. 세부 합의는 각 원문과 최초 로컬 인수인계 자료(별도 AGRAPH_LOCAL_HANDOFF/HANDOFF.md)를 확인한다.
 - 인수 후 규범 명세 및 공통 기대값 변경은 없다. 부분 구현의 제한은 [미해결 문제](IMPLEMENTATION_STATUS.md)에서 추적한다.

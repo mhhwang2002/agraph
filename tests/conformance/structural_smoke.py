@@ -9,7 +9,7 @@ import check_conformance as checker
 ROOT = Path(__file__).resolve().parent
 suite = checker.load(ROOT / "AGRAPH_CORE_TEST_FIXTURES.json")
 checker.validate_suite(suite)
-targets = {"python": [sys.executable, "python_adapter.py"],
+targets = {"python": [sys.executable, "-B", "python_adapter.py"],
            "javascript": [sys.argv[1] if len(sys.argv) > 1 else "node", "js_adapter.mjs"]}
 for language, command in targets.items():
     count = 0

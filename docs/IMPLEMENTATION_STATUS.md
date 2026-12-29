@@ -1,41 +1,45 @@
-﻿# AGraph 최신 상태
+# AGraph 최신 상태
 
-2026-12-29 · Phase 1 · 자동 ID 할당 구현 및 부분 검증 · 전체 적합성 미검증
+2026-12-29 · Phase 1 · P1-01~05 구현 및 공통 적합성 검증 완료 (Python/Node.js 로컬 Core)
 
-**다음 작업은 P1-02: qualified EntityRef, expectedRevision 및 오류 우선순위 검증이다.** [API 계약](API_CONTRACT.md)의 AC-02/06/11에 따라 다른 Graph의 qualified ref와 stale revision을 명시적으로 Reject하고 실패 전후 ledger, records, revision이 일치하는지 검증한다. CT-014 이후 관련 사례를 확인하고 기존 84단계 및 ID 단위 테스트도 재실행한다.
+**다음 작업은 P2: Portable Interchange (정규 교환 표현과 Checkpoint Codec)**.
+[INTERCHANGE_FORMAT.md](INTERCHANGE_FORMAT.md)에 따라 Full Graph와 Checkpoint의 의미를 구분하고, Graph/Entity ID, Kind, src/dst, portable value, Revision 및 필요한 ID Ledger를 보존하는 Python/JS encode/decode와 양방향 테스트를 구현한다. 단순 JSON stringify를 교환 표현으로 간주하지 않는다. P2에서 기존 ID 할당 이력과 Graph 생성/restore의 분리 경계를 특히 검증한다.
 
 ## Phase별 진행 상태
 
 | Phase | 범위 | 상태 |
 |---|---|---|
-| P0 | 기준선과 계약 | 계약·테스트 키트 인수, 기존 소스 대조 미완 |
-| P1 | 공통 Entity 및 Value Core | 구조 및 자동 ID 할당 일부 구현, 전체 검증 전 |
-| P2 | Portable Interchange | 초안 있음, 구현 대기 |
-| P3 | SOCS 통합 | 대기 |
-| P4 | Schema, Transaction, Partial Query | 초안 있음, 구현 대기 |
-| P5 | MongoDB Adapter | 대기 |
-| P6 | GetRankPoint 시범 적용 및 동기화 | 대기 |
-| P7 | 인가, 이력, 복구 | 대기 |
+| P0 | 기준선과 계약 | 계약·공통 fixture 확보; SOCS 실제 회귀 기준선은 P3 전 확보 필요 |
+| P1 | Common Entity & Value Core | **P1-01~05 공통 suite 완료: 양쪽 56/56 시나리오, 441/441 단계, crossLanguageGate=true** |
+| P2 | Portable Interchange | 명세 초안 있음, 다음 구현 |
+| P3 | SOCS 통합 | 대기; 별도 통합 경로 가능 |
+| P4 | Schema, Transaction, Partial Query | 명세 초안 있음, 구현 대기 |
+| P5 | MongoDB Storage Adapter | 대기; B/C 모델의 의미 일치 및 트랜잭션 검증 필요 |
+| P6 | GetRankPoint 시범 적용 및 동기화 | 대기; P4부터 Domain 설계, P5부터 DB 기반 pilot 가능 |
+| P7 | 인가, 이력, 복구 | 대기; 실제 사용자 데이터 및 외부 공개 전에 운영 보안 gate 필수 |
+
+## P1 완료 증거
+
+| 작업 | 구현 및 결과 |
+|---|---|
+| P1-01 | 자동 UUID v4 및 충돌 재시도, ID Ledger, 미확정 후보 보호. 기존 CT-007~009 및 ID 단위 테스트 유지 |
+| P1-02 | AC-02/06/08/11: qualified EntityRef, foreign Graph Reject, opaque Revision(초기 "0"), expectedRevision, 오류 우선순위, 변경/Reject/no-op 결과 |
+| P1-03 | AC-07/10, DP-23/24: portable values, explicit Float64/DateTime, Unicode, immutable typed reference, alias isolation, atomic patch, Edge 중복 판정 |
+| P1-04 | AC-09 및 OP-12~18: filter/정렬, adjacency, distinct neighbors, endpoint inspection, content equality, 현재 적용 불변식 검사, 삭제 closure |
+| P1-05 | OP-01~18 capability 선언, 실제 양 언어 adapter/trace runner. 원본 fixture 56개/441단계씩 PASS 및 독립 checker PASS. 미지원 Reconnect/Transaction 명시 Reject |
+
+[RUN-003](TEST_REPORT.md#run-003) 및 [실행 명령](../README.md#run-all-p1-tests)을 참고한다. 초기 `VALIDATION_REPORT.json`과 `CONFORMANCE_TRACEABILITY.json`은 과거 자료로 보존한다. 이번 결과는 56개 P1 시나리오 적합성 증거이지 372개 전체 이론/응용 source register의 일괄 검증은 아니다.
+
+## 구현 기준선 및 미검증 경계
+
+- 작업 브랜치 `phase-1`, Windows 사용 경로 `D:\Dev\agraph`. 이번 작업의 실제 GitHub 기준 Commit은 `ce395d4498bf4cbec7e1c5dc4a2fb748e5046c24`이다. Cloud 검증 사본의 관련 원본 17개 파일을 원격 Blob SHA로 대조했다. 기존 GitHub master 및 기존 SOCS 소스는 변경하지 않는다.
+- 단일 로컬, 동기, Full Graph 권위이다. 멀티스레드/분산 원자성, 명시 트랜잭션, 순환 Edge dependency, Schema/partial, Codec/Storage 및 인가/복구는 미구현 또는 미검증이다. Node.js 환경에서 JS proxy 거부를 검증했으나 Browser에서 임의의 Proxy를 부작용 없이 일반적으로 판별하는 기능은 없으므로 신뢰된/파싱한 순수 데이터 입력만 대상으로 하고 브라우저 검증은 별도 작업이다.
+- Python은 실제 built-in dict/list, 표준 timezone/ZoneInfo의 datetime 등 데이터 값을 사용한다. 사용자 정의 Mapping/tzinfo 등 임의 실행 객체는 거부한다. JS는 plain data object, dense Array, string-keyed Map 등 지원. 아주 깊은 재귀 값 및 대규모 Graph 성능·자원 한계 검증은 별도이다.
+- P1 구현은 정합성 우선으로 adjacency를 scan하고 Edge 중복을 정확한 비교로 판정한다. Validate는 해당 상태의 정합성을 확인하나 과거 모든 전이의 무결성을 증명하지 않는다. 원격/DB/인가 보안 검사는 후속 단계에서 수행한다. Ledger 관찰은 trusted test에서만 사용한다.
+- Windows Local과 브라우저에서 전체 suite를 재실행해야 한다. P3에 실제 SOCS domain regression을 수행하고 P6에는 기존 GetRankPoint 랭킹 및 SQL migration 결과를 검증한다.
 
 ## 새 스레드에서 이어가기
 
-[작업 규칙](../AGENTS.md) → [결정 및 명세 변경](DESIGN_DECISIONS.md) → [최근 구현과 테스트](DEVELOPMENT_LOG.md) 순으로 확인한다. 저장소 접근이 없는 대화에는 이 문서들과 해당 작업의 명세·코드·fixture를 첨부한다.
+[작업 규칙](../AGENTS.md) → 본 문서 → [결정 및 명세 변경](DESIGN_DECISIONS.md) → [작업 이력](DEVELOPMENT_LOG.md) → [테스트 보고서](TEST_REPORT.md) 순으로 확인한다. 저장소 접근이 없는 대화에는 해당 명세·코드·fixture를 함께 제공한다.
 
-- 로컬 경로는 `D:\Dev\agraph`이고 작업 브랜치는 `phase-1`이다. 최초 확인 시 커밋과 remote가 없었으나 GitHub의 기존 master 이력을 보존해 연결했다. 실제 GitHub 기준 Commit은 `379138157505bfcf994f7cfe31a3a7553b155cdd`이다. 이 개정의 변경 및 테스트는 해당 Commit의 파일을 해시로 대조한 Cloud 검증 사본에서 수행했다. P1-01의 검증된 변경은 이 구현 Commit에 포함한다. 반영은 사용자 명시 승인에 따르며 원격/로컬 Git 상태는 다시 확인한다.
-- [Python](../python/agraph.py)과 [JavaScript](../javascript/agraph.mjs)는 Graph 생성·정보·지원 범위 조회, Vertex와 Edge 생성, 단건 조회·존재 확인, 삭제, 목록 조회, endpoint 조회, 기본 검증까지 11개 연산 진입점을 제공한다. 각 계약의 구현은 부분적이다.
-- 공통 ID 공간, retired ID 재사용 방지, 두 구조 프로파일, 중첩 Edge 연쇄 삭제와 반환값 격리를 구현했다. 자동 UUID v4, Graph/Entity 후보 생성기 주입, 최대 16회 후보 검사 및 확정 Ledger 보존을 구현했다. 현재 속성은 빈 맵, 키는 로컬 문자열만 지원한다.
-- [최근 검증](TEST_REPORT.md#run-002)에서 언어별 기존/신규 구조 검사 84단계(기존 71 + CT-007~009 13단계) 및 별도의 ID 단위 테스트 각 8개가 통과했다. 전체 56개 시나리오 441단계의 실제 trace는 미실행이다. **crossLanguageGate=false**.
-
-## 미해결 문제와 완료 조건
-
-| 번호 | 현재 제약 | 완료 확인 |
-|---|---|---|
-| P1-01 | 자동 ID 충돌 재시도 및 테스트 생성기 구현 완료 (부분 적합성 검증) | CT-007~009 양쪽 PASS; Graph ID 충돌 및 실패 원자성 단위 테스트 각 8개 PASS |
-| P1-02 | qualified reference, 예상 revision, 오류 우선순위 검증 미완. 기존 JS가 expectedRevision 옵션을 무시하는 결함 확인 | 다른 Graph 참조 및 stale revision 거부 시 상태 불변 확인 |
-| P1-03 | info의 portable-v1 표기와 실제 값 지원 범위가 다름 | Portable Value, 동등성, 복사 격리, 원자적 속성 변경 및 중복 Edge 거부 검증 |
-| P1-04 | 필터, 인접 조회, 이웃 조회, 내용 동등성, 전체 불변식 검증 미완. 기존 JS의 filter 무시 및 부분 Validate의 valid 표기 보완 필요 | OP-12~18 계약별 양쪽 테스트 |
-| P1-05 | 부분 어댑터만 존재하며 CT-001의 지원 범위 검사도 제외됨 | 실제 양쪽 trace와 독립 checker 보고서에서 전체 게이트 확인 |
-
-## 기준 자료
-
-[이론 모델](FORMAL_MODEL.md)과 [설계 원칙](DESIGN_PRINCIPLES.md)이 의미의 기준이다. [구현 계획](AGRAPH_IMPLEMENTATION_PLAN_kr.md)과 [적합성 명세 §11~12](CONFORMANCE_TEST_SPECIFICATION.md)를 참조한다. P1은 메모리 전용이다. 서버 인가, DB, SOCS 및 GetRankPoint 회귀 검증은 후속 단계다. 테스트용 ledger 관찰 정보를 클라이언트에 노출하지 않는다.
+[이론 모델](FORMAL_MODEL.md), [설계 원칙](DESIGN_PRINCIPLES.md), [API 계약](API_CONTRACT.md), [구현 계획](AGRAPH_IMPLEMENTATION_PLAN_kr.md)은 기준 자료이다.

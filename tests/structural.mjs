@@ -13,5 +13,5 @@ assert.deepEqual(graph.getEntity("ab").value.attrs, {});
 assert.deepEqual(graph.removeEntity("a").value.deletedIds, ["a", "ab", "child", "nested"]);
 assert.equal(graph.hasEntity("b").value, true);
 assert.equal(graph.validate().value.status, "valid");
-assert.equal(AGraph.describeCapabilities().operations.length, 11);
+assert.equal(AGraph.describeCapabilities().operations.length, 18);
 
