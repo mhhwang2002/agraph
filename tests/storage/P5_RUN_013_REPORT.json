@@ -1,0 +1,1839 @@
+{
+  "run": "RUN-013",
+  "status": "PASS",
+  "python": "3.12.16",
+  "pymongo": "4.20.3",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "topology": "single-member replica set / localhost",
+  "cacheGB": 0.25,
+  "sizesPlayers": [
+    20,
+    100,
+    300
+  ],
+  "pairedSamples": 5,
+  "trials": [
+    {
+      "players": 20,
+      "entities": 140,
+      "layout": "B",
+      "samplesMs": {
+        "point": {
+          "verified": [
+            280.306274,
+            229.672345,
+            273.164162,
+            109.932972,
+            183.59465
+          ],
+          "indexed": [
+            50.521851,
+            35.725226,
+            22.780016,
+            10.612739,
+            16.583603
+          ]
+        },
+        "partial": {
+          "verified": [
+            230.74929,
+            256.703797,
+            228.22488,
+            172.028753,
+            350.196032
+          ],
+          "indexed": [
+            78.224037,
+            52.125652,
+            39.619089,
+            76.542368,
+            126.822523
+          ]
+        },
+        "adjacency": {
+          "verified": [
+            224.257621,
+            240.792409,
+            227.320759,
+            292.518488,
+            184.285355
+          ],
+          "indexed": [
+            38.979628,
+            55.109786,
+            78.010374,
+            59.165704,
+            15.860491
+          ]
+        },
+        "selection": {
+          "verified": [
+            216.139157,
+            235.957741,
+            227.888673,
+            267.400599,
+            108.997969
+          ],
+          "indexed": [
+            50.171272,
+            204.889494,
+            32.74734,
+            37.580132,
+            20.326372
+          ]
+        }
+      },
+      "summary": {
+        "point": {
+          "verified": {
+            "medianMs": 229.672345,
+            "minMs": 109.932972,
+            "maxMs": 280.306274
+          },
+          "indexed": {
+            "medianMs": 22.780016,
+            "minMs": 10.612739,
+            "maxMs": 50.521851
+          },
+          "pairedSpeedup": {
+            "median": 10.358586223594118,
+            "min": 5.548218611388565,
+            "max": 11.991394650469077
+          }
+        },
+        "partial": {
+          "verified": {
+            "medianMs": 230.74929,
+            "minMs": 172.028753,
+            "maxMs": 350.196032
+          },
+          "indexed": {
+            "medianMs": 76.542368,
+            "minMs": 39.619089,
+            "maxMs": 126.822523
+          },
+          "pairedSpeedup": {
+            "median": 2.9498514631762105,
+            "min": 2.247497137794326,
+            "max": 5.760477733347175
+          }
+        },
+        "adjacency": {
+          "verified": {
+            "medianMs": 227.320759,
+            "minMs": 184.285355,
+            "maxMs": 292.518488
+          },
+          "indexed": {
+            "medianMs": 55.109786,
+            "minMs": 15.860491,
+            "maxMs": 78.010374
+          },
+          "pairedSpeedup": {
+            "median": 4.94405488693247,
+            "min": 2.9139811456358355,
+            "max": 11.619145649400137
+          }
+        },
+        "selection": {
+          "verified": {
+            "medianMs": 227.888673,
+            "minMs": 108.997969,
+            "maxMs": 267.400599
+          },
+          "indexed": {
+            "medianMs": 37.580132,
+            "minMs": 20.326372,
+            "maxMs": 204.889494
+          },
+          "pairedSpeedup": {
+            "median": 5.362391724406106,
+            "min": 1.1516341633407519,
+            "max": 7.115477907315493
+          }
+        }
+      },
+      "transfers": {
+        "point": {
+          "verified": {
+            "findCommands": 5,
+            "snapshotTransactions": 1,
+            "transactionIds": 1,
+            "documents": {
+              "agraph_graphs": 1,
+              "agraph_entities": 0,
+              "agraph_vertices": 60,
+              "agraph_edges": 80,
+              "agraph_allocated_ids": 140
+            },
+            "totalDocuments": 281
+          },
+          "indexed": {
+            "findCommands": 5,
+            "snapshotTransactions": 1,
+            "transactionIds": 1,
+            "documents": {
+              "agraph_graphs": 1,
+              "agraph_entities": 0,
+              "agraph_vertices": 1,
+              "agraph_edges": 0,
+              "agraph_allocated_ids": 1
+            },
+            "totalDocuments": 3
+          }
+        },
+        "partial": {
+          "verified": {
+            "findCommands": 5,
+            "snapshotTransactions": 1,
+            "transactionIds": 1,
+            "documents": {
+              "agraph_graphs": 1,
+              "agraph_entities": 0,
+              "agraph_vertices": 60,
+              "agraph_edges": 80,
+              "agraph_allocated_ids": 140
+            },
+            "totalDocuments": 281
+          },
+          "indexed": {
+            "findCommands": 9,
+            "snapshotTransactions": 1,
+            "transactionIds": 1,
+            "documents": {
+              "agraph_graphs": 1,
+              "agraph_entities": 0,
+              "agraph_vertices": 2,
+              "agraph_edges": 1,
+              "agraph_allocated_ids": 3
+            },
+            "totalDocuments": 7
+          }
+        },
+        "adjacency": {
+          "verified": {
+            "findCommands": 5,
+            "snapshotTransactions": 1,
+            "transactionIds": 1,
+            "documents": {
+              "agraph_graphs": 1,
+              "agraph_entities": 0,
+              "agraph_vertices": 60,
+              "agraph_edges": 80,
+              "agraph_allocated_ids": 140
+            },
+            "totalDocuments": 281
+          },
+          "indexed": {
+            "findCommands": 14,
+            "snapshotTransactions": 1,
+            "transactionIds": 1,
+            "documents": {
+              "agraph_graphs": 1,
+              "agraph_entities": 0,
+              "agraph_vertices": 5,
+              "agraph_edges": 8,
+              "agraph_allocated_ids": 9
+            },
+            "totalDocuments": 23
+          }
+        },
+        "selection": {
+          "verified": {
+            "findCommands": 5,
+            "snapshotTransactions": 1,
+            "transactionIds": 1,
+            "documents": {
+              "agraph_graphs": 1,
+              "agraph_entities": 0,
+              "agraph_vertices": 60,
+              "agraph_edges": 80,
+              "agraph_allocated_ids": 140
+            },
+            "totalDocuments": 281
+          },
+          "indexed": {
+            "findCommands": 6,
+            "snapshotTransactions": 1,
+            "transactionIds": 1,
+            "documents": {
+              "agraph_graphs": 1,
+              "agraph_vertices": 40,
+              "agraph_entities": 0,
+              "agraph_edges": 0,
+              "agraph_allocated_ids": 20
+            },
+            "totalDocuments": 61
+          }
+        }
+      },
+      "explain": {
+        "point": {
+          "indexes": [
+            "graph_entity_unique"
+          ],
+          "returned": 1,
+          "docsExamined": 1,
+          "keysExamined": 1
+        },
+        "ledger": {
+          "indexes": [
+            "graph_entity_unique"
+          ],
+          "returned": 1,
+          "docsExamined": 1,
+          "keysExamined": 1
+        },
+        "adjacency": {
+          "indexes": [
+            "graph_source"
+          ],
+          "returned": 4,
+          "docsExamined": 4,
+          "keysExamined": 4
+        },
+        "selection": {
+          "indexes": [
+            "graph_entity_unique"
+          ],
+          "returned": 20,
+          "docsExamined": 60,
+          "keysExamined": 60
+        }
+      },
+      "checkpointDigest": "df140b690e77c87be82a2ce01193c0a178fd285089c98961395aee0bcf12f899"
+    },
+    {
+      "players": 20,
+      "entities": 140,
+      "layout": "C",
+      "samplesMs": {
+        "point": {
+          "verified": [
+            124.051206,
+            160.941335,
+            129.714639,
+            148.548488,
+            118.527914
+          ],
+          "indexed": [
+            10.953053,
+            15.034395,
+            18.08603,
+            14.012021,
+            25.5385
+          ]
+        },
+        "partial": {
+          "verified": [
+            173.383918,
+            167.027646,
+            143.07031,
+            132.141953,
+            163.855613
+          ],
+          "indexed": [
+            19.515909,
+            12.142499,
+            26.085881,
+            21.088702,
+            20.466358
+          ]
+        },
+        "adjacency": {
+          "verified": [
+            167.09154,
+            132.069464,
+            139.187739,
+            143.337703,
+            143.164682
+          ],
+          "indexed": [
+            34.663754,
+            17.757234,
+            27.64912,
+            24.152311,
+            31.995056
+          ]
+        },
+        "selection": {
+          "verified": [
+            170.223036,
+            111.769983,
+            151.079358,
+            142.346543,
+            128.461221
+          ],
+          "indexed": [
+            44.276353,
+            32.026092,
+            25.238286,
+            23.773024,
+            41.67695
+          ]
+        }
+      },
+      "summary": {
+        "point": {
+          "verified": {
+            "medianMs": 129.714639,
+            "minMs": 118.527914,
+            "maxMs": 160.941335
+          },
+          "indexed": {
+            "medianMs": 15.034395,
+            "minMs": 10.953053,
+            "maxMs": 25.5385
+          },
+          "pairedSpeedup": {
+            "median": 10.60150338056159,
+            "min": 4.641146269358028,
+            "max": 11.325719504872293
+          }
+        },
+        "partial": {
+          "verified": {
+            "medianMs": 163.855613,
+            "minMs": 132.141953,
+            "maxMs": 173.383918
+          },
+          "indexed": {
+            "medianMs": 20.466358,
+            "minMs": 12.142499,
+            "maxMs": 26.085881
+          },
+          "pairedSpeedup": {
+            "median": 8.00609531993919,
+            "min": 5.484588003755748,
+            "max": 13.755623615863588
+          }
+        },
+        "adjacency": {
+          "verified": {
+            "medianMs": 143.164682,
+            "minMs": 132.069464,
+            "maxMs": 167.09154
+          },
+          "indexed": {
+            "medianMs": 27.64912,
+            "minMs": 17.757234,
+            "maxMs": 34.663754
+          },
+          "pairedSpeedup": {
+            "median": 5.0340748276979514,
+            "min": 4.474587636289806,
+            "max": 7.437502034382157
+          }
+        },
+        "selection": {
+          "verified": {
+            "medianMs": 142.346543,
+            "minMs": 111.769983,
+            "maxMs": 170.223036
+          },
+          "indexed": {
+            "medianMs": 32.026092,
+            "minMs": 23.773024,
+            "maxMs": 44.276353
+          },
+          "pairedSpeedup": {
+            "median": 3.8445586518835464,
+            "min": 3.0823085902399288,
+            "max": 5.987733954249993
+          }
+        }
+      },
+      "transfers": {
+        "point": {
+          "verified": {
+            "findCommands": 5,
+            "snapshotTransactions": 1,
+            "transactionIds": 1,
+            "documents": {
+              "agraph_graphs": 1,
+              "agraph_entities": 140,
+              "agraph_vertices": 0,
+              "agraph_edges": 0,
+              "agraph_allocated_ids": 140
+            },
+            "totalDocuments": 281
+          },
+          "indexed": {
+            "findCommands": 5,
+            "snapshotTransactions": 1,
+            "transactionIds": 1,
+            "documents": {
+              "agraph_graphs": 1,
+              "agraph_entities": 1,
+              "agraph_vertices": 0,
+              "agraph_edges": 0,
+              "agraph_allocated_ids": 1
+            },
+            "totalDocuments": 3
+          }
+        },
+        "partial": {
+          "verified": {
+            "findCommands": 5,
+            "snapshotTransactions": 1,
+            "transactionIds": 1,
+            "documents": {
+              "agraph_graphs": 1,
+              "agraph_entities": 140,
+              "agraph_vertices": 0,
+              "agraph_edges": 0,
+              "agraph_allocated_ids": 140
+            },
+            "totalDocuments": 281
+          },
+          "indexed": {
+            "findCommands": 9,
+            "snapshotTransactions": 1,
+            "transactionIds": 1,
+            "documents": {
+              "agraph_graphs": 1,
+              "agraph_entities": 3,
+              "agraph_vertices": 0,
+              "agraph_edges": 0,
+              "agraph_allocated_ids": 3
+            },
+            "totalDocuments": 7
+          }
+        },
+        "adjacency": {
+          "verified": {
+            "findCommands": 5,
+            "snapshotTransactions": 1,
+            "transactionIds": 1,
+            "documents": {
+              "agraph_graphs": 1,
+              "agraph_entities": 140,
+              "agraph_vertices": 0,
+              "agraph_edges": 0,
+              "agraph_allocated_ids": 140
+            },
+            "totalDocuments": 281
+          },
+          "indexed": {
+            "findCommands": 14,
+            "snapshotTransactions": 1,
+            "transactionIds": 1,
+            "documents": {
+              "agraph_graphs": 1,
+              "agraph_entities": 13,
+              "agraph_vertices": 0,
+              "agraph_edges": 0,
+              "agraph_allocated_ids": 9
+            },
+            "totalDocuments": 23
+          }
+        },
+        "selection": {
+          "verified": {
+            "findCommands": 5,
+            "snapshotTransactions": 1,
+            "transactionIds": 1,
+            "documents": {
+              "agraph_graphs": 1,
+              "agraph_entities": 140,
+              "agraph_vertices": 0,
+              "agraph_edges": 0,
+              "agraph_allocated_ids": 140
+            },
+            "totalDocuments": 281
+          },
+          "indexed": {
+            "findCommands": 6,
+            "snapshotTransactions": 1,
+            "transactionIds": 1,
+            "documents": {
+              "agraph_graphs": 1,
+              "agraph_entities": 40,
+              "agraph_vertices": 0,
+              "agraph_edges": 0,
+              "agraph_allocated_ids": 20
+            },
+            "totalDocuments": 61
+          }
+        }
+      },
+      "explain": {
+        "point": {
+          "indexes": [
+            "graph_entity_unique"
+          ],
+          "returned": 1,
+          "docsExamined": 1,
+          "keysExamined": 1
+        },
+        "ledger": {
+          "indexes": [
+            "graph_entity_unique"
+          ],
+          "returned": 1,
+          "docsExamined": 1,
+          "keysExamined": 1
+        },
+        "adjacency": {
+          "indexes": [
+            "graph_source"
+          ],
+          "returned": 4,
+          "docsExamined": 4,
+          "keysExamined": 4
+        },
+        "selection": {
+          "indexes": [
+            "graph_kind"
+          ],
+          "returned": 20,
+          "docsExamined": 60,
+          "keysExamined": 60
+        }
+      },
+      "checkpointDigest": "df140b690e77c87be82a2ce01193c0a178fd285089c98961395aee0bcf12f899"
+    },
+    {
+      "players": 100,
+      "entities": 700,
+      "layout": "B",
+      "samplesMs": {
+        "point": {
+          "verified": [
+            522.061049,
+            1164.517347,
+            1004.903368,
+            1107.396506,
+            1061.095337
+          ],
+          "indexed": [
+            13.228668,
+            35.683874,
+            77.515828,
+            23.291108,
+            17.445644
+          ]
+        },
+        "partial": {
+          "verified": [
+            570.181205,
+            1248.594795,
+            753.112092,
+            1033.169774,
+            894.525074
+          ],
+          "indexed": [
+            22.796571,
+            13.189474,
+            20.644654,
+            47.629067,
+            29.49959
+          ]
+        },
+        "adjacency": {
+          "verified": [
+            576.524655,
+            599.811637,
+            606.447128,
+            694.619314,
+            944.085065
+          ],
+          "indexed": [
+            68.140486,
+            27.444798,
+            57.256124,
+            28.91709,
+            36.073875
+          ]
+        },
+        "selection": {
+          "verified": [
+            922.872309,
+            489.572829,
+            668.369329,
+            542.086134,
+            718.133314
+          ],
+          "indexed": [
+            65.271076,
+            73.392905,
+            63.035582,
+            53.477921,
+            53.47357
+          ]
+        }
+      },
+      "summary": {
+        "point": {
+          "verified": {
+            "medianMs": 1061.095337,
+            "minMs": 522.061049,
+            "maxMs": 1164.517347
+          },
+          "indexed": {
+            "medianMs": 23.291108,
+            "minMs": 13.228668,
+            "maxMs": 77.515828
+          },
+          "pairedSpeedup": {
+            "median": 39.46437003332459,
+            "min": 12.96384743513286,
+            "max": 60.82293878059187
+          }
+        },
+        "partial": {
+          "verified": {
+            "medianMs": 894.525074,
+            "minMs": 570.181205,
+            "maxMs": 1248.594795
+          },
+          "indexed": {
+            "medianMs": 22.796571,
+            "minMs": 13.189474,
+            "maxMs": 47.629067
+          },
+          "pairedSpeedup": {
+            "median": 30.323305306955113,
+            "min": 21.692001105123474,
+            "max": 94.6660037390422
+          }
+        },
+        "adjacency": {
+          "verified": {
+            "medianMs": 606.447128,
+            "minMs": 576.524655,
+            "maxMs": 944.085065
+          },
+          "indexed": {
+            "medianMs": 36.073875,
+            "minMs": 27.444798,
+            "maxMs": 68.140486
+          },
+          "pairedSpeedup": {
+            "median": 21.855203197341808,
+            "min": 8.460823936594759,
+            "max": 26.170880311582827
+          }
+        },
+        "selection": {
+          "verified": {
+            "medianMs": 668.369329,
+            "minMs": 489.572829,
+            "maxMs": 922.872309
+          },
+          "indexed": {
+            "medianMs": 63.035582,
+            "minMs": 53.47357,
+            "maxMs": 73.392905
+          },
+          "pairedSpeedup": {
+            "median": 10.60304843381949,
+            "min": 6.670574342301889,
+            "max": 14.139069945775065
+          }
+        }
+      },
+      "transfers": {
+        "point": {
+          "verified": {
+            "findCommands": 5,
+            "snapshotTransactions": 1,
+            "transactionIds": 1,
+            "documents": {
+              "agraph_graphs": 1,
+              "agraph_entities": 0,
+              "agraph_vertices": 300,
+              "agraph_edges": 400,
+              "agraph_allocated_ids": 700
+            },
+            "totalDocuments": 1401
+          },
+          "indexed": {
+            "findCommands": 5,
+            "snapshotTransactions": 1,
+            "transactionIds": 1,
+            "documents": {
+              "agraph_graphs": 1,
+              "agraph_entities": 0,
+              "agraph_vertices": 1,
+              "agraph_edges": 0,
+              "agraph_allocated_ids": 1
+            },
+            "totalDocuments": 3
+          }
+        },
+        "partial": {
+          "verified": {
+            "findCommands": 5,
+            "snapshotTransactions": 1,
+            "transactionIds": 1,
+            "documents": {
+              "agraph_graphs": 1,
+              "agraph_entities": 0,
+              "agraph_vertices": 300,
+              "agraph_edges": 400,
+              "agraph_allocated_ids": 700
+            },
+            "totalDocuments": 1401
+          },
+          "indexed": {
+            "findCommands": 9,
+            "snapshotTransactions": 1,
+            "transactionIds": 1,
+            "documents": {
+              "agraph_graphs": 1,
+              "agraph_entities": 0,
+              "agraph_vertices": 2,
+              "agraph_edges": 1,
+              "agraph_allocated_ids": 3
+            },
+            "totalDocuments": 7
+          }
+        },
+        "adjacency": {
+          "verified": {
+            "findCommands": 5,
+            "snapshotTransactions": 1,
+            "transactionIds": 1,
+            "documents": {
+              "agraph_graphs": 1,
+              "agraph_entities": 0,
+              "agraph_vertices": 300,
+              "agraph_edges": 400,
+              "agraph_allocated_ids": 700
+            },
+            "totalDocuments": 1401
+          },
+          "indexed": {
+            "findCommands": 14,
+            "snapshotTransactions": 1,
+            "transactionIds": 1,
+            "documents": {
+              "agraph_graphs": 1,
+              "agraph_entities": 0,
+              "agraph_vertices": 5,
+              "agraph_edges": 8,
+              "agraph_allocated_ids": 9
+            },
+            "totalDocuments": 23
+          }
+        },
+        "selection": {
+          "verified": {
+            "findCommands": 5,
+            "snapshotTransactions": 1,
+            "transactionIds": 1,
+            "documents": {
+              "agraph_graphs": 1,
+              "agraph_entities": 0,
+              "agraph_vertices": 300,
+              "agraph_edges": 400,
+              "agraph_allocated_ids": 700
+            },
+            "totalDocuments": 1401
+          },
+          "indexed": {
+            "findCommands": 6,
+            "snapshotTransactions": 1,
+            "transactionIds": 1,
+            "documents": {
+              "agraph_graphs": 1,
+              "agraph_vertices": 200,
+              "agraph_entities": 0,
+              "agraph_edges": 0,
+              "agraph_allocated_ids": 100
+            },
+            "totalDocuments": 301
+          }
+        }
+      },
+      "explain": {
+        "point": {
+          "indexes": [
+            "graph_entity_unique"
+          ],
+          "returned": 1,
+          "docsExamined": 1,
+          "keysExamined": 1
+        },
+        "ledger": {
+          "indexes": [
+            "graph_entity_unique"
+          ],
+          "returned": 1,
+          "docsExamined": 1,
+          "keysExamined": 1
+        },
+        "adjacency": {
+          "indexes": [
+            "graph_source"
+          ],
+          "returned": 4,
+          "docsExamined": 4,
+          "keysExamined": 4
+        },
+        "selection": {
+          "indexes": [
+            "graph_entity_unique"
+          ],
+          "returned": 100,
+          "docsExamined": 300,
+          "keysExamined": 300
+        }
+      },
+      "checkpointDigest": "530c1efc3e60d6c6942b3239767ba9c7a5a35bb12f863cac7ed55cca9c9d968a"
+    },
+    {
+      "players": 100,
+      "entities": 700,
+      "layout": "C",
+      "samplesMs": {
+        "point": {
+          "verified": [
+            876.255319,
+            509.193899,
+            496.948366,
+            579.295613,
+            910.563602
+          ],
+          "indexed": [
+            11.150302,
+            12.711959,
+            10.99624,
+            20.684283,
+            32.701261
+          ]
+        },
+        "partial": {
+          "verified": [
+            602.5575,
+            595.357452,
+            635.165622,
+            524.351144,
+            770.371306
+          ],
+          "indexed": [
+            15.872869,
+            19.795211,
+            13.026052,
+            11.443143,
+            25.99579
+          ]
+        },
+        "adjacency": {
+          "verified": [
+            595.887073,
+            951.676201,
+            525.46441,
+            702.917676,
+            731.200058
+          ],
+          "indexed": [
+            16.809914,
+            132.310621,
+            20.643591,
+            18.184899,
+            189.271391
+          ]
+        },
+        "selection": {
+          "verified": [
+            527.334052,
+            803.388042,
+            460.052451,
+            479.325489,
+            544.235379
+          ],
+          "indexed": [
+            45.721426,
+            37.794951,
+            64.896448,
+            68.669616,
+            51.577214
+          ]
+        }
+      },
+      "summary": {
+        "point": {
+          "verified": {
+            "medianMs": 579.295613,
+            "minMs": 496.948366,
+            "maxMs": 910.563602
+          },
+          "indexed": {
+            "medianMs": 12.711959,
+            "minMs": 10.99624,
+            "maxMs": 32.701261
+          },
+          "pairedSpeedup": {
+            "median": 40.0562886491374,
+            "min": 27.844907937953828,
+            "max": 78.5857924744998
+          }
+        },
+        "partial": {
+          "verified": {
+            "medianMs": 602.5575,
+            "minMs": 524.351144,
+            "maxMs": 770.371306
+          },
+          "indexed": {
+            "medianMs": 15.872869,
+            "minMs": 11.443143,
+            "maxMs": 25.99579
+          },
+          "pairedSpeedup": {
+            "median": 37.96147375751668,
+            "min": 29.63446411899773,
+            "max": 48.761176602089414
+          }
+        },
+        "adjacency": {
+          "verified": {
+            "medianMs": 702.917676,
+            "minMs": 525.46441,
+            "maxMs": 951.676201
+          },
+          "indexed": {
+            "medianMs": 20.643591,
+            "minMs": 16.809914,
+            "maxMs": 189.271391
+          },
+          "pairedSpeedup": {
+            "median": 25.45411842348553,
+            "min": 3.8632360344411483,
+            "max": 38.65392246610773
+          }
+        },
+        "selection": {
+          "verified": {
+            "medianMs": 527.334052,
+            "minMs": 460.052451,
+            "maxMs": 803.388042
+          },
+          "indexed": {
+            "medianMs": 51.577214,
+            "minMs": 37.794951,
+            "maxMs": 68.669616
+          },
+          "pairedSpeedup": {
+            "median": 10.55185685291183,
+            "min": 6.980168478006342,
+            "max": 21.256491164653188
+          }
+        }
+      },
+      "transfers": {
+        "point": {
+          "verified": {
+            "findCommands": 5,
+            "snapshotTransactions": 1,
+            "transactionIds": 1,
+            "documents": {
+              "agraph_graphs": 1,
+              "agraph_entities": 700,
+              "agraph_vertices": 0,
+              "agraph_edges": 0,
+              "agraph_allocated_ids": 700
+            },
+            "totalDocuments": 1401
+          },
+          "indexed": {
+            "findCommands": 5,
+            "snapshotTransactions": 1,
+            "transactionIds": 1,
+            "documents": {
+              "agraph_graphs": 1,
+              "agraph_entities": 1,
+              "agraph_vertices": 0,
+              "agraph_edges": 0,
+              "agraph_allocated_ids": 1
+            },
+            "totalDocuments": 3
+          }
+        },
+        "partial": {
+          "verified": {
+            "findCommands": 5,
+            "snapshotTransactions": 1,
+            "transactionIds": 1,
+            "documents": {
+              "agraph_graphs": 1,
+              "agraph_entities": 700,
+              "agraph_vertices": 0,
+              "agraph_edges": 0,
+              "agraph_allocated_ids": 700
+            },
+            "totalDocuments": 1401
+          },
+          "indexed": {
+            "findCommands": 9,
+            "snapshotTransactions": 1,
+            "transactionIds": 1,
+            "documents": {
+              "agraph_graphs": 1,
+              "agraph_entities": 3,
+              "agraph_vertices": 0,
+              "agraph_edges": 0,
+              "agraph_allocated_ids": 3
+            },
+            "totalDocuments": 7
+          }
+        },
+        "adjacency": {
+          "verified": {
+            "findCommands": 5,
+            "snapshotTransactions": 1,
+            "transactionIds": 1,
+            "documents": {
+              "agraph_graphs": 1,
+              "agraph_entities": 700,
+              "agraph_vertices": 0,
+              "agraph_edges": 0,
+              "agraph_allocated_ids": 700
+            },
+            "totalDocuments": 1401
+          },
+          "indexed": {
+            "findCommands": 14,
+            "snapshotTransactions": 1,
+            "transactionIds": 1,
+            "documents": {
+              "agraph_graphs": 1,
+              "agraph_entities": 13,
+              "agraph_vertices": 0,
+              "agraph_edges": 0,
+              "agraph_allocated_ids": 9
+            },
+            "totalDocuments": 23
+          }
+        },
+        "selection": {
+          "verified": {
+            "findCommands": 5,
+            "snapshotTransactions": 1,
+            "transactionIds": 1,
+            "documents": {
+              "agraph_graphs": 1,
+              "agraph_entities": 700,
+              "agraph_vertices": 0,
+              "agraph_edges": 0,
+              "agraph_allocated_ids": 700
+            },
+            "totalDocuments": 1401
+          },
+          "indexed": {
+            "findCommands": 6,
+            "snapshotTransactions": 1,
+            "transactionIds": 1,
+            "documents": {
+              "agraph_graphs": 1,
+              "agraph_entities": 200,
+              "agraph_vertices": 0,
+              "agraph_edges": 0,
+              "agraph_allocated_ids": 100
+            },
+            "totalDocuments": 301
+          }
+        }
+      },
+      "explain": {
+        "point": {
+          "indexes": [
+            "graph_entity_unique"
+          ],
+          "returned": 1,
+          "docsExamined": 1,
+          "keysExamined": 1
+        },
+        "ledger": {
+          "indexes": [
+            "graph_entity_unique"
+          ],
+          "returned": 1,
+          "docsExamined": 1,
+          "keysExamined": 1
+        },
+        "adjacency": {
+          "indexes": [
+            "graph_source"
+          ],
+          "returned": 4,
+          "docsExamined": 4,
+          "keysExamined": 4
+        },
+        "selection": {
+          "indexes": [
+            "graph_kind"
+          ],
+          "returned": 100,
+          "docsExamined": 300,
+          "keysExamined": 300
+        }
+      },
+      "checkpointDigest": "530c1efc3e60d6c6942b3239767ba9c7a5a35bb12f863cac7ed55cca9c9d968a"
+    },
+    {
+      "players": 300,
+      "entities": 2100,
+      "layout": "B",
+      "samplesMs": {
+        "point": {
+          "verified": [
+            1498.037373,
+            1554.859912,
+            1643.028168,
+            1965.409698,
+            1927.946046
+          ],
+          "indexed": [
+            15.063463,
+            13.248278,
+            33.737474,
+            18.125863,
+            11.469984
+          ]
+        },
+        "partial": {
+          "verified": [
+            1684.467697,
+            1906.391302,
+            2022.701728,
+            2157.016224,
+            1859.849636
+          ],
+          "indexed": [
+            15.549883,
+            28.968619,
+            13.419326,
+            41.989245,
+            35.348412
+          ]
+        },
+        "adjacency": {
+          "verified": [
+            1746.116515,
+            2146.506311,
+            1870.07779,
+            3337.908638,
+            2236.177807
+          ],
+          "indexed": [
+            25.468483,
+            45.32365,
+            24.562326,
+            68.747446,
+            41.402471
+          ]
+        },
+        "selection": {
+          "verified": [
+            2012.170832,
+            1653.735248,
+            1323.790631,
+            2268.235822,
+            1831.616379
+          ],
+          "indexed": [
+            193.425306,
+            163.084798,
+            181.926778,
+            179.140283,
+            215.436134
+          ]
+        }
+      },
+      "summary": {
+        "point": {
+          "verified": {
+            "medianMs": 1643.028168,
+            "minMs": 1498.037373,
+            "maxMs": 1965.409698
+          },
+          "indexed": {
+            "medianMs": 15.063463,
+            "minMs": 11.469984,
+            "maxMs": 33.737474
+          },
+          "pairedSpeedup": {
+            "median": 108.43123430867816,
+            "min": 48.70039078800031,
+            "max": 168.08620186392588
+          }
+        },
+        "partial": {
+          "verified": {
+            "medianMs": 1906.391302,
+            "minMs": 1684.467697,
+            "maxMs": 2157.016224
+          },
+          "indexed": {
+            "medianMs": 28.968619,
+            "minMs": 13.419326,
+            "maxMs": 41.989245
+          },
+          "pairedSpeedup": {
+            "median": 65.80884307947161,
+            "min": 51.37068370722074,
+            "max": 150.73050077179732
+          }
+        },
+        "adjacency": {
+          "verified": {
+            "medianMs": 2146.506311,
+            "minMs": 1746.116515,
+            "maxMs": 3337.908638
+          },
+          "indexed": {
+            "medianMs": 41.402471,
+            "minMs": 24.562326,
+            "maxMs": 68.747446
+          },
+          "pairedSpeedup": {
+            "median": 54.01073300673286,
+            "min": 47.35952005189344,
+            "max": 76.13602188978358
+          }
+        },
+        "selection": {
+          "verified": {
+            "medianMs": 1831.616379,
+            "minMs": 1323.790631,
+            "maxMs": 2268.235822
+          },
+          "indexed": {
+            "medianMs": 181.926778,
+            "minMs": 163.084798,
+            "maxMs": 215.436134
+          },
+          "pairedSpeedup": {
+            "median": 10.1403396777669,
+            "min": 7.2765023684418795,
+            "max": 12.66178541205051
+          }
+        }
+      },
+      "transfers": {
+        "point": {
+          "verified": {
+            "findCommands": 5,
+            "snapshotTransactions": 1,
+            "transactionIds": 1,
+            "documents": {
+              "agraph_graphs": 1,
+              "agraph_entities": 0,
+              "agraph_vertices": 900,
+              "agraph_edges": 1200,
+              "agraph_allocated_ids": 2100
+            },
+            "totalDocuments": 4201
+          },
+          "indexed": {
+            "findCommands": 5,
+            "snapshotTransactions": 1,
+            "transactionIds": 1,
+            "documents": {
+              "agraph_graphs": 1,
+              "agraph_entities": 0,
+              "agraph_vertices": 1,
+              "agraph_edges": 0,
+              "agraph_allocated_ids": 1
+            },
+            "totalDocuments": 3
+          }
+        },
+        "partial": {
+          "verified": {
+            "findCommands": 5,
+            "snapshotTransactions": 1,
+            "transactionIds": 1,
+            "documents": {
+              "agraph_graphs": 1,
+              "agraph_entities": 0,
+              "agraph_vertices": 900,
+              "agraph_edges": 1200,
+              "agraph_allocated_ids": 2100
+            },
+            "totalDocuments": 4201
+          },
+          "indexed": {
+            "findCommands": 9,
+            "snapshotTransactions": 1,
+            "transactionIds": 1,
+            "documents": {
+              "agraph_graphs": 1,
+              "agraph_entities": 0,
+              "agraph_vertices": 2,
+              "agraph_edges": 1,
+              "agraph_allocated_ids": 3
+            },
+            "totalDocuments": 7
+          }
+        },
+        "adjacency": {
+          "verified": {
+            "findCommands": 5,
+            "snapshotTransactions": 1,
+            "transactionIds": 1,
+            "documents": {
+              "agraph_graphs": 1,
+              "agraph_entities": 0,
+              "agraph_vertices": 900,
+              "agraph_edges": 1200,
+              "agraph_allocated_ids": 2100
+            },
+            "totalDocuments": 4201
+          },
+          "indexed": {
+            "findCommands": 14,
+            "snapshotTransactions": 1,
+            "transactionIds": 1,
+            "documents": {
+              "agraph_graphs": 1,
+              "agraph_entities": 0,
+              "agraph_vertices": 5,
+              "agraph_edges": 8,
+              "agraph_allocated_ids": 9
+            },
+            "totalDocuments": 23
+          }
+        },
+        "selection": {
+          "verified": {
+            "findCommands": 5,
+            "snapshotTransactions": 1,
+            "transactionIds": 1,
+            "documents": {
+              "agraph_graphs": 1,
+              "agraph_entities": 0,
+              "agraph_vertices": 900,
+              "agraph_edges": 1200,
+              "agraph_allocated_ids": 2100
+            },
+            "totalDocuments": 4201
+          },
+          "indexed": {
+            "findCommands": 10,
+            "snapshotTransactions": 1,
+            "transactionIds": 1,
+            "documents": {
+              "agraph_graphs": 1,
+              "agraph_vertices": 600,
+              "agraph_entities": 0,
+              "agraph_edges": 0,
+              "agraph_allocated_ids": 300
+            },
+            "totalDocuments": 901
+          }
+        }
+      },
+      "explain": {
+        "point": {
+          "indexes": [
+            "graph_entity_unique"
+          ],
+          "returned": 1,
+          "docsExamined": 1,
+          "keysExamined": 1
+        },
+        "ledger": {
+          "indexes": [
+            "graph_entity_unique"
+          ],
+          "returned": 1,
+          "docsExamined": 1,
+          "keysExamined": 1
+        },
+        "adjacency": {
+          "indexes": [
+            "graph_source"
+          ],
+          "returned": 4,
+          "docsExamined": 4,
+          "keysExamined": 4
+        },
+        "selection": {
+          "indexes": [
+            "graph_entity_unique"
+          ],
+          "returned": 300,
+          "docsExamined": 900,
+          "keysExamined": 900
+        }
+      },
+      "checkpointDigest": "d30f3ab70044f82d52836854d8befbf21bfb43b3f7df5519981885ca61005250"
+    },
+    {
+      "players": 300,
+      "entities": 2100,
+      "layout": "C",
+      "samplesMs": {
+        "point": {
+          "verified": [
+            1698.681786,
+            1663.672426,
+            1739.67539,
+            1648.954418,
+            1985.483191
+          ],
+          "indexed": [
+            14.931517,
+            14.055486,
+            16.366377,
+            7.816306,
+            16.054212
+          ]
+        },
+        "partial": {
+          "verified": [
+            2358.63854,
+            1540.324242,
+            1676.890983,
+            1512.883466,
+            2203.627308
+          ],
+          "indexed": [
+            13.695837,
+            18.197067,
+            15.731272,
+            17.05414,
+            13.759708
+          ]
+        },
+        "adjacency": {
+          "verified": [
+            1742.186505,
+            2100.764391,
+            1711.076335,
+            1547.2134,
+            1934.762875
+          ],
+          "indexed": [
+            33.609016,
+            40.546651,
+            76.223268,
+            35.756607,
+            42.834155
+          ]
+        },
+        "selection": {
+          "verified": [
+            1761.632394,
+            1850.43532,
+            1703.20864,
+            1366.348249,
+            2015.476473
+          ],
+          "indexed": [
+            421.568673,
+            231.930845,
+            153.263515,
+            201.024147,
+            221.715544
+          ]
+        }
+      },
+      "summary": {
+        "point": {
+          "verified": {
+            "medianMs": 1698.681786,
+            "minMs": 1648.954418,
+            "maxMs": 1985.483191
+          },
+          "indexed": {
+            "medianMs": 14.931517,
+            "minMs": 7.816306,
+            "maxMs": 16.366377
+          },
+          "pairedSpeedup": {
+            "median": 118.36463185975924,
+            "min": 106.29569329852295,
+            "max": 210.9633908907865
+          }
+        },
+        "partial": {
+          "verified": {
+            "medianMs": 1676.890983,
+            "minMs": 1512.883466,
+            "maxMs": 2358.63854
+          },
+          "indexed": {
+            "medianMs": 15.731272,
+            "minMs": 13.695837,
+            "maxMs": 18.197067
+          },
+          "pairedSpeedup": {
+            "median": 106.59601988955502,
+            "min": 84.64684127392617,
+            "max": 172.21572803473055
+          }
+        },
+        "adjacency": {
+          "verified": {
+            "medianMs": 1742.186505,
+            "minMs": 1547.2134,
+            "maxMs": 2100.764391
+          },
+          "indexed": {
+            "medianMs": 40.546651,
+            "minMs": 33.609016,
+            "maxMs": 76.223268
+          },
+          "pairedSpeedup": {
+            "median": 45.16869481842235,
+            "min": 22.448215353348534,
+            "max": 51.83687927667981
+          }
+        },
+        "selection": {
+          "verified": {
+            "medianMs": 1761.632394,
+            "minMs": 1366.348249,
+            "maxMs": 2015.476473
+          },
+          "indexed": {
+            "medianMs": 221.715544,
+            "minMs": 153.263515,
+            "maxMs": 421.568673
+          },
+          "pairedSpeedup": {
+            "median": 7.9783925247200305,
+            "min": 4.178755459848887,
+            "max": 11.112942568229627
+          }
+        }
+      },
+      "transfers": {
+        "point": {
+          "verified": {
+            "findCommands": 5,
+            "snapshotTransactions": 1,
+            "transactionIds": 1,
+            "documents": {
+              "agraph_graphs": 1,
+              "agraph_entities": 2100,
+              "agraph_vertices": 0,
+              "agraph_edges": 0,
+              "agraph_allocated_ids": 2100
+            },
+            "totalDocuments": 4201
+          },
+          "indexed": {
+            "findCommands": 5,
+            "snapshotTransactions": 1,
+            "transactionIds": 1,
+            "documents": {
+              "agraph_graphs": 1,
+              "agraph_entities": 1,
+              "agraph_vertices": 0,
+              "agraph_edges": 0,
+              "agraph_allocated_ids": 1
+            },
+            "totalDocuments": 3
+          }
+        },
+        "partial": {
+          "verified": {
+            "findCommands": 5,
+            "snapshotTransactions": 1,
+            "transactionIds": 1,
+            "documents": {
+              "agraph_graphs": 1,
+              "agraph_entities": 2100,
+              "agraph_vertices": 0,
+              "agraph_edges": 0,
+              "agraph_allocated_ids": 2100
+            },
+            "totalDocuments": 4201
+          },
+          "indexed": {
+            "findCommands": 9,
+            "snapshotTransactions": 1,
+            "transactionIds": 1,
+            "documents": {
+              "agraph_graphs": 1,
+              "agraph_entities": 3,
+              "agraph_vertices": 0,
+              "agraph_edges": 0,
+              "agraph_allocated_ids": 3
+            },
+            "totalDocuments": 7
+          }
+        },
+        "adjacency": {
+          "verified": {
+            "findCommands": 5,
+            "snapshotTransactions": 1,
+            "transactionIds": 1,
+            "documents": {
+              "agraph_graphs": 1,
+              "agraph_entities": 2100,
+              "agraph_vertices": 0,
+              "agraph_edges": 0,
+              "agraph_allocated_ids": 2100
+            },
+            "totalDocuments": 4201
+          },
+          "indexed": {
+            "findCommands": 14,
+            "snapshotTransactions": 1,
+            "transactionIds": 1,
+            "documents": {
+              "agraph_graphs": 1,
+              "agraph_entities": 13,
+              "agraph_vertices": 0,
+              "agraph_edges": 0,
+              "agraph_allocated_ids": 9
+            },
+            "totalDocuments": 23
+          }
+        },
+        "selection": {
+          "verified": {
+            "findCommands": 5,
+            "snapshotTransactions": 1,
+            "transactionIds": 1,
+            "documents": {
+              "agraph_graphs": 1,
+              "agraph_entities": 2100,
+              "agraph_vertices": 0,
+              "agraph_edges": 0,
+              "agraph_allocated_ids": 2100
+            },
+            "totalDocuments": 4201
+          },
+          "indexed": {
+            "findCommands": 10,
+            "snapshotTransactions": 1,
+            "transactionIds": 1,
+            "documents": {
+              "agraph_graphs": 1,
+              "agraph_entities": 600,
+              "agraph_vertices": 0,
+              "agraph_edges": 0,
+              "agraph_allocated_ids": 300
+            },
+            "totalDocuments": 901
+          }
+        }
+      },
+      "explain": {
+        "point": {
+          "indexes": [
+            "graph_entity_unique"
+          ],
+          "returned": 1,
+          "docsExamined": 1,
+          "keysExamined": 1
+        },
+        "ledger": {
+          "indexes": [
+            "graph_entity_unique"
+          ],
+          "returned": 1,
+          "docsExamined": 1,
+          "keysExamined": 1
+        },
+        "adjacency": {
+          "indexes": [
+            "graph_source"
+          ],
+          "returned": 4,
+          "docsExamined": 4,
+          "keysExamined": 4
+        },
+        "selection": {
+          "indexes": [
+            "graph_kind"
+          ],
+          "returned": 300,
+          "docsExamined": 900,
+          "keysExamined": 900
+        }
+      },
+      "checkpointDigest": "d30f3ab70044f82d52836854d8befbf21bfb43b3f7df5519981885ca61005250"
+    }
+  ],
+  "semanticChecks": [
+    "B lookup p",
+    "B lookup f",
+    "B lookup retired",
+    "B lookup never",
+    "B foreign graph rejection",
+    "B closure []",
+    "B closure ['f']",
+    "B closure ['loop']",
+    "B closure ['f', 'p', 'f']",
+    "B adjacency p out",
+    "B adjacency e out",
+    "B adjacency p in",
+    "B adjacency e in",
+    "B adjacency p both",
+    "B adjacency e both",
+    "B selection {'kind': 'vertex'}",
+    "B selection {'attrsEq': {'type': 'Player'}}",
+    "B selection {'attrsEq': {'type': 'Player', 'score': 10.0}}",
+    "B selection {'attrsEq': {'type': ['Player']}}",
+    "B snapshot across concurrent committed attribute update",
+    "B next snapshot sees commit",
+    "B snapshot across committed layout switch",
+    "B next snapshot after physical layout switch",
+    "B typed point",
+    "B typed partial parity",
+    "B typed Node decode",
+    "B typed selection",
+    "B touched ledger loss rejected",
+    "B full audit rejects loss",
+    "C lookup p",
+    "C lookup f",
+    "C lookup retired",
+    "C lookup never",
+    "C foreign graph rejection",
+    "C closure []",
+    "C closure ['f']",
+    "C closure ['loop']",
+    "C closure ['f', 'p', 'f']",
+    "C adjacency p out",
+    "C adjacency e out",
+    "C adjacency p in",
+    "C adjacency e in",
+    "C adjacency p both",
+    "C adjacency e both",
+    "C selection {'kind': 'vertex'}",
+    "C selection {'attrsEq': {'type': 'Player'}}",
+    "C selection {'attrsEq': {'type': 'Player', 'score': 10.0}}",
+    "C selection {'attrsEq': {'type': ['Player']}}",
+    "C snapshot across concurrent committed attribute update",
+    "C next snapshot sees commit",
+    "C snapshot across committed layout switch",
+    "C next snapshot after physical layout switch",
+    "C typed point",
+    "C typed partial parity",
+    "C typed Node decode",
+    "C typed selection",
+    "C touched ledger loss rejected",
+    "C full audit rejects loss"
+  ],
+  "mongo": "7.0.50",
+  "logicalParity": "PASS",
+  "serverExitCode": 0,
+  "sourceSha256": {
+    "python/storage.py": "1aa515daf2d1bc3665ba43843ed0a2291823ee773eeb561383439e482b1d3a11",
+    "python/mongo_backend.py": "055a17d35c843c35cfaf4ea9f33589016d8bfae3db8361bc0ae293075a28c507",
+    "python/query.py": "f1ca6b88744dce3b8d827f8e3d607a8e10e9472e6ac6d3e505356bd70729f20f",
+    "tests/storage/benchmark_pushdown.py": "f463274ff921c4d4ba70d9dfd1249439c73f5a51a7eb20d4c9d8a1439436a5ff",
+    "tests/storage/test_pushdown.py": "a6b2a7752b35ef0f6057e4c445f73ed8b5f3cd2d0fc4d17bdc1f260cae95cc45",
+    "tests/storage/benchmark_layouts.py": "49d0ff7750c64c677f52df1d9f39bb6c59ea1db31d165303b9fe855b782200d3"
+  },
+  "regression": {
+    "storageTestDouble": 12,
+    "pushdownTestDouble": 9,
+    "phase4IntegratedCrossLanguageGate": true
+  },
+  "benchmarkLimitations": [
+    "Warm same-database paired readings, not independent database replicates.",
+    "P1/P2/P4 regression overlapped early samples; host is shared and not CPU-isolated.",
+    "Indexed mode explicitly trusts committed adapter-controlled state; not full checkpoint validation.",
+    "Single-member replica set, localhost; synthetic untyped workload; production load not tested."
+  ]
+}

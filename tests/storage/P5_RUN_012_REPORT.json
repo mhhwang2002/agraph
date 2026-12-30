@@ -1,0 +1,6899 @@
+{
+  "run": "RUN-012",
+  "status": "PASS",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.12.16",
+  "pymongo": "4.20.3",
+  "cpuCount": 9,
+  "topology": "single-member replica set / localhost",
+  "wiredTigerCacheGB": 0.25,
+  "sizesPlayers": [
+    20,
+    100,
+    300
+  ],
+  "pairedRepeats": 6,
+  "apiReadSamplesPerTrial": 3,
+  "rawPointAndAdjacencySamplesPerTrial": 24,
+  "rawScanSamplesPerTrial": 3,
+  "trials": [
+    {
+      "players": 20,
+      "vertices": 60,
+      "edges": 80,
+      "entities": 140,
+      "layout": "B",
+      "repeat": 0,
+      "initialDigest": "df140b690e77c87be82a2ce01193c0a178fd285089c98961395aee0bcf12f899",
+      "updatedDigest": "392824395611d793552506e285187f4ceb4bda418356c5fe5789b0a0649c794f",
+      "sampleMs": {
+        "create": [
+          445.825885
+        ],
+        "update_one": [
+          195.7618
+        ],
+        "full_graph": [
+          183.483697,
+          126.31443,
+          194.783434
+        ],
+        "entity": [
+          231.310613,
+          184.904712,
+          178.158114
+        ],
+        "partial_graph": [
+          189.834543,
+          133.902604,
+          170.526705
+        ],
+        "raw_entity": [
+          3.075312,
+          0.497591,
+          1.138849,
+          1.188594,
+          1.255195,
+          0.898597,
+          0.898176,
+          0.427305,
+          0.557411,
+          0.552384,
+          0.481266,
+          0.929693,
+          0.542679,
+          0.879138,
+          0.809963,
+          0.542629,
+          0.49043,
+          0.74884,
+          0.439944,
+          0.545162,
+          0.818395,
+          0.7284,
+          1.052669,
+          0.875421
+        ],
+        "raw_out_edges": [
+          1.45776,
+          1.194683,
+          0.623922,
+          1.08004,
+          0.636481,
+          0.667187,
+          1.515468,
+          1.406003,
+          0.54288,
+          0.595559,
+          0.402227,
+          0.653867,
+          1.614066,
+          0.57641,
+          0.727939,
+          0.403429,
+          0.476509,
+          0.685214,
+          0.688639,
+          0.950565,
+          0.484542,
+          0.368406,
+          0.400485,
+          0.443769
+        ],
+        "raw_vertices": [
+          1.348516,
+          1.236667,
+          0.902713
+        ],
+        "raw_all_entities": [
+          5.069332,
+          11.718327,
+          15.552145
+        ]
+      },
+      "queries": {
+        "raw_entity": {
+          "indexes": [
+            "graph_entity_unique"
+          ],
+          "returned": 1,
+          "docsExamined": 1,
+          "keysExamined": 1
+        },
+        "raw_out_edges": {
+          "indexes": [
+            "graph_source"
+          ],
+          "returned": 4,
+          "docsExamined": 4,
+          "keysExamined": 4
+        },
+        "raw_vertices": {
+          "indexes": [
+            "graph_entity_unique"
+          ],
+          "returned": 60,
+          "docsExamined": 60,
+          "keysExamined": 60
+        }
+      },
+      "collections": {
+        "graphs": {
+          "count": 1,
+          "size": 502,
+          "storageSize": 20480,
+          "totalIndexSize": 20480
+        },
+        "schemas": {
+          "count": 0,
+          "size": 0,
+          "storageSize": 4096,
+          "totalIndexSize": 4096
+        },
+        "vertices": {
+          "count": 60,
+          "size": 13840,
+          "storageSize": 20480,
+          "totalIndexSize": 40960
+        },
+        "edges": {
+          "count": 80,
+          "size": 15760,
+          "storageSize": 20480,
+          "totalIndexSize": 81920
+        },
+        "entities": {
+          "count": 0,
+          "size": 0,
+          "storageSize": 4096,
+          "totalIndexSize": 16384
+        },
+        "allocated_ids": {
+          "count": 140,
+          "size": 14720,
+          "storageSize": 20480,
+          "totalIndexSize": 45056
+        }
+      }
+    },
+    {
+      "players": 20,
+      "vertices": 60,
+      "edges": 80,
+      "entities": 140,
+      "layout": "C",
+      "repeat": 0,
+      "initialDigest": "df140b690e77c87be82a2ce01193c0a178fd285089c98961395aee0bcf12f899",
+      "updatedDigest": "392824395611d793552506e285187f4ceb4bda418356c5fe5789b0a0649c794f",
+      "sampleMs": {
+        "create": [
+          627.556296
+        ],
+        "update_one": [
+          164.139483
+        ],
+        "full_graph": [
+          138.668447,
+          260.823775,
+          140.983327
+        ],
+        "entity": [
+          114.003709,
+          162.558238,
+          189.162033
+        ],
+        "partial_graph": [
+          146.893763,
+          236.670923,
+          253.499896
+        ],
+        "raw_entity": [
+          6.493381,
+          5.951163,
+          4.876991,
+          1.339942,
+          1.068273,
+          3.436888,
+          2.157367,
+          2.397228,
+          0.87488,
+          0.916023,
+          0.845025,
+          2.021596,
+          1.267648,
+          2.306621,
+          1.590501,
+          1.961341,
+          1.806797,
+          1.655138,
+          3.422446,
+          1.174343,
+          1.931435,
+          0.494516,
+          2.522617,
+          3.866927
+        ],
+        "raw_out_edges": [
+          1.030485,
+          2.33153,
+          1.982363,
+          2.545322,
+          1.252982,
+          1.206916,
+          0.963033,
+          1.339141,
+          3.605707,
+          9.209371,
+          6.600834,
+          10.081768,
+          3.068045,
+          13.631161,
+          4.801928,
+          3.343241,
+          4.391294,
+          3.519452,
+          3.14686,
+          2.304328,
+          1.747368,
+          1.546684,
+          3.709549,
+          1.222906
+        ],
+        "raw_vertices": [
+          10.086034,
+          7.46608,
+          7.952193
+        ],
+        "raw_all_entities": [
+          3.051781,
+          1.697743,
+          5.807501
+        ]
+      },
+      "queries": {
+        "raw_entity": {
+          "indexes": [
+            "graph_entity_unique"
+          ],
+          "returned": 1,
+          "docsExamined": 1,
+          "keysExamined": 1
+        },
+        "raw_out_edges": {
+          "indexes": [
+            "graph_source"
+          ],
+          "returned": 4,
+          "docsExamined": 4,
+          "keysExamined": 4
+        },
+        "raw_vertices": {
+          "indexes": [
+            "graph_entity_unique"
+          ],
+          "returned": 60,
+          "docsExamined": 140,
+          "keysExamined": 140
+        }
+      },
+      "collections": {
+        "graphs": {
+          "count": 1,
+          "size": 502,
+          "storageSize": 20480,
+          "totalIndexSize": 20480
+        },
+        "schemas": {
+          "count": 0,
+          "size": 0,
+          "storageSize": 4096,
+          "totalIndexSize": 4096
+        },
+        "vertices": {
+          "count": 0,
+          "size": 0,
+          "storageSize": 4096,
+          "totalIndexSize": 8192
+        },
+        "edges": {
+          "count": 0,
+          "size": 0,
+          "storageSize": 4096,
+          "totalIndexSize": 16384
+        },
+        "entities": {
+          "count": 140,
+          "size": 29600,
+          "storageSize": 24576,
+          "totalIndexSize": 86016
+        },
+        "allocated_ids": {
+          "count": 140,
+          "size": 14720,
+          "storageSize": 20480,
+          "totalIndexSize": 45056
+        }
+      }
+    },
+    {
+      "players": 20,
+      "vertices": 60,
+      "edges": 80,
+      "entities": 140,
+      "layout": "C",
+      "repeat": 1,
+      "initialDigest": "df140b690e77c87be82a2ce01193c0a178fd285089c98961395aee0bcf12f899",
+      "updatedDigest": "392824395611d793552506e285187f4ceb4bda418356c5fe5789b0a0649c794f",
+      "sampleMs": {
+        "create": [
+          404.027256
+        ],
+        "update_one": [
+          203.339031
+        ],
+        "full_graph": [
+          87.36762,
+          113.512525,
+          100.785766
+        ],
+        "entity": [
+          97.857572,
+          112.748111,
+          116.271428
+        ],
+        "partial_graph": [
+          130.012973,
+          124.605762,
+          176.203131
+        ],
+        "raw_entity": [
+          1.343508,
+          1.418861,
+          1.525733,
+          2.463898,
+          1.495387,
+          1.866687,
+          2.213421,
+          2.361484,
+          4.713524,
+          3.358609,
+          1.281925,
+          2.549318,
+          0.974591,
+          2.332891,
+          1.409688,
+          1.58982,
+          0.91455,
+          0.78212,
+          0.717653,
+          1.078147,
+          0.698975,
+          0.991867,
+          1.162585,
+          0.610992
+        ],
+        "raw_out_edges": [
+          2.565943,
+          1.704071,
+          1.601598,
+          2.262915,
+          2.10041,
+          0.50331,
+          1.827929,
+          2.866376,
+          1.810192,
+          1.028542,
+          1.164247,
+          2.169264,
+          0.764854,
+          3.688016,
+          3.052858,
+          2.611351,
+          2.646875,
+          0.97423,
+          6.348191,
+          0.850934,
+          1.3381,
+          0.980189,
+          0.79539,
+          0.79491
+        ],
+        "raw_vertices": [
+          8.133836,
+          6.00283,
+          2.585662
+        ],
+        "raw_all_entities": [
+          4.619423,
+          3.936351,
+          5.604328
+        ]
+      },
+      "queries": {
+        "raw_entity": {
+          "indexes": [
+            "graph_entity_unique"
+          ],
+          "returned": 1,
+          "docsExamined": 1,
+          "keysExamined": 1
+        },
+        "raw_out_edges": {
+          "indexes": [
+            "graph_source"
+          ],
+          "returned": 4,
+          "docsExamined": 4,
+          "keysExamined": 4
+        },
+        "raw_vertices": {
+          "indexes": [
+            "graph_entity_unique"
+          ],
+          "returned": 60,
+          "docsExamined": 140,
+          "keysExamined": 140
+        }
+      },
+      "collections": {
+        "graphs": {
+          "count": 1,
+          "size": 502,
+          "storageSize": 20480,
+          "totalIndexSize": 20480
+        },
+        "schemas": {
+          "count": 0,
+          "size": 0,
+          "storageSize": 4096,
+          "totalIndexSize": 4096
+        },
+        "vertices": {
+          "count": 0,
+          "size": 0,
+          "storageSize": 4096,
+          "totalIndexSize": 8192
+        },
+        "edges": {
+          "count": 0,
+          "size": 0,
+          "storageSize": 4096,
+          "totalIndexSize": 16384
+        },
+        "entities": {
+          "count": 140,
+          "size": 29600,
+          "storageSize": 24576,
+          "totalIndexSize": 86016
+        },
+        "allocated_ids": {
+          "count": 140,
+          "size": 14720,
+          "storageSize": 20480,
+          "totalIndexSize": 45056
+        }
+      }
+    },
+    {
+      "players": 20,
+      "vertices": 60,
+      "edges": 80,
+      "entities": 140,
+      "layout": "B",
+      "repeat": 1,
+      "initialDigest": "df140b690e77c87be82a2ce01193c0a178fd285089c98961395aee0bcf12f899",
+      "updatedDigest": "392824395611d793552506e285187f4ceb4bda418356c5fe5789b0a0649c794f",
+      "sampleMs": {
+        "create": [
+          438.040155
+        ],
+        "update_one": [
+          126.370211
+        ],
+        "full_graph": [
+          84.978247,
+          76.112315,
+          225.943952
+        ],
+        "entity": [
+          103.654409,
+          107.941449,
+          92.236362
+        ],
+        "partial_graph": [
+          153.887927,
+          114.196101,
+          153.380751
+        ],
+        "raw_entity": [
+          0.524782,
+          0.791785,
+          0.842822,
+          3.304428,
+          1.449808,
+          0.528397,
+          0.436949,
+          0.409999,
+          1.902522,
+          0.681238,
+          3.348523,
+          0.769191,
+          0.522018,
+          0.537621,
+          0.39761,
+          1.96782,
+          0.436629,
+          1.313182,
+          0.416799,
+          0.553605,
+          0.515818,
+          0.524452,
+          1.809351,
+          1.028953
+        ],
+        "raw_out_edges": [
+          0.489038,
+          0.688419,
+          1.864805,
+          0.562409,
+          0.421125,
+          0.389097,
+          0.382998,
+          0.604211,
+          0.720087,
+          0.535047,
+          14.319813,
+          0.700868,
+          3.23328,
+          0.530762,
+          1.694147,
+          0.721639,
+          0.50334,
+          0.440053,
+          3.060299,
+          0.630171,
+          0.429599,
+          0.520015,
+          0.4246,
+          0.50398
+        ],
+        "raw_vertices": [
+          0.57637,
+          1.222145,
+          0.839067
+        ],
+        "raw_all_entities": [
+          2.490919,
+          2.04741,
+          3.31988
+        ]
+      },
+      "queries": {
+        "raw_entity": {
+          "indexes": [
+            "graph_entity_unique"
+          ],
+          "returned": 1,
+          "docsExamined": 1,
+          "keysExamined": 1
+        },
+        "raw_out_edges": {
+          "indexes": [
+            "graph_source"
+          ],
+          "returned": 4,
+          "docsExamined": 4,
+          "keysExamined": 4
+        },
+        "raw_vertices": {
+          "indexes": [
+            "graph_entity_unique"
+          ],
+          "returned": 60,
+          "docsExamined": 60,
+          "keysExamined": 60
+        }
+      },
+      "collections": {
+        "graphs": {
+          "count": 1,
+          "size": 502,
+          "storageSize": 20480,
+          "totalIndexSize": 20480
+        },
+        "schemas": {
+          "count": 0,
+          "size": 0,
+          "storageSize": 4096,
+          "totalIndexSize": 4096
+        },
+        "vertices": {
+          "count": 60,
+          "size": 13840,
+          "storageSize": 20480,
+          "totalIndexSize": 40960
+        },
+        "edges": {
+          "count": 80,
+          "size": 15760,
+          "storageSize": 20480,
+          "totalIndexSize": 81920
+        },
+        "entities": {
+          "count": 0,
+          "size": 0,
+          "storageSize": 4096,
+          "totalIndexSize": 16384
+        },
+        "allocated_ids": {
+          "count": 140,
+          "size": 14720,
+          "storageSize": 20480,
+          "totalIndexSize": 45056
+        }
+      }
+    },
+    {
+      "players": 20,
+      "vertices": 60,
+      "edges": 80,
+      "entities": 140,
+      "layout": "B",
+      "repeat": 2,
+      "initialDigest": "df140b690e77c87be82a2ce01193c0a178fd285089c98961395aee0bcf12f899",
+      "updatedDigest": "392824395611d793552506e285187f4ceb4bda418356c5fe5789b0a0649c794f",
+      "sampleMs": {
+        "create": [
+          366.037436
+        ],
+        "update_one": [
+          145.815761
+        ],
+        "full_graph": [
+          101.198425,
+          146.951184,
+          207.556798
+        ],
+        "entity": [
+          159.32376,
+          172.461999,
+          151.039944
+        ],
+        "partial_graph": [
+          135.850728,
+          118.255378,
+          106.011585
+        ],
+        "raw_entity": [
+          0.773337,
+          1.152219,
+          0.691664,
+          0.43746,
+          0.375807,
+          0.412843,
+          0.429168,
+          0.395838,
+          1.954701,
+          0.436469,
+          0.377109,
+          0.41734,
+          0.362457,
+          0.370319,
+          0.461276,
+          0.389968,
+          2.187586,
+          1.659405,
+          1.258029,
+          2.049483,
+          0.458192,
+          0.381826,
+          0.441286,
+          1.08319
+        ],
+        "raw_out_edges": [
+          0.485243,
+          0.562208,
+          0.673887,
+          2.296325,
+          1.706626,
+          0.425673,
+          0.385472,
+          0.471722,
+          1.810603,
+          0.421777,
+          0.920819,
+          2.069303,
+          1.855476,
+          2.440603,
+          0.495138,
+          0.511867,
+          0.392232,
+          0.378542,
+          0.424361,
+          0.400785,
+          0.407004,
+          1.007155,
+          2.029573,
+          0.433004
+        ],
+        "raw_vertices": [
+          2.339802,
+          0.781419,
+          3.443818
+        ],
+        "raw_all_entities": [
+          3.225653,
+          4.623749,
+          1.799907
+        ]
+      },
+      "queries": {
+        "raw_entity": {
+          "indexes": [
+            "graph_entity_unique"
+          ],
+          "returned": 1,
+          "docsExamined": 1,
+          "keysExamined": 1
+        },
+        "raw_out_edges": {
+          "indexes": [
+            "graph_source"
+          ],
+          "returned": 4,
+          "docsExamined": 4,
+          "keysExamined": 4
+        },
+        "raw_vertices": {
+          "indexes": [
+            "graph_entity_unique"
+          ],
+          "returned": 60,
+          "docsExamined": 60,
+          "keysExamined": 60
+        }
+      },
+      "collections": {
+        "graphs": {
+          "count": 1,
+          "size": 502,
+          "storageSize": 20480,
+          "totalIndexSize": 20480
+        },
+        "schemas": {
+          "count": 0,
+          "size": 0,
+          "storageSize": 4096,
+          "totalIndexSize": 4096
+        },
+        "vertices": {
+          "count": 60,
+          "size": 13840,
+          "storageSize": 20480,
+          "totalIndexSize": 40960
+        },
+        "edges": {
+          "count": 80,
+          "size": 15760,
+          "storageSize": 20480,
+          "totalIndexSize": 81920
+        },
+        "entities": {
+          "count": 0,
+          "size": 0,
+          "storageSize": 4096,
+          "totalIndexSize": 16384
+        },
+        "allocated_ids": {
+          "count": 140,
+          "size": 14720,
+          "storageSize": 20480,
+          "totalIndexSize": 45056
+        }
+      }
+    },
+    {
+      "players": 20,
+      "vertices": 60,
+      "edges": 80,
+      "entities": 140,
+      "layout": "C",
+      "repeat": 2,
+      "initialDigest": "df140b690e77c87be82a2ce01193c0a178fd285089c98961395aee0bcf12f899",
+      "updatedDigest": "392824395611d793552506e285187f4ceb4bda418356c5fe5789b0a0649c794f",
+      "sampleMs": {
+        "create": [
+          380.755537
+        ],
+        "update_one": [
+          261.133563
+        ],
+        "full_graph": [
+          106.281797,
+          108.817614,
+          112.887246
+        ],
+        "entity": [
+          141.345336,
+          161.697964,
+          124.59136
+        ],
+        "partial_graph": [
+          229.482157,
+          409.54616,
+          400.790726
+        ],
+        "raw_entity": [
+          6.522444,
+          8.006113,
+          15.762229,
+          10.047164,
+          5.584038,
+          10.150861,
+          4.418699,
+          8.707141,
+          6.827033,
+          7.446899,
+          7.580501,
+          4.385278,
+          2.240702,
+          11.725307,
+          13.453876,
+          7.057371,
+          4.517458,
+          4.361773,
+          2.886617,
+          0.886768,
+          2.154422,
+          1.413794,
+          0.783643,
+          3.704541
+        ],
+        "raw_out_edges": [
+          2.100991,
+          2.515456,
+          1.731924,
+          1.189776,
+          0.808671,
+          1.323418,
+          0.558373,
+          1.08651,
+          0.673757,
+          1.516369,
+          0.898446,
+          0.58342,
+          0.520446,
+          1.175214,
+          2.523739,
+          3.390417,
+          6.252306,
+          5.757941,
+          4.562697,
+          18.467382,
+          18.887926,
+          14.463509,
+          3.195493,
+          1.271359
+        ],
+        "raw_vertices": [
+          13.436299,
+          16.400843,
+          27.595179
+        ],
+        "raw_all_entities": [
+          31.786434,
+          29.260743,
+          4.550768
+        ]
+      },
+      "queries": {
+        "raw_entity": {
+          "indexes": [
+            "graph_entity_unique"
+          ],
+          "returned": 1,
+          "docsExamined": 1,
+          "keysExamined": 1
+        },
+        "raw_out_edges": {
+          "indexes": [
+            "graph_source"
+          ],
+          "returned": 4,
+          "docsExamined": 4,
+          "keysExamined": 4
+        },
+        "raw_vertices": {
+          "indexes": [
+            "graph_entity_unique"
+          ],
+          "returned": 60,
+          "docsExamined": 140,
+          "keysExamined": 140
+        }
+      },
+      "collections": {
+        "graphs": {
+          "count": 1,
+          "size": 502,
+          "storageSize": 20480,
+          "totalIndexSize": 20480
+        },
+        "schemas": {
+          "count": 0,
+          "size": 0,
+          "storageSize": 4096,
+          "totalIndexSize": 4096
+        },
+        "vertices": {
+          "count": 0,
+          "size": 0,
+          "storageSize": 4096,
+          "totalIndexSize": 8192
+        },
+        "edges": {
+          "count": 0,
+          "size": 0,
+          "storageSize": 4096,
+          "totalIndexSize": 16384
+        },
+        "entities": {
+          "count": 140,
+          "size": 29600,
+          "storageSize": 24576,
+          "totalIndexSize": 86016
+        },
+        "allocated_ids": {
+          "count": 140,
+          "size": 14720,
+          "storageSize": 20480,
+          "totalIndexSize": 45056
+        }
+      }
+    },
+    {
+      "players": 20,
+      "vertices": 60,
+      "edges": 80,
+      "entities": 140,
+      "layout": "C",
+      "repeat": 3,
+      "initialDigest": "df140b690e77c87be82a2ce01193c0a178fd285089c98961395aee0bcf12f899",
+      "updatedDigest": "392824395611d793552506e285187f4ceb4bda418356c5fe5789b0a0649c794f",
+      "sampleMs": {
+        "create": [
+          836.271375
+        ],
+        "update_one": [
+          158.995564
+        ],
+        "full_graph": [
+          93.844886,
+          89.430031,
+          92.646157
+        ],
+        "entity": [
+          92.550197,
+          116.621019,
+          171.279416
+        ],
+        "partial_graph": [
+          136.151304,
+          110.562875,
+          110.397265
+        ],
+        "raw_entity": [
+          2.294143,
+          0.518247,
+          0.511612,
+          1.047892,
+          2.086239,
+          0.674238,
+          0.512739,
+          1.396443,
+          0.69562,
+          1.319717,
+          0.803793,
+          2.005097,
+          0.42431,
+          2.306461,
+          0.680427,
+          0.426865,
+          2.993929,
+          2.02751,
+          0.756661,
+          0.478773,
+          0.941816,
+          0.427706,
+          1.930288,
+          3.445652
+        ],
+        "raw_out_edges": [
+          0.775891,
+          2.190567,
+          1.03056,
+          3.214121,
+          0.50355,
+          0.97683,
+          1.341976,
+          1.875671,
+          1.279301,
+          1.036765,
+          0.398842,
+          0.501687,
+          0.512574,
+          0.655258,
+          0.783523,
+          0.448578,
+          1.960023,
+          0.556464,
+          1.198209,
+          1.524611,
+          1.983003,
+          0.454225,
+          0.577121,
+          0.834775
+        ],
+        "raw_vertices": [
+          2.484406,
+          2.635037,
+          2.056274
+        ],
+        "raw_all_entities": [
+          3.207111,
+          4.981965,
+          2.913658
+        ]
+      },
+      "queries": {
+        "raw_entity": {
+          "indexes": [
+            "graph_entity_unique"
+          ],
+          "returned": 1,
+          "docsExamined": 1,
+          "keysExamined": 1
+        },
+        "raw_out_edges": {
+          "indexes": [
+            "graph_source"
+          ],
+          "returned": 4,
+          "docsExamined": 4,
+          "keysExamined": 4
+        },
+        "raw_vertices": {
+          "indexes": [
+            "graph_entity_unique"
+          ],
+          "returned": 60,
+          "docsExamined": 140,
+          "keysExamined": 140
+        }
+      },
+      "collections": {
+        "graphs": {
+          "count": 1,
+          "size": 502,
+          "storageSize": 20480,
+          "totalIndexSize": 20480
+        },
+        "schemas": {
+          "count": 0,
+          "size": 0,
+          "storageSize": 4096,
+          "totalIndexSize": 4096
+        },
+        "vertices": {
+          "count": 0,
+          "size": 0,
+          "storageSize": 4096,
+          "totalIndexSize": 8192
+        },
+        "edges": {
+          "count": 0,
+          "size": 0,
+          "storageSize": 4096,
+          "totalIndexSize": 16384
+        },
+        "entities": {
+          "count": 140,
+          "size": 29600,
+          "storageSize": 24576,
+          "totalIndexSize": 86016
+        },
+        "allocated_ids": {
+          "count": 140,
+          "size": 14720,
+          "storageSize": 20480,
+          "totalIndexSize": 45056
+        }
+      }
+    },
+    {
+      "players": 20,
+      "vertices": 60,
+      "edges": 80,
+      "entities": 140,
+      "layout": "B",
+      "repeat": 3,
+      "initialDigest": "df140b690e77c87be82a2ce01193c0a178fd285089c98961395aee0bcf12f899",
+      "updatedDigest": "392824395611d793552506e285187f4ceb4bda418356c5fe5789b0a0649c794f",
+      "sampleMs": {
+        "create": [
+          739.771699
+        ],
+        "update_one": [
+          376.629179
+        ],
+        "full_graph": [
+          129.822901,
+          152.13851,
+          138.327298
+        ],
+        "entity": [
+          102.565374,
+          138.075693,
+          141.518714
+        ],
+        "partial_graph": [
+          103.907329,
+          167.99251,
+          163.873598
+        ],
+        "raw_entity": [
+          0.443725,
+          0.406774,
+          0.846738,
+          1.378941,
+          0.647688,
+          0.4374,
+          0.45065,
+          0.436409,
+          1.078207,
+          3.821057,
+          1.380474,
+          7.128885,
+          3.602562,
+          4.224622,
+          3.319491,
+          2.19611,
+          1.690667,
+          1.551362,
+          0.570101,
+          0.645574,
+          2.491425,
+          1.863633,
+          2.371485,
+          0.717037
+        ],
+        "raw_out_edges": [
+          3.024029,
+          6.060633,
+          2.287568,
+          1.215235,
+          1.386298,
+          0.992779,
+          1.362506,
+          2.797237,
+          3.539468,
+          6.212892,
+          1.968641,
+          3.034521,
+          4.249474,
+          0.791074,
+          2.324148,
+          2.591788,
+          1.25894,
+          0.732195,
+          0.879257,
+          1.452142,
+          1.048663,
+          0.623191,
+          3.231412,
+          0.697798
+        ],
+        "raw_vertices": [
+          8.344144,
+          2.774889,
+          1.781609
+        ],
+        "raw_all_entities": [
+          13.248071,
+          16.220008,
+          13.669277
+        ]
+      },
+      "queries": {
+        "raw_entity": {
+          "indexes": [
+            "graph_entity_unique"
+          ],
+          "returned": 1,
+          "docsExamined": 1,
+          "keysExamined": 1
+        },
+        "raw_out_edges": {
+          "indexes": [
+            "graph_source"
+          ],
+          "returned": 4,
+          "docsExamined": 4,
+          "keysExamined": 4
+        },
+        "raw_vertices": {
+          "indexes": [
+            "graph_entity_unique"
+          ],
+          "returned": 60,
+          "docsExamined": 60,
+          "keysExamined": 60
+        }
+      },
+      "collections": {
+        "graphs": {
+          "count": 1,
+          "size": 502,
+          "storageSize": 20480,
+          "totalIndexSize": 20480
+        },
+        "schemas": {
+          "count": 0,
+          "size": 0,
+          "storageSize": 4096,
+          "totalIndexSize": 4096
+        },
+        "vertices": {
+          "count": 60,
+          "size": 13840,
+          "storageSize": 20480,
+          "totalIndexSize": 40960
+        },
+        "edges": {
+          "count": 80,
+          "size": 15760,
+          "storageSize": 20480,
+          "totalIndexSize": 81920
+        },
+        "entities": {
+          "count": 0,
+          "size": 0,
+          "storageSize": 4096,
+          "totalIndexSize": 16384
+        },
+        "allocated_ids": {
+          "count": 140,
+          "size": 14720,
+          "storageSize": 20480,
+          "totalIndexSize": 45056
+        }
+      }
+    },
+    {
+      "players": 20,
+      "vertices": 60,
+      "edges": 80,
+      "entities": 140,
+      "layout": "B",
+      "repeat": 4,
+      "initialDigest": "df140b690e77c87be82a2ce01193c0a178fd285089c98961395aee0bcf12f899",
+      "updatedDigest": "392824395611d793552506e285187f4ceb4bda418356c5fe5789b0a0649c794f",
+      "sampleMs": {
+        "create": [
+          425.613822
+        ],
+        "update_one": [
+          212.579881
+        ],
+        "full_graph": [
+          116.778407,
+          129.788965,
+          127.160643
+        ],
+        "entity": [
+          138.909612,
+          135.294485,
+          98.892649
+        ],
+        "partial_graph": [
+          97.559568,
+          99.701391,
+          103.279231
+        ],
+        "raw_entity": [
+          0.758996,
+          0.995583,
+          0.553445,
+          1.070005,
+          0.433845,
+          0.603371,
+          0.988773,
+          0.459043,
+          1.062173,
+          0.47743,
+          0.461296,
+          0.437019,
+          0.816032,
+          0.669491,
+          1.169475,
+          0.721209,
+          0.489439,
+          0.970025,
+          0.800528,
+          1.739425,
+          0.640516,
+          0.685064,
+          0.627157,
+          0.613096
+        ],
+        "raw_out_edges": [
+          0.535428,
+          1.815551,
+          0.522969,
+          0.654328,
+          0.631674,
+          0.421907,
+          0.498472,
+          0.450159,
+          0.672725,
+          0.415617,
+          1.080221,
+          0.49671,
+          0.873569,
+          2.633675,
+          0.47686,
+          0.428136,
+          0.609771,
+          0.446454,
+          0.448306,
+          0.440705,
+          0.61598,
+          0.427595,
+          0.437029,
+          0.4436
+        ],
+        "raw_vertices": [
+          0.668148,
+          0.813658,
+          2.038857
+        ],
+        "raw_all_entities": [
+          4.557679,
+          2.109864,
+          1.502518
+        ]
+      },
+      "queries": {
+        "raw_entity": {
+          "indexes": [
+            "graph_entity_unique"
+          ],
+          "returned": 1,
+          "docsExamined": 1,
+          "keysExamined": 1
+        },
+        "raw_out_edges": {
+          "indexes": [
+            "graph_source"
+          ],
+          "returned": 4,
+          "docsExamined": 4,
+          "keysExamined": 4
+        },
+        "raw_vertices": {
+          "indexes": [
+            "graph_entity_unique"
+          ],
+          "returned": 60,
+          "docsExamined": 60,
+          "keysExamined": 60
+        }
+      },
+      "collections": {
+        "graphs": {
+          "count": 1,
+          "size": 502,
+          "storageSize": 20480,
+          "totalIndexSize": 20480
+        },
+        "schemas": {
+          "count": 0,
+          "size": 0,
+          "storageSize": 4096,
+          "totalIndexSize": 4096
+        },
+        "vertices": {
+          "count": 60,
+          "size": 13840,
+          "storageSize": 20480,
+          "totalIndexSize": 40960
+        },
+        "edges": {
+          "count": 80,
+          "size": 15760,
+          "storageSize": 20480,
+          "totalIndexSize": 81920
+        },
+        "entities": {
+          "count": 0,
+          "size": 0,
+          "storageSize": 4096,
+          "totalIndexSize": 16384
+        },
+        "allocated_ids": {
+          "count": 140,
+          "size": 14720,
+          "storageSize": 20480,
+          "totalIndexSize": 45056
+        }
+      }
+    },
+    {
+      "players": 20,
+      "vertices": 60,
+      "edges": 80,
+      "entities": 140,
+      "layout": "C",
+      "repeat": 4,
+      "initialDigest": "df140b690e77c87be82a2ce01193c0a178fd285089c98961395aee0bcf12f899",
+      "updatedDigest": "392824395611d793552506e285187f4ceb4bda418356c5fe5789b0a0649c794f",
+      "sampleMs": {
+        "create": [
+          579.962572
+        ],
+        "update_one": [
+          186.853154
+        ],
+        "full_graph": [
+          120.252912,
+          85.744761,
+          136.096019
+        ],
+        "entity": [
+          109.240823,
+          120.805617,
+          122.443904
+        ],
+        "partial_graph": [
+          341.160714,
+          147.53615,
+          117.342686
+        ],
+        "raw_entity": [
+          2.778513,
+          2.323266,
+          4.076493,
+          0.526265,
+          0.451816,
+          0.975538,
+          0.504466,
+          2.18644,
+          0.488457,
+          0.930815,
+          0.618053,
+          0.747959,
+          0.690793,
+          0.694418,
+          2.144121,
+          0.462382,
+          0.395477,
+          0.516048,
+          0.622219,
+          0.669911,
+          0.793057,
+          2.992567,
+          0.610511,
+          1.108202
+        ],
+        "raw_out_edges": [
+          1.151908,
+          0.659225,
+          0.780363,
+          1.473704,
+          0.414185,
+          0.453384,
+          1.670877,
+          0.434261,
+          0.459167,
+          0.531382,
+          0.532128,
+          1.459452,
+          1.378545,
+          2.274152,
+          0.445633,
+          0.592975,
+          0.415006,
+          0.43715,
+          0.708669,
+          0.630602,
+          0.622169,
+          1.029063,
+          0.414416,
+          0.525083
+        ],
+        "raw_vertices": [
+          1.638563,
+          0.760728,
+          2.269194
+        ],
+        "raw_all_entities": [
+          2.502027,
+          3.311658,
+          3.319064
+        ]
+      },
+      "queries": {
+        "raw_entity": {
+          "indexes": [
+            "graph_entity_unique"
+          ],
+          "returned": 1,
+          "docsExamined": 1,
+          "keysExamined": 1
+        },
+        "raw_out_edges": {
+          "indexes": [
+            "graph_source"
+          ],
+          "returned": 4,
+          "docsExamined": 4,
+          "keysExamined": 4
+        },
+        "raw_vertices": {
+          "indexes": [
+            "graph_entity_unique"
+          ],
+          "returned": 60,
+          "docsExamined": 140,
+          "keysExamined": 140
+        }
+      },
+      "collections": {
+        "graphs": {
+          "count": 1,
+          "size": 502,
+          "storageSize": 20480,
+          "totalIndexSize": 20480
+        },
+        "schemas": {
+          "count": 0,
+          "size": 0,
+          "storageSize": 4096,
+          "totalIndexSize": 4096
+        },
+        "vertices": {
+          "count": 0,
+          "size": 0,
+          "storageSize": 4096,
+          "totalIndexSize": 8192
+        },
+        "edges": {
+          "count": 0,
+          "size": 0,
+          "storageSize": 4096,
+          "totalIndexSize": 16384
+        },
+        "entities": {
+          "count": 140,
+          "size": 29600,
+          "storageSize": 24576,
+          "totalIndexSize": 86016
+        },
+        "allocated_ids": {
+          "count": 140,
+          "size": 14720,
+          "storageSize": 20480,
+          "totalIndexSize": 45056
+        }
+      }
+    },
+    {
+      "players": 20,
+      "vertices": 60,
+      "edges": 80,
+      "entities": 140,
+      "layout": "C",
+      "repeat": 5,
+      "initialDigest": "df140b690e77c87be82a2ce01193c0a178fd285089c98961395aee0bcf12f899",
+      "updatedDigest": "392824395611d793552506e285187f4ceb4bda418356c5fe5789b0a0649c794f",
+      "sampleMs": {
+        "create": [
+          435.154005
+        ],
+        "update_one": [
+          299.904417
+        ],
+        "full_graph": [
+          107.664863,
+          168.144353,
+          181.75853
+        ],
+        "entity": [
+          124.928805,
+          147.96683,
+          129.75954
+        ],
+        "partial_graph": [
+          251.018121,
+          158.250721,
+          141.814174
+        ],
+        "raw_entity": [
+          1.621688,
+          0.790653,
+          1.002012,
+          1.028913,
+          3.016422,
+          2.843251,
+          1.075713,
+          1.745014,
+          0.484772,
+          4.147019,
+          3.50472,
+          1.43783,
+          0.563571,
+          0.387725,
+          0.552744,
+          2.130114,
+          3.235674,
+          1.308946,
+          2.425811,
+          0.620125,
+          1.791344,
+          0.478632,
+          0.497601,
+          1.354344
+        ],
+        "raw_out_edges": [
+          4.027589,
+          6.238075,
+          3.016943,
+          2.249576,
+          4.560634,
+          2.202845,
+          2.327954,
+          2.095663,
+          0.926679,
+          2.384809,
+          10.497033,
+          5.895618,
+          1.203767,
+          1.097477,
+          1.546193,
+          1.169845,
+          1.182795,
+          3.156173,
+          1.012058,
+          2.681768,
+          8.969137,
+          11.219292,
+          4.453241,
+          1.930884
+        ],
+        "raw_vertices": [
+          3.798263,
+          2.316866,
+          3.837011
+        ],
+        "raw_all_entities": [
+          9.439347,
+          9.574541,
+          11.877807
+        ]
+      },
+      "queries": {
+        "raw_entity": {
+          "indexes": [
+            "graph_entity_unique"
+          ],
+          "returned": 1,
+          "docsExamined": 1,
+          "keysExamined": 1
+        },
+        "raw_out_edges": {
+          "indexes": [
+            "graph_source"
+          ],
+          "returned": 4,
+          "docsExamined": 4,
+          "keysExamined": 4
+        },
+        "raw_vertices": {
+          "indexes": [
+            "graph_entity_unique"
+          ],
+          "returned": 60,
+          "docsExamined": 140,
+          "keysExamined": 140
+        }
+      },
+      "collections": {
+        "graphs": {
+          "count": 1,
+          "size": 502,
+          "storageSize": 20480,
+          "totalIndexSize": 20480
+        },
+        "schemas": {
+          "count": 0,
+          "size": 0,
+          "storageSize": 4096,
+          "totalIndexSize": 4096
+        },
+        "vertices": {
+          "count": 0,
+          "size": 0,
+          "storageSize": 4096,
+          "totalIndexSize": 8192
+        },
+        "edges": {
+          "count": 0,
+          "size": 0,
+          "storageSize": 4096,
+          "totalIndexSize": 16384
+        },
+        "entities": {
+          "count": 140,
+          "size": 29600,
+          "storageSize": 24576,
+          "totalIndexSize": 86016
+        },
+        "allocated_ids": {
+          "count": 140,
+          "size": 14720,
+          "storageSize": 20480,
+          "totalIndexSize": 45056
+        }
+      }
+    },
+    {
+      "players": 20,
+      "vertices": 60,
+      "edges": 80,
+      "entities": 140,
+      "layout": "B",
+      "repeat": 5,
+      "initialDigest": "df140b690e77c87be82a2ce01193c0a178fd285089c98961395aee0bcf12f899",
+      "updatedDigest": "392824395611d793552506e285187f4ceb4bda418356c5fe5789b0a0649c794f",
+      "sampleMs": {
+        "create": [
+          514.69074
+        ],
+        "update_one": [
+          167.604898
+        ],
+        "full_graph": [
+          166.952554,
+          189.479333,
+          158.941032
+        ],
+        "entity": [
+          196.629093,
+          221.118905,
+          120.86091
+        ],
+        "partial_graph": [
+          171.042347,
+          179.703669,
+          137.832455
+        ],
+        "raw_entity": [
+          4.03487,
+          5.234249,
+          5.586251,
+          1.480134,
+          0.954921,
+          2.183646,
+          1.468326,
+          1.101162,
+          0.741609,
+          0.478152,
+          2.186239,
+          1.433764,
+          2.408415,
+          2.137245,
+          1.146009,
+          0.909262,
+          2.050104,
+          1.849421,
+          0.753827,
+          0.511772,
+          0.479264,
+          1.468896,
+          0.70254,
+          0.731674
+        ],
+        "raw_out_edges": [
+          3.398459,
+          1.676581,
+          10.58193,
+          4.602686,
+          4.528805,
+          1.711743,
+          4.216284,
+          1.12636,
+          3.261602,
+          3.190516,
+          10.556593,
+          2.987829,
+          1.281384,
+          0.686586,
+          1.320653,
+          1.034462,
+          2.765174,
+          3.83008,
+          1.255795,
+          0.913018,
+          0.708789,
+          1.085608,
+          0.510581,
+          1.110767
+        ],
+        "raw_vertices": [
+          1.090946,
+          1.979523,
+          2.528986
+        ],
+        "raw_all_entities": [
+          3.345058,
+          8.18288,
+          11.109172
+        ]
+      },
+      "queries": {
+        "raw_entity": {
+          "indexes": [
+            "graph_entity_unique"
+          ],
+          "returned": 1,
+          "docsExamined": 1,
+          "keysExamined": 1
+        },
+        "raw_out_edges": {
+          "indexes": [
+            "graph_source"
+          ],
+          "returned": 4,
+          "docsExamined": 4,
+          "keysExamined": 4
+        },
+        "raw_vertices": {
+          "indexes": [
+            "graph_entity_unique"
+          ],
+          "returned": 60,
+          "docsExamined": 60,
+          "keysExamined": 60
+        }
+      },
+      "collections": {
+        "graphs": {
+          "count": 1,
+          "size": 502,
+          "storageSize": 20480,
+          "totalIndexSize": 20480
+        },
+        "schemas": {
+          "count": 0,
+          "size": 0,
+          "storageSize": 4096,
+          "totalIndexSize": 4096
+        },
+        "vertices": {
+          "count": 60,
+          "size": 13840,
+          "storageSize": 20480,
+          "totalIndexSize": 40960
+        },
+        "edges": {
+          "count": 80,
+          "size": 15760,
+          "storageSize": 20480,
+          "totalIndexSize": 81920
+        },
+        "entities": {
+          "count": 0,
+          "size": 0,
+          "storageSize": 4096,
+          "totalIndexSize": 16384
+        },
+        "allocated_ids": {
+          "count": 140,
+          "size": 14720,
+          "storageSize": 20480,
+          "totalIndexSize": 45056
+        }
+      }
+    },
+    {
+      "players": 100,
+      "vertices": 300,
+      "edges": 400,
+      "entities": 700,
+      "layout": "B",
+      "repeat": 0,
+      "initialDigest": "530c1efc3e60d6c6942b3239767ba9c7a5a35bb12f863cac7ed55cca9c9d968a",
+      "updatedDigest": "a5a46ef08ec06f382e0e15b37f9b85696c790ccf79eb9e0881941fa42ad4c393",
+      "sampleMs": {
+        "create": [
+          2629.848321
+        ],
+        "update_one": [
+          724.110879
+        ],
+        "full_graph": [
+          456.078114,
+          551.242276,
+          492.450348
+        ],
+        "entity": [
+          502.251659,
+          533.222618,
+          662.631349
+        ],
+        "partial_graph": [
+          507.385757,
+          875.731919,
+          867.612386
+        ],
+        "raw_entity": [
+          1.049373,
+          3.887802,
+          0.564372,
+          4.078379,
+          0.997835,
+          2.55093,
+          0.60957,
+          0.773798,
+          4.501644,
+          5.286218,
+          6.193286,
+          1.063685,
+          1.763321,
+          2.671842,
+          0.598633,
+          0.460244,
+          0.784714,
+          3.207871,
+          0.569269,
+          0.776422,
+          0.431962,
+          1.797803,
+          0.42376,
+          1.266191
+        ],
+        "raw_out_edges": [
+          2.002392,
+          0.739356,
+          0.754839,
+          1.840092,
+          0.474572,
+          1.117146,
+          3.361293,
+          0.492633,
+          0.482638,
+          0.428427,
+          0.586365,
+          0.406613,
+          1.311149,
+          2.980417,
+          0.931386,
+          1.565182,
+          0.453194,
+          1.583775,
+          1.728664,
+          0.446563,
+          0.943444,
+          0.679515,
+          1.929797,
+          2.224567
+        ],
+        "raw_vertices": [
+          4.240334,
+          4.127349,
+          13.41193
+        ],
+        "raw_all_entities": [
+          8.274146,
+          9.709097,
+          16.577617
+        ]
+      },
+      "queries": {
+        "raw_entity": {
+          "indexes": [
+            "graph_entity_unique"
+          ],
+          "returned": 1,
+          "docsExamined": 1,
+          "keysExamined": 1
+        },
+        "raw_out_edges": {
+          "indexes": [
+            "graph_source"
+          ],
+          "returned": 4,
+          "docsExamined": 4,
+          "keysExamined": 4
+        },
+        "raw_vertices": {
+          "indexes": [
+            "graph_entity_unique"
+          ],
+          "returned": 300,
+          "docsExamined": 300,
+          "keysExamined": 300
+        }
+      },
+      "collections": {
+        "graphs": {
+          "count": 1,
+          "size": 502,
+          "storageSize": 20480,
+          "totalIndexSize": 20480
+        },
+        "schemas": {
+          "count": 0,
+          "size": 0,
+          "storageSize": 4096,
+          "totalIndexSize": 4096
+        },
+        "vertices": {
+          "count": 300,
+          "size": 69280,
+          "storageSize": 24576,
+          "totalIndexSize": 57344
+        },
+        "edges": {
+          "count": 400,
+          "size": 78800,
+          "storageSize": 28672,
+          "totalIndexSize": 122880
+        },
+        "entities": {
+          "count": 0,
+          "size": 0,
+          "storageSize": 4096,
+          "totalIndexSize": 16384
+        },
+        "allocated_ids": {
+          "count": 700,
+          "size": 73600,
+          "storageSize": 28672,
+          "totalIndexSize": 94208
+        }
+      }
+    },
+    {
+      "players": 100,
+      "vertices": 300,
+      "edges": 400,
+      "entities": 700,
+      "layout": "C",
+      "repeat": 0,
+      "initialDigest": "530c1efc3e60d6c6942b3239767ba9c7a5a35bb12f863cac7ed55cca9c9d968a",
+      "updatedDigest": "a5a46ef08ec06f382e0e15b37f9b85696c790ccf79eb9e0881941fa42ad4c393",
+      "sampleMs": {
+        "create": [
+          2033.403078
+        ],
+        "update_one": [
+          1207.70313
+        ],
+        "full_graph": [
+          496.82022,
+          682.211293,
+          491.51673
+        ],
+        "entity": [
+          656.51214,
+          653.129132,
+          876.845434
+        ],
+        "partial_graph": [
+          608.383608,
+          519.635709,
+          624.519935
+        ],
+        "raw_entity": [
+          2.595682,
+          1.947479,
+          0.559023,
+          1.926367,
+          1.424154,
+          0.488337,
+          0.473044,
+          0.47681,
+          0.43748,
+          0.467115,
+          0.406454,
+          1.692764,
+          3.079086,
+          0.709701,
+          0.431451,
+          0.382687,
+          0.395317,
+          0.361235,
+          0.760638,
+          2.694026,
+          0.551913,
+          0.570832,
+          0.458672,
+          1.744693
+        ],
+        "raw_out_edges": [
+          0.592063,
+          0.413634,
+          0.511632,
+          0.414295,
+          1.10701,
+          1.064226,
+          0.472783,
+          0.475487,
+          0.464461,
+          1.448286,
+          2.115192,
+          0.647928,
+          1.567716,
+          4.196704,
+          5.351135,
+          1.78936,
+          0.724403,
+          0.707137,
+          0.783462,
+          2.016754,
+          0.560826,
+          1.40459,
+          2.57788,
+          0.574467
+        ],
+        "raw_vertices": [
+          8.634441,
+          4.126267,
+          2.931174
+        ],
+        "raw_all_entities": [
+          11.668239,
+          5.981998,
+          12.752184
+        ]
+      },
+      "queries": {
+        "raw_entity": {
+          "indexes": [
+            "graph_entity_unique"
+          ],
+          "returned": 1,
+          "docsExamined": 1,
+          "keysExamined": 1
+        },
+        "raw_out_edges": {
+          "indexes": [
+            "graph_source"
+          ],
+          "returned": 4,
+          "docsExamined": 4,
+          "keysExamined": 4
+        },
+        "raw_vertices": {
+          "indexes": [
+            "graph_source"
+          ],
+          "returned": 300,
+          "docsExamined": 700,
+          "keysExamined": 700
+        }
+      },
+      "collections": {
+        "graphs": {
+          "count": 1,
+          "size": 502,
+          "storageSize": 24576,
+          "totalIndexSize": 24576
+        },
+        "schemas": {
+          "count": 0,
+          "size": 0,
+          "storageSize": 4096,
+          "totalIndexSize": 4096
+        },
+        "vertices": {
+          "count": 0,
+          "size": 0,
+          "storageSize": 4096,
+          "totalIndexSize": 8192
+        },
+        "edges": {
+          "count": 0,
+          "size": 0,
+          "storageSize": 4096,
+          "totalIndexSize": 16384
+        },
+        "entities": {
+          "count": 700,
+          "size": 148080,
+          "storageSize": 40960,
+          "totalIndexSize": 176128
+        },
+        "allocated_ids": {
+          "count": 700,
+          "size": 73600,
+          "storageSize": 28672,
+          "totalIndexSize": 94208
+        }
+      }
+    },
+    {
+      "players": 100,
+      "vertices": 300,
+      "edges": 400,
+      "entities": 700,
+      "layout": "C",
+      "repeat": 1,
+      "initialDigest": "530c1efc3e60d6c6942b3239767ba9c7a5a35bb12f863cac7ed55cca9c9d968a",
+      "updatedDigest": "a5a46ef08ec06f382e0e15b37f9b85696c790ccf79eb9e0881941fa42ad4c393",
+      "sampleMs": {
+        "create": [
+          2179.735334
+        ],
+        "update_one": [
+          598.631606
+        ],
+        "full_graph": [
+          1107.397788,
+          729.680406,
+          473.500949
+        ],
+        "entity": [
+          573.794167,
+          415.51856,
+          917.247031
+        ],
+        "partial_graph": [
+          533.181097,
+          445.936533,
+          566.945121
+        ],
+        "raw_entity": [
+          0.501868,
+          0.876854,
+          1.468206,
+          0.405593,
+          3.469396,
+          0.60939,
+          0.510351,
+          5.307831,
+          2.640264,
+          4.089362,
+          0.989904,
+          0.660367,
+          0.63629,
+          1.181573,
+          0.791895,
+          0.607707,
+          0.602159,
+          1.516599,
+          2.987689,
+          0.700216,
+          0.635569,
+          0.96691,
+          0.816042,
+          0.45096
+        ],
+        "raw_out_edges": [
+          0.606815,
+          0.441927,
+          2.223575,
+          1.077406,
+          0.474696,
+          0.453414,
+          0.422368,
+          0.534386,
+          0.42431,
+          0.398501,
+          1.644803,
+          0.425893,
+          1.372932,
+          1.546053,
+          0.620186,
+          0.561758,
+          1.006299,
+          1.413484,
+          0.776742,
+          2.218338,
+          0.578453,
+          0.409499,
+          1.884855,
+          0.659355
+        ],
+        "raw_vertices": [
+          10.861821,
+          7.583676,
+          3.634245
+        ],
+        "raw_all_entities": [
+          9.710434,
+          9.481429,
+          16.169601
+        ]
+      },
+      "queries": {
+        "raw_entity": {
+          "indexes": [
+            "graph_entity_unique"
+          ],
+          "returned": 1,
+          "docsExamined": 1,
+          "keysExamined": 1
+        },
+        "raw_out_edges": {
+          "indexes": [
+            "graph_source"
+          ],
+          "returned": 4,
+          "docsExamined": 4,
+          "keysExamined": 4
+        },
+        "raw_vertices": {
+          "indexes": [
+            "graph_source"
+          ],
+          "returned": 300,
+          "docsExamined": 700,
+          "keysExamined": 700
+        }
+      },
+      "collections": {
+        "graphs": {
+          "count": 1,
+          "size": 502,
+          "storageSize": 20480,
+          "totalIndexSize": 20480
+        },
+        "schemas": {
+          "count": 0,
+          "size": 0,
+          "storageSize": 4096,
+          "totalIndexSize": 4096
+        },
+        "vertices": {
+          "count": 0,
+          "size": 0,
+          "storageSize": 4096,
+          "totalIndexSize": 8192
+        },
+        "edges": {
+          "count": 0,
+          "size": 0,
+          "storageSize": 4096,
+          "totalIndexSize": 16384
+        },
+        "entities": {
+          "count": 700,
+          "size": 148080,
+          "storageSize": 36864,
+          "totalIndexSize": 159744
+        },
+        "allocated_ids": {
+          "count": 700,
+          "size": 73600,
+          "storageSize": 28672,
+          "totalIndexSize": 94208
+        }
+      }
+    },
+    {
+      "players": 100,
+      "vertices": 300,
+      "edges": 400,
+      "entities": 700,
+      "layout": "B",
+      "repeat": 1,
+      "initialDigest": "530c1efc3e60d6c6942b3239767ba9c7a5a35bb12f863cac7ed55cca9c9d968a",
+      "updatedDigest": "a5a46ef08ec06f382e0e15b37f9b85696c790ccf79eb9e0881941fa42ad4c393",
+      "sampleMs": {
+        "create": [
+          2456.816653
+        ],
+        "update_one": [
+          758.119774
+        ],
+        "full_graph": [
+          484.399613,
+          620.237428,
+          556.945099
+        ],
+        "entity": [
+          696.701304,
+          618.396514,
+          594.803694
+        ],
+        "partial_graph": [
+          782.306261,
+          790.669796,
+          798.765966
+        ],
+        "raw_entity": [
+          0.942122,
+          1.324859,
+          0.600837,
+          1.993754,
+          1.917419,
+          1.64255,
+          1.517971,
+          0.431471,
+          0.508037,
+          0.436479,
+          0.529399,
+          0.514336,
+          1.237988,
+          0.9339,
+          1.462768,
+          1.392943,
+          2.006999,
+          4.741276,
+          6.303905,
+          2.758213,
+          1.509784,
+          1.31537,
+          2.784944,
+          1.385261
+        ],
+        "raw_out_edges": [
+          5.427307,
+          3.324283,
+          1.227763,
+          1.315396,
+          0.678434,
+          1.797463,
+          0.403459,
+          4.038416,
+          1.772946,
+          0.687097,
+          1.030375,
+          1.381214,
+          0.39747,
+          0.467306,
+          0.438131,
+          1.187643,
+          0.401286,
+          0.39746,
+          0.392222,
+          0.694017,
+          0.631703,
+          0.374656,
+          0.396428,
+          0.371081
+        ],
+        "raw_vertices": [
+          12.593269,
+          5.198296,
+          11.679349
+        ],
+        "raw_all_entities": [
+          15.799173,
+          19.029353,
+          26.919002
+        ]
+      },
+      "queries": {
+        "raw_entity": {
+          "indexes": [
+            "graph_entity_unique"
+          ],
+          "returned": 1,
+          "docsExamined": 1,
+          "keysExamined": 1
+        },
+        "raw_out_edges": {
+          "indexes": [
+            "graph_source"
+          ],
+          "returned": 4,
+          "docsExamined": 4,
+          "keysExamined": 4
+        },
+        "raw_vertices": {
+          "indexes": [
+            "graph_entity_unique"
+          ],
+          "returned": 300,
+          "docsExamined": 300,
+          "keysExamined": 300
+        }
+      },
+      "collections": {
+        "graphs": {
+          "count": 1,
+          "size": 502,
+          "storageSize": 20480,
+          "totalIndexSize": 20480
+        },
+        "schemas": {
+          "count": 0,
+          "size": 0,
+          "storageSize": 4096,
+          "totalIndexSize": 4096
+        },
+        "vertices": {
+          "count": 300,
+          "size": 69280,
+          "storageSize": 24576,
+          "totalIndexSize": 57344
+        },
+        "edges": {
+          "count": 400,
+          "size": 78800,
+          "storageSize": 28672,
+          "totalIndexSize": 122880
+        },
+        "entities": {
+          "count": 0,
+          "size": 0,
+          "storageSize": 4096,
+          "totalIndexSize": 16384
+        },
+        "allocated_ids": {
+          "count": 700,
+          "size": 73600,
+          "storageSize": 28672,
+          "totalIndexSize": 94208
+        }
+      }
+    },
+    {
+      "players": 100,
+      "vertices": 300,
+      "edges": 400,
+      "entities": 700,
+      "layout": "B",
+      "repeat": 2,
+      "initialDigest": "530c1efc3e60d6c6942b3239767ba9c7a5a35bb12f863cac7ed55cca9c9d968a",
+      "updatedDigest": "a5a46ef08ec06f382e0e15b37f9b85696c790ccf79eb9e0881941fa42ad4c393",
+      "sampleMs": {
+        "create": [
+          2136.221456
+        ],
+        "update_one": [
+          795.800705
+        ],
+        "full_graph": [
+          943.043025,
+          696.734009,
+          546.008956
+        ],
+        "entity": [
+          583.221582,
+          558.872509,
+          626.116091
+        ],
+        "partial_graph": [
+          580.062893,
+          786.355649,
+          619.567167
+        ],
+        "raw_entity": [
+          2.357619,
+          0.501888,
+          0.39138,
+          0.368757,
+          0.361556,
+          0.419863,
+          0.37767,
+          0.355056,
+          0.381025,
+          0.374365,
+          0.372332,
+          0.375727,
+          0.353454,
+          0.385442,
+          0.8681,
+          0.778565,
+          1.082814,
+          0.541658,
+          0.400134,
+          0.416619,
+          0.387785,
+          2.374495,
+          0.452623,
+          0.43722
+        ],
+        "raw_out_edges": [
+          0.526534,
+          0.433164,
+          0.386403,
+          1.536779,
+          0.408286,
+          0.400654,
+          0.383749,
+          2.996603,
+          0.523866,
+          0.923113,
+          0.79474,
+          0.638654,
+          1.152971,
+          0.725124,
+          0.5295,
+          0.473675,
+          0.928136,
+          1.483284,
+          0.72205,
+          1.670507,
+          1.247928,
+          0.434525,
+          0.84087,
+          2.077982
+        ],
+        "raw_vertices": [
+          5.423346,
+          10.554732,
+          20.083173
+        ],
+        "raw_all_entities": [
+          7.516596,
+          24.17796,
+          27.263171
+        ]
+      },
+      "queries": {
+        "raw_entity": {
+          "indexes": [
+            "graph_entity_unique"
+          ],
+          "returned": 1,
+          "docsExamined": 1,
+          "keysExamined": 1
+        },
+        "raw_out_edges": {
+          "indexes": [
+            "graph_source"
+          ],
+          "returned": 4,
+          "docsExamined": 4,
+          "keysExamined": 4
+        },
+        "raw_vertices": {
+          "indexes": [
+            "graph_entity_unique"
+          ],
+          "returned": 300,
+          "docsExamined": 300,
+          "keysExamined": 300
+        }
+      },
+      "collections": {
+        "graphs": {
+          "count": 1,
+          "size": 502,
+          "storageSize": 20480,
+          "totalIndexSize": 20480
+        },
+        "schemas": {
+          "count": 0,
+          "size": 0,
+          "storageSize": 4096,
+          "totalIndexSize": 4096
+        },
+        "vertices": {
+          "count": 300,
+          "size": 69280,
+          "storageSize": 24576,
+          "totalIndexSize": 57344
+        },
+        "edges": {
+          "count": 400,
+          "size": 78800,
+          "storageSize": 28672,
+          "totalIndexSize": 122880
+        },
+        "entities": {
+          "count": 0,
+          "size": 0,
+          "storageSize": 4096,
+          "totalIndexSize": 16384
+        },
+        "allocated_ids": {
+          "count": 700,
+          "size": 73600,
+          "storageSize": 28672,
+          "totalIndexSize": 94208
+        }
+      }
+    },
+    {
+      "players": 100,
+      "vertices": 300,
+      "edges": 400,
+      "entities": 700,
+      "layout": "C",
+      "repeat": 2,
+      "initialDigest": "530c1efc3e60d6c6942b3239767ba9c7a5a35bb12f863cac7ed55cca9c9d968a",
+      "updatedDigest": "a5a46ef08ec06f382e0e15b37f9b85696c790ccf79eb9e0881941fa42ad4c393",
+      "sampleMs": {
+        "create": [
+          1699.791874
+        ],
+        "update_one": [
+          857.742957
+        ],
+        "full_graph": [
+          556.220025,
+          477.389096,
+          595.25381
+        ],
+        "entity": [
+          560.021662,
+          500.752399,
+          484.22804
+        ],
+        "partial_graph": [
+          594.853121,
+          605.439679,
+          716.145568
+        ],
+        "raw_entity": [
+          0.80257,
+          0.522229,
+          0.551282,
+          0.469629,
+          0.564362,
+          0.668469,
+          0.822842,
+          0.385572,
+          0.632584,
+          0.875301,
+          0.545944,
+          0.478221,
+          0.8218,
+          0.535238,
+          0.546575,
+          0.483059,
+          0.839176,
+          0.405351,
+          1.123465,
+          0.598884,
+          0.67563,
+          0.580336,
+          0.514747,
+          0.52298
+        ],
+        "raw_out_edges": [
+          0.6129,
+          0.678233,
+          0.578984,
+          0.645139,
+          0.650442,
+          1.433443,
+          2.009608,
+          0.796572,
+          3.446362,
+          0.539954,
+          1.346392,
+          1.670311,
+          1.460565,
+          0.56978,
+          0.906629,
+          0.579314,
+          0.742941,
+          0.911506,
+          0.787048,
+          1.023539,
+          0.896608,
+          0.601288,
+          0.699721,
+          0.571943
+        ],
+        "raw_vertices": [
+          5.665901,
+          6.412779,
+          5.946044
+        ],
+        "raw_all_entities": [
+          5.276704,
+          10.660149,
+          11.783905
+        ]
+      },
+      "queries": {
+        "raw_entity": {
+          "indexes": [
+            "graph_entity_unique"
+          ],
+          "returned": 1,
+          "docsExamined": 1,
+          "keysExamined": 1
+        },
+        "raw_out_edges": {
+          "indexes": [
+            "graph_source"
+          ],
+          "returned": 4,
+          "docsExamined": 4,
+          "keysExamined": 4
+        },
+        "raw_vertices": {
+          "indexes": [
+            "graph_source"
+          ],
+          "returned": 300,
+          "docsExamined": 700,
+          "keysExamined": 700
+        }
+      },
+      "collections": {
+        "graphs": {
+          "count": 1,
+          "size": 502,
+          "storageSize": 20480,
+          "totalIndexSize": 20480
+        },
+        "schemas": {
+          "count": 0,
+          "size": 0,
+          "storageSize": 4096,
+          "totalIndexSize": 4096
+        },
+        "vertices": {
+          "count": 0,
+          "size": 0,
+          "storageSize": 4096,
+          "totalIndexSize": 8192
+        },
+        "edges": {
+          "count": 0,
+          "size": 0,
+          "storageSize": 4096,
+          "totalIndexSize": 16384
+        },
+        "entities": {
+          "count": 700,
+          "size": 148080,
+          "storageSize": 36864,
+          "totalIndexSize": 159744
+        },
+        "allocated_ids": {
+          "count": 700,
+          "size": 73600,
+          "storageSize": 28672,
+          "totalIndexSize": 94208
+        }
+      }
+    },
+    {
+      "players": 100,
+      "vertices": 300,
+      "edges": 400,
+      "entities": 700,
+      "layout": "C",
+      "repeat": 3,
+      "initialDigest": "530c1efc3e60d6c6942b3239767ba9c7a5a35bb12f863cac7ed55cca9c9d968a",
+      "updatedDigest": "a5a46ef08ec06f382e0e15b37f9b85696c790ccf79eb9e0881941fa42ad4c393",
+      "sampleMs": {
+        "create": [
+          1394.547079
+        ],
+        "update_one": [
+          742.854924
+        ],
+        "full_graph": [
+          498.602677,
+          873.817265,
+          432.027534
+        ],
+        "entity": [
+          899.305538,
+          868.574879,
+          825.386332
+        ],
+        "partial_graph": [
+          509.624404,
+          528.177475,
+          588.880618
+        ],
+        "raw_entity": [
+          1.025773,
+          1.093225,
+          1.330473,
+          1.276501,
+          1.31893,
+          1.062568,
+          3.077355,
+          5.077208,
+          2.629529,
+          4.396436,
+          1.547646,
+          1.445873,
+          2.60371,
+          0.768405,
+          1.39771,
+          0.478071,
+          0.442843,
+          1.780738,
+          1.474661,
+          1.934249,
+          1.291499,
+          1.17643,
+          2.1432,
+          3.864192
+        ],
+        "raw_out_edges": [
+          0.936639,
+          0.781359,
+          0.529449,
+          0.421446,
+          0.449599,
+          1.29143,
+          2.480659,
+          0.932707,
+          0.591017,
+          1.109425,
+          1.802796,
+          2.010154,
+          1.927129,
+          0.883373,
+          5.500281,
+          1.555773,
+          2.29926,
+          1.360434,
+          1.417915,
+          1.19269,
+          1.172445,
+          1.69562,
+          0.758926,
+          2.283326
+        ],
+        "raw_vertices": [
+          15.486533,
+          29.535457,
+          11.738316
+        ],
+        "raw_all_entities": [
+          12.911366,
+          16.247442,
+          21.98432
+        ]
+      },
+      "queries": {
+        "raw_entity": {
+          "indexes": [
+            "graph_entity_unique"
+          ],
+          "returned": 1,
+          "docsExamined": 1,
+          "keysExamined": 1
+        },
+        "raw_out_edges": {
+          "indexes": [
+            "graph_source"
+          ],
+          "returned": 4,
+          "docsExamined": 4,
+          "keysExamined": 4
+        },
+        "raw_vertices": {
+          "indexes": [
+            "graph_source"
+          ],
+          "returned": 300,
+          "docsExamined": 700,
+          "keysExamined": 700
+        }
+      },
+      "collections": {
+        "graphs": {
+          "count": 1,
+          "size": 502,
+          "storageSize": 20480,
+          "totalIndexSize": 20480
+        },
+        "schemas": {
+          "count": 0,
+          "size": 0,
+          "storageSize": 4096,
+          "totalIndexSize": 4096
+        },
+        "vertices": {
+          "count": 0,
+          "size": 0,
+          "storageSize": 4096,
+          "totalIndexSize": 8192
+        },
+        "edges": {
+          "count": 0,
+          "size": 0,
+          "storageSize": 4096,
+          "totalIndexSize": 16384
+        },
+        "entities": {
+          "count": 700,
+          "size": 148080,
+          "storageSize": 36864,
+          "totalIndexSize": 159744
+        },
+        "allocated_ids": {
+          "count": 700,
+          "size": 73600,
+          "storageSize": 28672,
+          "totalIndexSize": 94208
+        }
+      }
+    },
+    {
+      "players": 100,
+      "vertices": 300,
+      "edges": 400,
+      "entities": 700,
+      "layout": "B",
+      "repeat": 3,
+      "initialDigest": "530c1efc3e60d6c6942b3239767ba9c7a5a35bb12f863cac7ed55cca9c9d968a",
+      "updatedDigest": "a5a46ef08ec06f382e0e15b37f9b85696c790ccf79eb9e0881941fa42ad4c393",
+      "sampleMs": {
+        "create": [
+          2218.706157
+        ],
+        "update_one": [
+          1212.210157
+        ],
+        "full_graph": [
+          719.719117,
+          350.442267,
+          289.023826
+        ],
+        "entity": [
+          523.987089,
+          741.915151,
+          666.683625
+        ],
+        "partial_graph": [
+          473.541791,
+          487.459968,
+          550.142892
+        ],
+        "raw_entity": [
+          2.665142,
+          0.445433,
+          1.860819,
+          1.40486,
+          1.459082,
+          1.628729,
+          1.442327,
+          2.251498,
+          0.783713,
+          1.310087,
+          0.561808,
+          1.776311,
+          1.037305,
+          0.610011,
+          1.937264,
+          1.727387,
+          0.422097,
+          2.225409,
+          0.446754,
+          1.650682,
+          0.458632,
+          1.858515,
+          1.601287,
+          0.474005
+        ],
+        "raw_out_edges": [
+          1.445432,
+          1.964856,
+          2.823181,
+          0.611844,
+          1.407374,
+          1.532473,
+          0.460545,
+          1.725514,
+          1.098228,
+          1.567606,
+          2.267322,
+          1.530589,
+          2.439903,
+          0.679806,
+          0.937025,
+          1.505542,
+          1.669449,
+          1.320683,
+          1.428947,
+          1.251589,
+          3.680385,
+          0.807318,
+          1.017095,
+          1.215174
+        ],
+        "raw_vertices": [
+          4.857121,
+          9.604605,
+          9.743415
+        ],
+        "raw_all_entities": [
+          50.277662,
+          19.830219,
+          20.031252
+        ]
+      },
+      "queries": {
+        "raw_entity": {
+          "indexes": [
+            "graph_entity_unique"
+          ],
+          "returned": 1,
+          "docsExamined": 1,
+          "keysExamined": 1
+        },
+        "raw_out_edges": {
+          "indexes": [
+            "graph_source"
+          ],
+          "returned": 4,
+          "docsExamined": 4,
+          "keysExamined": 4
+        },
+        "raw_vertices": {
+          "indexes": [
+            "graph_entity_unique"
+          ],
+          "returned": 300,
+          "docsExamined": 300,
+          "keysExamined": 300
+        }
+      },
+      "collections": {
+        "graphs": {
+          "count": 1,
+          "size": 502,
+          "storageSize": 20480,
+          "totalIndexSize": 20480
+        },
+        "schemas": {
+          "count": 0,
+          "size": 0,
+          "storageSize": 4096,
+          "totalIndexSize": 4096
+        },
+        "vertices": {
+          "count": 300,
+          "size": 69280,
+          "storageSize": 24576,
+          "totalIndexSize": 57344
+        },
+        "edges": {
+          "count": 400,
+          "size": 78800,
+          "storageSize": 28672,
+          "totalIndexSize": 122880
+        },
+        "entities": {
+          "count": 0,
+          "size": 0,
+          "storageSize": 4096,
+          "totalIndexSize": 16384
+        },
+        "allocated_ids": {
+          "count": 700,
+          "size": 73600,
+          "storageSize": 28672,
+          "totalIndexSize": 94208
+        }
+      }
+    },
+    {
+      "players": 100,
+      "vertices": 300,
+      "edges": 400,
+      "entities": 700,
+      "layout": "B",
+      "repeat": 4,
+      "initialDigest": "530c1efc3e60d6c6942b3239767ba9c7a5a35bb12f863cac7ed55cca9c9d968a",
+      "updatedDigest": "a5a46ef08ec06f382e0e15b37f9b85696c790ccf79eb9e0881941fa42ad4c393",
+      "sampleMs": {
+        "create": [
+          1166.160701
+        ],
+        "update_one": [
+          575.527854
+        ],
+        "full_graph": [
+          408.927419,
+          407.748921,
+          415.842823
+        ],
+        "entity": [
+          534.171309,
+          516.43657,
+          662.7053
+        ],
+        "partial_graph": [
+          741.673806,
+          481.611806,
+          516.809338
+        ],
+        "raw_entity": [
+          1.209966,
+          0.784334,
+          0.671494,
+          0.616721,
+          0.594548,
+          0.409428,
+          0.707007,
+          0.794059,
+          0.661669,
+          0.501277,
+          0.413044,
+          0.779497,
+          0.429999,
+          0.527276,
+          0.558724,
+          1.326071,
+          1.053009,
+          0.672375,
+          0.798466,
+          0.553926,
+          1.039469,
+          0.697243,
+          0.581798,
+          0.509188
+        ],
+        "raw_out_edges": [
+          0.821961,
+          0.47063,
+          0.845556,
+          0.545814,
+          0.851034,
+          0.581007,
+          0.548779,
+          0.656151,
+          0.412493,
+          0.639566,
+          1.084216,
+          0.43003,
+          0.982212,
+          0.78831,
+          0.587176,
+          0.583762,
+          0.999999,
+          0.612634,
+          0.536871,
+          0.476499,
+          0.571523,
+          0.41061,
+          1.015402,
+          0.558123
+        ],
+        "raw_vertices": [
+          4.847307,
+          4.277056,
+          4.588756
+        ],
+        "raw_all_entities": [
+          7.05594,
+          9.456454,
+          13.484373
+        ]
+      },
+      "queries": {
+        "raw_entity": {
+          "indexes": [
+            "graph_entity_unique"
+          ],
+          "returned": 1,
+          "docsExamined": 1,
+          "keysExamined": 1
+        },
+        "raw_out_edges": {
+          "indexes": [
+            "graph_source"
+          ],
+          "returned": 4,
+          "docsExamined": 4,
+          "keysExamined": 4
+        },
+        "raw_vertices": {
+          "indexes": [
+            "graph_entity_unique"
+          ],
+          "returned": 300,
+          "docsExamined": 300,
+          "keysExamined": 300
+        }
+      },
+      "collections": {
+        "graphs": {
+          "count": 1,
+          "size": 502,
+          "storageSize": 20480,
+          "totalIndexSize": 20480
+        },
+        "schemas": {
+          "count": 0,
+          "size": 0,
+          "storageSize": 4096,
+          "totalIndexSize": 4096
+        },
+        "vertices": {
+          "count": 300,
+          "size": 69280,
+          "storageSize": 24576,
+          "totalIndexSize": 57344
+        },
+        "edges": {
+          "count": 400,
+          "size": 78800,
+          "storageSize": 28672,
+          "totalIndexSize": 122880
+        },
+        "entities": {
+          "count": 0,
+          "size": 0,
+          "storageSize": 4096,
+          "totalIndexSize": 16384
+        },
+        "allocated_ids": {
+          "count": 700,
+          "size": 73600,
+          "storageSize": 28672,
+          "totalIndexSize": 94208
+        }
+      }
+    },
+    {
+      "players": 100,
+      "vertices": 300,
+      "edges": 400,
+      "entities": 700,
+      "layout": "C",
+      "repeat": 4,
+      "initialDigest": "530c1efc3e60d6c6942b3239767ba9c7a5a35bb12f863cac7ed55cca9c9d968a",
+      "updatedDigest": "a5a46ef08ec06f382e0e15b37f9b85696c790ccf79eb9e0881941fa42ad4c393",
+      "sampleMs": {
+        "create": [
+          2409.117146
+        ],
+        "update_one": [
+          1215.056647
+        ],
+        "full_graph": [
+          533.73928,
+          725.954121,
+          583.646658
+        ],
+        "entity": [
+          1121.284563,
+          526.850635,
+          730.710433
+        ],
+        "partial_graph": [
+          568.936429,
+          736.28391,
+          974.632336
+        ],
+        "raw_entity": [
+          1.500836,
+          0.941421,
+          0.739847,
+          0.859438,
+          7.498779,
+          3.275664,
+          1.175504,
+          1.427625,
+          1.074151,
+          3.169915,
+          2.778173,
+          2.751193,
+          1.880764,
+          4.855624,
+          0.577937,
+          2.880328,
+          1.67291,
+          0.49676,
+          0.439224,
+          0.376974,
+          2.106685,
+          0.536239,
+          2.25906,
+          0.688119
+        ],
+        "raw_out_edges": [
+          4.207121,
+          0.698605,
+          0.872977,
+          1.523018,
+          1.970865,
+          1.105229,
+          4.006247,
+          0.793458,
+          0.442728,
+          1.66326,
+          2.070395,
+          1.316858,
+          0.576029,
+          1.256937,
+          0.511793,
+          1.049594,
+          0.57671,
+          0.552895,
+          0.745425,
+          0.474727,
+          1.263317,
+          2.283967,
+          0.656711,
+          0.447556
+        ],
+        "raw_vertices": [
+          9.170798,
+          6.190223,
+          10.449192
+        ],
+        "raw_all_entities": [
+          28.172133,
+          9.065944,
+          11.291363
+        ]
+      },
+      "queries": {
+        "raw_entity": {
+          "indexes": [
+            "graph_entity_unique"
+          ],
+          "returned": 1,
+          "docsExamined": 1,
+          "keysExamined": 1
+        },
+        "raw_out_edges": {
+          "indexes": [
+            "graph_source"
+          ],
+          "returned": 4,
+          "docsExamined": 4,
+          "keysExamined": 4
+        },
+        "raw_vertices": {
+          "indexes": [
+            "graph_source"
+          ],
+          "returned": 300,
+          "docsExamined": 700,
+          "keysExamined": 700
+        }
+      },
+      "collections": {
+        "graphs": {
+          "count": 1,
+          "size": 502,
+          "storageSize": 20480,
+          "totalIndexSize": 20480
+        },
+        "schemas": {
+          "count": 0,
+          "size": 0,
+          "storageSize": 4096,
+          "totalIndexSize": 4096
+        },
+        "vertices": {
+          "count": 0,
+          "size": 0,
+          "storageSize": 4096,
+          "totalIndexSize": 8192
+        },
+        "edges": {
+          "count": 0,
+          "size": 0,
+          "storageSize": 4096,
+          "totalIndexSize": 16384
+        },
+        "entities": {
+          "count": 700,
+          "size": 148080,
+          "storageSize": 36864,
+          "totalIndexSize": 159744
+        },
+        "allocated_ids": {
+          "count": 700,
+          "size": 73600,
+          "storageSize": 28672,
+          "totalIndexSize": 94208
+        }
+      }
+    },
+    {
+      "players": 100,
+      "vertices": 300,
+      "edges": 400,
+      "entities": 700,
+      "layout": "C",
+      "repeat": 5,
+      "initialDigest": "530c1efc3e60d6c6942b3239767ba9c7a5a35bb12f863cac7ed55cca9c9d968a",
+      "updatedDigest": "a5a46ef08ec06f382e0e15b37f9b85696c790ccf79eb9e0881941fa42ad4c393",
+      "sampleMs": {
+        "create": [
+          2818.928808
+        ],
+        "update_one": [
+          773.425723
+        ],
+        "full_graph": [
+          647.798059,
+          491.763203,
+          655.135519
+        ],
+        "entity": [
+          684.466562,
+          702.223443,
+          697.40463
+        ],
+        "partial_graph": [
+          491.664974,
+          545.922931,
+          1094.317695
+        ],
+        "raw_entity": [
+          0.60978,
+          0.458562,
+          1.529458,
+          0.442198,
+          0.391672,
+          1.932627,
+          0.407114,
+          0.562529,
+          2.215785,
+          4.895999,
+          0.865366,
+          0.459164,
+          0.437961,
+          0.515008,
+          0.412382,
+          0.38462,
+          1.484982,
+          0.452322,
+          1.040911,
+          1.750873,
+          0.687388,
+          0.46363,
+          0.472203,
+          0.440264
+        ],
+        "raw_out_edges": [
+          1.627076,
+          1.04629,
+          0.581277,
+          0.604894,
+          1.107351,
+          0.64287,
+          1.260122,
+          0.957496,
+          2.976773,
+          0.500675,
+          0.4636,
+          3.924324,
+          2.721608,
+          1.24549,
+          1.115464,
+          1.857855,
+          2.311059,
+          15.92043,
+          1.71613,
+          1.230918,
+          6.250034,
+          0.59612,
+          0.43075,
+          0.764083
+        ],
+        "raw_vertices": [
+          6.169101,
+          4.349865,
+          5.737731
+        ],
+        "raw_all_entities": [
+          8.278856,
+          16.767079,
+          24.902438
+        ]
+      },
+      "queries": {
+        "raw_entity": {
+          "indexes": [
+            "graph_entity_unique"
+          ],
+          "returned": 1,
+          "docsExamined": 1,
+          "keysExamined": 1
+        },
+        "raw_out_edges": {
+          "indexes": [
+            "graph_source"
+          ],
+          "returned": 4,
+          "docsExamined": 4,
+          "keysExamined": 4
+        },
+        "raw_vertices": {
+          "indexes": [
+            "graph_source"
+          ],
+          "returned": 300,
+          "docsExamined": 700,
+          "keysExamined": 700
+        }
+      },
+      "collections": {
+        "graphs": {
+          "count": 1,
+          "size": 502,
+          "storageSize": 20480,
+          "totalIndexSize": 20480
+        },
+        "schemas": {
+          "count": 0,
+          "size": 0,
+          "storageSize": 4096,
+          "totalIndexSize": 4096
+        },
+        "vertices": {
+          "count": 0,
+          "size": 0,
+          "storageSize": 4096,
+          "totalIndexSize": 8192
+        },
+        "edges": {
+          "count": 0,
+          "size": 0,
+          "storageSize": 4096,
+          "totalIndexSize": 16384
+        },
+        "entities": {
+          "count": 700,
+          "size": 148080,
+          "storageSize": 36864,
+          "totalIndexSize": 159744
+        },
+        "allocated_ids": {
+          "count": 700,
+          "size": 73600,
+          "storageSize": 28672,
+          "totalIndexSize": 94208
+        }
+      }
+    },
+    {
+      "players": 100,
+      "vertices": 300,
+      "edges": 400,
+      "entities": 700,
+      "layout": "B",
+      "repeat": 5,
+      "initialDigest": "530c1efc3e60d6c6942b3239767ba9c7a5a35bb12f863cac7ed55cca9c9d968a",
+      "updatedDigest": "a5a46ef08ec06f382e0e15b37f9b85696c790ccf79eb9e0881941fa42ad4c393",
+      "sampleMs": {
+        "create": [
+          2817.259428
+        ],
+        "update_one": [
+          1027.100928
+        ],
+        "full_graph": [
+          890.476761,
+          498.500222,
+          468.397154
+        ],
+        "entity": [
+          688.468348,
+          1120.818832,
+          1459.615615
+        ],
+        "partial_graph": [
+          544.189335,
+          541.782357,
+          439.622106
+        ],
+        "raw_entity": [
+          0.465253,
+          0.435979,
+          0.528488,
+          0.846057,
+          0.992578,
+          0.443299,
+          0.777925,
+          2.207452,
+          1.535798,
+          2.558642,
+          0.539424,
+          0.492663,
+          0.455257,
+          0.801569,
+          4.325704,
+          14.287145,
+          0.605413,
+          0.520576,
+          0.524236,
+          0.422037,
+          2.471164,
+          0.533465,
+          0.455783,
+          0.420604
+        ],
+        "raw_out_edges": [
+          1.722139,
+          10.392828,
+          1.111317,
+          2.866127,
+          0.621638,
+          1.60369,
+          0.469218,
+          0.519624,
+          2.095113,
+          1.356668,
+          0.497221,
+          3.411359,
+          1.300016,
+          1.133576,
+          0.502644,
+          0.5631,
+          0.453966,
+          1.038687,
+          0.631934,
+          0.429824,
+          0.44406,
+          1.014531,
+          0.435196,
+          2.312591
+        ],
+        "raw_vertices": [
+          4.995139,
+          3.855454,
+          5.198417
+        ],
+        "raw_all_entities": [
+          26.060762,
+          11.921935,
+          15.921617
+        ]
+      },
+      "queries": {
+        "raw_entity": {
+          "indexes": [
+            "graph_entity_unique"
+          ],
+          "returned": 1,
+          "docsExamined": 1,
+          "keysExamined": 1
+        },
+        "raw_out_edges": {
+          "indexes": [
+            "graph_source"
+          ],
+          "returned": 4,
+          "docsExamined": 4,
+          "keysExamined": 4
+        },
+        "raw_vertices": {
+          "indexes": [
+            "graph_entity_unique"
+          ],
+          "returned": 300,
+          "docsExamined": 300,
+          "keysExamined": 300
+        }
+      },
+      "collections": {
+        "graphs": {
+          "count": 1,
+          "size": 502,
+          "storageSize": 20480,
+          "totalIndexSize": 20480
+        },
+        "schemas": {
+          "count": 0,
+          "size": 0,
+          "storageSize": 4096,
+          "totalIndexSize": 4096
+        },
+        "vertices": {
+          "count": 300,
+          "size": 69280,
+          "storageSize": 24576,
+          "totalIndexSize": 57344
+        },
+        "edges": {
+          "count": 400,
+          "size": 78800,
+          "storageSize": 28672,
+          "totalIndexSize": 122880
+        },
+        "entities": {
+          "count": 0,
+          "size": 0,
+          "storageSize": 4096,
+          "totalIndexSize": 16384
+        },
+        "allocated_ids": {
+          "count": 700,
+          "size": 73600,
+          "storageSize": 28672,
+          "totalIndexSize": 94208
+        }
+      }
+    },
+    {
+      "players": 300,
+      "vertices": 900,
+      "edges": 1200,
+      "entities": 2100,
+      "layout": "B",
+      "repeat": 0,
+      "initialDigest": "d30f3ab70044f82d52836854d8befbf21bfb43b3f7df5519981885ca61005250",
+      "updatedDigest": "34d4ebb20b1dabab91de9356b317c697eeed46a0b506be8ba273649e4f277ee9",
+      "sampleMs": {
+        "create": [
+          7682.866819
+        ],
+        "update_one": [
+          3407.962332
+        ],
+        "full_graph": [
+          1603.048083,
+          1963.127397,
+          1853.3913
+        ],
+        "entity": [
+          2223.98463,
+          1701.600032,
+          1935.119648
+        ],
+        "partial_graph": [
+          1987.354489,
+          1789.235177,
+          1741.322554
+        ],
+        "raw_entity": [
+          0.598003,
+          0.478812,
+          0.444992,
+          2.963713,
+          5.800064,
+          1.90178,
+          0.696191,
+          0.946699,
+          3.456627,
+          1.358781,
+          1.393063,
+          3.136053,
+          2.344789,
+          2.596649,
+          1.507355,
+          1.933759,
+          0.727197,
+          0.67587,
+          0.607828,
+          0.564863,
+          0.458381,
+          0.530561,
+          0.570712,
+          0.453945
+        ],
+        "raw_out_edges": [
+          0.632545,
+          3.746565,
+          2.357608,
+          0.566736,
+          0.737102,
+          0.451171,
+          1.786076,
+          1.254123,
+          0.649491,
+          1.500685,
+          2.629338,
+          0.613305,
+          1.595788,
+          1.235624,
+          2.886487,
+          0.770172,
+          1.023165,
+          0.406714,
+          1.010936,
+          1.229897,
+          1.225991,
+          0.644983,
+          2.033359,
+          4.527023
+        ],
+        "raw_vertices": [
+          19.327606,
+          31.948629,
+          11.252623
+        ],
+        "raw_all_entities": [
+          32.176803,
+          17.602617,
+          21.707022
+        ]
+      },
+      "queries": {
+        "raw_entity": {
+          "indexes": [
+            "graph_entity_unique"
+          ],
+          "returned": 1,
+          "docsExamined": 1,
+          "keysExamined": 1
+        },
+        "raw_out_edges": {
+          "indexes": [
+            "graph_source"
+          ],
+          "returned": 4,
+          "docsExamined": 4,
+          "keysExamined": 4
+        },
+        "raw_vertices": {
+          "indexes": [
+            "graph_entity_unique"
+          ],
+          "returned": 900,
+          "docsExamined": 900,
+          "keysExamined": 900
+        }
+      },
+      "collections": {
+        "graphs": {
+          "count": 1,
+          "size": 502,
+          "storageSize": 20480,
+          "totalIndexSize": 20480
+        },
+        "schemas": {
+          "count": 0,
+          "size": 0,
+          "storageSize": 4096,
+          "totalIndexSize": 4096
+        },
+        "vertices": {
+          "count": 900,
+          "size": 208280,
+          "storageSize": 45056,
+          "totalIndexSize": 110592
+        },
+        "edges": {
+          "count": 1200,
+          "size": 236400,
+          "storageSize": 53248,
+          "totalIndexSize": 237568
+        },
+        "entities": {
+          "count": 0,
+          "size": 0,
+          "storageSize": 4096,
+          "totalIndexSize": 16384
+        },
+        "allocated_ids": {
+          "count": 2100,
+          "size": 220800,
+          "storageSize": 49152,
+          "totalIndexSize": 217088
+        }
+      }
+    },
+    {
+      "players": 300,
+      "vertices": 900,
+      "edges": 1200,
+      "entities": 2100,
+      "layout": "C",
+      "repeat": 0,
+      "initialDigest": "d30f3ab70044f82d52836854d8befbf21bfb43b3f7df5519981885ca61005250",
+      "updatedDigest": "34d4ebb20b1dabab91de9356b317c697eeed46a0b506be8ba273649e4f277ee9",
+      "sampleMs": {
+        "create": [
+          6495.176493
+        ],
+        "update_one": [
+          2631.380862
+        ],
+        "full_graph": [
+          1770.619217,
+          1753.127262,
+          2435.161852
+        ],
+        "entity": [
+          1886.613961,
+          1860.063077,
+          2097.155749
+        ],
+        "partial_graph": [
+          2044.179039,
+          2035.836489,
+          1731.872695
+        ],
+        "raw_entity": [
+          1.498042,
+          1.1389,
+          0.861231,
+          1.23821,
+          0.390871,
+          0.656221,
+          1.698836,
+          2.398482,
+          0.422799,
+          0.412133,
+          0.375808,
+          0.384871,
+          0.394716,
+          0.456389,
+          0.391811,
+          0.354616,
+          0.428657,
+          0.361976,
+          0.352332,
+          0.381436,
+          0.43756,
+          0.486184,
+          0.426554,
+          0.396078
+        ],
+        "raw_out_edges": [
+          1.152921,
+          0.952619,
+          0.876623,
+          0.997075,
+          1.434606,
+          1.667468,
+          0.41747,
+          0.425423,
+          0.410981,
+          0.618404,
+          0.998688,
+          0.780548,
+          0.786317,
+          1.183777,
+          1.004527,
+          1.227894,
+          0.848742,
+          0.819387,
+          0.627667,
+          1.851356,
+          1.906759,
+          0.877135,
+          2.091829,
+          1.337159
+        ],
+        "raw_vertices": [
+          11.759727,
+          10.070847,
+          13.700158
+        ],
+        "raw_all_entities": [
+          56.246719,
+          27.915664,
+          26.842563
+        ]
+      },
+      "queries": {
+        "raw_entity": {
+          "indexes": [
+            "graph_entity_unique"
+          ],
+          "returned": 1,
+          "docsExamined": 1,
+          "keysExamined": 1
+        },
+        "raw_out_edges": {
+          "indexes": [
+            "graph_source"
+          ],
+          "returned": 4,
+          "docsExamined": 4,
+          "keysExamined": 4
+        },
+        "raw_vertices": {
+          "indexes": [
+            "graph_source"
+          ],
+          "returned": 900,
+          "docsExamined": 2100,
+          "keysExamined": 2100
+        }
+      },
+      "collections": {
+        "graphs": {
+          "count": 1,
+          "size": 502,
+          "storageSize": 36864,
+          "totalIndexSize": 20480
+        },
+        "schemas": {
+          "count": 0,
+          "size": 0,
+          "storageSize": 4096,
+          "totalIndexSize": 4096
+        },
+        "vertices": {
+          "count": 0,
+          "size": 0,
+          "storageSize": 4096,
+          "totalIndexSize": 8192
+        },
+        "edges": {
+          "count": 0,
+          "size": 0,
+          "storageSize": 4096,
+          "totalIndexSize": 16384
+        },
+        "entities": {
+          "count": 2100,
+          "size": 444680,
+          "storageSize": 106496,
+          "totalIndexSize": 348160
+        },
+        "allocated_ids": {
+          "count": 2100,
+          "size": 220800,
+          "storageSize": 49152,
+          "totalIndexSize": 217088
+        }
+      }
+    },
+    {
+      "players": 300,
+      "vertices": 900,
+      "edges": 1200,
+      "entities": 2100,
+      "layout": "C",
+      "repeat": 1,
+      "initialDigest": "d30f3ab70044f82d52836854d8befbf21bfb43b3f7df5519981885ca61005250",
+      "updatedDigest": "34d4ebb20b1dabab91de9356b317c697eeed46a0b506be8ba273649e4f277ee9",
+      "sampleMs": {
+        "create": [
+          8031.35859
+        ],
+        "update_one": [
+          2722.042516
+        ],
+        "full_graph": [
+          1302.860386,
+          1272.475403,
+          1245.503509
+        ],
+        "entity": [
+          1889.151887,
+          1833.564217,
+          1590.651088
+        ],
+        "partial_graph": [
+          2187.196513,
+          2062.331315,
+          2120.277709
+        ],
+        "raw_entity": [
+          2.213878,
+          4.041134,
+          1.388904,
+          0.604151,
+          0.581477,
+          1.895518,
+          0.627076,
+          0.443939,
+          0.671498,
+          0.403658,
+          0.445421,
+          1.699202,
+          0.608838,
+          0.458422,
+          0.447284,
+          0.589769,
+          0.498532,
+          1.769959,
+          1.562877,
+          1.249094,
+          0.777602,
+          1.111606,
+          0.407744,
+          0.69018
+        ],
+        "raw_out_edges": [
+          3.698026,
+          0.5935,
+          0.965927,
+          0.717572,
+          1.450127,
+          0.925881,
+          0.998546,
+          0.81631,
+          1.004765,
+          1.346101,
+          0.420464,
+          0.51747,
+          0.422877,
+          8.856074,
+          6.795546,
+          1.992214,
+          1.110314,
+          0.475937,
+          0.415016,
+          1.873435,
+          4.773938,
+          4.586105,
+          1.529867,
+          1.320691
+        ],
+        "raw_vertices": [
+          26.252684,
+          19.423277,
+          14.87202
+        ],
+        "raw_all_entities": [
+          30.276471,
+          26.721301,
+          19.296165
+        ]
+      },
+      "queries": {
+        "raw_entity": {
+          "indexes": [
+            "graph_entity_unique"
+          ],
+          "returned": 1,
+          "docsExamined": 1,
+          "keysExamined": 1
+        },
+        "raw_out_edges": {
+          "indexes": [
+            "graph_source"
+          ],
+          "returned": 4,
+          "docsExamined": 4,
+          "keysExamined": 4
+        },
+        "raw_vertices": {
+          "indexes": [
+            "graph_source"
+          ],
+          "returned": 900,
+          "docsExamined": 2100,
+          "keysExamined": 2100
+        }
+      },
+      "collections": {
+        "graphs": {
+          "count": 1,
+          "size": 502,
+          "storageSize": 20480,
+          "totalIndexSize": 20480
+        },
+        "schemas": {
+          "count": 0,
+          "size": 0,
+          "storageSize": 4096,
+          "totalIndexSize": 4096
+        },
+        "vertices": {
+          "count": 0,
+          "size": 0,
+          "storageSize": 4096,
+          "totalIndexSize": 8192
+        },
+        "edges": {
+          "count": 0,
+          "size": 0,
+          "storageSize": 4096,
+          "totalIndexSize": 16384
+        },
+        "entities": {
+          "count": 2100,
+          "size": 444680,
+          "storageSize": 77824,
+          "totalIndexSize": 348160
+        },
+        "allocated_ids": {
+          "count": 2100,
+          "size": 220800,
+          "storageSize": 49152,
+          "totalIndexSize": 217088
+        }
+      }
+    },
+    {
+      "players": 300,
+      "vertices": 900,
+      "edges": 1200,
+      "entities": 2100,
+      "layout": "B",
+      "repeat": 1,
+      "initialDigest": "d30f3ab70044f82d52836854d8befbf21bfb43b3f7df5519981885ca61005250",
+      "updatedDigest": "34d4ebb20b1dabab91de9356b317c697eeed46a0b506be8ba273649e4f277ee9",
+      "sampleMs": {
+        "create": [
+          4525.80105
+        ],
+        "update_one": [
+          2811.089668
+        ],
+        "full_graph": [
+          1601.717012,
+          1785.895327,
+          2072.563148
+        ],
+        "entity": [
+          2612.47015,
+          2334.357669,
+          2147.572991
+        ],
+        "partial_graph": [
+          2386.723065,
+          2481.921466,
+          2235.344832
+        ],
+        "raw_entity": [
+          2.313257,
+          1.820174,
+          0.539484,
+          0.662649,
+          0.382847,
+          0.708568,
+          1.217265,
+          0.764162,
+          0.96191,
+          2.062459,
+          1.499741,
+          1.87741,
+          0.886646,
+          0.69002,
+          1.778591,
+          0.661192,
+          2.405271,
+          1.029171,
+          0.678773,
+          0.973228,
+          0.640726,
+          0.613996,
+          0.39824,
+          1.211977
+        ],
+        "raw_out_edges": [
+          1.456465,
+          0.6237,
+          0.588498,
+          0.898724,
+          0.490279,
+          0.989812,
+          1.027449,
+          0.726495,
+          0.565002,
+          0.461245,
+          0.765158,
+          2.409737,
+          1.564197,
+          0.740736,
+          0.481486,
+          0.739415,
+          0.698893,
+          1.307882,
+          1.482104,
+          1.036533,
+          1.750198,
+          0.655989,
+          0.468516,
+          1.781465
+        ],
+        "raw_vertices": [
+          18.965449,
+          17.649576,
+          11.166953
+        ],
+        "raw_all_entities": [
+          48.204044,
+          52.929413,
+          63.980171
+        ]
+      },
+      "queries": {
+        "raw_entity": {
+          "indexes": [
+            "graph_entity_unique"
+          ],
+          "returned": 1,
+          "docsExamined": 1,
+          "keysExamined": 1
+        },
+        "raw_out_edges": {
+          "indexes": [
+            "graph_source"
+          ],
+          "returned": 4,
+          "docsExamined": 4,
+          "keysExamined": 4
+        },
+        "raw_vertices": {
+          "indexes": [
+            "graph_entity_unique"
+          ],
+          "returned": 900,
+          "docsExamined": 900,
+          "keysExamined": 900
+        }
+      },
+      "collections": {
+        "graphs": {
+          "count": 1,
+          "size": 502,
+          "storageSize": 20480,
+          "totalIndexSize": 20480
+        },
+        "schemas": {
+          "count": 0,
+          "size": 0,
+          "storageSize": 4096,
+          "totalIndexSize": 4096
+        },
+        "vertices": {
+          "count": 900,
+          "size": 208280,
+          "storageSize": 45056,
+          "totalIndexSize": 110592
+        },
+        "edges": {
+          "count": 1200,
+          "size": 236400,
+          "storageSize": 53248,
+          "totalIndexSize": 237568
+        },
+        "entities": {
+          "count": 0,
+          "size": 0,
+          "storageSize": 4096,
+          "totalIndexSize": 16384
+        },
+        "allocated_ids": {
+          "count": 2100,
+          "size": 220800,
+          "storageSize": 49152,
+          "totalIndexSize": 217088
+        }
+      }
+    },
+    {
+      "players": 300,
+      "vertices": 900,
+      "edges": 1200,
+      "entities": 2100,
+      "layout": "B",
+      "repeat": 2,
+      "initialDigest": "d30f3ab70044f82d52836854d8befbf21bfb43b3f7df5519981885ca61005250",
+      "updatedDigest": "34d4ebb20b1dabab91de9356b317c697eeed46a0b506be8ba273649e4f277ee9",
+      "sampleMs": {
+        "create": [
+          7716.165591
+        ],
+        "update_one": [
+          3016.686343
+        ],
+        "full_graph": [
+          1608.290797,
+          2184.530055,
+          2118.737198
+        ],
+        "entity": [
+          2600.944291,
+          2373.807948,
+          2452.484766
+        ],
+        "partial_graph": [
+          2284.732369,
+          2192.305179,
+          2661.590066
+        ],
+        "raw_entity": [
+          0.534046,
+          0.408386,
+          0.586635,
+          0.386934,
+          0.398212,
+          0.380634,
+          0.385182,
+          3.065298,
+          0.60328,
+          0.385072,
+          0.415036,
+          0.396448,
+          0.404891,
+          0.535018,
+          0.715049,
+          0.919769,
+          1.070786,
+          0.396678,
+          0.485623,
+          0.38397,
+          2.046509,
+          0.445683,
+          0.383489,
+          0.412633
+        ],
+        "raw_out_edges": [
+          0.548528,
+          1.866538,
+          0.444061,
+          0.39117,
+          0.585334,
+          0.670452,
+          0.570296,
+          0.490241,
+          0.486124,
+          0.422408,
+          0.388857,
+          0.597802,
+          0.830854,
+          0.418692,
+          0.42405,
+          1.873208,
+          0.463009,
+          0.498212,
+          0.472353,
+          0.37749,
+          0.426124,
+          0.45711,
+          0.401737,
+          0.455682
+        ],
+        "raw_vertices": [
+          13.534856,
+          12.863308,
+          8.448824
+        ],
+        "raw_all_entities": [
+          23.083946,
+          23.420383,
+          37.4684
+        ]
+      },
+      "queries": {
+        "raw_entity": {
+          "indexes": [
+            "graph_entity_unique"
+          ],
+          "returned": 1,
+          "docsExamined": 1,
+          "keysExamined": 1
+        },
+        "raw_out_edges": {
+          "indexes": [
+            "graph_source"
+          ],
+          "returned": 4,
+          "docsExamined": 4,
+          "keysExamined": 4
+        },
+        "raw_vertices": {
+          "indexes": [
+            "graph_entity_unique"
+          ],
+          "returned": 900,
+          "docsExamined": 900,
+          "keysExamined": 900
+        }
+      },
+      "collections": {
+        "graphs": {
+          "count": 1,
+          "size": 502,
+          "storageSize": 20480,
+          "totalIndexSize": 20480
+        },
+        "schemas": {
+          "count": 0,
+          "size": 0,
+          "storageSize": 4096,
+          "totalIndexSize": 4096
+        },
+        "vertices": {
+          "count": 900,
+          "size": 208280,
+          "storageSize": 45056,
+          "totalIndexSize": 110592
+        },
+        "edges": {
+          "count": 1200,
+          "size": 236400,
+          "storageSize": 53248,
+          "totalIndexSize": 237568
+        },
+        "entities": {
+          "count": 0,
+          "size": 0,
+          "storageSize": 4096,
+          "totalIndexSize": 16384
+        },
+        "allocated_ids": {
+          "count": 2100,
+          "size": 220800,
+          "storageSize": 49152,
+          "totalIndexSize": 217088
+        }
+      }
+    },
+    {
+      "players": 300,
+      "vertices": 900,
+      "edges": 1200,
+      "entities": 2100,
+      "layout": "C",
+      "repeat": 2,
+      "initialDigest": "d30f3ab70044f82d52836854d8befbf21bfb43b3f7df5519981885ca61005250",
+      "updatedDigest": "34d4ebb20b1dabab91de9356b317c697eeed46a0b506be8ba273649e4f277ee9",
+      "sampleMs": {
+        "create": [
+          8962.80678
+        ],
+        "update_one": [
+          3322.317108
+        ],
+        "full_graph": [
+          2250.056328,
+          1420.393735,
+          2204.31617
+        ],
+        "entity": [
+          2298.759125,
+          2542.638214,
+          2614.956385
+        ],
+        "partial_graph": [
+          2190.551615,
+          3032.85276,
+          1963.69748
+        ],
+        "raw_entity": [
+          0.869502,
+          1.389657,
+          1.842369,
+          0.462698,
+          0.447736,
+          0.735239,
+          1.712654,
+          2.688686,
+          0.489538,
+          0.524492,
+          1.127521,
+          0.568288,
+          1.114221,
+          0.407625,
+          1.899987,
+          0.545794,
+          0.49068,
+          4.68076,
+          1.367392,
+          2.409665,
+          0.653887,
+          0.440275,
+          2.811701,
+          0.580806
+        ],
+        "raw_out_edges": [
+          1.513794,
+          0.90204,
+          0.655098,
+          0.734688,
+          0.408266,
+          0.507666,
+          0.396057,
+          0.585543,
+          0.572824,
+          0.615929,
+          0.858745,
+          0.69589,
+          1.310147,
+          1.259711,
+          2.044293,
+          0.713456,
+          2.198046,
+          0.657401,
+          0.778855,
+          1.375334,
+          1.032177,
+          0.427124,
+          1.116064,
+          1.370628
+        ],
+        "raw_vertices": [
+          18.578375,
+          20.396519,
+          16.026206
+        ],
+        "raw_all_entities": [
+          28.698107,
+          28.291623,
+          46.406776
+        ]
+      },
+      "queries": {
+        "raw_entity": {
+          "indexes": [
+            "graph_entity_unique"
+          ],
+          "returned": 1,
+          "docsExamined": 1,
+          "keysExamined": 1
+        },
+        "raw_out_edges": {
+          "indexes": [
+            "graph_source"
+          ],
+          "returned": 4,
+          "docsExamined": 4,
+          "keysExamined": 4
+        },
+        "raw_vertices": {
+          "indexes": [
+            "graph_source"
+          ],
+          "returned": 900,
+          "docsExamined": 2100,
+          "keysExamined": 2100
+        }
+      },
+      "collections": {
+        "graphs": {
+          "count": 1,
+          "size": 502,
+          "storageSize": 20480,
+          "totalIndexSize": 20480
+        },
+        "schemas": {
+          "count": 0,
+          "size": 0,
+          "storageSize": 4096,
+          "totalIndexSize": 4096
+        },
+        "vertices": {
+          "count": 0,
+          "size": 0,
+          "storageSize": 4096,
+          "totalIndexSize": 8192
+        },
+        "edges": {
+          "count": 0,
+          "size": 0,
+          "storageSize": 4096,
+          "totalIndexSize": 16384
+        },
+        "entities": {
+          "count": 2100,
+          "size": 444680,
+          "storageSize": 77824,
+          "totalIndexSize": 348160
+        },
+        "allocated_ids": {
+          "count": 2100,
+          "size": 220800,
+          "storageSize": 49152,
+          "totalIndexSize": 229376
+        }
+      }
+    },
+    {
+      "players": 300,
+      "vertices": 900,
+      "edges": 1200,
+      "entities": 2100,
+      "layout": "C",
+      "repeat": 3,
+      "initialDigest": "d30f3ab70044f82d52836854d8befbf21bfb43b3f7df5519981885ca61005250",
+      "updatedDigest": "34d4ebb20b1dabab91de9356b317c697eeed46a0b506be8ba273649e4f277ee9",
+      "sampleMs": {
+        "create": [
+          7685.62802
+        ],
+        "update_one": [
+          3658.716744
+        ],
+        "full_graph": [
+          1432.653995,
+          1416.820359,
+          1464.410832
+        ],
+        "entity": [
+          2041.611281,
+          2275.503698,
+          1611.356668
+        ],
+        "partial_graph": [
+          2468.906362,
+          2208.356279,
+          2008.672324
+        ],
+        "raw_entity": [
+          0.894729,
+          1.958574,
+          1.005637,
+          2.340165,
+          0.630997,
+          0.843051,
+          1.176585,
+          2.827881,
+          1.483233,
+          1.006048,
+          0.735945,
+          5.153569,
+          6.486624,
+          4.456022,
+          1.151957,
+          3.333959,
+          2.624499,
+          1.365695,
+          0.950764,
+          3.963845,
+          3.654383,
+          3.398817,
+          11.928153,
+          5.948314
+        ],
+        "raw_out_edges": [
+          2.358943,
+          1.854166,
+          0.802761,
+          6.137113,
+          1.437088,
+          0.859677,
+          0.640756,
+          0.776771,
+          1.02749,
+          0.459262,
+          0.765865,
+          0.917689,
+          0.874204,
+          0.715234,
+          2.147349,
+          0.765355,
+          0.514026,
+          0.400444,
+          2.310525,
+          1.574475,
+          0.917013,
+          1.920828,
+          2.619722,
+          4.866225
+        ],
+        "raw_vertices": [
+          25.028505,
+          18.257015,
+          22.726938
+        ],
+        "raw_all_entities": [
+          58.109292,
+          89.471878,
+          56.993966
+        ]
+      },
+      "queries": {
+        "raw_entity": {
+          "indexes": [
+            "graph_entity_unique"
+          ],
+          "returned": 1,
+          "docsExamined": 1,
+          "keysExamined": 1
+        },
+        "raw_out_edges": {
+          "indexes": [
+            "graph_source"
+          ],
+          "returned": 4,
+          "docsExamined": 4,
+          "keysExamined": 4
+        },
+        "raw_vertices": {
+          "indexes": [
+            "graph_source"
+          ],
+          "returned": 900,
+          "docsExamined": 2100,
+          "keysExamined": 2100
+        }
+      },
+      "collections": {
+        "graphs": {
+          "count": 1,
+          "size": 502,
+          "storageSize": 20480,
+          "totalIndexSize": 20480
+        },
+        "schemas": {
+          "count": 0,
+          "size": 0,
+          "storageSize": 4096,
+          "totalIndexSize": 4096
+        },
+        "vertices": {
+          "count": 0,
+          "size": 0,
+          "storageSize": 4096,
+          "totalIndexSize": 8192
+        },
+        "edges": {
+          "count": 0,
+          "size": 0,
+          "storageSize": 4096,
+          "totalIndexSize": 16384
+        },
+        "entities": {
+          "count": 2100,
+          "size": 444680,
+          "storageSize": 77824,
+          "totalIndexSize": 348160
+        },
+        "allocated_ids": {
+          "count": 2100,
+          "size": 220800,
+          "storageSize": 49152,
+          "totalIndexSize": 217088
+        }
+      }
+    },
+    {
+      "players": 300,
+      "vertices": 900,
+      "edges": 1200,
+      "entities": 2100,
+      "layout": "B",
+      "repeat": 3,
+      "initialDigest": "d30f3ab70044f82d52836854d8befbf21bfb43b3f7df5519981885ca61005250",
+      "updatedDigest": "34d4ebb20b1dabab91de9356b317c697eeed46a0b506be8ba273649e4f277ee9",
+      "sampleMs": {
+        "create": [
+          4208.029545
+        ],
+        "update_one": [
+          2721.703933
+        ],
+        "full_graph": [
+          1716.998963,
+          1647.832087,
+          1199.721373
+        ],
+        "entity": [
+          2245.080916,
+          1806.649419,
+          2652.509953
+        ],
+        "partial_graph": [
+          2441.951906,
+          2073.623277,
+          2601.016293
+        ],
+        "raw_entity": [
+          0.406964,
+          0.495147,
+          0.401706,
+          0.465782,
+          1.724031,
+          0.521617,
+          1.447163,
+          1.268954,
+          1.157126,
+          0.782261,
+          2.398619,
+          2.097715,
+          1.876522,
+          0.794238,
+          0.638033,
+          1.011536,
+          1.904133,
+          1.619233,
+          0.893859,
+          1.235004,
+          1.626654,
+          1.915635,
+          4.202135,
+          1.761087
+        ],
+        "raw_out_edges": [
+          2.500312,
+          0.581367,
+          1.971074,
+          3.199557,
+          1.493142,
+          1.870131,
+          2.905604,
+          1.058887,
+          1.203235,
+          2.889389,
+          1.260331,
+          0.615899,
+          0.442477,
+          0.522167,
+          0.50995,
+          1.250106,
+          0.599404,
+          0.396398,
+          0.730312,
+          0.433695,
+          0.379703,
+          1.102874,
+          0.710442,
+          0.546174
+        ],
+        "raw_vertices": [
+          15.655099,
+          13.497735,
+          17.4053
+        ],
+        "raw_all_entities": [
+          39.532054,
+          49.658213,
+          40.223453
+        ]
+      },
+      "queries": {
+        "raw_entity": {
+          "indexes": [
+            "graph_entity_unique"
+          ],
+          "returned": 1,
+          "docsExamined": 1,
+          "keysExamined": 1
+        },
+        "raw_out_edges": {
+          "indexes": [
+            "graph_source"
+          ],
+          "returned": 4,
+          "docsExamined": 4,
+          "keysExamined": 4
+        },
+        "raw_vertices": {
+          "indexes": [
+            "graph_entity_unique"
+          ],
+          "returned": 900,
+          "docsExamined": 900,
+          "keysExamined": 900
+        }
+      },
+      "collections": {
+        "graphs": {
+          "count": 1,
+          "size": 502,
+          "storageSize": 20480,
+          "totalIndexSize": 20480
+        },
+        "schemas": {
+          "count": 0,
+          "size": 0,
+          "storageSize": 4096,
+          "totalIndexSize": 4096
+        },
+        "vertices": {
+          "count": 900,
+          "size": 208280,
+          "storageSize": 45056,
+          "totalIndexSize": 110592
+        },
+        "edges": {
+          "count": 1200,
+          "size": 236400,
+          "storageSize": 53248,
+          "totalIndexSize": 237568
+        },
+        "entities": {
+          "count": 0,
+          "size": 0,
+          "storageSize": 4096,
+          "totalIndexSize": 16384
+        },
+        "allocated_ids": {
+          "count": 2100,
+          "size": 220800,
+          "storageSize": 49152,
+          "totalIndexSize": 217088
+        }
+      }
+    },
+    {
+      "players": 300,
+      "vertices": 900,
+      "edges": 1200,
+      "entities": 2100,
+      "layout": "B",
+      "repeat": 4,
+      "initialDigest": "d30f3ab70044f82d52836854d8befbf21bfb43b3f7df5519981885ca61005250",
+      "updatedDigest": "34d4ebb20b1dabab91de9356b317c697eeed46a0b506be8ba273649e4f277ee9",
+      "sampleMs": {
+        "create": [
+          3815.835628
+        ],
+        "update_one": [
+          2278.731034
+        ],
+        "full_graph": [
+          1524.315866,
+          1646.108045,
+          1622.537814
+        ],
+        "entity": [
+          2250.580518,
+          2171.793469,
+          1914.333503
+        ],
+        "partial_graph": [
+          2186.551276,
+          1953.276166,
+          2103.867833
+        ],
+        "raw_entity": [
+          0.76852,
+          0.507025,
+          0.502929,
+          0.739315,
+          0.726526,
+          0.399452,
+          0.567316,
+          0.745846,
+          0.554596,
+          0.548518,
+          0.464321,
+          0.541166,
+          0.472343,
+          0.408065,
+          0.737252,
+          0.428417,
+          0.403368,
+          0.666356,
+          0.395066,
+          0.866698,
+          0.864345,
+          0.786446,
+          0.679565,
+          0.962762
+        ],
+        "raw_out_edges": [
+          0.811204,
+          0.425772,
+          0.660626,
+          0.732255,
+          0.583811,
+          0.412523,
+          0.41093,
+          0.448843,
+          0.483539,
+          0.426163,
+          0.672024,
+          0.406052,
+          0.502448,
+          0.395537,
+          0.467265,
+          0.367985,
+          0.387144,
+          0.831074,
+          0.485572,
+          0.700988,
+          0.725614,
+          0.55044,
+          0.613676,
+          0.534176
+        ],
+        "raw_vertices": [
+          8.160147,
+          15.243673,
+          11.431893
+        ],
+        "raw_all_entities": [
+          22.154546,
+          27.941095,
+          26.892884
+        ]
+      },
+      "queries": {
+        "raw_entity": {
+          "indexes": [
+            "graph_entity_unique"
+          ],
+          "returned": 1,
+          "docsExamined": 1,
+          "keysExamined": 1
+        },
+        "raw_out_edges": {
+          "indexes": [
+            "graph_source"
+          ],
+          "returned": 4,
+          "docsExamined": 4,
+          "keysExamined": 4
+        },
+        "raw_vertices": {
+          "indexes": [
+            "graph_entity_unique"
+          ],
+          "returned": 900,
+          "docsExamined": 900,
+          "keysExamined": 900
+        }
+      },
+      "collections": {
+        "graphs": {
+          "count": 1,
+          "size": 502,
+          "storageSize": 20480,
+          "totalIndexSize": 20480
+        },
+        "schemas": {
+          "count": 0,
+          "size": 0,
+          "storageSize": 4096,
+          "totalIndexSize": 4096
+        },
+        "vertices": {
+          "count": 900,
+          "size": 208280,
+          "storageSize": 45056,
+          "totalIndexSize": 110592
+        },
+        "edges": {
+          "count": 1200,
+          "size": 236400,
+          "storageSize": 53248,
+          "totalIndexSize": 237568
+        },
+        "entities": {
+          "count": 0,
+          "size": 0,
+          "storageSize": 4096,
+          "totalIndexSize": 16384
+        },
+        "allocated_ids": {
+          "count": 2100,
+          "size": 220800,
+          "storageSize": 49152,
+          "totalIndexSize": 217088
+        }
+      }
+    },
+    {
+      "players": 300,
+      "vertices": 900,
+      "edges": 1200,
+      "entities": 2100,
+      "layout": "C",
+      "repeat": 4,
+      "initialDigest": "d30f3ab70044f82d52836854d8befbf21bfb43b3f7df5519981885ca61005250",
+      "updatedDigest": "34d4ebb20b1dabab91de9356b317c697eeed46a0b506be8ba273649e4f277ee9",
+      "sampleMs": {
+        "create": [
+          6571.726676
+        ],
+        "update_one": [
+          3585.608625
+        ],
+        "full_graph": [
+          1576.999837,
+          971.484138,
+          1357.970331
+        ],
+        "entity": [
+          1571.460271,
+          1642.212333,
+          1497.779292
+        ],
+        "partial_graph": [
+          1897.971918,
+          1374.211292,
+          1311.50313
+        ],
+        "raw_entity": [
+          0.943133,
+          0.794699,
+          0.442558,
+          0.56287,
+          0.49748,
+          0.3713,
+          0.410639,
+          0.369357,
+          0.406113,
+          0.371841,
+          0.686726,
+          0.389497,
+          1.125779,
+          0.493665,
+          0.429057,
+          0.414886,
+          0.481967,
+          0.454937,
+          0.503049,
+          0.366944,
+          0.48349,
+          0.365121,
+          0.369517,
+          0.341065
+        ],
+        "raw_out_edges": [
+          0.744974,
+          0.633666,
+          0.40413,
+          0.449248,
+          0.447436,
+          0.41719,
+          0.395777,
+          0.403178,
+          0.382187,
+          0.487606,
+          0.433304,
+          0.360714,
+          0.385472,
+          0.784474,
+          0.441576,
+          0.380905,
+          0.393313,
+          0.389969,
+          0.634457,
+          0.370048,
+          0.380724,
+          0.360234,
+          0.350609,
+          0.376017
+        ],
+        "raw_vertices": [
+          11.800135,
+          10.18664,
+          10.321654
+        ],
+        "raw_all_entities": [
+          24.262428,
+          27.552723,
+          27.889671
+        ]
+      },
+      "queries": {
+        "raw_entity": {
+          "indexes": [
+            "graph_entity_unique"
+          ],
+          "returned": 1,
+          "docsExamined": 1,
+          "keysExamined": 1
+        },
+        "raw_out_edges": {
+          "indexes": [
+            "graph_source"
+          ],
+          "returned": 4,
+          "docsExamined": 4,
+          "keysExamined": 4
+        },
+        "raw_vertices": {
+          "indexes": [
+            "graph_source"
+          ],
+          "returned": 900,
+          "docsExamined": 2100,
+          "keysExamined": 2100
+        }
+      },
+      "collections": {
+        "graphs": {
+          "count": 1,
+          "size": 502,
+          "storageSize": 36864,
+          "totalIndexSize": 20480
+        },
+        "schemas": {
+          "count": 0,
+          "size": 0,
+          "storageSize": 4096,
+          "totalIndexSize": 4096
+        },
+        "vertices": {
+          "count": 0,
+          "size": 0,
+          "storageSize": 4096,
+          "totalIndexSize": 8192
+        },
+        "edges": {
+          "count": 0,
+          "size": 0,
+          "storageSize": 4096,
+          "totalIndexSize": 16384
+        },
+        "entities": {
+          "count": 2100,
+          "size": 444680,
+          "storageSize": 151552,
+          "totalIndexSize": 348160
+        },
+        "allocated_ids": {
+          "count": 2100,
+          "size": 220800,
+          "storageSize": 49152,
+          "totalIndexSize": 217088
+        }
+      }
+    },
+    {
+      "players": 300,
+      "vertices": 900,
+      "edges": 1200,
+      "entities": 2100,
+      "layout": "C",
+      "repeat": 5,
+      "initialDigest": "d30f3ab70044f82d52836854d8befbf21bfb43b3f7df5519981885ca61005250",
+      "updatedDigest": "34d4ebb20b1dabab91de9356b317c697eeed46a0b506be8ba273649e4f277ee9",
+      "sampleMs": {
+        "create": [
+          4990.230395
+        ],
+        "update_one": [
+          2132.393667
+        ],
+        "full_graph": [
+          1320.898001,
+          1249.425398,
+          1285.538059
+        ],
+        "entity": [
+          1621.227824,
+          1468.74171,
+          1530.940717
+        ],
+        "partial_graph": [
+          1898.935974,
+          1717.589073,
+          1764.095438
+        ],
+        "raw_entity": [
+          0.896515,
+          0.546677,
+          0.554088,
+          1.614821,
+          0.743574,
+          0.511594,
+          0.567012,
+          0.894527,
+          0.657434,
+          1.970719,
+          1.095186,
+          0.542991,
+          0.774351,
+          0.52236,
+          0.444352,
+          0.453265,
+          0.96594,
+          1.132973,
+          0.766869,
+          0.504753,
+          1.413437,
+          0.506686,
+          0.553497,
+          0.4037
+        ],
+        "raw_out_edges": [
+          2.263923,
+          0.810596,
+          1.274061,
+          0.527468,
+          2.576434,
+          1.176018,
+          0.800029,
+          0.915204,
+          0.438092,
+          0.517728,
+          1.494095,
+          0.466645,
+          0.393214,
+          0.488989,
+          0.444992,
+          0.460566,
+          0.524133,
+          0.447858,
+          0.5155,
+          0.62803,
+          1.01829,
+          1.655588,
+          1.73598,
+          0.622822
+        ],
+        "raw_vertices": [
+          17.440636,
+          20.140544,
+          22.720995
+        ],
+        "raw_all_entities": [
+          23.894735,
+          27.279352,
+          33.273785
+        ]
+      },
+      "queries": {
+        "raw_entity": {
+          "indexes": [
+            "graph_entity_unique"
+          ],
+          "returned": 1,
+          "docsExamined": 1,
+          "keysExamined": 1
+        },
+        "raw_out_edges": {
+          "indexes": [
+            "graph_source"
+          ],
+          "returned": 4,
+          "docsExamined": 4,
+          "keysExamined": 4
+        },
+        "raw_vertices": {
+          "indexes": [
+            "graph_source"
+          ],
+          "returned": 900,
+          "docsExamined": 2100,
+          "keysExamined": 2100
+        }
+      },
+      "collections": {
+        "graphs": {
+          "count": 1,
+          "size": 502,
+          "storageSize": 20480,
+          "totalIndexSize": 20480
+        },
+        "schemas": {
+          "count": 0,
+          "size": 0,
+          "storageSize": 4096,
+          "totalIndexSize": 4096
+        },
+        "vertices": {
+          "count": 0,
+          "size": 0,
+          "storageSize": 4096,
+          "totalIndexSize": 8192
+        },
+        "edges": {
+          "count": 0,
+          "size": 0,
+          "storageSize": 4096,
+          "totalIndexSize": 16384
+        },
+        "entities": {
+          "count": 2100,
+          "size": 444680,
+          "storageSize": 77824,
+          "totalIndexSize": 348160
+        },
+        "allocated_ids": {
+          "count": 2100,
+          "size": 220800,
+          "storageSize": 49152,
+          "totalIndexSize": 217088
+        }
+      }
+    },
+    {
+      "players": 300,
+      "vertices": 900,
+      "edges": 1200,
+      "entities": 2100,
+      "layout": "B",
+      "repeat": 5,
+      "initialDigest": "d30f3ab70044f82d52836854d8befbf21bfb43b3f7df5519981885ca61005250",
+      "updatedDigest": "34d4ebb20b1dabab91de9356b317c697eeed46a0b506be8ba273649e4f277ee9",
+      "sampleMs": {
+        "create": [
+          6431.486646
+        ],
+        "update_one": [
+          2363.344048
+        ],
+        "full_graph": [
+          2004.749399,
+          2338.295608,
+          2254.535368
+        ],
+        "entity": [
+          2003.7189,
+          2030.064276,
+          2250.957471
+        ],
+        "partial_graph": [
+          2265.487246,
+          2024.005726,
+          1768.319091
+        ],
+        "raw_entity": [
+          1.157907,
+          1.184297,
+          1.1171,
+          1.267417,
+          0.798946,
+          0.399393,
+          0.614948,
+          0.615148,
+          0.719376,
+          1.10027,
+          0.923553,
+          0.686165,
+          1.102934,
+          0.903723,
+          1.456958,
+          1.367933,
+          0.573945,
+          10.028611,
+          4.018563,
+          6.206344,
+          10.243735,
+          5.004921,
+          1.863702,
+          3.046086
+        ],
+        "raw_out_edges": [
+          1.287904,
+          0.495989,
+          0.398521,
+          0.766667,
+          0.927334,
+          0.491362,
+          0.936422,
+          1.177146,
+          0.943954,
+          0.829457,
+          1.117636,
+          0.688048,
+          1.092158,
+          1.566333,
+          1.378279,
+          1.151793,
+          1.003484,
+          0.552679,
+          0.603085,
+          0.643191,
+          0.888861,
+          0.708584,
+          1.193971,
+          1.634857
+        ],
+        "raw_vertices": [
+          28.237775,
+          31.327904,
+          28.489167
+        ],
+        "raw_all_entities": [
+          43.916944,
+          38.21546,
+          46.09366
+        ]
+      },
+      "queries": {
+        "raw_entity": {
+          "indexes": [
+            "graph_entity_unique"
+          ],
+          "returned": 1,
+          "docsExamined": 1,
+          "keysExamined": 1
+        },
+        "raw_out_edges": {
+          "indexes": [
+            "graph_source"
+          ],
+          "returned": 4,
+          "docsExamined": 4,
+          "keysExamined": 4
+        },
+        "raw_vertices": {
+          "indexes": [
+            "graph_entity_unique"
+          ],
+          "returned": 900,
+          "docsExamined": 900,
+          "keysExamined": 900
+        }
+      },
+      "collections": {
+        "graphs": {
+          "count": 1,
+          "size": 502,
+          "storageSize": 36864,
+          "totalIndexSize": 20480
+        },
+        "schemas": {
+          "count": 0,
+          "size": 0,
+          "storageSize": 4096,
+          "totalIndexSize": 4096
+        },
+        "vertices": {
+          "count": 900,
+          "size": 208280,
+          "storageSize": 73728,
+          "totalIndexSize": 110592
+        },
+        "edges": {
+          "count": 1200,
+          "size": 236400,
+          "storageSize": 53248,
+          "totalIndexSize": 237568
+        },
+        "entities": {
+          "count": 0,
+          "size": 0,
+          "storageSize": 4096,
+          "totalIndexSize": 16384
+        },
+        "allocated_ids": {
+          "count": 2100,
+          "size": 220800,
+          "storageSize": 49152,
+          "totalIndexSize": 229376
+        }
+      }
+    }
+  ],
+  "mongo": "7.0.50",
+  "summary": [
+    {
+      "players": 20,
+      "vertices": 60,
+      "edges": 80,
+      "entities": 140,
+      "timings": {
+        "create": {
+          "B": {
+            "medianMs": 441.93302000000006,
+            "minMs": 366.037436,
+            "maxMs": 739.771699,
+            "trialMediansMs": [
+              445.825885,
+              438.040155,
+              366.037436,
+              739.771699,
+              425.613822,
+              514.69074
+            ]
+          },
+          "C": {
+            "medianMs": 507.5582885,
+            "minMs": 380.755537,
+            "maxMs": 836.271375,
+            "trialMediansMs": [
+              627.556296,
+              404.027256,
+              380.755537,
+              836.271375,
+              579.962572,
+              435.154005
+            ]
+          },
+          "pairedRatioCOverB": {
+            "median": 1.0853272448964604,
+            "min": 0.845466940011394,
+            "max": 1.4076264234859308
+          }
+        },
+        "update_one": {
+          "B": {
+            "medianMs": 181.683349,
+            "minMs": 126.370211,
+            "maxMs": 376.629179,
+            "trialMediansMs": [
+              195.7618,
+              126.370211,
+              145.815761,
+              376.629179,
+              212.579881,
+              167.604898
+            ]
+          },
+          "C": {
+            "medianMs": 195.0960925,
+            "minMs": 158.995564,
+            "maxMs": 299.904417,
+            "trialMediansMs": [
+              164.139483,
+              203.339031,
+              261.133563,
+              158.995564,
+              186.853154,
+              299.904417
+            ]
+          },
+          "pairedRatioCOverB": {
+            "median": 1.2440263113127514,
+            "min": 0.4221541316107109,
+            "max": 1.7908459360576252
+          }
+        },
+        "full_graph": {
+          "B": {
+            "medianMs": 142.63924100000003,
+            "minMs": 84.978247,
+            "maxMs": 183.483697,
+            "trialMediansMs": [
+              183.483697,
+              84.978247,
+              146.951184,
+              138.327298,
+              127.160643,
+              166.952554
+            ]
+          },
+          "C": {
+            "medianMs": 114.535263,
+            "minMs": 92.646157,
+            "maxMs": 168.144353,
+            "trialMediansMs": [
+              140.983327,
+              100.785766,
+              108.817614,
+              92.646157,
+              120.252912,
+              168.144353
+            ]
+          },
+          "pairedRatioCOverB": {
+            "median": 0.8570234528642078,
+            "min": 0.6697604763450233,
+            "max": 1.1860184171603352
+          }
+        },
+        "entity": {
+          "B": {
+            "medianMs": 148.6997265,
+            "minMs": 103.654409,
+            "maxMs": 196.629093,
+            "trialMediansMs": [
+              184.904712,
+              103.654409,
+              159.32376,
+              138.075693,
+              135.294485,
+              196.629093
+            ]
+          },
+          "C": {
+            "medianMs": 125.2825785,
+            "minMs": 112.748111,
+            "maxMs": 162.558238,
+            "trialMediansMs": [
+              162.558238,
+              112.748111,
+              141.345336,
+              116.621019,
+              120.805617,
+              129.75954
+            ]
+          },
+          "pairedRatioCOverB": {
+            "median": 0.8831519616538901,
+            "min": 0.6599203506471953,
+            "max": 1.087730971482361
+          }
+        },
+        "partial_graph": {
+          "B": {
+            "medianMs": 158.6271745,
+            "minMs": 99.701391,
+            "maxMs": 171.042347,
+            "trialMediansMs": [
+              170.526705,
+              153.380751,
+              118.255378,
+              163.873598,
+              99.701391,
+              171.042347
+            ]
+          },
+          "C": {
+            "medianMs": 152.8934355,
+            "minMs": 110.562875,
+            "maxMs": 400.790726,
+            "trialMediansMs": [
+              236.670923,
+              130.012973,
+              400.790726,
+              110.562875,
+              147.53615,
+              158.250721
+            ]
+          },
+          "pairedRatioCOverB": {
+            "median": 1.156547782244733,
+            "min": 0.6746838804381412,
+            "max": 3.389196608039256
+          }
+        },
+        "raw_entity": {
+          "B": {
+            "medianMs": 0.7283394999999999,
+            "minMs": 0.439373,
+            "maxMs": 1.4510450000000001,
+            "trialMediansMs": [
+              0.7794015,
+              0.6174215000000001,
+              0.439373,
+              1.3797074999999999,
+              0.6772775,
+              1.4510450000000001
+            ]
+          },
+          "C": {
+            "medianMs": 1.37295975,
+            "minMs": 0.6926055,
+            "maxMs": 6.053241,
+            "trialMediansMs": [
+              1.946388,
+              1.4142744999999999,
+              6.053241,
+              0.8728045,
+              0.6926055,
+              1.331645
+            ]
+          },
+          "pairedRatioCOverB": {
+            "median": 1.6566230296223274,
+            "min": 0.6326011129170495,
+            "max": 13.776998131428194
+          }
+        },
+        "raw_out_edges": {
+          "B": {
+            "medianMs": 0.596951,
+            "minMs": 0.497591,
+            "maxMs": 1.7103915,
+            "trialMediansMs": [
+              0.6451739999999999,
+              0.5487280000000001,
+              0.5035025,
+              1.7103915,
+              0.497591,
+              1.694162
+            ]
+          },
+          "C": {
+            "medianMs": 1.690639,
+            "minMs": 0.607572,
+            "maxMs": 2.8066835,
+            "trialMediansMs": [
+              2.8066835,
+              1.7571314999999998,
+              1.6241465000000002,
+              0.9058025000000001,
+              0.607572,
+              2.3563815000000004
+            ]
+          },
+          "pairedRatioCOverB": {
+            "median": 2.2965367798519027,
+            "min": 0.5295878165905291,
+            "max": 4.350273724607626
+          }
+        },
+        "raw_vertices": {
+          "B": {
+            "medianMs": 1.608095,
+            "minMs": 0.813658,
+            "maxMs": 2.774889,
+            "trialMediansMs": [
+              1.236667,
+              0.839067,
+              2.339802,
+              2.774889,
+              0.813658,
+              1.979523
+            ]
+          },
+          "C": {
+            "medianMs": 4.9005465,
+            "minMs": 1.638563,
+            "maxMs": 16.400843,
+            "trialMediansMs": [
+              7.952193,
+              6.00283,
+              16.400843,
+              2.484406,
+              1.638563,
+              3.798263
+            ]
+          },
+          "pairedRatioCOverB": {
+            "median": 4.222082885801754,
+            "min": 0.8953172541316067,
+            "max": 7.154172431998875
+          }
+        },
+        "raw_all_entities": {
+          "B": {
+            "medianMs": 5.7042665,
+            "minMs": 2.109864,
+            "maxMs": 13.669277,
+            "trialMediansMs": [
+              11.718327,
+              2.490919,
+              3.225653,
+              13.669277,
+              2.109864,
+              8.18288
+            ]
+          },
+          "C": {
+            "medianMs": 3.9655405000000004,
+            "minMs": 3.051781,
+            "maxMs": 29.260743,
+            "trialMediansMs": [
+              3.051781,
+              4.619423,
+              29.260743,
+              3.207111,
+              3.311658,
+              9.574541
+            ]
+          },
+          "pairedRatioCOverB": {
+            "median": 1.3698385794281362,
+            "min": 0.23462184576404443,
+            "max": 9.071261849926202
+          }
+        }
+      },
+      "space": {
+        "count": {
+          "B": 281.0,
+          "C": 281.0
+        },
+        "size": {
+          "B": 44822.0,
+          "C": 44822.0
+        },
+        "storageSize": {
+          "B": 90112.0,
+          "C": 77824.0
+        },
+        "totalIndexSize": {
+          "B": 208896.0,
+          "C": 180224.0
+        }
+      },
+      "explain": {
+        "B": {
+          "raw_entity": {
+            "indexes": [
+              "graph_entity_unique"
+            ],
+            "returned": 1,
+            "docsExamined": 1,
+            "keysExamined": 1
+          },
+          "raw_out_edges": {
+            "indexes": [
+              "graph_source"
+            ],
+            "returned": 4,
+            "docsExamined": 4,
+            "keysExamined": 4
+          },
+          "raw_vertices": {
+            "indexes": [
+              "graph_entity_unique"
+            ],
+            "returned": 60,
+            "docsExamined": 60,
+            "keysExamined": 60
+          }
+        },
+        "C": {
+          "raw_entity": {
+            "indexes": [
+              "graph_entity_unique"
+            ],
+            "returned": 1,
+            "docsExamined": 1,
+            "keysExamined": 1
+          },
+          "raw_out_edges": {
+            "indexes": [
+              "graph_source"
+            ],
+            "returned": 4,
+            "docsExamined": 4,
+            "keysExamined": 4
+          },
+          "raw_vertices": {
+            "indexes": [
+              "graph_entity_unique"
+            ],
+            "returned": 60,
+            "docsExamined": 140,
+            "keysExamined": 140
+          }
+        }
+      }
+    },
+    {
+      "players": 100,
+      "vertices": 300,
+      "edges": 400,
+      "entities": 700,
+      "timings": {
+        "create": {
+          "B": {
+            "medianMs": 2337.761405,
+            "minMs": 1166.160701,
+            "maxMs": 2817.259428,
+            "trialMediansMs": [
+              2629.848321,
+              2456.816653,
+              2136.221456,
+              2218.706157,
+              1166.160701,
+              2817.259428
+            ]
+          },
+          "C": {
+            "medianMs": 2106.569206,
+            "minMs": 1394.547079,
+            "maxMs": 2818.928808,
+            "trialMediansMs": [
+              2033.403078,
+              2179.735334,
+              1699.791874,
+              1394.547079,
+              2409.117146,
+              2818.928808
+            ]
+          },
+          "pairedRatioCOverB": {
+            "median": 0.8414597952310059,
+            "min": 0.6285406810632472,
+            "max": 2.0658534830869764
+          }
+        },
+        "update_one": {
+          "B": {
+            "medianMs": 776.9602395,
+            "minMs": 575.527854,
+            "maxMs": 1212.210157,
+            "trialMediansMs": [
+              724.110879,
+              758.119774,
+              795.800705,
+              1212.210157,
+              575.527854,
+              1027.100928
+            ]
+          },
+          "C": {
+            "medianMs": 815.58434,
+            "minMs": 598.631606,
+            "maxMs": 1215.056647,
+            "trialMediansMs": [
+              1207.70313,
+              598.631606,
+              857.742957,
+              742.854924,
+              1215.056647,
+              773.425723
+            ]
+          },
+          "pairedRatioCOverB": {
+            "median": 0.9337315375548798,
+            "min": 0.6128103445680005,
+            "max": 2.111203894920436
+          }
+        },
+        "full_graph": {
+          "B": {
+            "medianMs": 495.475285,
+            "minMs": 350.442267,
+            "maxMs": 696.734009,
+            "trialMediansMs": [
+              492.450348,
+              556.945099,
+              696.734009,
+              350.442267,
+              408.927419,
+              498.500222
+            ]
+          },
+          "C": {
+            "medianMs": 569.9333415,
+            "minMs": 496.82022,
+            "maxMs": 729.680406,
+            "trialMediansMs": [
+              496.82022,
+              729.680406,
+              556.220025,
+              498.602677,
+              583.646658,
+              647.798059
+            ]
+          },
+          "pairedRatioCOverB": {
+            "median": 1.3048209203668386,
+            "min": 0.7983247807844557,
+            "max": 1.4272622252312213
+          }
+        },
+        "entity": {
+          "B": {
+            "medianMs": 600.8090480000001,
+            "minMs": 533.222618,
+            "maxMs": 1120.818832,
+            "trialMediansMs": [
+              533.222618,
+              618.396514,
+              583.221582,
+              666.683625,
+              534.171309,
+              1120.818832
+            ]
+          },
+          "C": {
+            "medianMs": 676.958385,
+            "minMs": 500.752399,
+            "maxMs": 868.574879,
+            "trialMediansMs": [
+              656.51214,
+              573.794167,
+              500.752399,
+              868.574879,
+              730.710433,
+              697.40463
+            ]
+          },
+          "pairedRatioCOverB": {
+            "median": 1.0795450230687536,
+            "min": 0.6222277946164988,
+            "max": 1.3679327599378799
+          }
+        },
+        "partial_graph": {
+          "B": {
+            "medianMs": 580.6747620000001,
+            "minMs": 487.459968,
+            "maxMs": 867.612386,
+            "trialMediansMs": [
+              867.612386,
+              790.669796,
+              619.567167,
+              487.459968,
+              516.809338,
+              541.782357
+            ]
+          },
+          "C": {
+            "medianMs": 575.681305,
+            "minMs": 528.177475,
+            "maxMs": 736.28391,
+            "trialMediansMs": [
+              608.383608,
+              533.181097,
+              605.439679,
+              528.177475,
+              736.28391,
+              545.922931
+            ]
+          },
+          "pairedRatioCOverB": {
+            "median": 0.9924201573660045,
+            "min": 0.6743410456518817,
+            "max": 1.4246722260269995
+          }
+        },
+        "raw_entity": {
+          "B": {
+            "medianMs": 0.8615552499999999,
+            "minMs": 0.395757,
+            "maxMs": 1.4507045,
+            "trialMediansMs": [
+              1.0565289999999998,
+              1.389102,
+              0.395757,
+              1.4507045,
+              0.6665814999999999,
+              0.5364445
+            ]
+          },
+          "C": {
+            "medianMs": 0.6808952500000001,
+            "minMs": 0.49360550000000003,
+            "maxMs": 1.4642305,
+            "trialMediansMs": [
+              0.5554680000000001,
+              0.8039685000000001,
+              0.557822,
+              1.4217914999999999,
+              1.4642305,
+              0.49360550000000003
+            ]
+          },
+          "pairedRatioCOverB": {
+            "median": 0.9501062004257221,
+            "min": 0.5257479917730609,
+            "max": 2.1966263690186425
+          }
+        },
+        "raw_out_edges": {
+          "B": {
+            "medianMs": 0.8305009999999999,
+            "minMs": 0.585469,
+            "maxMs": 1.4371895000000001,
+            "trialMediansMs": [
+              0.937415,
+              0.6827654999999999,
+              0.723587,
+              1.4371895000000001,
+              0.585469,
+              1.026609
+            ]
+          },
+          "C": {
+            "medianMs": 0.86314,
+            "minMs": 0.6135005,
+            "maxMs": 1.24206,
+            "trialMediansMs": [
+              0.7539325,
+              0.6135005,
+              0.7649945,
+              1.24206,
+              0.9612855,
+              1.173191
+            ]
+          },
+          "pairedRatioCOverB": {
+            "median": 0.977888804037046,
+            "min": 0.8042675869278815,
+            "max": 1.6419067448490015
+          }
+        },
+        "raw_vertices": {
+          "B": {
+            "medianMs": 7.299872,
+            "minMs": 4.240334,
+            "maxMs": 11.679349,
+            "trialMediansMs": [
+              4.240334,
+              11.679349,
+              10.554732,
+              9.604605,
+              4.588756,
+              4.995139
+            ]
+          },
+          "C": {
+            "medianMs": 6.76486,
+            "minMs": 4.126267,
+            "maxMs": 15.486533,
+            "trialMediansMs": [
+              4.126267,
+              7.583676,
+              5.946044,
+              15.486533,
+              9.170798,
+              5.737731
+            ]
+          },
+          "pairedRatioCOverB": {
+            "median": 1.0608812274039479,
+            "min": 0.5633533850030489,
+            "max": 1.9985368583555105
+          }
+        },
+        "raw_all_entities": {
+          "B": {
+            "medianMs": 17.475485,
+            "minMs": 9.456454,
+            "maxMs": 24.17796,
+            "trialMediansMs": [
+              9.709097,
+              19.029353,
+              24.17796,
+              20.031252,
+              9.456454,
+              15.921617
+            ]
+          },
+          "C": {
+            "medianMs": 11.479801,
+            "minMs": 9.710434,
+            "maxMs": 16.767079,
+            "trialMediansMs": [
+              11.668239,
+              9.710434,
+              10.660149,
+              16.247442,
+              11.291363,
+              16.767079
+            ]
+          },
+          "pairedRatioCOverB": {
+            "median": 0.9321030919270513,
+            "min": 0.4409035749914385,
+            "max": 1.2017841618020708
+          }
+        }
+      },
+      "space": {
+        "count": {
+          "B": 1401.0,
+          "C": 1401.0
+        },
+        "size": {
+          "B": 222182.0,
+          "C": 222182.0
+        },
+        "storageSize": {
+          "B": 110592.0,
+          "C": 98304.0
+        },
+        "totalIndexSize": {
+          "B": 315392.0,
+          "C": 303104.0
+        }
+      },
+      "explain": {
+        "B": {
+          "raw_entity": {
+            "indexes": [
+              "graph_entity_unique"
+            ],
+            "returned": 1,
+            "docsExamined": 1,
+            "keysExamined": 1
+          },
+          "raw_out_edges": {
+            "indexes": [
+              "graph_source"
+            ],
+            "returned": 4,
+            "docsExamined": 4,
+            "keysExamined": 4
+          },
+          "raw_vertices": {
+            "indexes": [
+              "graph_entity_unique"
+            ],
+            "returned": 300,
+            "docsExamined": 300,
+            "keysExamined": 300
+          }
+        },
+        "C": {
+          "raw_entity": {
+            "indexes": [
+              "graph_entity_unique"
+            ],
+            "returned": 1,
+            "docsExamined": 1,
+            "keysExamined": 1
+          },
+          "raw_out_edges": {
+            "indexes": [
+              "graph_source"
+            ],
+            "returned": 4,
+            "docsExamined": 4,
+            "keysExamined": 4
+          },
+          "raw_vertices": {
+            "indexes": [
+              "graph_source"
+            ],
+            "returned": 300,
+            "docsExamined": 700,
+            "keysExamined": 700
+          }
+        }
+      }
+    },
+    {
+      "players": 300,
+      "vertices": 900,
+      "edges": 1200,
+      "entities": 2100,
+      "timings": {
+        "create": {
+          "B": {
+            "medianMs": 5478.643848,
+            "minMs": 3815.835628,
+            "maxMs": 7716.165591,
+            "trialMediansMs": [
+              7682.866819,
+              4525.80105,
+              7716.165591,
+              4208.029545,
+              3815.835628,
+              6431.486646
+            ]
+          },
+          "C": {
+            "medianMs": 7128.677348,
+            "minMs": 4990.230395,
+            "maxMs": 8962.80678,
+            "trialMediansMs": [
+              6495.176493,
+              8031.35859,
+              8962.80678,
+              7685.62802,
+              6571.726676,
+              4990.230395
+            ]
+          },
+          "pairedRatioCOverB": {
+            "median": 1.4418935225731802,
+            "min": 0.775906204843576,
+            "max": 1.8264196906915966
+          }
+        },
+        "update_one": {
+          "B": {
+            "medianMs": 2766.3968004999997,
+            "minMs": 2278.731034,
+            "maxMs": 3407.962332,
+            "trialMediansMs": [
+              3407.962332,
+              2811.089668,
+              3016.686343,
+              2721.703933,
+              2278.731034,
+              2363.344048
+            ]
+          },
+          "C": {
+            "medianMs": 3022.1798120000003,
+            "minMs": 2132.393667,
+            "maxMs": 3658.716744,
+            "trialMediansMs": [
+              2631.380862,
+              2722.042516,
+              3322.317108,
+              3658.716744,
+              3585.608625,
+              2132.393667
+            ]
+          },
+          "pairedRatioCOverB": {
+            "median": 1.0348181554012417,
+            "min": 0.7721273317172332,
+            "max": 1.5735111215411657
+          }
+        },
+        "full_graph": {
+          "B": {
+            "medianMs": 1819.6433135,
+            "minMs": 1622.537814,
+            "maxMs": 2254.535368,
+            "trialMediansMs": [
+              1853.3913,
+              1785.895327,
+              2118.737198,
+              1647.832087,
+              1622.537814,
+              2254.535368
+            ]
+          },
+          "C": {
+            "medianMs": 1395.312163,
+            "minMs": 1272.475403,
+            "maxMs": 2204.31617,
+            "trialMediansMs": [
+              1770.619217,
+              1272.475403,
+              2204.31617,
+              1432.653995,
+              1357.970331,
+              1285.538059
+            ]
+          },
+          "pairedRatioCOverB": {
+            "median": 0.8531798209610135,
+            "min": 0.5702008836261468,
+            "max": 1.0403914992764478
+          }
+        },
+        "entity": {
+          "B": {
+            "medianMs": 2208.4371925,
+            "minMs": 1935.119648,
+            "maxMs": 2452.484766,
+            "trialMediansMs": [
+              1935.119648,
+              2334.357669,
+              2452.484766,
+              2245.080916,
+              2171.793469,
+              2030.064276
+            ]
+          },
+          "C": {
+            "medianMs": 1860.089089,
+            "minMs": 1530.940717,
+            "maxMs": 2542.638214,
+            "trialMediansMs": [
+              1886.613961,
+              1833.564217,
+              2542.638214,
+              2041.611281,
+              1571.460271,
+              1530.940717
+            ]
+          },
+          "pairedRatioCOverB": {
+            "median": 0.8474196634200379,
+            "min": 0.7235772155275783,
+            "max": 1.0367600440377212
+          }
+        },
+        "partial_graph": {
+          "B": {
+            "medianMs": 2194.300101,
+            "minMs": 1789.235177,
+            "maxMs": 2441.951906,
+            "trialMediansMs": [
+              1789.235177,
+              2386.723065,
+              2284.732369,
+              2441.951906,
+              2103.867833,
+              2024.005726
+            ]
+          },
+          "C": {
+            "medianMs": 2078.057099,
+            "minMs": 1374.211292,
+            "maxMs": 2208.356279,
+            "trialMediansMs": [
+              2035.836489,
+              2120.277709,
+              2190.551615,
+              2208.356279,
+              1374.211292,
+              1764.095438
+            ]
+          },
+          "pairedRatioCOverB": {
+            "median": 0.8963520667569697,
+            "min": 0.6531832800734684,
+            "max": 1.137824985317735
+          }
+        },
+        "raw_entity": {
+          "B": {
+            "medianMs": 0.8806130000000001,
+            "minMs": 0.4138345,
+            "maxMs": 1.251979,
+            "trialMediansMs": [
+              0.836948,
+              0.924278,
+              0.4138345,
+              1.251979,
+              0.560956,
+              1.1375035
+            ]
+          },
+          "C": {
+            "medianMs": 0.630755,
+            "minMs": 0.4246765,
+            "maxMs": 2.1493694999999997,
+            "trialMediansMs": [
+              0.4246765,
+              0.649287,
+              0.8023705,
+              2.1493694999999997,
+              0.4358075,
+              0.612223
+            ]
+          },
+          "pairedRatioCOverB": {
+            "median": 0.7396908015363703,
+            "min": 0.5074108546767541,
+            "max": 1.9388680740730897
+          }
+        },
+        "raw_out_edges": {
+          "B": {
+            "medianMs": 0.82377325,
+            "minMs": 0.467681,
+            "maxMs": 1.227944,
+            "trialMediansMs": [
+              1.227944,
+              0.752947,
+              0.467681,
+              0.8945995,
+              0.49401,
+              0.931878
+            ]
+          },
+          "C": {
+            "medianMs": 0.83706125,
+            "minMs": 0.3994775,
+            "maxMs": 1.0575394999999999,
+            "trialMediansMs": [
+              0.974847,
+              1.0575394999999999,
+              0.7567714999999999,
+              0.917351,
+              0.3994775,
+              0.625426
+            ]
+          },
+          "pairedRatioCOverB": {
+            "median": 0.9170372942395434,
+            "min": 0.6711457937627029,
+            "max": 1.6181360799348272
+          }
+        },
+        "raw_vertices": {
+          "B": {
+            "medianMs": 16.6523375,
+            "minMs": 11.431893,
+            "maxMs": 28.489167,
+            "trialMediansMs": [
+              19.327606,
+              17.649576,
+              12.863308,
+              15.655099,
+              11.431893,
+              28.489167
+            ]
+          },
+          "C": {
+            "medianMs": 19.000826,
+            "minMs": 10.321654,
+            "maxMs": 22.726938,
+            "trialMediansMs": [
+              11.759727,
+              19.423277,
+              18.578375,
+              22.726938,
+              10.321654,
+              20.140544
+            ]
+          },
+          "pairedRatioCOverB": {
+            "median": 1.0016888511063458,
+            "min": 0.6084419870727912,
+            "max": 1.4517275170217705
+          }
+        },
+        "raw_all_entities": {
+          "B": {
+            "medianMs": 33.5581685,
+            "minMs": 21.707022,
+            "maxMs": 52.929413,
+            "trialMediansMs": [
+              21.707022,
+              52.929413,
+              23.420383,
+              40.223453,
+              26.892884,
+              43.916944
+            ]
+          },
+          "C": {
+            "medianMs": 27.7341935,
+            "minMs": 26.721301,
+            "maxMs": 58.109292,
+            "trialMediansMs": [
+              27.915664,
+              26.721301,
+              28.698107,
+              58.109292,
+              27.552723,
+              27.279352
+            ]
+          },
+          "pairedRatioCOverB": {
+            "median": 1.1249416445386888,
+            "min": 0.5048478621895921,
+            "max": 1.444661948838654
+          }
+        }
+      },
+      "space": {
+        "count": {
+          "B": 4201.0,
+          "C": 4201.0
+        },
+        "size": {
+          "B": 665982.0,
+          "C": 665982.0
+        },
+        "storageSize": {
+          "B": 176128.0,
+          "C": 159744.0
+        },
+        "totalIndexSize": {
+          "B": 606208.0,
+          "C": 614400.0
+        }
+      },
+      "explain": {
+        "B": {
+          "raw_entity": {
+            "indexes": [
+              "graph_entity_unique"
+            ],
+            "returned": 1,
+            "docsExamined": 1,
+            "keysExamined": 1
+          },
+          "raw_out_edges": {
+            "indexes": [
+              "graph_source"
+            ],
+            "returned": 4,
+            "docsExamined": 4,
+            "keysExamined": 4
+          },
+          "raw_vertices": {
+            "indexes": [
+              "graph_entity_unique"
+            ],
+            "returned": 900,
+            "docsExamined": 900,
+            "keysExamined": 900
+          }
+        },
+        "C": {
+          "raw_entity": {
+            "indexes": [
+              "graph_entity_unique"
+            ],
+            "returned": 1,
+            "docsExamined": 1,
+            "keysExamined": 1
+          },
+          "raw_out_edges": {
+            "indexes": [
+              "graph_source"
+            ],
+            "returned": 4,
+            "docsExamined": 4,
+            "keysExamined": 4
+          },
+          "raw_vertices": {
+            "indexes": [
+              "graph_source"
+            ],
+            "returned": 900,
+            "docsExamined": 2100,
+            "keysExamined": 2100
+          }
+        }
+      }
+    }
+  ],
+  "logicalEquality": "PASS",
+  "serverExitCode": 0,
+  "sourceSha256": {
+    "python/agraph.py": "c16052a9afe06f2d9ead6992b18cadddb542e2dee9e76020e7ee4bfba85b02be",
+    "python/storage.py": "058b281f2a4be295333334f2d515c30016767a8c5f469de61c813f58dd10160d",
+    "python/mongo_backend.py": "756198815b349049cd92121b07e18292707577d7b81ced095250ad8180eb3637",
+    "tests/storage/benchmark_layouts.py": "49d0ff7750c64c677f52df1d9f39bb6c59ea1db31d165303b9fe855b782200d3"
+  },
+  "measuredCalls": 2340,
+  "date": "2026-12-29",
+  "baseCommit": "5aa105e",
+  "limitations": [
+    "non-dedicated Cloud host / warm reads / finite data size",
+    "untyped synthetic sports workload",
+    "single-member replica set; no remote network/multi-member failover",
+    "raw DB reads are lower-level diagnostics without AGraph validation/authorization",
+    "collStats excludes oplog, journal, filesystem overhead and backups",
+    "not production performance certification; query pushdown not implemented"
+  ],
+  "verifiedVendorArchiveSHA256": "c3090fe7f9dd3bc8473058966ba56bd48e592fe09c10a88f4482fc8cae611f2b"
+}

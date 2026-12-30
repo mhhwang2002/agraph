@@ -1,0 +1,273 @@
+{
+  "topology": "single-member replica set on loopback",
+  "driverVersion": "4.20.3",
+  "status": "PASS",
+  "integrationChecks": [
+    "B typed demo / full load",
+    "B Unicode",
+    "B logical layout conversion",
+    "C typed demo / full load",
+    "C Unicode",
+    "C logical layout conversion",
+    "B actual BSON nested fields / Int64",
+    "B exact portable value restoration",
+    "B physical partition and shared ledger",
+    "B actual compound unique index",
+    "B duplicate edge / numeric equality rejection",
+    "B rejected batch leaves graph and ledger unchanged",
+    "B no-op revision preserved",
+    "B value-preserving conversion",
+    "B reverse layout conversion",
+    "C actual BSON nested fields / Int64",
+    "C exact portable value restoration",
+    "C physical partition and shared ledger",
+    "C actual compound unique index",
+    "C duplicate edge / numeric equality rejection",
+    "C rejected batch leaves graph and ledger unchanged",
+    "C no-op revision preserved",
+    "C value-preserving conversion",
+    "C reverse layout conversion",
+    "actual stored graph-local identity scope",
+    "typed schema rejection",
+    "schema rejection is atomic",
+    "actual DB partial recursive closure",
+    "actual DB to Python to JavaScript roundtrip",
+    "cascade / new client restore",
+    "retired ledger survives reopening",
+    "actual Mongo transaction rollback",
+    "retry after known rollback",
+    "concurrent real Mongo CAS",
+    "committed latest revision",
+    "no ledger in observation",
+    "deleted retired ledger detected as storage corruption"
+  ],
+  "crashChecks": [
+    "committed baseline before crash",
+    "uncommitted update invisible to a separate live session",
+    "checkpoint and retired ledger survive actual server crash/restart",
+    "retired ID not reusable after crash",
+    "uncommitted entity absent after crash recovery",
+    "retry of never-committed IDs succeeds after restart"
+  ],
+  "mongoVersion": "7.0.50",
+  "memberCount": 1,
+  "integrationExitCode": 0,
+  "forcedProcessExitCode": -9,
+  "finalProcessExitCode": 0,
+  "sourceSha256": {
+    "python/agraph.py": "c16052a9afe06f2d9ead6992b18cadddb542e2dee9e76020e7ee4bfba85b02be",
+    "python/storage.py": "058b281f2a4be295333334f2d515c30016767a8c5f469de61c813f58dd10160d",
+    "python/mongo_backend.py": "756198815b349049cd92121b07e18292707577d7b81ced095250ad8180eb3637",
+    "tests/storage/mongo_integration.py": "0e0023b91d94716691482efc206aa224c3b51f6e984e82df799a14700a07ab70",
+    "tests/storage/run_local_replica_set.py": "318c871032f7e20fa83f33eb5958fad057ef4e4ef61e41cba861331ef3210e7e"
+  },
+  "run": "RUN-011",
+  "date": "2026-12-29",
+  "python": "3.12.16",
+  "node": "v24.24.0",
+  "platform": "Linux",
+  "verifiedVendorArchiveSHA256": "c3090fe7f9dd3bc8473058966ba56bd48e592fe09c10a88f4482fc8cae611f2b",
+  "mongo8Attempt": {
+    "version": "8.0.40",
+    "verifiedVendorArchiveSHA256": "ef0b888cf863835418f76fc11f167963ef238c7fa28594e3322b406b7d4b8bd1",
+    "status": "NOT RUN",
+    "startupExitCode": 134,
+    "reason": "missing sysfs CPU possible; tcmalloc initialization abort"
+  },
+  "initialIntegrationCheckCount": 13,
+  "memoryTests": {
+    "status": "PASS",
+    "tests": 12
+  },
+  "regression": {
+    "python": "3.12.16",
+    "node": "v24.24.0",
+    "platform": "Linux",
+    "sourceSha256": {
+      "javascript/agraph.mjs": "fc86da7d6acb24dc198ada64fa08bca735b0dc1dad68cb9c4fe47fede72a17d0",
+      "javascript/interchange.mjs": "2969e15c7e79211fb2e7d2e733c27de4d9cb4c53b520d209eed7ac3f692d0480",
+      "javascript/query.mjs": "96c310a9fcb545702b46c137ed6db9ebe1373223bdecb12af944a788cc6312bc",
+      "javascript/schema.mjs": "455e2f5cd913ff950ec2573dde1f90a099b6fa83140c7575484876ebad8e56db",
+      "javascript/transaction.mjs": "ea12d2af5853d205e089cf4b4d1ce6dc3d8233980f57816dbf25d3bf8520b773",
+      "javascript/typed_interchange.mjs": "b620461b7b631b50ce8c71e80c53ab92052eb0bf31a58c52541db5fec8e166c4",
+      "python/agraph.py": "c16052a9afe06f2d9ead6992b18cadddb542e2dee9e76020e7ee4bfba85b02be",
+      "python/interchange.py": "75dcbfbf81cfa3187f9b03e0105a7a0b1b19a989999f8f26b87db0dd0c9e1ca2",
+      "python/mongo_backend.py": "756198815b349049cd92121b07e18292707577d7b81ced095250ad8180eb3637",
+      "python/query.py": "f1ca6b88744dce3b8d827f8e3d607a8e10e9472e6ac6d3e505356bd70729f20f",
+      "python/schema.py": "e62d5c3d85de0477a3769159d034c2d8cc87976c0575055643b8798ea5de7bfa",
+      "python/storage.py": "058b281f2a4be295333334f2d515c30016767a8c5f469de61c813f58dd10160d",
+      "python/transaction.py": "f3b641dd77098c88009898775360882bcc0a66629ff8fafa730ab38e07dc8191",
+      "python/typed_interchange.py": "0b3c39f0a968767db656dadc945555c79448740b67beb57b0674378dbdc13f72",
+      "tests/core.mjs": "21147fcce3379852964e4fb905f534a2480af6413980db56128f1f38635ae29a",
+      "tests/core.py": "666a77d06a5c30dcbb465e114d1a4a37b905238865fa74558f5a0d8c8054a53f",
+      "tests/id_allocation.mjs": "6fc918a116950a5ed9ed3876f75e8a64379618d79ded3460e09eafb46288845e",
+      "tests/id_allocation.py": "9fdbd670a5435eb60e9cf632f35a581e8ee1dda4324965b284fb8fab925c88b5",
+      "tests/structural.mjs": "f7336ae768fbd8b8dbfa4ae643eb56d6fe506687e0a6cf16166058c5247bbde7",
+      "tests/structural.py": "ee2b50245f10af090373a94a3cdc37e60227bfe788f537ade9556ccc87c68b9f",
+      "tests/conformance/AGRAPH_CORE_TEST_FIXTURES.json": "a1156abd61374146ffb7dfcf96b7a34f6903f635aa51ff065d169cc2be5a237d",
+      "tests/conformance/CONFORMANCE_TRACEABILITY.json": "705169c2384a40bc483756ed555f91f039dbb713ddf0605796c28a9cfe4b9cb4",
+      "tests/conformance/check_conformance.py": "354968e9f827ce8c3942be90a28ba8e2b6f45045cbf28059a178c973caaf9b81",
+      "tests/conformance/fixture.schema.json": "206d576cf5e5851af56a1755222bde289b8964b21f70ac3fb49eeeac0b2f74f9",
+      "tests/conformance/js_adapter.mjs": "584023eb25bdfe777fcd768d72cb8f390bdd3af4ebfd89c7e820e4f17009e67c",
+      "tests/conformance/python_adapter.py": "d969a83bd7841546bbfd7b9ca8b12af2b8878f4286ebfbb45e22d1f7f805d26c",
+      "tests/conformance/run_conformance.py": "9eb712adbdf16472f4346650a611252f983c62d82d06ba8f1d3fa5afd8708e67",
+      "tests/conformance/structural_smoke.py": "3e0ce55bd11d3451bda36af6f11c41feff1b1b9e75062d455e46c1bc668e9f69",
+      "tests/interchange/fixtures.json": "1afbfa7c597bbdb59bc2646f59976d4234c98cc1cbf925b9cf8c4828ad9b8498",
+      "tests/interchange/js_target.mjs": "d857df389bbc69dfaa8b9e4d2853ba117845f59d90cb38daa4b15576fc346309",
+      "tests/interchange/python_target.py": "5078e4849978f2b43493457940f1a28e2988e053d5b189e6f3e9d729b613fb9c",
+      "tests/interchange/run_interchange.py": "d65eb2a5f7c34b19a6ee71ed88601e4f61e17c04cf9510daaedd7f40df9ad0b4",
+      "tests/migration/fixtures.json": "e26072fc2e7979e48acb77f406ba8102b5c136c2e87b87124355ec5266a86b7c",
+      "tests/migration/js_target.mjs": "cd3cec22a7d10ec56b85a0bc02c6d0f633c870809b94dda59c3fb876a66a52df",
+      "tests/migration/native_guards.mjs": "c58a39adddb91de514f4b6666ae3d41bb9389d63b351cf758ccad4b06f5fd70f",
+      "tests/migration/native_guards.py": "8ad9d2ebdaf35b85be96c3aedf330bd20575d95f5d6253d6c9460ee7bab70dad",
+      "tests/migration/python_target.py": "a854ff5eabb0aee304d6bab4088f8da350f18e78c279abf513d06b73e48a1435",
+      "tests/migration/run_migration.py": "28b80402f941da37313065deb36136cc2d46b46ca871d8591511dd5a80a521e0",
+      "tests/migration/schemas.json": "15abd310772c69e6ea6db52af6e4166d148e6593049388ae22ed7d9eefd08ec7",
+      "tests/migration/wire_fixtures.json": "66de6cc562854fca92636536d07320bc520accad5087cca3fb3b16171d0b4f2c",
+      "tests/phase4/run_phase4.py": "a66ac699250b3d6eac19094bc97fc3c08c6164f5dbdaa49dc22d253d0a05713d",
+      "tests/query/fixtures.json": "08afde222d420d5efc895d2710c15230a1139cc8b3f493a2d538c99225ab7d70",
+      "tests/query/js_target.mjs": "d88d159c5ac37375c301eac96efb09e6ec6faacbf9b21c7ac2bec6cece97805f",
+      "tests/query/python_target.py": "4b233de1765f5f21b5bb0ffe99248f0fba00fec9bb98b6ed8e5aecc32cbfc277",
+      "tests/query/run_query.py": "d87a4b51f7241f5d5bc1d2766792fda9f736d805021a839b70aeb015d46b0465",
+      "tests/schema/GETRANKPOINT_DEMO2_GRAPH.json": "18d979f3de57fe9c7e6c3c3308ca435757d9067cee1a048f93c36db1faeeb277",
+      "tests/schema/GETRANKPOINT_DEMO2_SCHEMA.json": "feed3a9f78c2f0a18c6079c9ccef54fd05573333058172938358e55efcdd4285",
+      "tests/schema/fixtures.json": "8c69c78603bed1001512433e402a5a2421df04a794ae0a614a79143830e47820",
+      "tests/schema/js_target.mjs": "6093dc618b0f9024bf788c4e5f9a3ca3628d7c3405628457e5f71609c65fb907",
+      "tests/schema/python_target.py": "91ce0a22c7550f5732f149d3ba154192a7d7d21ab15c1ca14d751182917cabd9",
+      "tests/schema/run_schema.py": "16b88c3b401cf76bf29efe2e54fdcd768d3f40baa950775095b73d542765251e",
+      "tests/transaction/fixtures.json": "a4e95d2f5deb866ef2b9ccf7b42a6613fdf38f8bc2ce5cabf7b93bc92b617082",
+      "tests/transaction/js_target.mjs": "600690c2022505720a117184edce0c1d9735cdebc43f356d6a43389535d05465",
+      "tests/transaction/native_guards.mjs": "9727a5a8a0f6583ac7d3742ac15860de7af3deb87aba46cce8c8e2b6d71b14d7",
+      "tests/transaction/native_guards.py": "5712a1deb168f8b3980d694b5169f80061c5c5312e41856858d8deb6fd6569c6",
+      "tests/transaction/python_target.py": "3ac62508553ecdb4be585981cc58b388707d6c1be7252bbbfe3bdb9f007457e1",
+      "tests/transaction/run_transaction.py": "c3ecc1cee29e2805a72bbb2a40f527c6af7208f127b6d826840172f7ef7fd517"
+    },
+    "gates": {
+      "P1": {
+        "command": [
+          "python",
+          "-B",
+          "tests/conformance/run_conformance.py",
+          "--output",
+          "P1"
+        ],
+        "exitCode": 0,
+        "logSha256": "cbcf772428f86644cec88c4de8abb828722beffef327ad11f4d8d01f0bd4c1f1",
+        "reportSha256": "3d3abbd748ce3b04f0722575d72f6d3820e283f94dfb41272f8766295cf28fa0",
+        "status": "PASS",
+        "counts": {
+          "scenariosPerRuntime": 56,
+          "stepsPerRuntime": 441
+        }
+      },
+      "P2": {
+        "command": [
+          "python",
+          "-B",
+          "tests/interchange/run_interchange.py",
+          "--output",
+          "P2"
+        ],
+        "exitCode": 0,
+        "logSha256": "a9653d92c065d0e5da9450571eca99ff768cce014613e4f8bc2c962ae62b5bc1",
+        "reportSha256": "fce7639c112b5011f14590cd60f79d46f636a9e862190847ad8935595fe56673",
+        "status": "PASS",
+        "counts": {
+          "sharedCasesPerRuntime": 84,
+          "nativeExportsPerRuntime": 2,
+          "roundTrips": {
+            "python->javascript->python": 24,
+            "javascript->python->javascript": 24
+          }
+        }
+      },
+      "P4-01-03": {
+        "command": [
+          "python",
+          "-B",
+          "tests/schema/run_schema.py",
+          "--output",
+          "P4-01-03"
+        ],
+        "exitCode": 0,
+        "logSha256": "99880c77c87b05d045658d0db203654bd0d7ed467120304e45318e6d33a2a857",
+        "reportSha256": "d3f792ada9d0a6993c5a21109148a6cf5e6cd6dcdee1505af71ec32a9ad808c2",
+        "status": "PASS",
+        "counts": {
+          "sharedCasesPerRuntime": 127,
+          "demoEntities": 38
+        }
+      },
+      "P4-04": {
+        "command": [
+          "python",
+          "-B",
+          "tests/transaction/run_transaction.py",
+          "--output",
+          "P4-04"
+        ],
+        "exitCode": 0,
+        "logSha256": "c06af6715ee0a6ec30d5b919e94c1c04e92898760bd6122a47b4bb7b74e97b4b",
+        "reportSha256": "1675ff0e930342582eb996340dd948e51ff0d2af0ff383b7f0b9fdc993890a83",
+        "status": "PASS",
+        "counts": {
+          "scenariosPerRuntime": 33,
+          "stepsPerRuntime": 223
+        }
+      },
+      "P4-05": {
+        "command": [
+          "python",
+          "-B",
+          "tests/migration/run_migration.py",
+          "--output",
+          "P4-05"
+        ],
+        "exitCode": 0,
+        "logSha256": "e8b8663b62fc34db36fb8fbbbd7d250a5e1eeac71581e63e9ff5323c30492f6e",
+        "reportSha256": "ad8aab2718bed2bf053edd1268c42081b74246bb370b9b7036d056899caaa479",
+        "status": "PASS",
+        "counts": {
+          "scenarios": 28,
+          "stepsPerRuntime": 178,
+          "wireCasesPerRuntime": 24,
+          "roundTrips": {
+            "python->javascript->python": 6,
+            "javascript->python->javascript": 6
+          }
+        }
+      },
+      "P4-06": {
+        "command": [
+          "python",
+          "-B",
+          "tests/query/run_query.py",
+          "--output",
+          "P4-06"
+        ],
+        "exitCode": 0,
+        "logSha256": "c40e3a95564f68d8de8ac1a48cd837bb19e5c3f21601e2b8c4e0c9163e3b1b92",
+        "reportSha256": "a4b74a25457373a40813a46bbd2f78c393914010daeacc0ce64e4dbe904b713f",
+        "status": "PASS",
+        "counts": {
+          "sharedCasesPerRuntime": 113,
+          "validCases": 70,
+          "errorCases": 43,
+          "nativeExportsPerRuntime": 5,
+          "roundTrips": {
+            "python->javascript->python": 21,
+            "javascript->python->javascript": 21
+          }
+        }
+      }
+    },
+    "crossLanguageGate": true,
+    "sourceUnchanged": true
+  },
+  "limitations": [
+    "single member; multi-member replication and failover NOT RUN",
+    "unknown commit acknowledgement NOT RUN",
+    "performance and production assurance NOT RUN"
+  ],
+  "testDatabaseServerStopped": true
+}

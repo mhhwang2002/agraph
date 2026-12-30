@@ -1,5 +1,34 @@
 ﻿# AGraph 작업 이력
 
+## 2026-12-29 · P5-05 Query Pushdown
+
+- 기준 1c6e1c1. `query_mode="indexed"` 명시 선택에서 point/closure/adjacency 및 kind/string type 후보 pushdown; default verified, full checkpoint/write 검증 유지. C graph_kind index 추가. [I-013](DESIGN_DECISIONS.md#i-013).
+- 실제 MongoDB 7.0.50 [RUN-013](TEST_REPORT.md#run-013) 58 semantic checks + 240 timed API calls/120 paired result equality PASS. 기존 12 및 새 9 Test Double tests, 6 P1/P2/P4 regression gates PASS. Core/JS 변경 없음.
+- 코드: python/storage.py, python/mongo_backend.py, tests/storage/memory_backend.py, test_pushdown.py, benchmark_pushdown.py 및 P5_RUN_013_REPORT.json. 관리 문서 및 [구현 보고](P5_QUERY_PUSHDOWN_kr.md), 한국어 그림 포함 PDF 별도 전달. GitHub Push는 별도 승인 대기.
+- 정확한 commit은 Git log 참조. P5 초기 Query Pushdown 완료; P6 GetRankPoint pilot, 보안/운영 인증, 증분 쓰기 성능 및 multi-hop 최적화는 별도.
+
+## 2026-12-29 · P5-05 실제 Layout B/C 성능 비교
+
+- 기준 5aa105e. 새 localhost MongoDB 7.0.50 단일 member, PyMongo 4.20.3. benchmark_layouts.py 구현. 140/700/2100 Entity, 6 paired trials/size, 총 36 trial 및 2,340 measured call, logical equality 및 모든 query/count checks PASS. 실제 서버 종료.
+- 코드: tests/storage/benchmark_layouts.py, README, P5_RUN_012_REPORT.json. 문서: P5_LAYOUT_BC_BENCHMARK_kr.md 및 관리/구현 문서 갱신; 그림 포함 _kr.pdf 별도 제공. Core/adapter/fixtures 변경 없음. 기존 Storage Test Double 12/12 PASS 재확인.
+- 결론: B/C 모두 유지, B initial candidate. 최대 규모의 C/B paired median 저장 1.44, 전체 조회 0.85, Raw Vertex 1.00. [RUN-012](TEST_REPORT.md#run-012).
+- P5-05 성능 비교 완료, query pushdown/증분 검증 및 production scale은 남음. 로컬 commit으로 기록, GitHub P5 Push는 별도 승인 대기.
+
+## 2026-12-29 · P5-04 실제 MongoDB 검증
+
+- 기준 commit 76baf3d. PyMongo 4.20.3을 workspace 전용으로 설치했다. 공식 MongoDB Community 8.0.40 및 7.0.50 Debian 12 x64 tarball을 다운로드해 vendor SHA-256과 비교했다. 8.0.40은 Cloud에 /sys/devices/system/cpu/possible이 없어 allocator 초기화 시 abort했다. 7.0.50은 실행 성공.
+- localhost 전용 single-member Replica Set 및 새 test DB 구성. 기존 integration 13 checks PASS, 확대 runner로 37 checks 및 강제 종료/재시작 6 checks PASS. 실제 서버, driver, BSON, unique index, transaction rollback, 6 writer OCC, committed durability와 미확정 변경 복구 검증. [RUN-011](TEST_REPORT.md#run-011).
+- 변경: tests/storage/mongo_integration.py, run_local_replica_set.py, README와 RUN-011 JSON 증거 및 관련 다섯 관리/구현 문서. Core/adapter 코드 변경 없음. P1/P2/P4 여섯 gate 및 12 memory tests PASS. 새 launcher는 자체 PID 확인 후에만 제어하고 test 전용 경로를 사용하며 종료 시 서버를 정리한다.
+- P5-04 single-member 초기 범위 PASS. Multi-member failover/replication, commit acknowledgement 유실, 대규모 성능 및 운영 보안 미검증. 다음 P5-05. Local Commit으로 보존; GitHub P5 Push 없음.
+
+## 2026-12-29 · P4 원격 반영, P5 초기 구현
+
+- 원격 phase-4의 승인 반영: 1208506e62df68537589fe871a9dea3733383aa1. Remote P2 기준 eb6ba1b 대비 59개 변경 파일을 검증했다. 로컬 P4 mirror 5512c77과 달리 원격에는 기존 legacy 파일도 보존한다. 원격 phase-5를 같은 commit에서 생성했다. master/P3는 변경하지 않았다.
+- 로컬 phase-5: Python storage adapter, PyMongo backend 및 optional requirements, transactional Test Double + 12 semantic tests, 실제 Mongo integration runner, P5 구현 검토 및 관리 문서 추가/갱신. JS는 기존 P4 QuerySnapshot 재사용.
+- 확인: Test Double semantics와 P1/P2/P4 회귀 [RUN-010](TEST_REPORT.md#run-010). MongoDB/PyMongo/Docker 및 authorized URI 부재로 live integration NOT RUN. P5 변경은 별도 승인 전 Push하지 않는다.
+- 다음: 실제 Replica Set에서 P5-04 통합 시험, 장애/동시성 및 BSON/Index 확인. 이후 P5-05 성능 및 query pushdown/추가 durable API 검토.
+
+
 ## 2026-12-29 · P4-06 Partial Graph/Query/Traversal 및 P4-07 통합 Conformance
 
 - phase-4 `5254da0` 기준 구현. 신규 `python/query.py`, `javascript/query.mjs`; 양쪽 agraph filter 및 schema validation의 관측 모드, JS exact ref resolver/authority brand helper 재사용. 불변식/원래 fixture 유지.

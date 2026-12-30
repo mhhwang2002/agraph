@@ -2,6 +2,74 @@
 
 최신 항목을 위에 추가한다. 날짜, 브랜치 또는 커밋, 변경 범위, 재현 명령, 관찰 결과, 미검증 범위와 후속 문제를 기록한다.
 
+## RUN-013
+
+2026-12-29 · phase-5 기준 1c6e1c1 · 실제 MongoDB 7.0.50 / PyMongo 4.20.3, single member localhost. 58 실제 semantic checks (snapshot during commit/layout switch, typed/Node, closure, filters, touched ledger), 6 fresh DB × 4 read operations × 5 paired samples × 2 modes = 240 timed API calls, 120 paired parity PASS, no mutation/checkpoint equality, clean server exit. 12 기존 + 9 신규 Test Double PASS, P1/P2/P4 6 gates 및 crossLanguageGate PASS.
+
+[측정 결과 및 재현 명령](P5_QUERY_PUSHDOWN_kr.md), [raw data](../tests/storage/P5_RUN_013_REPORT.json). 이전 RUN-012 대비 default full 검증 동작 유지, indexed 명시적 trust boundary. 초기 일부 Cloud 측정 중 회귀 동시 실행; production scale/cold/concurrency 및 write overhead NOT RUN.
+
+## RUN-012
+
+2026-12-29 · Cloud phase-5 기준 5aa105e · 7.0.50 real localhost replica set · PyMongo 4.20.3 · Python 3.12.16. RUN-011의 검증된 공식 binary 재사용. 새 실제 test replica set 구동/종료. 3 sizes, 6 paired trials per size, 36 trials, 2,340 measured calls. 모든 초기 및 갱신 logical checkpoint digest 일치, API/Raw 결과 및 physical collection count 검증 PASS, server exit 0.
+
+| Entity | Create B/C | Update B/C | Full B/C | Entity B/C | Partial B/C |
+|---:|---:|---:|---:|---:|---:|
+| 140 | 441.93 / 507.56 | 181.68 / 195.10 | 142.64 / 114.54 | 148.70 / 125.28 | 158.63 / 152.89 |
+| 700 | 2,337.76 / 2,106.57 | 776.96 / 815.58 | 495.48 / 569.93 | 600.81 / 676.96 | 580.67 / 575.68 |
+| 2100 | 5,478.64 / 7,128.68 | 2,766.40 / 3,022.18 | 1,819.64 / 1,395.31 | 2,208.44 / 1,860.09 | 2,194.30 / 2,078.06 |
+
+단위 ms. 상세 raw 쿼리, storage, paired ratios, explain 및 범위는 [P5 성능 비교](P5_LAYOUT_BC_BENCHMARK_kr.md). [RUN-012 data 및 source SHA](../tests/storage/P5_RUN_012_REPORT.json). 실측 성능 비교 완료, absolute performance gate를 정하지 않았다. Query pushdown, 운영 성능, 대형/typed workload, 분산 및 보안 gate 미검증. 기존 Test Double 단위 테스트 12/12 PASS (python -B tests/storage/test_storage.py -v); Core 변경 없음.
+
+## RUN-011
+
+2026-12-29 · Cloud phase-5 기준 76baf3d · Debian 13 Linux / Python 3.12.16 / Node 24.24.0 / PyMongo 4.20.3 · MongoDB Community 7.0.50(Debian 12 x64 공식 tarball, vendor SHA-256 검증). MongoDB 8.0.40은 /sys 부재로 tcmalloc 초기화 시 exit 134; 실제 8.0 검증은 NOT RUN. 다른 DB/서비스 연결 없음.
+
+```bash
+python -m pip install -r requirements-mongo.txt
+python -B tests/storage/run_local_replica_set.py --mongod /path/to/mongod --output ./new-run-dir
+python -B tests/storage/test_storage.py -v
+python -B tests/phase4/run_phase4.py --output phase5-regression
+```
+
+| 검사 | 실제 결과 |
+|---|---|
+| Replica Set 초기화 / PRIMARY | 단일 member / PASS |
+| B/C typed demo 및 저장/복원, BSON 및 physical index/ledger | PASS; 실제 MongoDB |
+| Duplicate Edge, numeric equality, schema, graph-local scope 및 no-op | PASS; 실제 MongoDB |
+| Partial closure 및 JS decode | PASS; 실제 MongoDB → Python → Node |
+| 실제 transaction 강제 abort와 재시도 | PASS |
+| 실제 여섯 동시 writer / revision CAS | 1 commit, 5 REVISION_CONFLICT |
+| Retired ID 손실 감지 / ledger 미노출 | PASS |
+| Commit 이전 mongod SIGKILL / 같은 dbpath 재시작 | 6 checks PASS; committed checkpoint 보존, 미확정 데이터 미노출/제거, never-committed IDs 재할당 가능 |
+| 합계 | **37 integration checks + 6 crash/restart checks = 43/43 PASS**, 종료 코드 0 |
+| Memory tests / P1~P4 regression | 12/12 및 여섯 gate PASS |
+
+[RUN-011 JSON 결과](../tests/storage/P5_RUN_011_REPORT.json). 이 결과는 single-member actual development gate이다. 장애 재시작은 실제 server process 강제 종료(-9)이며 마지막 server 정상 종료 0. Production HA(여러 member/서로 다른 host), network partition, commit acknowledgement 유실/unknown outcome, sharded topology, MongoDB 8.0, 대규모 성능 및 운영 보안은 이번에 검증하지 않았다. 테스트 전용 서버는 종료했다.
+
+## RUN-010
+
+2026-12-29 · Cloud phase-5 (P4 mirror 5512c77 기준) · Linux / Python 3.12.16 / Node.js 24.24.0.
+
+```powershell
+python -B tests/storage/test_storage.py -v
+python -B tests/phase4/run_phase4.py --output phase5-regression
+python -B tests/storage/mongo_integration.py
+```
+
+| 검사 | 결과 |
+|---|---|
+| Storage Adapter semantic tests | 12/12 PASS; transactional memory Test Double + 실제 Node partial decode |
+| P1 structural | 56 scenarios / 441 steps per runtime PASS |
+| P2 interchange | 84 cases / 24 round trips per direction PASS |
+| P4 Schema | 127 cases per runtime PASS |
+| P4 Tx | 33 scenarios / 223 steps per runtime PASS |
+| P4 Migration | 28 scenarios / 178 steps / 24 wire cases per runtime PASS |
+| P4 Query | 113 cases per runtime / 21 round trips per direction PASS |
+| 실제 MongoDB integration | NOT RUN; URI 없음 (exit 2); PyMongo/mongod/Docker 없음 |
+
+기존 integrated gate crossLanguageGate=true, sourceUnchanged=true. [RUN-010 결과 및 SHA](../tests/storage/P5_RUN_010_REPORT.json). Test Double은 copy-on-write 및 lock을 사용하므로 실제 PyMongo session, BSON, unique index, write concern, rollback, driver retry, primary failover 및 DB 경쟁을 직접 검증한 것이 아니다. 8개 경쟁 요청에 하나의 성공/일곱 conflict는 Test Double 결과이다. P5 MongoDB deployment gate는 false. 실제 DB 필요.
+
+
 ## RUN-009
 
 2026-12-29 · Cloud phase-4 · 기준 P4-05 `5254da0` · Linux / Python 3.12.16 / Node.js 24.24.0.

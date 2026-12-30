@@ -229,3 +229,7 @@ See [P4-06/P4-07 review (Korean, diagrams)](docs/P4_QUERY_IMPLEMENTATION_kr.md),
 This is a local reference implementation, not a network authorization,
 distributed transaction, or durable restore mechanism. Do not expose the
 trusted-local projection API directly to untrusted clients.
+
+### P5 Query Pushdown
+
+[Verified vs indexed read mode and MongoDB benchmark](docs/P5_QUERY_PUSHDOWN_kr.md). Explicit `query_mode="indexed"` uses graph-qualified selective reads under a trusted adapter-only write boundary.

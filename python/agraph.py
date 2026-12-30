@@ -479,7 +479,8 @@ class AGraph:
         violations = set()
         try:
             identifier(self._id)
-            if self._profile not in _PROFILES or self._id not in _graph_ids or not (
+            if self._profile not in _PROFILES or (self._id not in _graph_ids and
+                    not getattr(self, "_storage_candidate", False)) or not (
                 type(self._revision) is str and self._revision.isascii() and self._revision.isdecimal()
             ):
                 violations.add("metadata")

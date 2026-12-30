@@ -2,6 +2,31 @@
 
 새 항목은 위에 추가한다. 결정 번호와 날짜, 상태, 근거, 결정 내용, 영향받는 명세 절과 버전, 구현·테스트 반영 여부를 남긴다. 기존 결정을 바꾸면 이전 번호를 연결한다.
 
+<a id="i-013"></a>
+
+## I-013 · 2026-12-29 · Query Pushdown의 명시적 검증 경계
+
+DP-30/31/35 및 P4 Query semantics 유지. 완전 검증은 기본. indexed는 adapter-controlled DB snapshot을 신뢰할 때 명시적으로 선택하며 전체 checkpoint digest 및 모든 unseen constraints를 증명하지 않는다. graphId-qualified ID batch/recursive closure/ledger, indexed incidence, kind + string type 후보 및 portable residual. Tagged map false negative 방지; 임의 Attribute index 제한 없음. C graph_kind index 도입. Write/full/checkpoint/revision 및 비선택적 filter는 verified. [구현 및 결과](P5_QUERY_PUSHDOWN_kr.md), [RUN-013](TEST_REPORT.md#run-013). API 계약/DP/Interchange 변경은 없음; 새 server-side adapter 메서드만 추가.
+
+<a id="i-012"></a>
+
+## I-012 · 2026-12-29 · P5-05 benchmark 기준 및 해석
+
+동일 untyped synthetic AGraph, 독립 DB, 교차 순서 paired repetitions 및 실제 adapter API/직접 DB diagnostics 분리. 검증과 측정의 의미를 혼동하지 않는다. B/C 모두 유지하며 GetRankPoint 초기 B는 후보(확정된 영구 정책 아님). 전체 Graph 복원을 수행하는 현 API의 비용을 향후 안전한 query pushdown/증분 검증에서 비교한다. DP/API/Storage 구현 변경 없음. [RUN-012](TEST_REPORT.md#run-012) 및 [성능 문서](P5_LAYOUT_BC_BENCHMARK_kr.md).
+
+<a id="i-011"></a>
+
+## I-011 · 2026-12-29 · P5 실제 DB 시험 구성
+
+Cloud의 MongoDB 8.0.40 실행 불가(/sys 부재)로 공식 7.0.50 Community를 사용한다. Docker나 환경 우회 없이 localhost 단일 member replica set을 구성하며 production 데이터/credential은 사용하지 않는다. 실제 crash/restart gate는 worker의 transaction callback이 끝나기 전에 mongod 프로세스를 SIGKILL하고 동일 경로를 재개하는 방식이다. 다중 member failover 또는 불확실한 commit acknowledgement는 별도 시험으로 분리한다. 기존 DP, API 계약, storage 구현 변경 없음. [RUN-011](TEST_REPORT.md#run-011).
+
+<a id="i-010"></a>
+
+## I-010 · 2026-12-29 · 초기 P5 구현 선택
+
+DP-35 B/C 양쪽 및 storage-independent ID를 유지한다. DB namespace의 Graph metadata와 공통 allocation ledger를 유일한 authority 기준으로 삼는다. 외부 checkpoint import는 허용하지 않으며, DB에서 읽고 검증한 private P4 candidate에 command batch를 적용한다. Python server adapter만 추가하고 기존 JS P4 QuerySnapshot을 그대로 사용한다. 초기 schema pin은 생성 시점으로 제한한다. B↔C 전환은 논리 revision을 보존한다. SHA-256은 일관성 검사이며 인증책이 아니다. 실제 DB의 snapshot/majority+journal/CAS 동작 및 성능은 통합 시험을 통과해야 한다. 자세한 물리 표현, 제한 및 미검증은 [P5 구현 검토](P5_STORAGE_IMPLEMENTATION_kr.md) 참조.
+
+
 <a id="i-009"></a>
 
 ## I-009 · 2026-12-29 · 구현 선택 · P4-06/07 query and scoped gate

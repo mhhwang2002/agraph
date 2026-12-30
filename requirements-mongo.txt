@@ -1,0 +1,2 @@
+# Optional server-side persistence driver.
+pymongo>=4.9,<5
