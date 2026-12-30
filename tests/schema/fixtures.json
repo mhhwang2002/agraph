@@ -1,0 +1,3866 @@
+{
+  "schemas": {
+    "values": {
+      "schemaFormat": "agraph-schema",
+      "schemaFormatVersion": "1.0",
+      "definition": {
+        "id": "Values",
+        "version": "1",
+        "valueProfile": "portable-v1",
+        "typePolicy": "optional",
+        "typeChanges": "allow",
+        "types": {
+          "Value": {
+            "kind": "vertex",
+            "attributes": {
+              "n": {
+                "required": false,
+                "value": {
+                  "type": "integer",
+                  "min": -10,
+                  "max": 10
+                }
+              },
+              "x": {
+                "required": false,
+                "value": {
+                  "type": "number",
+                  "min": {
+                    "$agraph": "float64",
+                    "bits": "bfe0000000000000"
+                  },
+                  "max": {
+                    "$agraph": "float64",
+                    "bits": "4340000000000000"
+                  }
+                }
+              },
+              "u": {
+                "required": false,
+                "value": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 1
+                }
+              },
+              "b": {
+                "required": false,
+                "value": {
+                  "type": "boolean"
+                }
+              },
+              "z": {
+                "required": false,
+                "value": {
+                  "type": "null"
+                }
+              },
+              "a": {
+                "required": false,
+                "value": {
+                  "type": "any",
+                  "nullable": true
+                }
+              },
+              "only": {
+                "required": false,
+                "value": {
+                  "type": "string",
+                  "nullable": true,
+                  "enum": [
+                    "x",
+                    null
+                  ]
+                }
+              },
+              "time": {
+                "required": false,
+                "value": {
+                  "type": "datetime",
+                  "min": {
+                    "$agraph": "datetime",
+                    "value": "2026-01-01T00:00:00.000Z"
+                  }
+                }
+              },
+              "data": {
+                "required": false,
+                "value": {
+                  "type": "map",
+                  "properties": {
+                    "items": {
+                      "required": true,
+                      "value": {
+                        "type": "list",
+                        "items": {
+                          "type": "integer",
+                          "min": 0
+                        },
+                        "minItems": 1
+                      }
+                    },
+                    "type": {
+                      "required": false,
+                      "value": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "additionalKeys": false
+                }
+              },
+              "translated": {
+                "required": false,
+                "value": {
+                  "type": "map",
+                  "values": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "minEntries": 1
+                }
+              },
+              "defaultMap": {
+                "required": false,
+                "value": {
+                  "type": "map"
+                },
+                "default": {
+                  "$agraph": "map",
+                  "entries": [
+                    [
+                      "$agraph",
+                      "user"
+                    ],
+                    [
+                      "__proto__",
+                      {
+                        "x": [
+                          1
+                        ]
+                      }
+                    ]
+                  ]
+                }
+              },
+              "constructor": {
+                "required": false,
+                "value": {
+                  "type": "string"
+                },
+                "default": "constructor value"
+              },
+              "labels": {
+                "required": false,
+                "value": {
+                  "type": "list",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "default": [
+                  "x"
+                ]
+              },
+              "requiredDefault": {
+                "required": true,
+                "value": {
+                  "type": "boolean"
+                },
+                "default": true
+              }
+            },
+            "additionalAttributes": false
+          },
+          "__proto__": {
+            "kind": "vertex",
+            "attributes": {},
+            "additionalAttributes": true
+          },
+          "Loose": {
+            "kind": "vertex",
+            "attributes": {},
+            "additionalAttributes": true
+          },
+          "M": {
+            "kind": "edge",
+            "attributes": {},
+            "additionalAttributes": false,
+            "endpoints": [
+              {
+                "src": {
+                  "kind": "vertex",
+                  "type": null
+                },
+                "dst": {
+                  "kind": "vertex"
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    "pair": {
+      "schemaFormat": "agraph-schema",
+      "schemaFormatVersion": "1.0",
+      "definition": {
+        "id": "Pair",
+        "version": "1",
+        "valueProfile": "portable-v1",
+        "typePolicy": "required",
+        "typeChanges": "allow",
+        "types": {
+          "P": {
+            "kind": "vertex",
+            "attributes": {},
+            "additionalAttributes": false
+          },
+          "Q": {
+            "kind": "vertex",
+            "attributes": {},
+            "additionalAttributes": false
+          },
+          "R": {
+            "kind": "edge",
+            "attributes": {
+              "score": {
+                "required": true,
+                "value": {
+                  "type": "integer"
+                }
+              }
+            },
+            "additionalAttributes": false,
+            "endpoints": [
+              {
+                "src": {
+                  "kind": "vertex",
+                  "type": "P"
+                },
+                "dst": {
+                  "kind": "vertex",
+                  "type": "Q"
+                }
+              }
+            ]
+          }
+        },
+        "cardinality": [
+          {
+            "id": "twoEdges",
+            "on": {
+              "kind": "vertex",
+              "type": "Q"
+            },
+            "edgeType": "R",
+            "direction": "incoming",
+            "min": 2,
+            "max": 2
+          }
+        ],
+        "pairMultiplicity": [
+          {
+            "id": "onePair",
+            "edgeType": "R",
+            "max": 2
+          }
+        ]
+      }
+    },
+    "distinct": {
+      "schemaFormat": "agraph-schema",
+      "schemaFormatVersion": "1.0",
+      "definition": {
+        "id": "Distinct",
+        "version": "1",
+        "valueProfile": "portable-v1",
+        "typePolicy": "required",
+        "typeChanges": "allow",
+        "types": {
+          "P": {
+            "kind": "vertex",
+            "attributes": {},
+            "additionalAttributes": false
+          },
+          "Q": {
+            "kind": "vertex",
+            "attributes": {},
+            "additionalAttributes": false
+          },
+          "R": {
+            "kind": "edge",
+            "attributes": {
+              "score": {
+                "required": true,
+                "value": {
+                  "type": "integer"
+                }
+              }
+            },
+            "additionalAttributes": false,
+            "endpoints": [
+              {
+                "src": {
+                  "kind": "vertex",
+                  "type": "P"
+                },
+                "dst": {
+                  "kind": "vertex",
+                  "type": "Q"
+                }
+              }
+            ]
+          }
+        },
+        "cardinality": [
+          {
+            "id": "twoDistinct",
+            "on": {
+              "kind": "vertex",
+              "type": "Q"
+            },
+            "edgeType": "R",
+            "direction": "incoming",
+            "min": 2,
+            "max": 2,
+            "count": "distinctEntities"
+          }
+        ],
+        "pairMultiplicity": [
+          {
+            "id": "onePair",
+            "edgeType": "R",
+            "max": 2
+          }
+        ]
+      }
+    },
+    "special": {
+      "schemaFormat": "agraph-schema",
+      "schemaFormatVersion": "1.0",
+      "definition": {
+        "id": "Special",
+        "version": "1",
+        "valueProfile": "portable-v1",
+        "typePolicy": "required",
+        "typeChanges": "allow",
+        "types": {
+          "A": {
+            "kind": "vertex",
+            "attributes": {
+              "__proto__": {
+                "required": false,
+                "value": {
+                  "type": "string"
+                },
+                "default": "safe"
+              }
+            },
+            "additionalAttributes": false
+          },
+          "B": {
+            "kind": "vertex",
+            "attributes": {},
+            "additionalAttributes": false
+          }
+        }
+      }
+    },
+    "registry": {
+      "schemaFormat": "agraph-schema",
+      "schemaFormatVersion": "1.0",
+      "definition": {
+        "id": "Registry",
+        "version": "1",
+        "valueProfile": "portable-v1",
+        "typePolicy": "optional",
+        "typeChanges": "allow",
+        "types": {
+          "J": {
+            "kind": "vertex",
+            "attributes": {
+              "value": {
+                "required": false,
+                "value": {
+                  "type": "number",
+                  "enum": [
+                    1,
+                    {
+                      "$agraph": "float64",
+                      "bits": "3fe0000000000000"
+                    }
+                  ]
+                }
+              }
+            },
+            "additionalAttributes": false
+          },
+          "K": {
+            "kind": "vertex",
+            "attributes": {},
+            "additionalAttributes": false
+          },
+          "R": {
+            "kind": "edge",
+            "attributes": {},
+            "additionalAttributes": false,
+            "endpoints": [
+              {
+                "src": {
+                  "kind": "vertex",
+                  "type": "J"
+                },
+                "dst": {
+                  "kind": "vertex",
+                  "type": "K"
+                }
+              },
+              {
+                "src": {
+                  "kind": "vertex",
+                  "type": "K"
+                },
+                "dst": {
+                  "kind": "vertex",
+                  "type": "J"
+                }
+              }
+            ]
+          }
+        },
+        "cardinality": [
+          {
+            "id": "rB",
+            "on": {
+              "kind": "vertex",
+              "type": "J"
+            },
+            "edgeType": "R",
+            "direction": "incoming",
+            "min": 0,
+            "max": null
+          },
+          {
+            "id": "rA",
+            "on": {
+              "kind": "vertex",
+              "type": "K"
+            },
+            "edgeType": "R",
+            "direction": "outgoing",
+            "min": 0,
+            "max": 2
+          }
+        ]
+      }
+    },
+    "empty": {
+      "schemaFormat": "agraph-schema",
+      "schemaFormatVersion": "1.0",
+      "definition": {
+        "id": "Empty",
+        "version": "1",
+        "valueProfile": "portable-v1",
+        "typePolicy": "optional",
+        "typeChanges": "allow",
+        "types": {}
+      }
+    },
+    "edgeRules": {
+      "schemaFormat": "agraph-schema",
+      "schemaFormatVersion": "1.0",
+      "definition": {
+        "id": "EdgeRules",
+        "version": "1",
+        "valueProfile": "portable-v1",
+        "typePolicy": "required",
+        "typeChanges": "allow",
+        "types": {
+          "V": {
+            "kind": "vertex",
+            "additionalAttributes": false,
+            "attributes": {}
+          },
+          "Link": {
+            "kind": "edge",
+            "additionalAttributes": false,
+            "attributes": {},
+            "endpoints": [
+              {
+                "src": {
+                  "kind": "vertex",
+                  "type": "V"
+                },
+                "dst": {
+                  "kind": "vertex",
+                  "type": "V"
+                }
+              }
+            ]
+          },
+          "Note": {
+            "kind": "edge",
+            "additionalAttributes": false,
+            "attributes": {
+              "label": {
+                "required": true,
+                "value": {
+                  "type": "string"
+                },
+                "default": "x"
+              }
+            },
+            "endpoints": [
+              {
+                "src": {
+                  "kind": "edge",
+                  "type": "Link"
+                },
+                "dst": {
+                  "kind": "edge",
+                  "type": "Link"
+                }
+              }
+            ]
+          }
+        },
+        "cardinality": [
+          {
+            "id": "oneNote",
+            "on": {
+              "kind": "edge",
+              "type": "Link"
+            },
+            "edgeType": "Note",
+            "direction": "outgoing",
+            "min": 1,
+            "max": 1,
+            "count": "distinctEntities"
+          },
+          {
+            "id": "atMostOneIncomingNote",
+            "on": {
+              "kind": "edge",
+              "type": "Link"
+            },
+            "edgeType": "Note",
+            "direction": "incoming",
+            "min": 0,
+            "max": 1
+          }
+        ]
+      }
+    },
+    "dateDefaults": {
+      "schemaFormat": "agraph-schema",
+      "schemaFormatVersion": "1.0",
+      "definition": {
+        "id": "Defaults",
+        "version": "1",
+        "valueProfile": "portable-v1",
+        "typePolicy": "required",
+        "typeChanges": "forbid",
+        "types": {
+          "X": {
+            "kind": "vertex",
+            "additionalAttributes": false,
+            "attributes": {
+              "when": {
+                "required": true,
+                "value": {
+                  "type": "datetime"
+                },
+                "default": {
+                  "$agraph": "datetime",
+                  "value": "2026-01-01T00:00:00.000Z"
+                }
+              },
+              "magnitude": {
+                "required": false,
+                "value": {
+                  "type": "number"
+                },
+                "default": {
+                  "$agraph": "float64",
+                  "bits": "4340000000000000"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "compile-demo",
+      "op": "compile",
+      "expected": {
+        "ref": {
+          "id": "GetRankPoint",
+          "version": "demo-2"
+        }
+      },
+      "schema": "demo"
+    },
+    {
+      "id": "compile-values",
+      "op": "compile",
+      "expected": {
+        "ref": {
+          "id": "Values",
+          "version": "1"
+        }
+      },
+      "schema": "values"
+    },
+    {
+      "id": "compile-pair",
+      "op": "compile",
+      "expected": {
+        "ref": {
+          "id": "Pair",
+          "version": "1"
+        }
+      },
+      "schema": "pair"
+    },
+    {
+      "id": "compile-distinct",
+      "op": "compile",
+      "expected": {
+        "ref": {
+          "id": "Distinct",
+          "version": "1"
+        }
+      },
+      "schema": "distinct"
+    },
+    {
+      "id": "compile-special",
+      "op": "compile",
+      "expected": {
+        "ref": {
+          "id": "Special",
+          "version": "1"
+        }
+      },
+      "schema": "special"
+    },
+    {
+      "id": "compile-registry",
+      "op": "compile",
+      "expected": {
+        "ref": {
+          "id": "Registry",
+          "version": "1"
+        }
+      },
+      "schema": "registry"
+    },
+    {
+      "id": "compile-empty",
+      "op": "compile",
+      "expected": {
+        "ref": {
+          "id": "Empty",
+          "version": "1"
+        }
+      },
+      "schema": "empty"
+    },
+    {
+      "id": "unsupported-format-version",
+      "op": "compile",
+      "expected": {
+        "error": "UNSUPPORTED_FEATURE",
+        "rule": "version",
+        "path": [
+          "schemaFormatVersion"
+        ],
+        "stage": "compile"
+      },
+      "document": "{\"schemaFormat\": \"agraph-schema\", \"schemaFormatVersion\": \"2\", \"definition\": {\"id\": \"Values\", \"version\": \"1\", \"valueProfile\": \"portable-v1\", \"typePolicy\": \"optional\", \"typeChanges\": \"allow\", \"types\": {\"Value\": {\"kind\": \"vertex\", \"attributes\": {\"n\": {\"required\": false, \"value\": {\"type\": \"integer\", \"min\": -10, \"max\": 10}}, \"x\": {\"required\": false, \"value\": {\"type\": \"number\", \"min\": {\"$agraph\": \"float64\", \"bits\": \"bfe0000000000000\"}, \"max\": {\"$agraph\": \"float64\", \"bits\": \"4340000000000000\"}}}, \"u\": {\"required\": false, \"value\": {\"type\": \"string\", \"minLength\": 1, \"maxLength\": 1}}, \"b\": {\"required\": false, \"value\": {\"type\": \"boolean\"}}, \"z\": {\"required\": false, \"value\": {\"type\": \"null\"}}, \"a\": {\"required\": false, \"value\": {\"type\": \"any\", \"nullable\": true}}, \"only\": {\"required\": false, \"value\": {\"type\": \"string\", \"nullable\": true, \"enum\": [\"x\", null]}}, \"time\": {\"required\": false, \"value\": {\"type\": \"datetime\", \"min\": {\"$agraph\": \"datetime\", \"value\": \"2026-01-01T00:00:00.000Z\"}}}, \"data\": {\"required\": false, \"value\": {\"type\": \"map\", \"properties\": {\"items\": {\"required\": true, \"value\": {\"type\": \"list\", \"items\": {\"type\": \"integer\", \"min\": 0}, \"minItems\": 1}}, \"type\": {\"required\": false, \"value\": {\"type\": \"string\"}}}, \"additionalKeys\": false}}, \"translated\": {\"required\": false, \"value\": {\"type\": \"map\", \"values\": {\"type\": \"string\", \"minLength\": 1}, \"minEntries\": 1}}, \"defaultMap\": {\"required\": false, \"value\": {\"type\": \"map\"}, \"default\": {\"$agraph\": \"map\", \"entries\": [[\"$agraph\", \"user\"], [\"__proto__\", {\"x\": [1]}]]}}, \"constructor\": {\"required\": false, \"value\": {\"type\": \"string\"}, \"default\": \"constructor value\"}, \"labels\": {\"required\": false, \"value\": {\"type\": \"list\", \"items\": {\"type\": \"string\"}}, \"default\": [\"x\"]}, \"requiredDefault\": {\"required\": true, \"value\": {\"type\": \"boolean\"}, \"default\": true}}, \"additionalAttributes\": false}, \"__proto__\": {\"kind\": \"vertex\", \"attributes\": {}, \"additionalAttributes\": true}, \"Loose\": {\"kind\": \"vertex\", \"attributes\": {}, \"additionalAttributes\": true}, \"M\": {\"kind\": \"edge\", \"attributes\": {}, \"additionalAttributes\": false, \"endpoints\": [{\"src\": {\"kind\": \"vertex\", \"type\": null}, \"dst\": {\"kind\": \"vertex\"}}]}}}}"
+    },
+    {
+      "id": "unsupported-value-profile",
+      "op": "compile",
+      "expected": {
+        "error": "UNSUPPORTED_FEATURE",
+        "rule": "profile",
+        "path": [
+          "definition",
+          "valueProfile"
+        ],
+        "stage": "compile"
+      },
+      "document": "{\"schemaFormat\": \"agraph-schema\", \"schemaFormatVersion\": \"1.0\", \"definition\": {\"id\": \"Values\", \"version\": \"1\", \"valueProfile\": \"runtime\", \"typePolicy\": \"optional\", \"typeChanges\": \"allow\", \"types\": {\"Value\": {\"kind\": \"vertex\", \"attributes\": {\"n\": {\"required\": false, \"value\": {\"type\": \"integer\", \"min\": -10, \"max\": 10}}, \"x\": {\"required\": false, \"value\": {\"type\": \"number\", \"min\": {\"$agraph\": \"float64\", \"bits\": \"bfe0000000000000\"}, \"max\": {\"$agraph\": \"float64\", \"bits\": \"4340000000000000\"}}}, \"u\": {\"required\": false, \"value\": {\"type\": \"string\", \"minLength\": 1, \"maxLength\": 1}}, \"b\": {\"required\": false, \"value\": {\"type\": \"boolean\"}}, \"z\": {\"required\": false, \"value\": {\"type\": \"null\"}}, \"a\": {\"required\": false, \"value\": {\"type\": \"any\", \"nullable\": true}}, \"only\": {\"required\": false, \"value\": {\"type\": \"string\", \"nullable\": true, \"enum\": [\"x\", null]}}, \"time\": {\"required\": false, \"value\": {\"type\": \"datetime\", \"min\": {\"$agraph\": \"datetime\", \"value\": \"2026-01-01T00:00:00.000Z\"}}}, \"data\": {\"required\": false, \"value\": {\"type\": \"map\", \"properties\": {\"items\": {\"required\": true, \"value\": {\"type\": \"list\", \"items\": {\"type\": \"integer\", \"min\": 0}, \"minItems\": 1}}, \"type\": {\"required\": false, \"value\": {\"type\": \"string\"}}}, \"additionalKeys\": false}}, \"translated\": {\"required\": false, \"value\": {\"type\": \"map\", \"values\": {\"type\": \"string\", \"minLength\": 1}, \"minEntries\": 1}}, \"defaultMap\": {\"required\": false, \"value\": {\"type\": \"map\"}, \"default\": {\"$agraph\": \"map\", \"entries\": [[\"$agraph\", \"user\"], [\"__proto__\", {\"x\": [1]}]]}}, \"constructor\": {\"required\": false, \"value\": {\"type\": \"string\"}, \"default\": \"constructor value\"}, \"labels\": {\"required\": false, \"value\": {\"type\": \"list\", \"items\": {\"type\": \"string\"}}, \"default\": [\"x\"]}, \"requiredDefault\": {\"required\": true, \"value\": {\"type\": \"boolean\"}, \"default\": true}}, \"additionalAttributes\": false}, \"__proto__\": {\"kind\": \"vertex\", \"attributes\": {}, \"additionalAttributes\": true}, \"Loose\": {\"kind\": \"vertex\", \"attributes\": {}, \"additionalAttributes\": true}, \"M\": {\"kind\": \"edge\", \"attributes\": {}, \"additionalAttributes\": false, \"endpoints\": [{\"src\": {\"kind\": \"vertex\", \"type\": null}, \"dst\": {\"kind\": \"vertex\"}}]}}}}"
+    },
+    {
+      "id": "unknown-definition-field",
+      "op": "compile",
+      "expected": {
+        "error": "INVALID_ARGUMENT",
+        "rule": "unknownField",
+        "path": [
+          "definition",
+          "extra"
+        ],
+        "stage": "compile"
+      },
+      "document": "{\"schemaFormat\": \"agraph-schema\", \"schemaFormatVersion\": \"1.0\", \"definition\": {\"id\": \"Values\", \"version\": \"1\", \"valueProfile\": \"portable-v1\", \"typePolicy\": \"optional\", \"typeChanges\": \"allow\", \"types\": {\"Value\": {\"kind\": \"vertex\", \"attributes\": {\"n\": {\"required\": false, \"value\": {\"type\": \"integer\", \"min\": -10, \"max\": 10}}, \"x\": {\"required\": false, \"value\": {\"type\": \"number\", \"min\": {\"$agraph\": \"float64\", \"bits\": \"bfe0000000000000\"}, \"max\": {\"$agraph\": \"float64\", \"bits\": \"4340000000000000\"}}}, \"u\": {\"required\": false, \"value\": {\"type\": \"string\", \"minLength\": 1, \"maxLength\": 1}}, \"b\": {\"required\": false, \"value\": {\"type\": \"boolean\"}}, \"z\": {\"required\": false, \"value\": {\"type\": \"null\"}}, \"a\": {\"required\": false, \"value\": {\"type\": \"any\", \"nullable\": true}}, \"only\": {\"required\": false, \"value\": {\"type\": \"string\", \"nullable\": true, \"enum\": [\"x\", null]}}, \"time\": {\"required\": false, \"value\": {\"type\": \"datetime\", \"min\": {\"$agraph\": \"datetime\", \"value\": \"2026-01-01T00:00:00.000Z\"}}}, \"data\": {\"required\": false, \"value\": {\"type\": \"map\", \"properties\": {\"items\": {\"required\": true, \"value\": {\"type\": \"list\", \"items\": {\"type\": \"integer\", \"min\": 0}, \"minItems\": 1}}, \"type\": {\"required\": false, \"value\": {\"type\": \"string\"}}}, \"additionalKeys\": false}}, \"translated\": {\"required\": false, \"value\": {\"type\": \"map\", \"values\": {\"type\": \"string\", \"minLength\": 1}, \"minEntries\": 1}}, \"defaultMap\": {\"required\": false, \"value\": {\"type\": \"map\"}, \"default\": {\"$agraph\": \"map\", \"entries\": [[\"$agraph\", \"user\"], [\"__proto__\", {\"x\": [1]}]]}}, \"constructor\": {\"required\": false, \"value\": {\"type\": \"string\"}, \"default\": \"constructor value\"}, \"labels\": {\"required\": false, \"value\": {\"type\": \"list\", \"items\": {\"type\": \"string\"}}, \"default\": [\"x\"]}, \"requiredDefault\": {\"required\": true, \"value\": {\"type\": \"boolean\"}, \"default\": true}}, \"additionalAttributes\": false}, \"__proto__\": {\"kind\": \"vertex\", \"attributes\": {}, \"additionalAttributes\": true}, \"Loose\": {\"kind\": \"vertex\", \"attributes\": {}, \"additionalAttributes\": true}, \"M\": {\"kind\": \"edge\", \"attributes\": {}, \"additionalAttributes\": false, \"endpoints\": [{\"src\": {\"kind\": \"vertex\", \"type\": null}, \"dst\": {\"kind\": \"vertex\"}}]}}, \"extra\": true}}"
+    },
+    {
+      "id": "missing-type-policy",
+      "op": "compile",
+      "expected": {
+        "error": "INVALID_ARGUMENT",
+        "rule": "requiredField",
+        "path": [
+          "definition",
+          "typePolicy"
+        ],
+        "stage": "compile"
+      },
+      "document": "{\"schemaFormat\": \"agraph-schema\", \"schemaFormatVersion\": \"1.0\", \"definition\": {\"id\": \"Values\", \"version\": \"1\", \"valueProfile\": \"portable-v1\", \"typeChanges\": \"allow\", \"types\": {\"Value\": {\"kind\": \"vertex\", \"attributes\": {\"n\": {\"required\": false, \"value\": {\"type\": \"integer\", \"min\": -10, \"max\": 10}}, \"x\": {\"required\": false, \"value\": {\"type\": \"number\", \"min\": {\"$agraph\": \"float64\", \"bits\": \"bfe0000000000000\"}, \"max\": {\"$agraph\": \"float64\", \"bits\": \"4340000000000000\"}}}, \"u\": {\"required\": false, \"value\": {\"type\": \"string\", \"minLength\": 1, \"maxLength\": 1}}, \"b\": {\"required\": false, \"value\": {\"type\": \"boolean\"}}, \"z\": {\"required\": false, \"value\": {\"type\": \"null\"}}, \"a\": {\"required\": false, \"value\": {\"type\": \"any\", \"nullable\": true}}, \"only\": {\"required\": false, \"value\": {\"type\": \"string\", \"nullable\": true, \"enum\": [\"x\", null]}}, \"time\": {\"required\": false, \"value\": {\"type\": \"datetime\", \"min\": {\"$agraph\": \"datetime\", \"value\": \"2026-01-01T00:00:00.000Z\"}}}, \"data\": {\"required\": false, \"value\": {\"type\": \"map\", \"properties\": {\"items\": {\"required\": true, \"value\": {\"type\": \"list\", \"items\": {\"type\": \"integer\", \"min\": 0}, \"minItems\": 1}}, \"type\": {\"required\": false, \"value\": {\"type\": \"string\"}}}, \"additionalKeys\": false}}, \"translated\": {\"required\": false, \"value\": {\"type\": \"map\", \"values\": {\"type\": \"string\", \"minLength\": 1}, \"minEntries\": 1}}, \"defaultMap\": {\"required\": false, \"value\": {\"type\": \"map\"}, \"default\": {\"$agraph\": \"map\", \"entries\": [[\"$agraph\", \"user\"], [\"__proto__\", {\"x\": [1]}]]}}, \"constructor\": {\"required\": false, \"value\": {\"type\": \"string\"}, \"default\": \"constructor value\"}, \"labels\": {\"required\": false, \"value\": {\"type\": \"list\", \"items\": {\"type\": \"string\"}}, \"default\": [\"x\"]}, \"requiredDefault\": {\"required\": true, \"value\": {\"type\": \"boolean\"}, \"default\": true}}, \"additionalAttributes\": false}, \"__proto__\": {\"kind\": \"vertex\", \"attributes\": {}, \"additionalAttributes\": true}, \"Loose\": {\"kind\": \"vertex\", \"attributes\": {}, \"additionalAttributes\": true}, \"M\": {\"kind\": \"edge\", \"attributes\": {}, \"additionalAttributes\": false, \"endpoints\": [{\"src\": {\"kind\": \"vertex\", \"type\": null}, \"dst\": {\"kind\": \"vertex\"}}]}}}}"
+    },
+    {
+      "id": "type-symbol-newline",
+      "op": "compile",
+      "expected": {
+        "error": "INVALID_ARGUMENT",
+        "rule": "symbol",
+        "stage": "compile"
+      },
+      "document": "{\"schemaFormat\": \"agraph-schema\", \"schemaFormatVersion\": \"1.0\", \"definition\": {\"id\": \"Values\", \"version\": \"1\", \"valueProfile\": \"portable-v1\", \"typePolicy\": \"optional\", \"typeChanges\": \"allow\", \"types\": {\"Value\": {\"kind\": \"vertex\", \"attributes\": {\"n\": {\"required\": false, \"value\": {\"type\": \"integer\", \"min\": -10, \"max\": 10}}, \"x\": {\"required\": false, \"value\": {\"type\": \"number\", \"min\": {\"$agraph\": \"float64\", \"bits\": \"bfe0000000000000\"}, \"max\": {\"$agraph\": \"float64\", \"bits\": \"4340000000000000\"}}}, \"u\": {\"required\": false, \"value\": {\"type\": \"string\", \"minLength\": 1, \"maxLength\": 1}}, \"b\": {\"required\": false, \"value\": {\"type\": \"boolean\"}}, \"z\": {\"required\": false, \"value\": {\"type\": \"null\"}}, \"a\": {\"required\": false, \"value\": {\"type\": \"any\", \"nullable\": true}}, \"only\": {\"required\": false, \"value\": {\"type\": \"string\", \"nullable\": true, \"enum\": [\"x\", null]}}, \"time\": {\"required\": false, \"value\": {\"type\": \"datetime\", \"min\": {\"$agraph\": \"datetime\", \"value\": \"2026-01-01T00:00:00.000Z\"}}}, \"data\": {\"required\": false, \"value\": {\"type\": \"map\", \"properties\": {\"items\": {\"required\": true, \"value\": {\"type\": \"list\", \"items\": {\"type\": \"integer\", \"min\": 0}, \"minItems\": 1}}, \"type\": {\"required\": false, \"value\": {\"type\": \"string\"}}}, \"additionalKeys\": false}}, \"translated\": {\"required\": false, \"value\": {\"type\": \"map\", \"values\": {\"type\": \"string\", \"minLength\": 1}, \"minEntries\": 1}}, \"defaultMap\": {\"required\": false, \"value\": {\"type\": \"map\"}, \"default\": {\"$agraph\": \"map\", \"entries\": [[\"$agraph\", \"user\"], [\"__proto__\", {\"x\": [1]}]]}}, \"constructor\": {\"required\": false, \"value\": {\"type\": \"string\"}, \"default\": \"constructor value\"}, \"labels\": {\"required\": false, \"value\": {\"type\": \"list\", \"items\": {\"type\": \"string\"}}, \"default\": [\"x\"]}, \"requiredDefault\": {\"required\": true, \"value\": {\"type\": \"boolean\"}, \"default\": true}}, \"additionalAttributes\": false}, \"__proto__\": {\"kind\": \"vertex\", \"attributes\": {}, \"additionalAttributes\": true}, \"Loose\": {\"kind\": \"vertex\", \"attributes\": {}, \"additionalAttributes\": true}, \"M\": {\"kind\": \"edge\", \"attributes\": {}, \"additionalAttributes\": false, \"endpoints\": [{\"src\": {\"kind\": \"vertex\", \"type\": null}, \"dst\": {\"kind\": \"vertex\"}}]}, \"X\\n\": {\"kind\": \"vertex\", \"attributes\": {}, \"additionalAttributes\": false}}}}"
+    },
+    {
+      "id": "type-reserved-attribute",
+      "op": "compile",
+      "expected": {
+        "error": "INVALID_ARGUMENT",
+        "rule": "reservedType",
+        "stage": "compile"
+      },
+      "document": "{\"schemaFormat\": \"agraph-schema\", \"schemaFormatVersion\": \"1.0\", \"definition\": {\"id\": \"Values\", \"version\": \"1\", \"valueProfile\": \"portable-v1\", \"typePolicy\": \"optional\", \"typeChanges\": \"allow\", \"types\": {\"Value\": {\"kind\": \"vertex\", \"attributes\": {\"n\": {\"required\": false, \"value\": {\"type\": \"integer\", \"min\": -10, \"max\": 10}}, \"x\": {\"required\": false, \"value\": {\"type\": \"number\", \"min\": {\"$agraph\": \"float64\", \"bits\": \"bfe0000000000000\"}, \"max\": {\"$agraph\": \"float64\", \"bits\": \"4340000000000000\"}}}, \"u\": {\"required\": false, \"value\": {\"type\": \"string\", \"minLength\": 1, \"maxLength\": 1}}, \"b\": {\"required\": false, \"value\": {\"type\": \"boolean\"}}, \"z\": {\"required\": false, \"value\": {\"type\": \"null\"}}, \"a\": {\"required\": false, \"value\": {\"type\": \"any\", \"nullable\": true}}, \"only\": {\"required\": false, \"value\": {\"type\": \"string\", \"nullable\": true, \"enum\": [\"x\", null]}}, \"time\": {\"required\": false, \"value\": {\"type\": \"datetime\", \"min\": {\"$agraph\": \"datetime\", \"value\": \"2026-01-01T00:00:00.000Z\"}}}, \"data\": {\"required\": false, \"value\": {\"type\": \"map\", \"properties\": {\"items\": {\"required\": true, \"value\": {\"type\": \"list\", \"items\": {\"type\": \"integer\", \"min\": 0}, \"minItems\": 1}}, \"type\": {\"required\": false, \"value\": {\"type\": \"string\"}}}, \"additionalKeys\": false}}, \"translated\": {\"required\": false, \"value\": {\"type\": \"map\", \"values\": {\"type\": \"string\", \"minLength\": 1}, \"minEntries\": 1}}, \"defaultMap\": {\"required\": false, \"value\": {\"type\": \"map\"}, \"default\": {\"$agraph\": \"map\", \"entries\": [[\"$agraph\", \"user\"], [\"__proto__\", {\"x\": [1]}]]}}, \"constructor\": {\"required\": false, \"value\": {\"type\": \"string\"}, \"default\": \"constructor value\"}, \"labels\": {\"required\": false, \"value\": {\"type\": \"list\", \"items\": {\"type\": \"string\"}}, \"default\": [\"x\"]}, \"requiredDefault\": {\"required\": true, \"value\": {\"type\": \"boolean\"}, \"default\": true}, \"type\": {\"required\": true, \"value\": {\"type\": \"string\"}}}, \"additionalAttributes\": false}, \"__proto__\": {\"kind\": \"vertex\", \"attributes\": {}, \"additionalAttributes\": true}, \"Loose\": {\"kind\": \"vertex\", \"attributes\": {}, \"additionalAttributes\": true}, \"M\": {\"kind\": \"edge\", \"attributes\": {}, \"additionalAttributes\": false, \"endpoints\": [{\"src\": {\"kind\": \"vertex\", \"type\": null}, \"dst\": {\"kind\": \"vertex\"}}]}}}}"
+    },
+    {
+      "id": "bad-required-boolean",
+      "op": "compile",
+      "expected": {
+        "error": "INVALID_ARGUMENT",
+        "rule": "boolean",
+        "stage": "compile"
+      },
+      "document": "{\"schemaFormat\": \"agraph-schema\", \"schemaFormatVersion\": \"1.0\", \"definition\": {\"id\": \"Values\", \"version\": \"1\", \"valueProfile\": \"portable-v1\", \"typePolicy\": \"optional\", \"typeChanges\": \"allow\", \"types\": {\"Value\": {\"kind\": \"vertex\", \"attributes\": {\"n\": {\"required\": 1, \"value\": {\"type\": \"integer\", \"min\": -10, \"max\": 10}}, \"x\": {\"required\": false, \"value\": {\"type\": \"number\", \"min\": {\"$agraph\": \"float64\", \"bits\": \"bfe0000000000000\"}, \"max\": {\"$agraph\": \"float64\", \"bits\": \"4340000000000000\"}}}, \"u\": {\"required\": false, \"value\": {\"type\": \"string\", \"minLength\": 1, \"maxLength\": 1}}, \"b\": {\"required\": false, \"value\": {\"type\": \"boolean\"}}, \"z\": {\"required\": false, \"value\": {\"type\": \"null\"}}, \"a\": {\"required\": false, \"value\": {\"type\": \"any\", \"nullable\": true}}, \"only\": {\"required\": false, \"value\": {\"type\": \"string\", \"nullable\": true, \"enum\": [\"x\", null]}}, \"time\": {\"required\": false, \"value\": {\"type\": \"datetime\", \"min\": {\"$agraph\": \"datetime\", \"value\": \"2026-01-01T00:00:00.000Z\"}}}, \"data\": {\"required\": false, \"value\": {\"type\": \"map\", \"properties\": {\"items\": {\"required\": true, \"value\": {\"type\": \"list\", \"items\": {\"type\": \"integer\", \"min\": 0}, \"minItems\": 1}}, \"type\": {\"required\": false, \"value\": {\"type\": \"string\"}}}, \"additionalKeys\": false}}, \"translated\": {\"required\": false, \"value\": {\"type\": \"map\", \"values\": {\"type\": \"string\", \"minLength\": 1}, \"minEntries\": 1}}, \"defaultMap\": {\"required\": false, \"value\": {\"type\": \"map\"}, \"default\": {\"$agraph\": \"map\", \"entries\": [[\"$agraph\", \"user\"], [\"__proto__\", {\"x\": [1]}]]}}, \"constructor\": {\"required\": false, \"value\": {\"type\": \"string\"}, \"default\": \"constructor value\"}, \"labels\": {\"required\": false, \"value\": {\"type\": \"list\", \"items\": {\"type\": \"string\"}}, \"default\": [\"x\"]}, \"requiredDefault\": {\"required\": true, \"value\": {\"type\": \"boolean\"}, \"default\": true}}, \"additionalAttributes\": false}, \"__proto__\": {\"kind\": \"vertex\", \"attributes\": {}, \"additionalAttributes\": true}, \"Loose\": {\"kind\": \"vertex\", \"attributes\": {}, \"additionalAttributes\": true}, \"M\": {\"kind\": \"edge\", \"attributes\": {}, \"additionalAttributes\": false, \"endpoints\": [{\"src\": {\"kind\": \"vertex\", \"type\": null}, \"dst\": {\"kind\": \"vertex\"}}]}}}}"
+    },
+    {
+      "id": "vertex-endpoints",
+      "op": "compile",
+      "expected": {
+        "error": "INVALID_ARGUMENT",
+        "rule": "edgeOnly",
+        "stage": "compile"
+      },
+      "document": "{\"schemaFormat\": \"agraph-schema\", \"schemaFormatVersion\": \"1.0\", \"definition\": {\"id\": \"Values\", \"version\": \"1\", \"valueProfile\": \"portable-v1\", \"typePolicy\": \"optional\", \"typeChanges\": \"allow\", \"types\": {\"Value\": {\"kind\": \"vertex\", \"attributes\": {\"n\": {\"required\": false, \"value\": {\"type\": \"integer\", \"min\": -10, \"max\": 10}}, \"x\": {\"required\": false, \"value\": {\"type\": \"number\", \"min\": {\"$agraph\": \"float64\", \"bits\": \"bfe0000000000000\"}, \"max\": {\"$agraph\": \"float64\", \"bits\": \"4340000000000000\"}}}, \"u\": {\"required\": false, \"value\": {\"type\": \"string\", \"minLength\": 1, \"maxLength\": 1}}, \"b\": {\"required\": false, \"value\": {\"type\": \"boolean\"}}, \"z\": {\"required\": false, \"value\": {\"type\": \"null\"}}, \"a\": {\"required\": false, \"value\": {\"type\": \"any\", \"nullable\": true}}, \"only\": {\"required\": false, \"value\": {\"type\": \"string\", \"nullable\": true, \"enum\": [\"x\", null]}}, \"time\": {\"required\": false, \"value\": {\"type\": \"datetime\", \"min\": {\"$agraph\": \"datetime\", \"value\": \"2026-01-01T00:00:00.000Z\"}}}, \"data\": {\"required\": false, \"value\": {\"type\": \"map\", \"properties\": {\"items\": {\"required\": true, \"value\": {\"type\": \"list\", \"items\": {\"type\": \"integer\", \"min\": 0}, \"minItems\": 1}}, \"type\": {\"required\": false, \"value\": {\"type\": \"string\"}}}, \"additionalKeys\": false}}, \"translated\": {\"required\": false, \"value\": {\"type\": \"map\", \"values\": {\"type\": \"string\", \"minLength\": 1}, \"minEntries\": 1}}, \"defaultMap\": {\"required\": false, \"value\": {\"type\": \"map\"}, \"default\": {\"$agraph\": \"map\", \"entries\": [[\"$agraph\", \"user\"], [\"__proto__\", {\"x\": [1]}]]}}, \"constructor\": {\"required\": false, \"value\": {\"type\": \"string\"}, \"default\": \"constructor value\"}, \"labels\": {\"required\": false, \"value\": {\"type\": \"list\", \"items\": {\"type\": \"string\"}}, \"default\": [\"x\"]}, \"requiredDefault\": {\"required\": true, \"value\": {\"type\": \"boolean\"}, \"default\": true}}, \"additionalAttributes\": false, \"endpoints\": [{\"src\": {\"kind\": \"vertex\", \"type\": \"Value\"}, \"dst\": {\"kind\": \"vertex\", \"type\": \"Loose\"}}]}, \"__proto__\": {\"kind\": \"vertex\", \"attributes\": {}, \"additionalAttributes\": true}, \"Loose\": {\"kind\": \"vertex\", \"attributes\": {}, \"additionalAttributes\": true}, \"M\": {\"kind\": \"edge\", \"attributes\": {}, \"additionalAttributes\": false, \"endpoints\": [{\"src\": {\"kind\": \"vertex\", \"type\": null}, \"dst\": {\"kind\": \"vertex\"}}]}}}}"
+    },
+    {
+      "id": "unknown-value-type",
+      "op": "compile",
+      "expected": {
+        "error": "INVALID_ARGUMENT",
+        "rule": "valueType",
+        "stage": "compile"
+      },
+      "document": "{\"schemaFormat\": \"agraph-schema\", \"schemaFormatVersion\": \"1.0\", \"definition\": {\"id\": \"Values\", \"version\": \"1\", \"valueProfile\": \"portable-v1\", \"typePolicy\": \"optional\", \"typeChanges\": \"allow\", \"types\": {\"Value\": {\"kind\": \"vertex\", \"attributes\": {\"n\": {\"required\": false, \"value\": {\"type\": \"decimal\", \"min\": -10, \"max\": 10}}, \"x\": {\"required\": false, \"value\": {\"type\": \"number\", \"min\": {\"$agraph\": \"float64\", \"bits\": \"bfe0000000000000\"}, \"max\": {\"$agraph\": \"float64\", \"bits\": \"4340000000000000\"}}}, \"u\": {\"required\": false, \"value\": {\"type\": \"string\", \"minLength\": 1, \"maxLength\": 1}}, \"b\": {\"required\": false, \"value\": {\"type\": \"boolean\"}}, \"z\": {\"required\": false, \"value\": {\"type\": \"null\"}}, \"a\": {\"required\": false, \"value\": {\"type\": \"any\", \"nullable\": true}}, \"only\": {\"required\": false, \"value\": {\"type\": \"string\", \"nullable\": true, \"enum\": [\"x\", null]}}, \"time\": {\"required\": false, \"value\": {\"type\": \"datetime\", \"min\": {\"$agraph\": \"datetime\", \"value\": \"2026-01-01T00:00:00.000Z\"}}}, \"data\": {\"required\": false, \"value\": {\"type\": \"map\", \"properties\": {\"items\": {\"required\": true, \"value\": {\"type\": \"list\", \"items\": {\"type\": \"integer\", \"min\": 0}, \"minItems\": 1}}, \"type\": {\"required\": false, \"value\": {\"type\": \"string\"}}}, \"additionalKeys\": false}}, \"translated\": {\"required\": false, \"value\": {\"type\": \"map\", \"values\": {\"type\": \"string\", \"minLength\": 1}, \"minEntries\": 1}}, \"defaultMap\": {\"required\": false, \"value\": {\"type\": \"map\"}, \"default\": {\"$agraph\": \"map\", \"entries\": [[\"$agraph\", \"user\"], [\"__proto__\", {\"x\": [1]}]]}}, \"constructor\": {\"required\": false, \"value\": {\"type\": \"string\"}, \"default\": \"constructor value\"}, \"labels\": {\"required\": false, \"value\": {\"type\": \"list\", \"items\": {\"type\": \"string\"}}, \"default\": [\"x\"]}, \"requiredDefault\": {\"required\": true, \"value\": {\"type\": \"boolean\"}, \"default\": true}}, \"additionalAttributes\": false}, \"__proto__\": {\"kind\": \"vertex\", \"attributes\": {}, \"additionalAttributes\": true}, \"Loose\": {\"kind\": \"vertex\", \"attributes\": {}, \"additionalAttributes\": true}, \"M\": {\"kind\": \"edge\", \"attributes\": {}, \"additionalAttributes\": false, \"endpoints\": [{\"src\": {\"kind\": \"vertex\", \"type\": null}, \"dst\": {\"kind\": \"vertex\"}}]}}}}"
+    },
+    {
+      "id": "invalid-bound-order",
+      "op": "compile",
+      "expected": {
+        "error": "INVALID_ARGUMENT",
+        "rule": "bounds",
+        "stage": "compile"
+      },
+      "document": "{\"schemaFormat\": \"agraph-schema\", \"schemaFormatVersion\": \"1.0\", \"definition\": {\"id\": \"Values\", \"version\": \"1\", \"valueProfile\": \"portable-v1\", \"typePolicy\": \"optional\", \"typeChanges\": \"allow\", \"types\": {\"Value\": {\"kind\": \"vertex\", \"attributes\": {\"n\": {\"required\": false, \"value\": {\"type\": \"integer\", \"min\": 11, \"max\": 10}}, \"x\": {\"required\": false, \"value\": {\"type\": \"number\", \"min\": {\"$agraph\": \"float64\", \"bits\": \"bfe0000000000000\"}, \"max\": {\"$agraph\": \"float64\", \"bits\": \"4340000000000000\"}}}, \"u\": {\"required\": false, \"value\": {\"type\": \"string\", \"minLength\": 1, \"maxLength\": 1}}, \"b\": {\"required\": false, \"value\": {\"type\": \"boolean\"}}, \"z\": {\"required\": false, \"value\": {\"type\": \"null\"}}, \"a\": {\"required\": false, \"value\": {\"type\": \"any\", \"nullable\": true}}, \"only\": {\"required\": false, \"value\": {\"type\": \"string\", \"nullable\": true, \"enum\": [\"x\", null]}}, \"time\": {\"required\": false, \"value\": {\"type\": \"datetime\", \"min\": {\"$agraph\": \"datetime\", \"value\": \"2026-01-01T00:00:00.000Z\"}}}, \"data\": {\"required\": false, \"value\": {\"type\": \"map\", \"properties\": {\"items\": {\"required\": true, \"value\": {\"type\": \"list\", \"items\": {\"type\": \"integer\", \"min\": 0}, \"minItems\": 1}}, \"type\": {\"required\": false, \"value\": {\"type\": \"string\"}}}, \"additionalKeys\": false}}, \"translated\": {\"required\": false, \"value\": {\"type\": \"map\", \"values\": {\"type\": \"string\", \"minLength\": 1}, \"minEntries\": 1}}, \"defaultMap\": {\"required\": false, \"value\": {\"type\": \"map\"}, \"default\": {\"$agraph\": \"map\", \"entries\": [[\"$agraph\", \"user\"], [\"__proto__\", {\"x\": [1]}]]}}, \"constructor\": {\"required\": false, \"value\": {\"type\": \"string\"}, \"default\": \"constructor value\"}, \"labels\": {\"required\": false, \"value\": {\"type\": \"list\", \"items\": {\"type\": \"string\"}}, \"default\": [\"x\"]}, \"requiredDefault\": {\"required\": true, \"value\": {\"type\": \"boolean\"}, \"default\": true}}, \"additionalAttributes\": false}, \"__proto__\": {\"kind\": \"vertex\", \"attributes\": {}, \"additionalAttributes\": true}, \"Loose\": {\"kind\": \"vertex\", \"attributes\": {}, \"additionalAttributes\": true}, \"M\": {\"kind\": \"edge\", \"attributes\": {}, \"additionalAttributes\": false, \"endpoints\": [{\"src\": {\"kind\": \"vertex\", \"type\": null}, \"dst\": {\"kind\": \"vertex\"}}]}}}}"
+    },
+    {
+      "id": "negative-length",
+      "op": "compile",
+      "expected": {
+        "error": "INVALID_ARGUMENT",
+        "rule": "count",
+        "stage": "compile"
+      },
+      "document": "{\"schemaFormat\": \"agraph-schema\", \"schemaFormatVersion\": \"1.0\", \"definition\": {\"id\": \"Values\", \"version\": \"1\", \"valueProfile\": \"portable-v1\", \"typePolicy\": \"optional\", \"typeChanges\": \"allow\", \"types\": {\"Value\": {\"kind\": \"vertex\", \"attributes\": {\"n\": {\"required\": false, \"value\": {\"type\": \"integer\", \"min\": -10, \"max\": 10}}, \"x\": {\"required\": false, \"value\": {\"type\": \"number\", \"min\": {\"$agraph\": \"float64\", \"bits\": \"bfe0000000000000\"}, \"max\": {\"$agraph\": \"float64\", \"bits\": \"4340000000000000\"}}}, \"u\": {\"required\": false, \"value\": {\"type\": \"string\", \"minLength\": -1, \"maxLength\": 1}}, \"b\": {\"required\": false, \"value\": {\"type\": \"boolean\"}}, \"z\": {\"required\": false, \"value\": {\"type\": \"null\"}}, \"a\": {\"required\": false, \"value\": {\"type\": \"any\", \"nullable\": true}}, \"only\": {\"required\": false, \"value\": {\"type\": \"string\", \"nullable\": true, \"enum\": [\"x\", null]}}, \"time\": {\"required\": false, \"value\": {\"type\": \"datetime\", \"min\": {\"$agraph\": \"datetime\", \"value\": \"2026-01-01T00:00:00.000Z\"}}}, \"data\": {\"required\": false, \"value\": {\"type\": \"map\", \"properties\": {\"items\": {\"required\": true, \"value\": {\"type\": \"list\", \"items\": {\"type\": \"integer\", \"min\": 0}, \"minItems\": 1}}, \"type\": {\"required\": false, \"value\": {\"type\": \"string\"}}}, \"additionalKeys\": false}}, \"translated\": {\"required\": false, \"value\": {\"type\": \"map\", \"values\": {\"type\": \"string\", \"minLength\": 1}, \"minEntries\": 1}}, \"defaultMap\": {\"required\": false, \"value\": {\"type\": \"map\"}, \"default\": {\"$agraph\": \"map\", \"entries\": [[\"$agraph\", \"user\"], [\"__proto__\", {\"x\": [1]}]]}}, \"constructor\": {\"required\": false, \"value\": {\"type\": \"string\"}, \"default\": \"constructor value\"}, \"labels\": {\"required\": false, \"value\": {\"type\": \"list\", \"items\": {\"type\": \"string\"}}, \"default\": [\"x\"]}, \"requiredDefault\": {\"required\": true, \"value\": {\"type\": \"boolean\"}, \"default\": true}}, \"additionalAttributes\": false}, \"__proto__\": {\"kind\": \"vertex\", \"attributes\": {}, \"additionalAttributes\": true}, \"Loose\": {\"kind\": \"vertex\", \"attributes\": {}, \"additionalAttributes\": true}, \"M\": {\"kind\": \"edge\", \"attributes\": {}, \"additionalAttributes\": false, \"endpoints\": [{\"src\": {\"kind\": \"vertex\", \"type\": null}, \"dst\": {\"kind\": \"vertex\"}}]}}}}"
+    },
+    {
+      "id": "bool-count",
+      "op": "compile",
+      "expected": {
+        "error": "INVALID_ARGUMENT",
+        "rule": "count",
+        "stage": "compile"
+      },
+      "document": "{\"schemaFormat\": \"agraph-schema\", \"schemaFormatVersion\": \"1.0\", \"definition\": {\"id\": \"Values\", \"version\": \"1\", \"valueProfile\": \"portable-v1\", \"typePolicy\": \"optional\", \"typeChanges\": \"allow\", \"types\": {\"Value\": {\"kind\": \"vertex\", \"attributes\": {\"n\": {\"required\": false, \"value\": {\"type\": \"integer\", \"min\": -10, \"max\": 10}}, \"x\": {\"required\": false, \"value\": {\"type\": \"number\", \"min\": {\"$agraph\": \"float64\", \"bits\": \"bfe0000000000000\"}, \"max\": {\"$agraph\": \"float64\", \"bits\": \"4340000000000000\"}}}, \"u\": {\"required\": false, \"value\": {\"type\": \"string\", \"minLength\": true, \"maxLength\": 1}}, \"b\": {\"required\": false, \"value\": {\"type\": \"boolean\"}}, \"z\": {\"required\": false, \"value\": {\"type\": \"null\"}}, \"a\": {\"required\": false, \"value\": {\"type\": \"any\", \"nullable\": true}}, \"only\": {\"required\": false, \"value\": {\"type\": \"string\", \"nullable\": true, \"enum\": [\"x\", null]}}, \"time\": {\"required\": false, \"value\": {\"type\": \"datetime\", \"min\": {\"$agraph\": \"datetime\", \"value\": \"2026-01-01T00:00:00.000Z\"}}}, \"data\": {\"required\": false, \"value\": {\"type\": \"map\", \"properties\": {\"items\": {\"required\": true, \"value\": {\"type\": \"list\", \"items\": {\"type\": \"integer\", \"min\": 0}, \"minItems\": 1}}, \"type\": {\"required\": false, \"value\": {\"type\": \"string\"}}}, \"additionalKeys\": false}}, \"translated\": {\"required\": false, \"value\": {\"type\": \"map\", \"values\": {\"type\": \"string\", \"minLength\": 1}, \"minEntries\": 1}}, \"defaultMap\": {\"required\": false, \"value\": {\"type\": \"map\"}, \"default\": {\"$agraph\": \"map\", \"entries\": [[\"$agraph\", \"user\"], [\"__proto__\", {\"x\": [1]}]]}}, \"constructor\": {\"required\": false, \"value\": {\"type\": \"string\"}, \"default\": \"constructor value\"}, \"labels\": {\"required\": false, \"value\": {\"type\": \"list\", \"items\": {\"type\": \"string\"}}, \"default\": [\"x\"]}, \"requiredDefault\": {\"required\": true, \"value\": {\"type\": \"boolean\"}, \"default\": true}}, \"additionalAttributes\": false}, \"__proto__\": {\"kind\": \"vertex\", \"attributes\": {}, \"additionalAttributes\": true}, \"Loose\": {\"kind\": \"vertex\", \"attributes\": {}, \"additionalAttributes\": true}, \"M\": {\"kind\": \"edge\", \"attributes\": {}, \"additionalAttributes\": false, \"endpoints\": [{\"src\": {\"kind\": \"vertex\", \"type\": null}, \"dst\": {\"kind\": \"vertex\"}}]}}}}"
+    },
+    {
+      "id": "invalid-integer-bound",
+      "op": "compile",
+      "expected": {
+        "error": "INVALID_ARGUMENT",
+        "rule": "boundType",
+        "stage": "compile"
+      },
+      "document": "{\"schemaFormat\": \"agraph-schema\", \"schemaFormatVersion\": \"1.0\", \"definition\": {\"id\": \"Values\", \"version\": \"1\", \"valueProfile\": \"portable-v1\", \"typePolicy\": \"optional\", \"typeChanges\": \"allow\", \"types\": {\"Value\": {\"kind\": \"vertex\", \"attributes\": {\"n\": {\"required\": false, \"value\": {\"type\": \"integer\", \"min\": {\"$agraph\": \"float64\", \"bits\": \"3fe0000000000000\"}, \"max\": 10}}, \"x\": {\"required\": false, \"value\": {\"type\": \"number\", \"min\": {\"$agraph\": \"float64\", \"bits\": \"bfe0000000000000\"}, \"max\": {\"$agraph\": \"float64\", \"bits\": \"4340000000000000\"}}}, \"u\": {\"required\": false, \"value\": {\"type\": \"string\", \"minLength\": 1, \"maxLength\": 1}}, \"b\": {\"required\": false, \"value\": {\"type\": \"boolean\"}}, \"z\": {\"required\": false, \"value\": {\"type\": \"null\"}}, \"a\": {\"required\": false, \"value\": {\"type\": \"any\", \"nullable\": true}}, \"only\": {\"required\": false, \"value\": {\"type\": \"string\", \"nullable\": true, \"enum\": [\"x\", null]}}, \"time\": {\"required\": false, \"value\": {\"type\": \"datetime\", \"min\": {\"$agraph\": \"datetime\", \"value\": \"2026-01-01T00:00:00.000Z\"}}}, \"data\": {\"required\": false, \"value\": {\"type\": \"map\", \"properties\": {\"items\": {\"required\": true, \"value\": {\"type\": \"list\", \"items\": {\"type\": \"integer\", \"min\": 0}, \"minItems\": 1}}, \"type\": {\"required\": false, \"value\": {\"type\": \"string\"}}}, \"additionalKeys\": false}}, \"translated\": {\"required\": false, \"value\": {\"type\": \"map\", \"values\": {\"type\": \"string\", \"minLength\": 1}, \"minEntries\": 1}}, \"defaultMap\": {\"required\": false, \"value\": {\"type\": \"map\"}, \"default\": {\"$agraph\": \"map\", \"entries\": [[\"$agraph\", \"user\"], [\"__proto__\", {\"x\": [1]}]]}}, \"constructor\": {\"required\": false, \"value\": {\"type\": \"string\"}, \"default\": \"constructor value\"}, \"labels\": {\"required\": false, \"value\": {\"type\": \"list\", \"items\": {\"type\": \"string\"}}, \"default\": [\"x\"]}, \"requiredDefault\": {\"required\": true, \"value\": {\"type\": \"boolean\"}, \"default\": true}}, \"additionalAttributes\": false}, \"__proto__\": {\"kind\": \"vertex\", \"attributes\": {}, \"additionalAttributes\": true}, \"Loose\": {\"kind\": \"vertex\", \"attributes\": {}, \"additionalAttributes\": true}, \"M\": {\"kind\": \"edge\", \"attributes\": {}, \"additionalAttributes\": false, \"endpoints\": [{\"src\": {\"kind\": \"vertex\", \"type\": null}, \"dst\": {\"kind\": \"vertex\"}}]}}}}"
+    },
+    {
+      "id": "invalid-datetime-bound",
+      "op": "compile",
+      "expected": {
+        "error": "INVALID_ARGUMENT",
+        "rule": "boundType",
+        "stage": "compile"
+      },
+      "document": "{\"schemaFormat\": \"agraph-schema\", \"schemaFormatVersion\": \"1.0\", \"definition\": {\"id\": \"Values\", \"version\": \"1\", \"valueProfile\": \"portable-v1\", \"typePolicy\": \"optional\", \"typeChanges\": \"allow\", \"types\": {\"Value\": {\"kind\": \"vertex\", \"attributes\": {\"n\": {\"required\": false, \"value\": {\"type\": \"integer\", \"min\": -10, \"max\": 10}}, \"x\": {\"required\": false, \"value\": {\"type\": \"number\", \"min\": {\"$agraph\": \"float64\", \"bits\": \"bfe0000000000000\"}, \"max\": {\"$agraph\": \"float64\", \"bits\": \"4340000000000000\"}}}, \"u\": {\"required\": false, \"value\": {\"type\": \"string\", \"minLength\": 1, \"maxLength\": 1}}, \"b\": {\"required\": false, \"value\": {\"type\": \"boolean\"}}, \"z\": {\"required\": false, \"value\": {\"type\": \"null\"}}, \"a\": {\"required\": false, \"value\": {\"type\": \"any\", \"nullable\": true}}, \"only\": {\"required\": false, \"value\": {\"type\": \"string\", \"nullable\": true, \"enum\": [\"x\", null]}}, \"time\": {\"required\": false, \"value\": {\"type\": \"datetime\", \"min\": 0}}, \"data\": {\"required\": false, \"value\": {\"type\": \"map\", \"properties\": {\"items\": {\"required\": true, \"value\": {\"type\": \"list\", \"items\": {\"type\": \"integer\", \"min\": 0}, \"minItems\": 1}}, \"type\": {\"required\": false, \"value\": {\"type\": \"string\"}}}, \"additionalKeys\": false}}, \"translated\": {\"required\": false, \"value\": {\"type\": \"map\", \"values\": {\"type\": \"string\", \"minLength\": 1}, \"minEntries\": 1}}, \"defaultMap\": {\"required\": false, \"value\": {\"type\": \"map\"}, \"default\": {\"$agraph\": \"map\", \"entries\": [[\"$agraph\", \"user\"], [\"__proto__\", {\"x\": [1]}]]}}, \"constructor\": {\"required\": false, \"value\": {\"type\": \"string\"}, \"default\": \"constructor value\"}, \"labels\": {\"required\": false, \"value\": {\"type\": \"list\", \"items\": {\"type\": \"string\"}}, \"default\": [\"x\"]}, \"requiredDefault\": {\"required\": true, \"value\": {\"type\": \"boolean\"}, \"default\": true}}, \"additionalAttributes\": false}, \"__proto__\": {\"kind\": \"vertex\", \"attributes\": {}, \"additionalAttributes\": true}, \"Loose\": {\"kind\": \"vertex\", \"attributes\": {}, \"additionalAttributes\": true}, \"M\": {\"kind\": \"edge\", \"attributes\": {}, \"additionalAttributes\": false, \"endpoints\": [{\"src\": {\"kind\": \"vertex\", \"type\": null}, \"dst\": {\"kind\": \"vertex\"}}]}}}}"
+    },
+    {
+      "id": "invalid-default",
+      "op": "compile",
+      "expected": {
+        "error": "INVALID_ARGUMENT",
+        "rule": "default",
+        "stage": "compile"
+      },
+      "document": "{\"schemaFormat\": \"agraph-schema\", \"schemaFormatVersion\": \"1.0\", \"definition\": {\"id\": \"Values\", \"version\": \"1\", \"valueProfile\": \"portable-v1\", \"typePolicy\": \"optional\", \"typeChanges\": \"allow\", \"types\": {\"Value\": {\"kind\": \"vertex\", \"attributes\": {\"n\": {\"required\": false, \"value\": {\"type\": \"integer\", \"min\": -10, \"max\": 10}, \"default\": 11}, \"x\": {\"required\": false, \"value\": {\"type\": \"number\", \"min\": {\"$agraph\": \"float64\", \"bits\": \"bfe0000000000000\"}, \"max\": {\"$agraph\": \"float64\", \"bits\": \"4340000000000000\"}}}, \"u\": {\"required\": false, \"value\": {\"type\": \"string\", \"minLength\": 1, \"maxLength\": 1}}, \"b\": {\"required\": false, \"value\": {\"type\": \"boolean\"}}, \"z\": {\"required\": false, \"value\": {\"type\": \"null\"}}, \"a\": {\"required\": false, \"value\": {\"type\": \"any\", \"nullable\": true}}, \"only\": {\"required\": false, \"value\": {\"type\": \"string\", \"nullable\": true, \"enum\": [\"x\", null]}}, \"time\": {\"required\": false, \"value\": {\"type\": \"datetime\", \"min\": {\"$agraph\": \"datetime\", \"value\": \"2026-01-01T00:00:00.000Z\"}}}, \"data\": {\"required\": false, \"value\": {\"type\": \"map\", \"properties\": {\"items\": {\"required\": true, \"value\": {\"type\": \"list\", \"items\": {\"type\": \"integer\", \"min\": 0}, \"minItems\": 1}}, \"type\": {\"required\": false, \"value\": {\"type\": \"string\"}}}, \"additionalKeys\": false}}, \"translated\": {\"required\": false, \"value\": {\"type\": \"map\", \"values\": {\"type\": \"string\", \"minLength\": 1}, \"minEntries\": 1}}, \"defaultMap\": {\"required\": false, \"value\": {\"type\": \"map\"}, \"default\": {\"$agraph\": \"map\", \"entries\": [[\"$agraph\", \"user\"], [\"__proto__\", {\"x\": [1]}]]}}, \"constructor\": {\"required\": false, \"value\": {\"type\": \"string\"}, \"default\": \"constructor value\"}, \"labels\": {\"required\": false, \"value\": {\"type\": \"list\", \"items\": {\"type\": \"string\"}}, \"default\": [\"x\"]}, \"requiredDefault\": {\"required\": true, \"value\": {\"type\": \"boolean\"}, \"default\": true}}, \"additionalAttributes\": false}, \"__proto__\": {\"kind\": \"vertex\", \"attributes\": {}, \"additionalAttributes\": true}, \"Loose\": {\"kind\": \"vertex\", \"attributes\": {}, \"additionalAttributes\": true}, \"M\": {\"kind\": \"edge\", \"attributes\": {}, \"additionalAttributes\": false, \"endpoints\": [{\"src\": {\"kind\": \"vertex\", \"type\": null}, \"dst\": {\"kind\": \"vertex\"}}]}}}}"
+    },
+    {
+      "id": "invalid-encoded-default",
+      "op": "compile",
+      "expected": {
+        "error": "INVALID_ARGUMENT",
+        "rule": "encodedValue",
+        "stage": "compile"
+      },
+      "document": "{\"schemaFormat\": \"agraph-schema\", \"schemaFormatVersion\": \"1.0\", \"definition\": {\"id\": \"Values\", \"version\": \"1\", \"valueProfile\": \"portable-v1\", \"typePolicy\": \"optional\", \"typeChanges\": \"allow\", \"types\": {\"Value\": {\"kind\": \"vertex\", \"attributes\": {\"n\": {\"required\": false, \"value\": {\"type\": \"integer\", \"min\": -10, \"max\": 10}, \"default\": {\"$agraph\": \"unknown\"}}, \"x\": {\"required\": false, \"value\": {\"type\": \"number\", \"min\": {\"$agraph\": \"float64\", \"bits\": \"bfe0000000000000\"}, \"max\": {\"$agraph\": \"float64\", \"bits\": \"4340000000000000\"}}}, \"u\": {\"required\": false, \"value\": {\"type\": \"string\", \"minLength\": 1, \"maxLength\": 1}}, \"b\": {\"required\": false, \"value\": {\"type\": \"boolean\"}}, \"z\": {\"required\": false, \"value\": {\"type\": \"null\"}}, \"a\": {\"required\": false, \"value\": {\"type\": \"any\", \"nullable\": true}}, \"only\": {\"required\": false, \"value\": {\"type\": \"string\", \"nullable\": true, \"enum\": [\"x\", null]}}, \"time\": {\"required\": false, \"value\": {\"type\": \"datetime\", \"min\": {\"$agraph\": \"datetime\", \"value\": \"2026-01-01T00:00:00.000Z\"}}}, \"data\": {\"required\": false, \"value\": {\"type\": \"map\", \"properties\": {\"items\": {\"required\": true, \"value\": {\"type\": \"list\", \"items\": {\"type\": \"integer\", \"min\": 0}, \"minItems\": 1}}, \"type\": {\"required\": false, \"value\": {\"type\": \"string\"}}}, \"additionalKeys\": false}}, \"translated\": {\"required\": false, \"value\": {\"type\": \"map\", \"values\": {\"type\": \"string\", \"minLength\": 1}, \"minEntries\": 1}}, \"defaultMap\": {\"required\": false, \"value\": {\"type\": \"map\"}, \"default\": {\"$agraph\": \"map\", \"entries\": [[\"$agraph\", \"user\"], [\"__proto__\", {\"x\": [1]}]]}}, \"constructor\": {\"required\": false, \"value\": {\"type\": \"string\"}, \"default\": \"constructor value\"}, \"labels\": {\"required\": false, \"value\": {\"type\": \"list\", \"items\": {\"type\": \"string\"}}, \"default\": [\"x\"]}, \"requiredDefault\": {\"required\": true, \"value\": {\"type\": \"boolean\"}, \"default\": true}}, \"additionalAttributes\": false}, \"__proto__\": {\"kind\": \"vertex\", \"attributes\": {}, \"additionalAttributes\": true}, \"Loose\": {\"kind\": \"vertex\", \"attributes\": {}, \"additionalAttributes\": true}, \"M\": {\"kind\": \"edge\", \"attributes\": {}, \"additionalAttributes\": false, \"endpoints\": [{\"src\": {\"kind\": \"vertex\", \"type\": null}, \"dst\": {\"kind\": \"vertex\"}}]}}}}"
+    },
+    {
+      "id": "semantic-duplicate-enum",
+      "op": "compile",
+      "expected": {
+        "error": "INVALID_ARGUMENT",
+        "rule": "duplicateEnum",
+        "stage": "compile"
+      },
+      "document": "{\"schemaFormat\": \"agraph-schema\", \"schemaFormatVersion\": \"1.0\", \"definition\": {\"id\": \"Values\", \"version\": \"1\", \"valueProfile\": \"portable-v1\", \"typePolicy\": \"optional\", \"typeChanges\": \"allow\", \"types\": {\"Value\": {\"kind\": \"vertex\", \"attributes\": {\"n\": {\"required\": false, \"value\": {\"type\": \"integer\", \"min\": -10, \"max\": 10, \"enum\": [10, {\"$agraph\": \"float64\", \"bits\": \"4024000000000000\"}]}}, \"x\": {\"required\": false, \"value\": {\"type\": \"number\", \"min\": {\"$agraph\": \"float64\", \"bits\": \"bfe0000000000000\"}, \"max\": {\"$agraph\": \"float64\", \"bits\": \"4340000000000000\"}}}, \"u\": {\"required\": false, \"value\": {\"type\": \"string\", \"minLength\": 1, \"maxLength\": 1}}, \"b\": {\"required\": false, \"value\": {\"type\": \"boolean\"}}, \"z\": {\"required\": false, \"value\": {\"type\": \"null\"}}, \"a\": {\"required\": false, \"value\": {\"type\": \"any\", \"nullable\": true}}, \"only\": {\"required\": false, \"value\": {\"type\": \"string\", \"nullable\": true, \"enum\": [\"x\", null]}}, \"time\": {\"required\": false, \"value\": {\"type\": \"datetime\", \"min\": {\"$agraph\": \"datetime\", \"value\": \"2026-01-01T00:00:00.000Z\"}}}, \"data\": {\"required\": false, \"value\": {\"type\": \"map\", \"properties\": {\"items\": {\"required\": true, \"value\": {\"type\": \"list\", \"items\": {\"type\": \"integer\", \"min\": 0}, \"minItems\": 1}}, \"type\": {\"required\": false, \"value\": {\"type\": \"string\"}}}, \"additionalKeys\": false}}, \"translated\": {\"required\": false, \"value\": {\"type\": \"map\", \"values\": {\"type\": \"string\", \"minLength\": 1}, \"minEntries\": 1}}, \"defaultMap\": {\"required\": false, \"value\": {\"type\": \"map\"}, \"default\": {\"$agraph\": \"map\", \"entries\": [[\"$agraph\", \"user\"], [\"__proto__\", {\"x\": [1]}]]}}, \"constructor\": {\"required\": false, \"value\": {\"type\": \"string\"}, \"default\": \"constructor value\"}, \"labels\": {\"required\": false, \"value\": {\"type\": \"list\", \"items\": {\"type\": \"string\"}}, \"default\": [\"x\"]}, \"requiredDefault\": {\"required\": true, \"value\": {\"type\": \"boolean\"}, \"default\": true}}, \"additionalAttributes\": false}, \"__proto__\": {\"kind\": \"vertex\", \"attributes\": {}, \"additionalAttributes\": true}, \"Loose\": {\"kind\": \"vertex\", \"attributes\": {}, \"additionalAttributes\": true}, \"M\": {\"kind\": \"edge\", \"attributes\": {}, \"additionalAttributes\": false, \"endpoints\": [{\"src\": {\"kind\": \"vertex\", \"type\": null}, \"dst\": {\"kind\": \"vertex\"}}]}}}}"
+    },
+    {
+      "id": "enum-outside-base",
+      "op": "compile",
+      "expected": {
+        "error": "INVALID_ARGUMENT",
+        "rule": "enumMember",
+        "stage": "compile"
+      },
+      "document": "{\"schemaFormat\": \"agraph-schema\", \"schemaFormatVersion\": \"1.0\", \"definition\": {\"id\": \"Values\", \"version\": \"1\", \"valueProfile\": \"portable-v1\", \"typePolicy\": \"optional\", \"typeChanges\": \"allow\", \"types\": {\"Value\": {\"kind\": \"vertex\", \"attributes\": {\"n\": {\"required\": false, \"value\": {\"type\": \"integer\", \"min\": -10, \"max\": 10, \"enum\": [11]}}, \"x\": {\"required\": false, \"value\": {\"type\": \"number\", \"min\": {\"$agraph\": \"float64\", \"bits\": \"bfe0000000000000\"}, \"max\": {\"$agraph\": \"float64\", \"bits\": \"4340000000000000\"}}}, \"u\": {\"required\": false, \"value\": {\"type\": \"string\", \"minLength\": 1, \"maxLength\": 1}}, \"b\": {\"required\": false, \"value\": {\"type\": \"boolean\"}}, \"z\": {\"required\": false, \"value\": {\"type\": \"null\"}}, \"a\": {\"required\": false, \"value\": {\"type\": \"any\", \"nullable\": true}}, \"only\": {\"required\": false, \"value\": {\"type\": \"string\", \"nullable\": true, \"enum\": [\"x\", null]}}, \"time\": {\"required\": false, \"value\": {\"type\": \"datetime\", \"min\": {\"$agraph\": \"datetime\", \"value\": \"2026-01-01T00:00:00.000Z\"}}}, \"data\": {\"required\": false, \"value\": {\"type\": \"map\", \"properties\": {\"items\": {\"required\": true, \"value\": {\"type\": \"list\", \"items\": {\"type\": \"integer\", \"min\": 0}, \"minItems\": 1}}, \"type\": {\"required\": false, \"value\": {\"type\": \"string\"}}}, \"additionalKeys\": false}}, \"translated\": {\"required\": false, \"value\": {\"type\": \"map\", \"values\": {\"type\": \"string\", \"minLength\": 1}, \"minEntries\": 1}}, \"defaultMap\": {\"required\": false, \"value\": {\"type\": \"map\"}, \"default\": {\"$agraph\": \"map\", \"entries\": [[\"$agraph\", \"user\"], [\"__proto__\", {\"x\": [1]}]]}}, \"constructor\": {\"required\": false, \"value\": {\"type\": \"string\"}, \"default\": \"constructor value\"}, \"labels\": {\"required\": false, \"value\": {\"type\": \"list\", \"items\": {\"type\": \"string\"}}, \"default\": [\"x\"]}, \"requiredDefault\": {\"required\": true, \"value\": {\"type\": \"boolean\"}, \"default\": true}}, \"additionalAttributes\": false}, \"__proto__\": {\"kind\": \"vertex\", \"attributes\": {}, \"additionalAttributes\": true}, \"Loose\": {\"kind\": \"vertex\", \"attributes\": {}, \"additionalAttributes\": true}, \"M\": {\"kind\": \"edge\", \"attributes\": {}, \"additionalAttributes\": false, \"endpoints\": [{\"src\": {\"kind\": \"vertex\", \"type\": null}, \"dst\": {\"kind\": \"vertex\"}}]}}}}"
+    },
+    {
+      "id": "null-type-option",
+      "op": "compile",
+      "expected": {
+        "error": "INVALID_ARGUMENT",
+        "rule": "unknownField",
+        "stage": "compile"
+      },
+      "document": "{\"schemaFormat\": \"agraph-schema\", \"schemaFormatVersion\": \"1.0\", \"definition\": {\"id\": \"Values\", \"version\": \"1\", \"valueProfile\": \"portable-v1\", \"typePolicy\": \"optional\", \"typeChanges\": \"allow\", \"types\": {\"Value\": {\"kind\": \"vertex\", \"attributes\": {\"n\": {\"required\": false, \"value\": {\"type\": \"integer\", \"min\": -10, \"max\": 10}}, \"x\": {\"required\": false, \"value\": {\"type\": \"number\", \"min\": {\"$agraph\": \"float64\", \"bits\": \"bfe0000000000000\"}, \"max\": {\"$agraph\": \"float64\", \"bits\": \"4340000000000000\"}}}, \"u\": {\"required\": false, \"value\": {\"type\": \"string\", \"minLength\": 1, \"maxLength\": 1}}, \"b\": {\"required\": false, \"value\": {\"type\": \"boolean\"}}, \"z\": {\"required\": false, \"value\": {\"type\": \"null\", \"nullable\": true}}, \"a\": {\"required\": false, \"value\": {\"type\": \"any\", \"nullable\": true}}, \"only\": {\"required\": false, \"value\": {\"type\": \"string\", \"nullable\": true, \"enum\": [\"x\", null]}}, \"time\": {\"required\": false, \"value\": {\"type\": \"datetime\", \"min\": {\"$agraph\": \"datetime\", \"value\": \"2026-01-01T00:00:00.000Z\"}}}, \"data\": {\"required\": false, \"value\": {\"type\": \"map\", \"properties\": {\"items\": {\"required\": true, \"value\": {\"type\": \"list\", \"items\": {\"type\": \"integer\", \"min\": 0}, \"minItems\": 1}}, \"type\": {\"required\": false, \"value\": {\"type\": \"string\"}}}, \"additionalKeys\": false}}, \"translated\": {\"required\": false, \"value\": {\"type\": \"map\", \"values\": {\"type\": \"string\", \"minLength\": 1}, \"minEntries\": 1}}, \"defaultMap\": {\"required\": false, \"value\": {\"type\": \"map\"}, \"default\": {\"$agraph\": \"map\", \"entries\": [[\"$agraph\", \"user\"], [\"__proto__\", {\"x\": [1]}]]}}, \"constructor\": {\"required\": false, \"value\": {\"type\": \"string\"}, \"default\": \"constructor value\"}, \"labels\": {\"required\": false, \"value\": {\"type\": \"list\", \"items\": {\"type\": \"string\"}}, \"default\": [\"x\"]}, \"requiredDefault\": {\"required\": true, \"value\": {\"type\": \"boolean\"}, \"default\": true}}, \"additionalAttributes\": false}, \"__proto__\": {\"kind\": \"vertex\", \"attributes\": {}, \"additionalAttributes\": true}, \"Loose\": {\"kind\": \"vertex\", \"attributes\": {}, \"additionalAttributes\": true}, \"M\": {\"kind\": \"edge\", \"attributes\": {}, \"additionalAttributes\": false, \"endpoints\": [{\"src\": {\"kind\": \"vertex\", \"type\": null}, \"dst\": {\"kind\": \"vertex\"}}]}}}}"
+    },
+    {
+      "id": "null-enum-nonnullable",
+      "op": "compile",
+      "expected": {
+        "error": "INVALID_ARGUMENT",
+        "rule": "enumMember",
+        "stage": "compile"
+      },
+      "document": "{\"schemaFormat\": \"agraph-schema\", \"schemaFormatVersion\": \"1.0\", \"definition\": {\"id\": \"Values\", \"version\": \"1\", \"valueProfile\": \"portable-v1\", \"typePolicy\": \"optional\", \"typeChanges\": \"allow\", \"types\": {\"Value\": {\"kind\": \"vertex\", \"attributes\": {\"n\": {\"required\": false, \"value\": {\"type\": \"integer\", \"min\": -10, \"max\": 10}}, \"x\": {\"required\": false, \"value\": {\"type\": \"number\", \"min\": {\"$agraph\": \"float64\", \"bits\": \"bfe0000000000000\"}, \"max\": {\"$agraph\": \"float64\", \"bits\": \"4340000000000000\"}}}, \"u\": {\"required\": false, \"value\": {\"type\": \"string\", \"minLength\": 1, \"maxLength\": 1, \"enum\": [null]}}, \"b\": {\"required\": false, \"value\": {\"type\": \"boolean\"}}, \"z\": {\"required\": false, \"value\": {\"type\": \"null\"}}, \"a\": {\"required\": false, \"value\": {\"type\": \"any\", \"nullable\": true}}, \"only\": {\"required\": false, \"value\": {\"type\": \"string\", \"nullable\": true, \"enum\": [\"x\", null]}}, \"time\": {\"required\": false, \"value\": {\"type\": \"datetime\", \"min\": {\"$agraph\": \"datetime\", \"value\": \"2026-01-01T00:00:00.000Z\"}}}, \"data\": {\"required\": false, \"value\": {\"type\": \"map\", \"properties\": {\"items\": {\"required\": true, \"value\": {\"type\": \"list\", \"items\": {\"type\": \"integer\", \"min\": 0}, \"minItems\": 1}}, \"type\": {\"required\": false, \"value\": {\"type\": \"string\"}}}, \"additionalKeys\": false}}, \"translated\": {\"required\": false, \"value\": {\"type\": \"map\", \"values\": {\"type\": \"string\", \"minLength\": 1}, \"minEntries\": 1}}, \"defaultMap\": {\"required\": false, \"value\": {\"type\": \"map\"}, \"default\": {\"$agraph\": \"map\", \"entries\": [[\"$agraph\", \"user\"], [\"__proto__\", {\"x\": [1]}]]}}, \"constructor\": {\"required\": false, \"value\": {\"type\": \"string\"}, \"default\": \"constructor value\"}, \"labels\": {\"required\": false, \"value\": {\"type\": \"list\", \"items\": {\"type\": \"string\"}}, \"default\": [\"x\"]}, \"requiredDefault\": {\"required\": true, \"value\": {\"type\": \"boolean\"}, \"default\": true}}, \"additionalAttributes\": false}, \"__proto__\": {\"kind\": \"vertex\", \"attributes\": {}, \"additionalAttributes\": true}, \"Loose\": {\"kind\": \"vertex\", \"attributes\": {}, \"additionalAttributes\": true}, \"M\": {\"kind\": \"edge\", \"attributes\": {}, \"additionalAttributes\": false, \"endpoints\": [{\"src\": {\"kind\": \"vertex\", \"type\": null}, \"dst\": {\"kind\": \"vertex\"}}]}}}}"
+    },
+    {
+      "id": "empty-enum",
+      "op": "compile",
+      "expected": {
+        "error": "INVALID_ARGUMENT",
+        "rule": "grammar",
+        "stage": "compile"
+      },
+      "document": "{\"schemaFormat\": \"agraph-schema\", \"schemaFormatVersion\": \"1.0\", \"definition\": {\"id\": \"Values\", \"version\": \"1\", \"valueProfile\": \"portable-v1\", \"typePolicy\": \"optional\", \"typeChanges\": \"allow\", \"types\": {\"Value\": {\"kind\": \"vertex\", \"attributes\": {\"n\": {\"required\": false, \"value\": {\"type\": \"integer\", \"min\": -10, \"max\": 10, \"enum\": []}}, \"x\": {\"required\": false, \"value\": {\"type\": \"number\", \"min\": {\"$agraph\": \"float64\", \"bits\": \"bfe0000000000000\"}, \"max\": {\"$agraph\": \"float64\", \"bits\": \"4340000000000000\"}}}, \"u\": {\"required\": false, \"value\": {\"type\": \"string\", \"minLength\": 1, \"maxLength\": 1}}, \"b\": {\"required\": false, \"value\": {\"type\": \"boolean\"}}, \"z\": {\"required\": false, \"value\": {\"type\": \"null\"}}, \"a\": {\"required\": false, \"value\": {\"type\": \"any\", \"nullable\": true}}, \"only\": {\"required\": false, \"value\": {\"type\": \"string\", \"nullable\": true, \"enum\": [\"x\", null]}}, \"time\": {\"required\": false, \"value\": {\"type\": \"datetime\", \"min\": {\"$agraph\": \"datetime\", \"value\": \"2026-01-01T00:00:00.000Z\"}}}, \"data\": {\"required\": false, \"value\": {\"type\": \"map\", \"properties\": {\"items\": {\"required\": true, \"value\": {\"type\": \"list\", \"items\": {\"type\": \"integer\", \"min\": 0}, \"minItems\": 1}}, \"type\": {\"required\": false, \"value\": {\"type\": \"string\"}}}, \"additionalKeys\": false}}, \"translated\": {\"required\": false, \"value\": {\"type\": \"map\", \"values\": {\"type\": \"string\", \"minLength\": 1}, \"minEntries\": 1}}, \"defaultMap\": {\"required\": false, \"value\": {\"type\": \"map\"}, \"default\": {\"$agraph\": \"map\", \"entries\": [[\"$agraph\", \"user\"], [\"__proto__\", {\"x\": [1]}]]}}, \"constructor\": {\"required\": false, \"value\": {\"type\": \"string\"}, \"default\": \"constructor value\"}, \"labels\": {\"required\": false, \"value\": {\"type\": \"list\", \"items\": {\"type\": \"string\"}}, \"default\": [\"x\"]}, \"requiredDefault\": {\"required\": true, \"value\": {\"type\": \"boolean\"}, \"default\": true}}, \"additionalAttributes\": false}, \"__proto__\": {\"kind\": \"vertex\", \"attributes\": {}, \"additionalAttributes\": true}, \"Loose\": {\"kind\": \"vertex\", \"attributes\": {}, \"additionalAttributes\": true}, \"M\": {\"kind\": \"edge\", \"attributes\": {}, \"additionalAttributes\": false, \"endpoints\": [{\"src\": {\"kind\": \"vertex\", \"type\": null}, \"dst\": {\"kind\": \"vertex\"}}]}}}}"
+    },
+    {
+      "id": "list-missing-items",
+      "op": "compile",
+      "expected": {
+        "error": "INVALID_ARGUMENT",
+        "rule": "requiredField",
+        "stage": "compile"
+      },
+      "document": "{\"schemaFormat\": \"agraph-schema\", \"schemaFormatVersion\": \"1.0\", \"definition\": {\"id\": \"Values\", \"version\": \"1\", \"valueProfile\": \"portable-v1\", \"typePolicy\": \"optional\", \"typeChanges\": \"allow\", \"types\": {\"Value\": {\"kind\": \"vertex\", \"attributes\": {\"n\": {\"required\": false, \"value\": {\"type\": \"integer\", \"min\": -10, \"max\": 10}}, \"x\": {\"required\": false, \"value\": {\"type\": \"number\", \"min\": {\"$agraph\": \"float64\", \"bits\": \"bfe0000000000000\"}, \"max\": {\"$agraph\": \"float64\", \"bits\": \"4340000000000000\"}}}, \"u\": {\"required\": false, \"value\": {\"type\": \"string\", \"minLength\": 1, \"maxLength\": 1}}, \"b\": {\"required\": false, \"value\": {\"type\": \"boolean\"}}, \"z\": {\"required\": false, \"value\": {\"type\": \"null\"}}, \"a\": {\"required\": false, \"value\": {\"type\": \"any\", \"nullable\": true}}, \"only\": {\"required\": false, \"value\": {\"type\": \"string\", \"nullable\": true, \"enum\": [\"x\", null]}}, \"time\": {\"required\": false, \"value\": {\"type\": \"datetime\", \"min\": {\"$agraph\": \"datetime\", \"value\": \"2026-01-01T00:00:00.000Z\"}}}, \"data\": {\"required\": false, \"value\": {\"type\": \"map\", \"properties\": {\"items\": {\"required\": true, \"value\": {\"type\": \"list\", \"items\": {\"type\": \"integer\", \"min\": 0}, \"minItems\": 1}}, \"type\": {\"required\": false, \"value\": {\"type\": \"string\"}}}, \"additionalKeys\": false}}, \"translated\": {\"required\": false, \"value\": {\"type\": \"map\", \"values\": {\"type\": \"string\", \"minLength\": 1}, \"minEntries\": 1}}, \"defaultMap\": {\"required\": false, \"value\": {\"type\": \"map\"}, \"default\": {\"$agraph\": \"map\", \"entries\": [[\"$agraph\", \"user\"], [\"__proto__\", {\"x\": [1]}]]}}, \"constructor\": {\"required\": false, \"value\": {\"type\": \"string\"}, \"default\": \"constructor value\"}, \"labels\": {\"required\": false, \"value\": {\"type\": \"list\"}, \"default\": [\"x\"]}, \"requiredDefault\": {\"required\": true, \"value\": {\"type\": \"boolean\"}, \"default\": true}}, \"additionalAttributes\": false}, \"__proto__\": {\"kind\": \"vertex\", \"attributes\": {}, \"additionalAttributes\": true}, \"Loose\": {\"kind\": \"vertex\", \"attributes\": {}, \"additionalAttributes\": true}, \"M\": {\"kind\": \"edge\", \"attributes\": {}, \"additionalAttributes\": false, \"endpoints\": [{\"src\": {\"kind\": \"vertex\", \"type\": null}, \"dst\": {\"kind\": \"vertex\"}}]}}}}"
+    },
+    {
+      "id": "map-two-modes",
+      "op": "compile",
+      "expected": {
+        "error": "INVALID_ARGUMENT",
+        "rule": "mapMode",
+        "stage": "compile"
+      },
+      "document": "{\"schemaFormat\": \"agraph-schema\", \"schemaFormatVersion\": \"1.0\", \"definition\": {\"id\": \"Values\", \"version\": \"1\", \"valueProfile\": \"portable-v1\", \"typePolicy\": \"optional\", \"typeChanges\": \"allow\", \"types\": {\"Value\": {\"kind\": \"vertex\", \"attributes\": {\"n\": {\"required\": false, \"value\": {\"type\": \"integer\", \"min\": -10, \"max\": 10}}, \"x\": {\"required\": false, \"value\": {\"type\": \"number\", \"min\": {\"$agraph\": \"float64\", \"bits\": \"bfe0000000000000\"}, \"max\": {\"$agraph\": \"float64\", \"bits\": \"4340000000000000\"}}}, \"u\": {\"required\": false, \"value\": {\"type\": \"string\", \"minLength\": 1, \"maxLength\": 1}}, \"b\": {\"required\": false, \"value\": {\"type\": \"boolean\"}}, \"z\": {\"required\": false, \"value\": {\"type\": \"null\"}}, \"a\": {\"required\": false, \"value\": {\"type\": \"any\", \"nullable\": true}}, \"only\": {\"required\": false, \"value\": {\"type\": \"string\", \"nullable\": true, \"enum\": [\"x\", null]}}, \"time\": {\"required\": false, \"value\": {\"type\": \"datetime\", \"min\": {\"$agraph\": \"datetime\", \"value\": \"2026-01-01T00:00:00.000Z\"}}}, \"data\": {\"required\": false, \"value\": {\"type\": \"map\", \"properties\": {\"items\": {\"required\": true, \"value\": {\"type\": \"list\", \"items\": {\"type\": \"integer\", \"min\": 0}, \"minItems\": 1}}, \"type\": {\"required\": false, \"value\": {\"type\": \"string\"}}}, \"additionalKeys\": false, \"values\": {\"type\": \"any\"}}}, \"translated\": {\"required\": false, \"value\": {\"type\": \"map\", \"values\": {\"type\": \"string\", \"minLength\": 1}, \"minEntries\": 1}}, \"defaultMap\": {\"required\": false, \"value\": {\"type\": \"map\"}, \"default\": {\"$agraph\": \"map\", \"entries\": [[\"$agraph\", \"user\"], [\"__proto__\", {\"x\": [1]}]]}}, \"constructor\": {\"required\": false, \"value\": {\"type\": \"string\"}, \"default\": \"constructor value\"}, \"labels\": {\"required\": false, \"value\": {\"type\": \"list\", \"items\": {\"type\": \"string\"}}, \"default\": [\"x\"]}, \"requiredDefault\": {\"required\": true, \"value\": {\"type\": \"boolean\"}, \"default\": true}}, \"additionalAttributes\": false}, \"__proto__\": {\"kind\": \"vertex\", \"attributes\": {}, \"additionalAttributes\": true}, \"Loose\": {\"kind\": \"vertex\", \"attributes\": {}, \"additionalAttributes\": true}, \"M\": {\"kind\": \"edge\", \"attributes\": {}, \"additionalAttributes\": false, \"endpoints\": [{\"src\": {\"kind\": \"vertex\", \"type\": null}, \"dst\": {\"kind\": \"vertex\"}}]}}}}"
+    },
+    {
+      "id": "map-additional-without-properties",
+      "op": "compile",
+      "expected": {
+        "error": "INVALID_ARGUMENT",
+        "rule": "mapMode",
+        "stage": "compile"
+      },
+      "document": "{\"schemaFormat\": \"agraph-schema\", \"schemaFormatVersion\": \"1.0\", \"definition\": {\"id\": \"Values\", \"version\": \"1\", \"valueProfile\": \"portable-v1\", \"typePolicy\": \"optional\", \"typeChanges\": \"allow\", \"types\": {\"Value\": {\"kind\": \"vertex\", \"attributes\": {\"n\": {\"required\": false, \"value\": {\"type\": \"integer\", \"min\": -10, \"max\": 10}}, \"x\": {\"required\": false, \"value\": {\"type\": \"number\", \"min\": {\"$agraph\": \"float64\", \"bits\": \"bfe0000000000000\"}, \"max\": {\"$agraph\": \"float64\", \"bits\": \"4340000000000000\"}}}, \"u\": {\"required\": false, \"value\": {\"type\": \"string\", \"minLength\": 1, \"maxLength\": 1}}, \"b\": {\"required\": false, \"value\": {\"type\": \"boolean\"}}, \"z\": {\"required\": false, \"value\": {\"type\": \"null\"}}, \"a\": {\"required\": false, \"value\": {\"type\": \"any\", \"nullable\": true}}, \"only\": {\"required\": false, \"value\": {\"type\": \"string\", \"nullable\": true, \"enum\": [\"x\", null]}}, \"time\": {\"required\": false, \"value\": {\"type\": \"datetime\", \"min\": {\"$agraph\": \"datetime\", \"value\": \"2026-01-01T00:00:00.000Z\"}}}, \"data\": {\"required\": false, \"value\": {\"type\": \"map\", \"properties\": {\"items\": {\"required\": true, \"value\": {\"type\": \"list\", \"items\": {\"type\": \"integer\", \"min\": 0}, \"minItems\": 1}}, \"type\": {\"required\": false, \"value\": {\"type\": \"string\"}}}, \"additionalKeys\": false}}, \"translated\": {\"required\": false, \"value\": {\"type\": \"map\", \"values\": {\"type\": \"string\", \"minLength\": 1}, \"minEntries\": 1, \"additionalKeys\": true}}, \"defaultMap\": {\"required\": false, \"value\": {\"type\": \"map\"}, \"default\": {\"$agraph\": \"map\", \"entries\": [[\"$agraph\", \"user\"], [\"__proto__\", {\"x\": [1]}]]}}, \"constructor\": {\"required\": false, \"value\": {\"type\": \"string\"}, \"default\": \"constructor value\"}, \"labels\": {\"required\": false, \"value\": {\"type\": \"list\", \"items\": {\"type\": \"string\"}}, \"default\": [\"x\"]}, \"requiredDefault\": {\"required\": true, \"value\": {\"type\": \"boolean\"}, \"default\": true}}, \"additionalAttributes\": false}, \"__proto__\": {\"kind\": \"vertex\", \"attributes\": {}, \"additionalAttributes\": true}, \"Loose\": {\"kind\": \"vertex\", \"attributes\": {}, \"additionalAttributes\": true}, \"M\": {\"kind\": \"edge\", \"attributes\": {}, \"additionalAttributes\": false, \"endpoints\": [{\"src\": {\"kind\": \"vertex\", \"type\": null}, \"dst\": {\"kind\": \"vertex\"}}]}}}}"
+    },
+    {
+      "id": "map-nested-default",
+      "op": "compile",
+      "expected": {
+        "error": "INVALID_ARGUMENT",
+        "rule": "unknownField",
+        "stage": "compile"
+      },
+      "document": "{\"schemaFormat\": \"agraph-schema\", \"schemaFormatVersion\": \"1.0\", \"definition\": {\"id\": \"Values\", \"version\": \"1\", \"valueProfile\": \"portable-v1\", \"typePolicy\": \"optional\", \"typeChanges\": \"allow\", \"types\": {\"Value\": {\"kind\": \"vertex\", \"attributes\": {\"n\": {\"required\": false, \"value\": {\"type\": \"integer\", \"min\": -10, \"max\": 10}}, \"x\": {\"required\": false, \"value\": {\"type\": \"number\", \"min\": {\"$agraph\": \"float64\", \"bits\": \"bfe0000000000000\"}, \"max\": {\"$agraph\": \"float64\", \"bits\": \"4340000000000000\"}}}, \"u\": {\"required\": false, \"value\": {\"type\": \"string\", \"minLength\": 1, \"maxLength\": 1}}, \"b\": {\"required\": false, \"value\": {\"type\": \"boolean\"}}, \"z\": {\"required\": false, \"value\": {\"type\": \"null\"}}, \"a\": {\"required\": false, \"value\": {\"type\": \"any\", \"nullable\": true}}, \"only\": {\"required\": false, \"value\": {\"type\": \"string\", \"nullable\": true, \"enum\": [\"x\", null]}}, \"time\": {\"required\": false, \"value\": {\"type\": \"datetime\", \"min\": {\"$agraph\": \"datetime\", \"value\": \"2026-01-01T00:00:00.000Z\"}}}, \"data\": {\"required\": false, \"value\": {\"type\": \"map\", \"properties\": {\"items\": {\"required\": true, \"value\": {\"type\": \"list\", \"items\": {\"type\": \"integer\", \"min\": 0}, \"minItems\": 1}}, \"type\": {\"required\": false, \"value\": {\"type\": \"string\"}, \"default\": \"x\"}}, \"additionalKeys\": false}}, \"translated\": {\"required\": false, \"value\": {\"type\": \"map\", \"values\": {\"type\": \"string\", \"minLength\": 1}, \"minEntries\": 1}}, \"defaultMap\": {\"required\": false, \"value\": {\"type\": \"map\"}, \"default\": {\"$agraph\": \"map\", \"entries\": [[\"$agraph\", \"user\"], [\"__proto__\", {\"x\": [1]}]]}}, \"constructor\": {\"required\": false, \"value\": {\"type\": \"string\"}, \"default\": \"constructor value\"}, \"labels\": {\"required\": false, \"value\": {\"type\": \"list\", \"items\": {\"type\": \"string\"}}, \"default\": [\"x\"]}, \"requiredDefault\": {\"required\": true, \"value\": {\"type\": \"boolean\"}, \"default\": true}}, \"additionalAttributes\": false}, \"__proto__\": {\"kind\": \"vertex\", \"attributes\": {}, \"additionalAttributes\": true}, \"Loose\": {\"kind\": \"vertex\", \"attributes\": {}, \"additionalAttributes\": true}, \"M\": {\"kind\": \"edge\", \"attributes\": {}, \"additionalAttributes\": false, \"endpoints\": [{\"src\": {\"kind\": \"vertex\", \"type\": null}, \"dst\": {\"kind\": \"vertex\"}}]}}}}"
+    },
+    {
+      "id": "unknown-endpoint-type",
+      "op": "compile",
+      "expected": {
+        "error": "INVALID_ARGUMENT",
+        "rule": "typeReference",
+        "stage": "compile"
+      },
+      "document": "{\"schemaFormat\": \"agraph-schema\", \"schemaFormatVersion\": \"1.0\", \"definition\": {\"id\": \"Values\", \"version\": \"1\", \"valueProfile\": \"portable-v1\", \"typePolicy\": \"optional\", \"typeChanges\": \"allow\", \"types\": {\"Value\": {\"kind\": \"vertex\", \"attributes\": {\"n\": {\"required\": false, \"value\": {\"type\": \"integer\", \"min\": -10, \"max\": 10}}, \"x\": {\"required\": false, \"value\": {\"type\": \"number\", \"min\": {\"$agraph\": \"float64\", \"bits\": \"bfe0000000000000\"}, \"max\": {\"$agraph\": \"float64\", \"bits\": \"4340000000000000\"}}}, \"u\": {\"required\": false, \"value\": {\"type\": \"string\", \"minLength\": 1, \"maxLength\": 1}}, \"b\": {\"required\": false, \"value\": {\"type\": \"boolean\"}}, \"z\": {\"required\": false, \"value\": {\"type\": \"null\"}}, \"a\": {\"required\": false, \"value\": {\"type\": \"any\", \"nullable\": true}}, \"only\": {\"required\": false, \"value\": {\"type\": \"string\", \"nullable\": true, \"enum\": [\"x\", null]}}, \"time\": {\"required\": false, \"value\": {\"type\": \"datetime\", \"min\": {\"$agraph\": \"datetime\", \"value\": \"2026-01-01T00:00:00.000Z\"}}}, \"data\": {\"required\": false, \"value\": {\"type\": \"map\", \"properties\": {\"items\": {\"required\": true, \"value\": {\"type\": \"list\", \"items\": {\"type\": \"integer\", \"min\": 0}, \"minItems\": 1}}, \"type\": {\"required\": false, \"value\": {\"type\": \"string\"}}}, \"additionalKeys\": false}}, \"translated\": {\"required\": false, \"value\": {\"type\": \"map\", \"values\": {\"type\": \"string\", \"minLength\": 1}, \"minEntries\": 1}}, \"defaultMap\": {\"required\": false, \"value\": {\"type\": \"map\"}, \"default\": {\"$agraph\": \"map\", \"entries\": [[\"$agraph\", \"user\"], [\"__proto__\", {\"x\": [1]}]]}}, \"constructor\": {\"required\": false, \"value\": {\"type\": \"string\"}, \"default\": \"constructor value\"}, \"labels\": {\"required\": false, \"value\": {\"type\": \"list\", \"items\": {\"type\": \"string\"}}, \"default\": [\"x\"]}, \"requiredDefault\": {\"required\": true, \"value\": {\"type\": \"boolean\"}, \"default\": true}}, \"additionalAttributes\": false}, \"__proto__\": {\"kind\": \"vertex\", \"attributes\": {}, \"additionalAttributes\": true}, \"Loose\": {\"kind\": \"vertex\", \"attributes\": {}, \"additionalAttributes\": true}, \"M\": {\"kind\": \"edge\", \"attributes\": {}, \"additionalAttributes\": false, \"endpoints\": [{\"src\": {\"kind\": \"vertex\", \"type\": null}, \"dst\": {\"kind\": \"vertex\", \"type\": \"Missing\"}}]}}}}"
+    },
+    {
+      "id": "unknown-typed-endpoint-kind",
+      "op": "compile",
+      "expected": {
+        "error": "INVALID_ARGUMENT",
+        "rule": "typeReference",
+        "stage": "compile"
+      },
+      "document": "{\"schemaFormat\": \"agraph-schema\", \"schemaFormatVersion\": \"1.0\", \"definition\": {\"id\": \"Values\", \"version\": \"1\", \"valueProfile\": \"portable-v1\", \"typePolicy\": \"optional\", \"typeChanges\": \"allow\", \"types\": {\"Value\": {\"kind\": \"vertex\", \"attributes\": {\"n\": {\"required\": false, \"value\": {\"type\": \"integer\", \"min\": -10, \"max\": 10}}, \"x\": {\"required\": false, \"value\": {\"type\": \"number\", \"min\": {\"$agraph\": \"float64\", \"bits\": \"bfe0000000000000\"}, \"max\": {\"$agraph\": \"float64\", \"bits\": \"4340000000000000\"}}}, \"u\": {\"required\": false, \"value\": {\"type\": \"string\", \"minLength\": 1, \"maxLength\": 1}}, \"b\": {\"required\": false, \"value\": {\"type\": \"boolean\"}}, \"z\": {\"required\": false, \"value\": {\"type\": \"null\"}}, \"a\": {\"required\": false, \"value\": {\"type\": \"any\", \"nullable\": true}}, \"only\": {\"required\": false, \"value\": {\"type\": \"string\", \"nullable\": true, \"enum\": [\"x\", null]}}, \"time\": {\"required\": false, \"value\": {\"type\": \"datetime\", \"min\": {\"$agraph\": \"datetime\", \"value\": \"2026-01-01T00:00:00.000Z\"}}}, \"data\": {\"required\": false, \"value\": {\"type\": \"map\", \"properties\": {\"items\": {\"required\": true, \"value\": {\"type\": \"list\", \"items\": {\"type\": \"integer\", \"min\": 0}, \"minItems\": 1}}, \"type\": {\"required\": false, \"value\": {\"type\": \"string\"}}}, \"additionalKeys\": false}}, \"translated\": {\"required\": false, \"value\": {\"type\": \"map\", \"values\": {\"type\": \"string\", \"minLength\": 1}, \"minEntries\": 1}}, \"defaultMap\": {\"required\": false, \"value\": {\"type\": \"map\"}, \"default\": {\"$agraph\": \"map\", \"entries\": [[\"$agraph\", \"user\"], [\"__proto__\", {\"x\": [1]}]]}}, \"constructor\": {\"required\": false, \"value\": {\"type\": \"string\"}, \"default\": \"constructor value\"}, \"labels\": {\"required\": false, \"value\": {\"type\": \"list\", \"items\": {\"type\": \"string\"}}, \"default\": [\"x\"]}, \"requiredDefault\": {\"required\": true, \"value\": {\"type\": \"boolean\"}, \"default\": true}}, \"additionalAttributes\": false}, \"__proto__\": {\"kind\": \"vertex\", \"attributes\": {}, \"additionalAttributes\": true}, \"Loose\": {\"kind\": \"vertex\", \"attributes\": {}, \"additionalAttributes\": true}, \"M\": {\"kind\": \"edge\", \"attributes\": {}, \"additionalAttributes\": false, \"endpoints\": [{\"src\": {\"kind\": \"vertex\", \"type\": null}, \"dst\": {\"kind\": \"vertex\", \"type\": \"M\"}}]}}}}"
+    },
+    {
+      "id": "required-untyped-selector",
+      "op": "compile",
+      "expected": {
+        "error": "INVALID_ARGUMENT",
+        "rule": "typeReference",
+        "stage": "compile"
+      },
+      "document": "{\"schemaFormat\": \"agraph-schema\", \"schemaFormatVersion\": \"1.0\", \"definition\": {\"id\": \"Values\", \"version\": \"1\", \"valueProfile\": \"portable-v1\", \"typePolicy\": \"required\", \"typeChanges\": \"allow\", \"types\": {\"Value\": {\"kind\": \"vertex\", \"attributes\": {\"n\": {\"required\": false, \"value\": {\"type\": \"integer\", \"min\": -10, \"max\": 10}}, \"x\": {\"required\": false, \"value\": {\"type\": \"number\", \"min\": {\"$agraph\": \"float64\", \"bits\": \"bfe0000000000000\"}, \"max\": {\"$agraph\": \"float64\", \"bits\": \"4340000000000000\"}}}, \"u\": {\"required\": false, \"value\": {\"type\": \"string\", \"minLength\": 1, \"maxLength\": 1}}, \"b\": {\"required\": false, \"value\": {\"type\": \"boolean\"}}, \"z\": {\"required\": false, \"value\": {\"type\": \"null\"}}, \"a\": {\"required\": false, \"value\": {\"type\": \"any\", \"nullable\": true}}, \"only\": {\"required\": false, \"value\": {\"type\": \"string\", \"nullable\": true, \"enum\": [\"x\", null]}}, \"time\": {\"required\": false, \"value\": {\"type\": \"datetime\", \"min\": {\"$agraph\": \"datetime\", \"value\": \"2026-01-01T00:00:00.000Z\"}}}, \"data\": {\"required\": false, \"value\": {\"type\": \"map\", \"properties\": {\"items\": {\"required\": true, \"value\": {\"type\": \"list\", \"items\": {\"type\": \"integer\", \"min\": 0}, \"minItems\": 1}}, \"type\": {\"required\": false, \"value\": {\"type\": \"string\"}}}, \"additionalKeys\": false}}, \"translated\": {\"required\": false, \"value\": {\"type\": \"map\", \"values\": {\"type\": \"string\", \"minLength\": 1}, \"minEntries\": 1}}, \"defaultMap\": {\"required\": false, \"value\": {\"type\": \"map\"}, \"default\": {\"$agraph\": \"map\", \"entries\": [[\"$agraph\", \"user\"], [\"__proto__\", {\"x\": [1]}]]}}, \"constructor\": {\"required\": false, \"value\": {\"type\": \"string\"}, \"default\": \"constructor value\"}, \"labels\": {\"required\": false, \"value\": {\"type\": \"list\", \"items\": {\"type\": \"string\"}}, \"default\": [\"x\"]}, \"requiredDefault\": {\"required\": true, \"value\": {\"type\": \"boolean\"}, \"default\": true}}, \"additionalAttributes\": false}, \"__proto__\": {\"kind\": \"vertex\", \"attributes\": {}, \"additionalAttributes\": true}, \"Loose\": {\"kind\": \"vertex\", \"attributes\": {}, \"additionalAttributes\": true}, \"M\": {\"kind\": \"edge\", \"attributes\": {}, \"additionalAttributes\": false, \"endpoints\": [{\"src\": {\"kind\": \"vertex\", \"type\": null}, \"dst\": {\"kind\": \"vertex\"}}]}}}}"
+    },
+    {
+      "id": "duplicate-endpoint-pair",
+      "op": "compile",
+      "expected": {
+        "error": "INVALID_ARGUMENT",
+        "rule": "duplicateEndpointPair",
+        "stage": "compile"
+      },
+      "document": "{\"schemaFormat\": \"agraph-schema\", \"schemaFormatVersion\": \"1.0\", \"definition\": {\"id\": \"Values\", \"version\": \"1\", \"valueProfile\": \"portable-v1\", \"typePolicy\": \"optional\", \"typeChanges\": \"allow\", \"types\": {\"Value\": {\"kind\": \"vertex\", \"attributes\": {\"n\": {\"required\": false, \"value\": {\"type\": \"integer\", \"min\": -10, \"max\": 10}}, \"x\": {\"required\": false, \"value\": {\"type\": \"number\", \"min\": {\"$agraph\": \"float64\", \"bits\": \"bfe0000000000000\"}, \"max\": {\"$agraph\": \"float64\", \"bits\": \"4340000000000000\"}}}, \"u\": {\"required\": false, \"value\": {\"type\": \"string\", \"minLength\": 1, \"maxLength\": 1}}, \"b\": {\"required\": false, \"value\": {\"type\": \"boolean\"}}, \"z\": {\"required\": false, \"value\": {\"type\": \"null\"}}, \"a\": {\"required\": false, \"value\": {\"type\": \"any\", \"nullable\": true}}, \"only\": {\"required\": false, \"value\": {\"type\": \"string\", \"nullable\": true, \"enum\": [\"x\", null]}}, \"time\": {\"required\": false, \"value\": {\"type\": \"datetime\", \"min\": {\"$agraph\": \"datetime\", \"value\": \"2026-01-01T00:00:00.000Z\"}}}, \"data\": {\"required\": false, \"value\": {\"type\": \"map\", \"properties\": {\"items\": {\"required\": true, \"value\": {\"type\": \"list\", \"items\": {\"type\": \"integer\", \"min\": 0}, \"minItems\": 1}}, \"type\": {\"required\": false, \"value\": {\"type\": \"string\"}}}, \"additionalKeys\": false}}, \"translated\": {\"required\": false, \"value\": {\"type\": \"map\", \"values\": {\"type\": \"string\", \"minLength\": 1}, \"minEntries\": 1}}, \"defaultMap\": {\"required\": false, \"value\": {\"type\": \"map\"}, \"default\": {\"$agraph\": \"map\", \"entries\": [[\"$agraph\", \"user\"], [\"__proto__\", {\"x\": [1]}]]}}, \"constructor\": {\"required\": false, \"value\": {\"type\": \"string\"}, \"default\": \"constructor value\"}, \"labels\": {\"required\": false, \"value\": {\"type\": \"list\", \"items\": {\"type\": \"string\"}}, \"default\": [\"x\"]}, \"requiredDefault\": {\"required\": true, \"value\": {\"type\": \"boolean\"}, \"default\": true}}, \"additionalAttributes\": false}, \"__proto__\": {\"kind\": \"vertex\", \"attributes\": {}, \"additionalAttributes\": true}, \"Loose\": {\"kind\": \"vertex\", \"attributes\": {}, \"additionalAttributes\": true}, \"M\": {\"kind\": \"edge\", \"attributes\": {}, \"additionalAttributes\": false, \"endpoints\": [{\"src\": {\"kind\": \"vertex\", \"type\": null}, \"dst\": {\"kind\": \"vertex\"}}, {\"src\": {\"kind\": \"vertex\", \"type\": null}, \"dst\": {\"kind\": \"vertex\"}}]}}}}"
+    },
+    {
+      "id": "empty-endpoints",
+      "op": "compile",
+      "expected": {
+        "error": "INVALID_ARGUMENT",
+        "rule": "grammar",
+        "stage": "compile"
+      },
+      "document": "{\"schemaFormat\": \"agraph-schema\", \"schemaFormatVersion\": \"1.0\", \"definition\": {\"id\": \"Values\", \"version\": \"1\", \"valueProfile\": \"portable-v1\", \"typePolicy\": \"optional\", \"typeChanges\": \"allow\", \"types\": {\"Value\": {\"kind\": \"vertex\", \"attributes\": {\"n\": {\"required\": false, \"value\": {\"type\": \"integer\", \"min\": -10, \"max\": 10}}, \"x\": {\"required\": false, \"value\": {\"type\": \"number\", \"min\": {\"$agraph\": \"float64\", \"bits\": \"bfe0000000000000\"}, \"max\": {\"$agraph\": \"float64\", \"bits\": \"4340000000000000\"}}}, \"u\": {\"required\": false, \"value\": {\"type\": \"string\", \"minLength\": 1, \"maxLength\": 1}}, \"b\": {\"required\": false, \"value\": {\"type\": \"boolean\"}}, \"z\": {\"required\": false, \"value\": {\"type\": \"null\"}}, \"a\": {\"required\": false, \"value\": {\"type\": \"any\", \"nullable\": true}}, \"only\": {\"required\": false, \"value\": {\"type\": \"string\", \"nullable\": true, \"enum\": [\"x\", null]}}, \"time\": {\"required\": false, \"value\": {\"type\": \"datetime\", \"min\": {\"$agraph\": \"datetime\", \"value\": \"2026-01-01T00:00:00.000Z\"}}}, \"data\": {\"required\": false, \"value\": {\"type\": \"map\", \"properties\": {\"items\": {\"required\": true, \"value\": {\"type\": \"list\", \"items\": {\"type\": \"integer\", \"min\": 0}, \"minItems\": 1}}, \"type\": {\"required\": false, \"value\": {\"type\": \"string\"}}}, \"additionalKeys\": false}}, \"translated\": {\"required\": false, \"value\": {\"type\": \"map\", \"values\": {\"type\": \"string\", \"minLength\": 1}, \"minEntries\": 1}}, \"defaultMap\": {\"required\": false, \"value\": {\"type\": \"map\"}, \"default\": {\"$agraph\": \"map\", \"entries\": [[\"$agraph\", \"user\"], [\"__proto__\", {\"x\": [1]}]]}}, \"constructor\": {\"required\": false, \"value\": {\"type\": \"string\"}, \"default\": \"constructor value\"}, \"labels\": {\"required\": false, \"value\": {\"type\": \"list\", \"items\": {\"type\": \"string\"}}, \"default\": [\"x\"]}, \"requiredDefault\": {\"required\": true, \"value\": {\"type\": \"boolean\"}, \"default\": true}}, \"additionalAttributes\": false}, \"__proto__\": {\"kind\": \"vertex\", \"attributes\": {}, \"additionalAttributes\": true}, \"Loose\": {\"kind\": \"vertex\", \"attributes\": {}, \"additionalAttributes\": true}, \"M\": {\"kind\": \"edge\", \"attributes\": {}, \"additionalAttributes\": false, \"endpoints\": []}}}}"
+    },
+    {
+      "id": "invalid-cardinality-count",
+      "op": "compile",
+      "expected": {
+        "error": "INVALID_ARGUMENT",
+        "rule": "countMode",
+        "stage": "compile"
+      },
+      "document": "{\"schemaFormat\": \"agraph-schema\", \"schemaFormatVersion\": \"1.0\", \"definition\": {\"id\": \"Pair\", \"version\": \"1\", \"valueProfile\": \"portable-v1\", \"typePolicy\": \"required\", \"typeChanges\": \"allow\", \"types\": {\"P\": {\"kind\": \"vertex\", \"attributes\": {}, \"additionalAttributes\": false}, \"Q\": {\"kind\": \"vertex\", \"attributes\": {}, \"additionalAttributes\": false}, \"R\": {\"kind\": \"edge\", \"attributes\": {\"score\": {\"required\": true, \"value\": {\"type\": \"integer\"}}}, \"additionalAttributes\": false, \"endpoints\": [{\"src\": {\"kind\": \"vertex\", \"type\": \"P\"}, \"dst\": {\"kind\": \"vertex\", \"type\": \"Q\"}}]}}, \"cardinality\": [{\"id\": \"twoEdges\", \"on\": {\"kind\": \"vertex\", \"type\": \"Q\"}, \"edgeType\": \"R\", \"direction\": \"incoming\", \"min\": 2, \"max\": 2, \"count\": \"entities\"}], \"pairMultiplicity\": [{\"id\": \"onePair\", \"edgeType\": \"R\", \"max\": 2}]}}"
+    },
+    {
+      "id": "invalid-cardinality-bound",
+      "op": "compile",
+      "expected": {
+        "error": "INVALID_ARGUMENT",
+        "rule": "bounds",
+        "stage": "compile"
+      },
+      "document": "{\"schemaFormat\": \"agraph-schema\", \"schemaFormatVersion\": \"1.0\", \"definition\": {\"id\": \"Pair\", \"version\": \"1\", \"valueProfile\": \"portable-v1\", \"typePolicy\": \"required\", \"typeChanges\": \"allow\", \"types\": {\"P\": {\"kind\": \"vertex\", \"attributes\": {}, \"additionalAttributes\": false}, \"Q\": {\"kind\": \"vertex\", \"attributes\": {}, \"additionalAttributes\": false}, \"R\": {\"kind\": \"edge\", \"attributes\": {\"score\": {\"required\": true, \"value\": {\"type\": \"integer\"}}}, \"additionalAttributes\": false, \"endpoints\": [{\"src\": {\"kind\": \"vertex\", \"type\": \"P\"}, \"dst\": {\"kind\": \"vertex\", \"type\": \"Q\"}}]}}, \"cardinality\": [{\"id\": \"twoEdges\", \"on\": {\"kind\": \"vertex\", \"type\": \"Q\"}, \"edgeType\": \"R\", \"direction\": \"incoming\", \"min\": 2, \"max\": 1}], \"pairMultiplicity\": [{\"id\": \"onePair\", \"edgeType\": \"R\", \"max\": 2}]}}"
+    },
+    {
+      "id": "duplicate-rule-id",
+      "op": "compile",
+      "expected": {
+        "error": "INVALID_ARGUMENT",
+        "rule": "duplicateRule",
+        "stage": "compile"
+      },
+      "document": "{\"schemaFormat\": \"agraph-schema\", \"schemaFormatVersion\": \"1.0\", \"definition\": {\"id\": \"Pair\", \"version\": \"1\", \"valueProfile\": \"portable-v1\", \"typePolicy\": \"required\", \"typeChanges\": \"allow\", \"types\": {\"P\": {\"kind\": \"vertex\", \"attributes\": {}, \"additionalAttributes\": false}, \"Q\": {\"kind\": \"vertex\", \"attributes\": {}, \"additionalAttributes\": false}, \"R\": {\"kind\": \"edge\", \"attributes\": {\"score\": {\"required\": true, \"value\": {\"type\": \"integer\"}}}, \"additionalAttributes\": false, \"endpoints\": [{\"src\": {\"kind\": \"vertex\", \"type\": \"P\"}, \"dst\": {\"kind\": \"vertex\", \"type\": \"Q\"}}]}}, \"cardinality\": [{\"id\": \"twoEdges\", \"on\": {\"kind\": \"vertex\", \"type\": \"Q\"}, \"edgeType\": \"R\", \"direction\": \"incoming\", \"min\": 2, \"max\": 2}], \"pairMultiplicity\": [{\"id\": \"twoEdges\", \"edgeType\": \"R\", \"max\": 2}]}}"
+    },
+    {
+      "id": "pair-null-max",
+      "op": "compile",
+      "expected": {
+        "error": "INVALID_ARGUMENT",
+        "rule": "count",
+        "stage": "compile"
+      },
+      "document": "{\"schemaFormat\": \"agraph-schema\", \"schemaFormatVersion\": \"1.0\", \"definition\": {\"id\": \"Pair\", \"version\": \"1\", \"valueProfile\": \"portable-v1\", \"typePolicy\": \"required\", \"typeChanges\": \"allow\", \"types\": {\"P\": {\"kind\": \"vertex\", \"attributes\": {}, \"additionalAttributes\": false}, \"Q\": {\"kind\": \"vertex\", \"attributes\": {}, \"additionalAttributes\": false}, \"R\": {\"kind\": \"edge\", \"attributes\": {\"score\": {\"required\": true, \"value\": {\"type\": \"integer\"}}}, \"additionalAttributes\": false, \"endpoints\": [{\"src\": {\"kind\": \"vertex\", \"type\": \"P\"}, \"dst\": {\"kind\": \"vertex\", \"type\": \"Q\"}}]}}, \"cardinality\": [{\"id\": \"twoEdges\", \"on\": {\"kind\": \"vertex\", \"type\": \"Q\"}, \"edgeType\": \"R\", \"direction\": \"incoming\", \"min\": 2, \"max\": 2}], \"pairMultiplicity\": [{\"id\": \"onePair\", \"edgeType\": \"R\", \"max\": null}]}}"
+    },
+    {
+      "id": "cardinality-source-untyped",
+      "op": "compile",
+      "expected": {
+        "error": "INVALID_ARGUMENT",
+        "rule": "typeReference",
+        "stage": "compile"
+      },
+      "document": "{\"schemaFormat\": \"agraph-schema\", \"schemaFormatVersion\": \"1.0\", \"definition\": {\"id\": \"Pair\", \"version\": \"1\", \"valueProfile\": \"portable-v1\", \"typePolicy\": \"required\", \"typeChanges\": \"allow\", \"types\": {\"P\": {\"kind\": \"vertex\", \"attributes\": {}, \"additionalAttributes\": false}, \"Q\": {\"kind\": \"vertex\", \"attributes\": {}, \"additionalAttributes\": false}, \"R\": {\"kind\": \"edge\", \"attributes\": {\"score\": {\"required\": true, \"value\": {\"type\": \"integer\"}}}, \"additionalAttributes\": false, \"endpoints\": [{\"src\": {\"kind\": \"vertex\", \"type\": \"P\"}, \"dst\": {\"kind\": \"vertex\", \"type\": \"Q\"}}]}}, \"cardinality\": [{\"id\": \"twoEdges\", \"on\": {\"kind\": \"vertex\", \"type\": null}, \"edgeType\": \"R\", \"direction\": \"incoming\", \"min\": 2, \"max\": 2}], \"pairMultiplicity\": [{\"id\": \"onePair\", \"edgeType\": \"R\", \"max\": 2}]}}"
+    },
+    {
+      "id": "transition-unknown-type",
+      "op": "compile",
+      "expected": {
+        "error": "INVALID_ARGUMENT",
+        "rule": "typeReference",
+        "stage": "compile"
+      },
+      "document": "{\"schemaFormat\": \"agraph-schema\", \"schemaFormatVersion\": \"1.0\", \"definition\": {\"id\": \"Values\", \"version\": \"1\", \"valueProfile\": \"portable-v1\", \"typePolicy\": \"optional\", \"typeChanges\": \"allow\", \"types\": {\"Value\": {\"kind\": \"vertex\", \"attributes\": {\"n\": {\"required\": false, \"value\": {\"type\": \"integer\", \"min\": -10, \"max\": 10}}, \"x\": {\"required\": false, \"value\": {\"type\": \"number\", \"min\": {\"$agraph\": \"float64\", \"bits\": \"bfe0000000000000\"}, \"max\": {\"$agraph\": \"float64\", \"bits\": \"4340000000000000\"}}}, \"u\": {\"required\": false, \"value\": {\"type\": \"string\", \"minLength\": 1, \"maxLength\": 1}}, \"b\": {\"required\": false, \"value\": {\"type\": \"boolean\"}}, \"z\": {\"required\": false, \"value\": {\"type\": \"null\"}}, \"a\": {\"required\": false, \"value\": {\"type\": \"any\", \"nullable\": true}}, \"only\": {\"required\": false, \"value\": {\"type\": \"string\", \"nullable\": true, \"enum\": [\"x\", null]}}, \"time\": {\"required\": false, \"value\": {\"type\": \"datetime\", \"min\": {\"$agraph\": \"datetime\", \"value\": \"2026-01-01T00:00:00.000Z\"}}}, \"data\": {\"required\": false, \"value\": {\"type\": \"map\", \"properties\": {\"items\": {\"required\": true, \"value\": {\"type\": \"list\", \"items\": {\"type\": \"integer\", \"min\": 0}, \"minItems\": 1}}, \"type\": {\"required\": false, \"value\": {\"type\": \"string\"}}}, \"additionalKeys\": false}}, \"translated\": {\"required\": false, \"value\": {\"type\": \"map\", \"values\": {\"type\": \"string\", \"minLength\": 1}, \"minEntries\": 1}}, \"defaultMap\": {\"required\": false, \"value\": {\"type\": \"map\"}, \"default\": {\"$agraph\": \"map\", \"entries\": [[\"$agraph\", \"user\"], [\"__proto__\", {\"x\": [1]}]]}}, \"constructor\": {\"required\": false, \"value\": {\"type\": \"string\"}, \"default\": \"constructor value\"}, \"labels\": {\"required\": false, \"value\": {\"type\": \"list\", \"items\": {\"type\": \"string\"}}, \"default\": [\"x\"]}, \"requiredDefault\": {\"required\": true, \"value\": {\"type\": \"boolean\"}, \"default\": true}}, \"additionalAttributes\": false}, \"__proto__\": {\"kind\": \"vertex\", \"attributes\": {}, \"additionalAttributes\": true}, \"Loose\": {\"kind\": \"vertex\", \"attributes\": {}, \"additionalAttributes\": true}, \"M\": {\"kind\": \"edge\", \"attributes\": {}, \"additionalAttributes\": false, \"endpoints\": [{\"src\": {\"kind\": \"vertex\", \"type\": null}, \"dst\": {\"kind\": \"vertex\"}}]}}, \"typeTransitions\": [{\"from\": \"Value\", \"to\": \"Missing\"}]}}"
+    },
+    {
+      "id": "transition-cross-kind",
+      "op": "compile",
+      "expected": {
+        "error": "INVALID_ARGUMENT",
+        "rule": "typeReference",
+        "stage": "compile"
+      },
+      "document": "{\"schemaFormat\": \"agraph-schema\", \"schemaFormatVersion\": \"1.0\", \"definition\": {\"id\": \"Values\", \"version\": \"1\", \"valueProfile\": \"portable-v1\", \"typePolicy\": \"optional\", \"typeChanges\": \"allow\", \"types\": {\"Value\": {\"kind\": \"vertex\", \"attributes\": {\"n\": {\"required\": false, \"value\": {\"type\": \"integer\", \"min\": -10, \"max\": 10}}, \"x\": {\"required\": false, \"value\": {\"type\": \"number\", \"min\": {\"$agraph\": \"float64\", \"bits\": \"bfe0000000000000\"}, \"max\": {\"$agraph\": \"float64\", \"bits\": \"4340000000000000\"}}}, \"u\": {\"required\": false, \"value\": {\"type\": \"string\", \"minLength\": 1, \"maxLength\": 1}}, \"b\": {\"required\": false, \"value\": {\"type\": \"boolean\"}}, \"z\": {\"required\": false, \"value\": {\"type\": \"null\"}}, \"a\": {\"required\": false, \"value\": {\"type\": \"any\", \"nullable\": true}}, \"only\": {\"required\": false, \"value\": {\"type\": \"string\", \"nullable\": true, \"enum\": [\"x\", null]}}, \"time\": {\"required\": false, \"value\": {\"type\": \"datetime\", \"min\": {\"$agraph\": \"datetime\", \"value\": \"2026-01-01T00:00:00.000Z\"}}}, \"data\": {\"required\": false, \"value\": {\"type\": \"map\", \"properties\": {\"items\": {\"required\": true, \"value\": {\"type\": \"list\", \"items\": {\"type\": \"integer\", \"min\": 0}, \"minItems\": 1}}, \"type\": {\"required\": false, \"value\": {\"type\": \"string\"}}}, \"additionalKeys\": false}}, \"translated\": {\"required\": false, \"value\": {\"type\": \"map\", \"values\": {\"type\": \"string\", \"minLength\": 1}, \"minEntries\": 1}}, \"defaultMap\": {\"required\": false, \"value\": {\"type\": \"map\"}, \"default\": {\"$agraph\": \"map\", \"entries\": [[\"$agraph\", \"user\"], [\"__proto__\", {\"x\": [1]}]]}}, \"constructor\": {\"required\": false, \"value\": {\"type\": \"string\"}, \"default\": \"constructor value\"}, \"labels\": {\"required\": false, \"value\": {\"type\": \"list\", \"items\": {\"type\": \"string\"}}, \"default\": [\"x\"]}, \"requiredDefault\": {\"required\": true, \"value\": {\"type\": \"boolean\"}, \"default\": true}}, \"additionalAttributes\": false}, \"__proto__\": {\"kind\": \"vertex\", \"attributes\": {}, \"additionalAttributes\": true}, \"Loose\": {\"kind\": \"vertex\", \"attributes\": {}, \"additionalAttributes\": true}, \"M\": {\"kind\": \"edge\", \"attributes\": {}, \"additionalAttributes\": false, \"endpoints\": [{\"src\": {\"kind\": \"vertex\", \"type\": null}, \"dst\": {\"kind\": \"vertex\"}}]}}, \"typeTransitions\": [{\"from\": \"Value\", \"to\": \"M\"}]}}"
+    },
+    {
+      "id": "transition-forbid-list",
+      "op": "compile",
+      "expected": {
+        "error": "INVALID_ARGUMENT",
+        "rule": "typeChanges",
+        "stage": "compile"
+      },
+      "document": "{\"schemaFormat\": \"agraph-schema\", \"schemaFormatVersion\": \"1.0\", \"definition\": {\"id\": \"Values\", \"version\": \"1\", \"valueProfile\": \"portable-v1\", \"typePolicy\": \"optional\", \"typeChanges\": \"forbid\", \"types\": {\"Value\": {\"kind\": \"vertex\", \"attributes\": {\"n\": {\"required\": false, \"value\": {\"type\": \"integer\", \"min\": -10, \"max\": 10}}, \"x\": {\"required\": false, \"value\": {\"type\": \"number\", \"min\": {\"$agraph\": \"float64\", \"bits\": \"bfe0000000000000\"}, \"max\": {\"$agraph\": \"float64\", \"bits\": \"4340000000000000\"}}}, \"u\": {\"required\": false, \"value\": {\"type\": \"string\", \"minLength\": 1, \"maxLength\": 1}}, \"b\": {\"required\": false, \"value\": {\"type\": \"boolean\"}}, \"z\": {\"required\": false, \"value\": {\"type\": \"null\"}}, \"a\": {\"required\": false, \"value\": {\"type\": \"any\", \"nullable\": true}}, \"only\": {\"required\": false, \"value\": {\"type\": \"string\", \"nullable\": true, \"enum\": [\"x\", null]}}, \"time\": {\"required\": false, \"value\": {\"type\": \"datetime\", \"min\": {\"$agraph\": \"datetime\", \"value\": \"2026-01-01T00:00:00.000Z\"}}}, \"data\": {\"required\": false, \"value\": {\"type\": \"map\", \"properties\": {\"items\": {\"required\": true, \"value\": {\"type\": \"list\", \"items\": {\"type\": \"integer\", \"min\": 0}, \"minItems\": 1}}, \"type\": {\"required\": false, \"value\": {\"type\": \"string\"}}}, \"additionalKeys\": false}}, \"translated\": {\"required\": false, \"value\": {\"type\": \"map\", \"values\": {\"type\": \"string\", \"minLength\": 1}, \"minEntries\": 1}}, \"defaultMap\": {\"required\": false, \"value\": {\"type\": \"map\"}, \"default\": {\"$agraph\": \"map\", \"entries\": [[\"$agraph\", \"user\"], [\"__proto__\", {\"x\": [1]}]]}}, \"constructor\": {\"required\": false, \"value\": {\"type\": \"string\"}, \"default\": \"constructor value\"}, \"labels\": {\"required\": false, \"value\": {\"type\": \"list\", \"items\": {\"type\": \"string\"}}, \"default\": [\"x\"]}, \"requiredDefault\": {\"required\": true, \"value\": {\"type\": \"boolean\"}, \"default\": true}}, \"additionalAttributes\": false}, \"__proto__\": {\"kind\": \"vertex\", \"attributes\": {}, \"additionalAttributes\": true}, \"Loose\": {\"kind\": \"vertex\", \"attributes\": {}, \"additionalAttributes\": true}, \"M\": {\"kind\": \"edge\", \"attributes\": {}, \"additionalAttributes\": false, \"endpoints\": [{\"src\": {\"kind\": \"vertex\", \"type\": null}, \"dst\": {\"kind\": \"vertex\"}}]}}, \"typeTransitions\": []}}"
+    },
+    {
+      "id": "transition-duplicate",
+      "op": "compile",
+      "expected": {
+        "error": "INVALID_ARGUMENT",
+        "rule": "duplicateTransition",
+        "stage": "compile"
+      },
+      "document": "{\"schemaFormat\": \"agraph-schema\", \"schemaFormatVersion\": \"1.0\", \"definition\": {\"id\": \"Values\", \"version\": \"1\", \"valueProfile\": \"portable-v1\", \"typePolicy\": \"optional\", \"typeChanges\": \"allow\", \"types\": {\"Value\": {\"kind\": \"vertex\", \"attributes\": {\"n\": {\"required\": false, \"value\": {\"type\": \"integer\", \"min\": -10, \"max\": 10}}, \"x\": {\"required\": false, \"value\": {\"type\": \"number\", \"min\": {\"$agraph\": \"float64\", \"bits\": \"bfe0000000000000\"}, \"max\": {\"$agraph\": \"float64\", \"bits\": \"4340000000000000\"}}}, \"u\": {\"required\": false, \"value\": {\"type\": \"string\", \"minLength\": 1, \"maxLength\": 1}}, \"b\": {\"required\": false, \"value\": {\"type\": \"boolean\"}}, \"z\": {\"required\": false, \"value\": {\"type\": \"null\"}}, \"a\": {\"required\": false, \"value\": {\"type\": \"any\", \"nullable\": true}}, \"only\": {\"required\": false, \"value\": {\"type\": \"string\", \"nullable\": true, \"enum\": [\"x\", null]}}, \"time\": {\"required\": false, \"value\": {\"type\": \"datetime\", \"min\": {\"$agraph\": \"datetime\", \"value\": \"2026-01-01T00:00:00.000Z\"}}}, \"data\": {\"required\": false, \"value\": {\"type\": \"map\", \"properties\": {\"items\": {\"required\": true, \"value\": {\"type\": \"list\", \"items\": {\"type\": \"integer\", \"min\": 0}, \"minItems\": 1}}, \"type\": {\"required\": false, \"value\": {\"type\": \"string\"}}}, \"additionalKeys\": false}}, \"translated\": {\"required\": false, \"value\": {\"type\": \"map\", \"values\": {\"type\": \"string\", \"minLength\": 1}, \"minEntries\": 1}}, \"defaultMap\": {\"required\": false, \"value\": {\"type\": \"map\"}, \"default\": {\"$agraph\": \"map\", \"entries\": [[\"$agraph\", \"user\"], [\"__proto__\", {\"x\": [1]}]]}}, \"constructor\": {\"required\": false, \"value\": {\"type\": \"string\"}, \"default\": \"constructor value\"}, \"labels\": {\"required\": false, \"value\": {\"type\": \"list\", \"items\": {\"type\": \"string\"}}, \"default\": [\"x\"]}, \"requiredDefault\": {\"required\": true, \"value\": {\"type\": \"boolean\"}, \"default\": true}}, \"additionalAttributes\": false}, \"__proto__\": {\"kind\": \"vertex\", \"attributes\": {}, \"additionalAttributes\": true}, \"Loose\": {\"kind\": \"vertex\", \"attributes\": {}, \"additionalAttributes\": true}, \"M\": {\"kind\": \"edge\", \"attributes\": {}, \"additionalAttributes\": false, \"endpoints\": [{\"src\": {\"kind\": \"vertex\", \"type\": null}, \"dst\": {\"kind\": \"vertex\"}}]}}, \"typeTransitions\": [{\"from\": null, \"to\": \"Value\"}, {\"from\": null, \"to\": \"Value\"}]}}"
+    },
+    {
+      "id": "duplicate-json-key",
+      "op": "compile",
+      "expected": {
+        "error": "INVALID_ARGUMENT",
+        "rule": "strictJson",
+        "path": [],
+        "stage": "compile"
+      },
+      "document": "{\"schemaFormat\":\"agraph-schema\",\"schemaFormat\": \"agraph-schema\", \"schemaFormatVersion\": \"1.0\", \"definition\": {\"id\": \"Empty\", \"version\": \"1\", \"valueProfile\": \"portable-v1\", \"typePolicy\": \"optional\", \"typeChanges\": \"allow\", \"types\": {}}}"
+    },
+    {
+      "id": "decimal-json-token",
+      "op": "compile",
+      "expected": {
+        "error": "INVALID_ARGUMENT",
+        "rule": "strictJson",
+        "path": [],
+        "stage": "compile"
+      },
+      "document": "{\"schemaFormat\": \"agraph-schema\", \"schemaFormatVersion\": \"1.0\", \"definition\": {\"id\": \"Empty\", \"version\": \"1\", \"valueProfile\": \"portable-v1\", \"typePolicy\": \"optional\", \"typeChanges\": \"allow\", \"types\": {}, \"extra\": 1.0}}"
+    },
+    {
+      "id": "unsafe-json-integer",
+      "op": "compile",
+      "expected": {
+        "error": "INVALID_ARGUMENT",
+        "rule": "strictJson",
+        "path": [],
+        "stage": "compile"
+      },
+      "document": "{\"schemaFormat\": \"agraph-schema\", \"schemaFormatVersion\": \"1.0\", \"definition\": {\"id\": \"Empty\", \"version\": \"1\", \"valueProfile\": \"portable-v1\", \"typePolicy\": \"optional\", \"typeChanges\": \"allow\", \"types\": {}, \"extra\": 9007199254740993}}"
+    },
+    {
+      "id": "surrogate-json-string",
+      "op": "compile",
+      "expected": {
+        "error": "INVALID_ARGUMENT",
+        "rule": "strictJson",
+        "path": [],
+        "stage": "compile"
+      },
+      "document": "{\"schemaFormat\": \"agraph-schema\", \"schemaFormatVersion\": \"1.0\", \"definition\": {\"id\": \"\\ud800\", \"version\": \"1\", \"valueProfile\": \"portable-v1\", \"typePolicy\": \"optional\", \"typeChanges\": \"allow\", \"types\": {}}}"
+    },
+    {
+      "id": "bom-json",
+      "op": "compile",
+      "expected": {
+        "error": "INVALID_ARGUMENT",
+        "rule": "strictJson",
+        "path": [],
+        "stage": "compile"
+      },
+      "document": "﻿{\"schemaFormat\": \"agraph-schema\", \"schemaFormatVersion\": \"1.0\", \"definition\": {\"id\": \"Empty\", \"version\": \"1\", \"valueProfile\": \"portable-v1\", \"typePolicy\": \"optional\", \"typeChanges\": \"allow\", \"types\": {}}}"
+    },
+    {
+      "id": "depth-limit",
+      "op": "compile",
+      "expected": {
+        "error": "INVALID_ARGUMENT",
+        "rule": "strictJson",
+        "path": [],
+        "stage": "compile"
+      },
+      "document": "[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[0]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]"
+    },
+    {
+      "id": "optional-untyped",
+      "op": "validate",
+      "expected": {
+        "status": "valid",
+        "issues": []
+      },
+      "schema": "values",
+      "records": [
+        {
+          "id": "v",
+          "kind": "vertex",
+          "attrs": {
+            "custom": 1
+          }
+        }
+      ],
+      "source": "native"
+    },
+    {
+      "id": "optional-null-type",
+      "op": "validate",
+      "expected": {
+        "status": "invalid",
+        "issues": [
+          {
+            "code": "SCHEMA_VIOLATION",
+            "entityId": "v",
+            "rule": "entityType",
+            "path": [
+              "type"
+            ],
+            "stage": "validate"
+          }
+        ]
+      },
+      "schema": "values",
+      "records": [
+        {
+          "id": "v",
+          "kind": "vertex",
+          "attrs": {
+            "type": null
+          }
+        }
+      ],
+      "source": "native"
+    },
+    {
+      "id": "required-missing-type",
+      "op": "validate",
+      "expected": {
+        "status": "invalid",
+        "issues": [
+          {
+            "code": "SCHEMA_VIOLATION",
+            "entityId": "p",
+            "rule": "requiredType",
+            "path": [
+              "type"
+            ],
+            "stage": "validate"
+          }
+        ]
+      },
+      "schema": "pair",
+      "records": [
+        {
+          "id": "p",
+          "kind": "vertex",
+          "attrs": {}
+        }
+      ],
+      "source": "native"
+    },
+    {
+      "id": "optional-unknown-type",
+      "op": "validate",
+      "expected": {
+        "status": "invalid",
+        "issues": [
+          {
+            "code": "SCHEMA_VIOLATION",
+            "entityId": "v",
+            "rule": "entityType",
+            "path": [
+              "type"
+            ],
+            "stage": "validate"
+          }
+        ]
+      },
+      "schema": "values",
+      "records": [
+        {
+          "id": "v",
+          "kind": "vertex",
+          "attrs": {
+            "type": "toString"
+          }
+        }
+      ],
+      "source": "native"
+    },
+    {
+      "id": "type-kind-mismatch",
+      "op": "validate",
+      "expected": {
+        "status": "invalid",
+        "issues": [
+          {
+            "code": "SCHEMA_VIOLATION",
+            "entityId": "v",
+            "rule": "entityType",
+            "path": [
+              "type"
+            ],
+            "stage": "validate"
+          }
+        ]
+      },
+      "schema": "values",
+      "records": [
+        {
+          "id": "v",
+          "kind": "vertex",
+          "attrs": {
+            "type": "M"
+          }
+        }
+      ],
+      "source": "native"
+    },
+    {
+      "id": "prototype-name-type",
+      "op": "validate",
+      "expected": {
+        "status": "valid",
+        "issues": []
+      },
+      "schema": "values",
+      "records": [
+        {
+          "id": "v",
+          "kind": "vertex",
+          "attrs": {
+            "type": "__proto__",
+            "constructor": "data"
+          }
+        }
+      ],
+      "source": "native"
+    },
+    {
+      "id": "integer-10",
+      "op": "validate",
+      "expected": {
+        "status": "valid",
+        "issues": []
+      },
+      "schema": "values",
+      "records": [
+        {
+          "id": "v",
+          "kind": "vertex",
+          "attrs": {
+            "type": "Value",
+            "requiredDefault": true,
+            "n": 10
+          }
+        }
+      ],
+      "source": "native"
+    },
+    {
+      "id": "integer-10-float-tag",
+      "op": "validate",
+      "expected": {
+        "status": "valid",
+        "issues": []
+      },
+      "schema": "values",
+      "records": [
+        {
+          "id": "v",
+          "kind": "vertex",
+          "attrs": {
+            "type": "Value",
+            "requiredDefault": true,
+            "n": {
+              "$agraph": "float64",
+              "bits": "4024000000000000"
+            }
+          }
+        }
+      ],
+      "source": "native"
+    },
+    {
+      "id": "integer-reject-bool",
+      "op": "validate",
+      "expected": {
+        "status": "invalid",
+        "issues": [
+          {
+            "code": "SCHEMA_VIOLATION",
+            "entityId": "v",
+            "rule": "type",
+            "path": [
+              "n"
+            ],
+            "stage": "validate"
+          }
+        ]
+      },
+      "schema": "values",
+      "records": [
+        {
+          "id": "v",
+          "kind": "vertex",
+          "attrs": {
+            "type": "Value",
+            "requiredDefault": true,
+            "n": true
+          }
+        }
+      ],
+      "source": "native"
+    },
+    {
+      "id": "integer-reject-unsafe-float",
+      "op": "validate",
+      "expected": {
+        "status": "invalid",
+        "issues": [
+          {
+            "code": "SCHEMA_VIOLATION",
+            "entityId": "v",
+            "rule": "type",
+            "path": [
+              "n"
+            ],
+            "stage": "validate"
+          }
+        ]
+      },
+      "schema": "values",
+      "records": [
+        {
+          "id": "v",
+          "kind": "vertex",
+          "attrs": {
+            "type": "Value",
+            "requiredDefault": true,
+            "n": {
+              "$agraph": "float64",
+              "bits": "4340000000000000"
+            }
+          }
+        }
+      ],
+      "source": "native"
+    },
+    {
+      "id": "number-large-float",
+      "op": "validate",
+      "expected": {
+        "status": "valid",
+        "issues": []
+      },
+      "schema": "values",
+      "records": [
+        {
+          "id": "v",
+          "kind": "vertex",
+          "attrs": {
+            "type": "Value",
+            "requiredDefault": true,
+            "x": {
+              "$agraph": "float64",
+              "bits": "4340000000000000"
+            }
+          }
+        }
+      ],
+      "source": "native"
+    },
+    {
+      "id": "number-bool",
+      "op": "validate",
+      "expected": {
+        "status": "invalid",
+        "issues": [
+          {
+            "code": "SCHEMA_VIOLATION",
+            "entityId": "v",
+            "rule": "type",
+            "path": [
+              "x"
+            ],
+            "stage": "validate"
+          }
+        ]
+      },
+      "schema": "values",
+      "records": [
+        {
+          "id": "v",
+          "kind": "vertex",
+          "attrs": {
+            "type": "Value",
+            "requiredDefault": true,
+            "x": false
+          }
+        }
+      ],
+      "source": "native"
+    },
+    {
+      "id": "number-bound",
+      "op": "validate",
+      "expected": {
+        "status": "invalid",
+        "issues": [
+          {
+            "code": "SCHEMA_VIOLATION",
+            "entityId": "v",
+            "rule": "min",
+            "path": [
+              "x"
+            ],
+            "stage": "validate"
+          }
+        ]
+      },
+      "schema": "values",
+      "records": [
+        {
+          "id": "v",
+          "kind": "vertex",
+          "attrs": {
+            "type": "Value",
+            "requiredDefault": true,
+            "x": {
+              "$agraph": "float64",
+              "bits": "bfe8000000000000"
+            }
+          }
+        }
+      ],
+      "source": "native"
+    },
+    {
+      "id": "emoji-one-scalar",
+      "op": "validate",
+      "expected": {
+        "status": "valid",
+        "issues": []
+      },
+      "schema": "values",
+      "records": [
+        {
+          "id": "v",
+          "kind": "vertex",
+          "attrs": {
+            "type": "Value",
+            "requiredDefault": true,
+            "u": "🎾"
+          }
+        }
+      ],
+      "source": "native"
+    },
+    {
+      "id": "combining-two-scalars",
+      "op": "validate",
+      "expected": {
+        "status": "invalid",
+        "issues": [
+          {
+            "code": "SCHEMA_VIOLATION",
+            "entityId": "v",
+            "rule": "maxLength",
+            "path": [
+              "u"
+            ],
+            "stage": "validate"
+          }
+        ]
+      },
+      "schema": "values",
+      "records": [
+        {
+          "id": "v",
+          "kind": "vertex",
+          "attrs": {
+            "type": "Value",
+            "requiredDefault": true,
+            "u": "é"
+          }
+        }
+      ],
+      "source": "native"
+    },
+    {
+      "id": "nullable-enum-null",
+      "op": "validate",
+      "expected": {
+        "status": "valid",
+        "issues": []
+      },
+      "schema": "values",
+      "records": [
+        {
+          "id": "v",
+          "kind": "vertex",
+          "attrs": {
+            "type": "Value",
+            "requiredDefault": true,
+            "only": null,
+            "z": null,
+            "a": null
+          }
+        }
+      ],
+      "source": "native"
+    },
+    {
+      "id": "nullable-enum-miss",
+      "op": "validate",
+      "expected": {
+        "status": "invalid",
+        "issues": [
+          {
+            "code": "SCHEMA_VIOLATION",
+            "entityId": "v",
+            "rule": "enum",
+            "path": [
+              "only"
+            ],
+            "stage": "validate"
+          }
+        ]
+      },
+      "schema": "values",
+      "records": [
+        {
+          "id": "v",
+          "kind": "vertex",
+          "attrs": {
+            "type": "Value",
+            "requiredDefault": true,
+            "only": "y"
+          }
+        }
+      ],
+      "source": "native"
+    },
+    {
+      "id": "nonnull-null",
+      "op": "validate",
+      "expected": {
+        "status": "invalid",
+        "issues": [
+          {
+            "code": "SCHEMA_VIOLATION",
+            "entityId": "v",
+            "rule": "nullable",
+            "path": [
+              "b"
+            ],
+            "stage": "validate"
+          }
+        ]
+      },
+      "schema": "values",
+      "records": [
+        {
+          "id": "v",
+          "kind": "vertex",
+          "attrs": {
+            "type": "Value",
+            "requiredDefault": true,
+            "b": null
+          }
+        }
+      ],
+      "source": "native"
+    },
+    {
+      "id": "datetime-bound",
+      "op": "validate",
+      "expected": {
+        "status": "valid",
+        "issues": []
+      },
+      "schema": "values",
+      "records": [
+        {
+          "id": "v",
+          "kind": "vertex",
+          "attrs": {
+            "type": "Value",
+            "requiredDefault": true,
+            "time": {
+              "$agraph": "datetime",
+              "value": "2026-01-01T00:00:00.000Z"
+            }
+          }
+        }
+      ],
+      "source": "native"
+    },
+    {
+      "id": "datetime-below-min",
+      "op": "validate",
+      "expected": {
+        "status": "invalid",
+        "issues": [
+          {
+            "code": "SCHEMA_VIOLATION",
+            "entityId": "v",
+            "rule": "min",
+            "path": [
+              "time"
+            ],
+            "stage": "validate"
+          }
+        ]
+      },
+      "schema": "values",
+      "records": [
+        {
+          "id": "v",
+          "kind": "vertex",
+          "attrs": {
+            "type": "Value",
+            "requiredDefault": true,
+            "time": {
+              "$agraph": "datetime",
+              "value": "2025-12-31T23:59:59.999Z"
+            }
+          }
+        }
+      ],
+      "source": "native"
+    },
+    {
+      "id": "nested-valid-type-ordinary",
+      "op": "validate",
+      "expected": {
+        "status": "valid",
+        "issues": []
+      },
+      "schema": "values",
+      "records": [
+        {
+          "id": "v",
+          "kind": "vertex",
+          "attrs": {
+            "type": "Value",
+            "requiredDefault": true,
+            "data": {
+              "items": [
+                1,
+                2
+              ],
+              "type": "not a registered type"
+            }
+          }
+        }
+      ],
+      "source": "native"
+    },
+    {
+      "id": "nested-list-path",
+      "op": "validate",
+      "expected": {
+        "status": "invalid",
+        "issues": [
+          {
+            "code": "SCHEMA_VIOLATION",
+            "entityId": "v",
+            "rule": "min",
+            "path": [
+              "data",
+              "items",
+              1
+            ],
+            "stage": "validate"
+          }
+        ]
+      },
+      "schema": "values",
+      "records": [
+        {
+          "id": "v",
+          "kind": "vertex",
+          "attrs": {
+            "type": "Value",
+            "requiredDefault": true,
+            "data": {
+              "items": [
+                1,
+                -1
+              ]
+            }
+          }
+        }
+      ],
+      "source": "native"
+    },
+    {
+      "id": "nested-required",
+      "op": "validate",
+      "expected": {
+        "status": "invalid",
+        "issues": [
+          {
+            "code": "SCHEMA_VIOLATION",
+            "entityId": "v",
+            "rule": "required",
+            "path": [
+              "data",
+              "items"
+            ],
+            "stage": "validate"
+          }
+        ]
+      },
+      "schema": "values",
+      "records": [
+        {
+          "id": "v",
+          "kind": "vertex",
+          "attrs": {
+            "type": "Value",
+            "requiredDefault": true,
+            "data": {}
+          }
+        }
+      ],
+      "source": "native"
+    },
+    {
+      "id": "map-entry-path",
+      "op": "validate",
+      "expected": {
+        "status": "invalid",
+        "issues": [
+          {
+            "code": "SCHEMA_VIOLATION",
+            "entityId": "v",
+            "rule": "minLength",
+            "path": [
+              "translated",
+              "ko"
+            ],
+            "stage": "validate"
+          }
+        ]
+      },
+      "schema": "values",
+      "records": [
+        {
+          "id": "v",
+          "kind": "vertex",
+          "attrs": {
+            "type": "Value",
+            "requiredDefault": true,
+            "translated": {
+              "ko": ""
+            }
+          }
+        }
+      ],
+      "source": "native"
+    },
+    {
+      "id": "extra-attribute",
+      "op": "validate",
+      "expected": {
+        "status": "invalid",
+        "issues": [
+          {
+            "code": "SCHEMA_VIOLATION",
+            "entityId": "v",
+            "rule": "additionalAttributes",
+            "path": [
+              "unknown"
+            ],
+            "stage": "validate"
+          }
+        ]
+      },
+      "schema": "values",
+      "records": [
+        {
+          "id": "v",
+          "kind": "vertex",
+          "attrs": {
+            "type": "Value",
+            "requiredDefault": true,
+            "unknown": 1
+          }
+        }
+      ],
+      "source": "native"
+    },
+    {
+      "id": "default-is-not-validation-backfill",
+      "op": "validate",
+      "expected": {
+        "status": "invalid",
+        "issues": [
+          {
+            "code": "SCHEMA_VIOLATION",
+            "entityId": "v",
+            "rule": "required",
+            "path": [
+              "requiredDefault"
+            ],
+            "stage": "validate"
+          }
+        ]
+      },
+      "schema": "values",
+      "records": [
+        {
+          "id": "v",
+          "kind": "vertex",
+          "attrs": {
+            "type": "Value"
+          }
+        }
+      ],
+      "source": "native"
+    },
+    {
+      "id": "allowed-extra",
+      "op": "validate",
+      "expected": {
+        "status": "valid",
+        "issues": []
+      },
+      "schema": "values",
+      "records": [
+        {
+          "id": "v",
+          "kind": "vertex",
+          "attrs": {
+            "type": "Loose",
+            "extra": [
+              1,
+              2
+            ]
+          }
+        }
+      ],
+      "source": "native"
+    },
+    {
+      "id": "untyped-selector",
+      "op": "validate",
+      "expected": {
+        "status": "valid",
+        "issues": []
+      },
+      "schema": "values",
+      "records": [
+        {
+          "id": "a",
+          "kind": "vertex",
+          "attrs": {}
+        },
+        {
+          "id": "b",
+          "kind": "vertex",
+          "attrs": {
+            "type": "Loose"
+          }
+        },
+        {
+          "id": "r",
+          "kind": "edge",
+          "src": "a",
+          "dst": "b",
+          "attrs": {
+            "type": "M"
+          }
+        }
+      ],
+      "source": "native"
+    },
+    {
+      "id": "null-is-not-untyped-selector",
+      "op": "validate",
+      "expected": {
+        "status": "invalid",
+        "issues": [
+          {
+            "code": "SCHEMA_VIOLATION",
+            "entityId": "r",
+            "rule": "endpoints",
+            "path": [],
+            "stage": "validate"
+          }
+        ]
+      },
+      "schema": "values",
+      "records": [
+        {
+          "id": "a",
+          "kind": "vertex",
+          "attrs": {
+            "type": "Loose"
+          }
+        },
+        {
+          "id": "b",
+          "kind": "vertex",
+          "attrs": {}
+        },
+        {
+          "id": "r",
+          "kind": "edge",
+          "src": "a",
+          "dst": "b",
+          "attrs": {
+            "type": "M"
+          }
+        }
+      ],
+      "source": "native"
+    },
+    {
+      "id": "edges-count-two",
+      "op": "validate",
+      "expected": {
+        "status": "valid",
+        "issues": []
+      },
+      "schema": "pair",
+      "records": [
+        {
+          "id": "p",
+          "kind": "vertex",
+          "attrs": {
+            "type": "P"
+          }
+        },
+        {
+          "id": "q",
+          "kind": "vertex",
+          "attrs": {
+            "type": "Q"
+          }
+        },
+        {
+          "id": "r1",
+          "kind": "edge",
+          "src": "p",
+          "dst": "q",
+          "attrs": {
+            "type": "R",
+            "score": 1
+          }
+        },
+        {
+          "id": "r2",
+          "kind": "edge",
+          "src": "p",
+          "dst": "q",
+          "attrs": {
+            "type": "R",
+            "score": 2
+          }
+        }
+      ],
+      "source": "native"
+    },
+    {
+      "id": "distinct-count-one",
+      "op": "validate",
+      "expected": {
+        "status": "invalid",
+        "issues": [
+          {
+            "code": "CARDINALITY_VIOLATION",
+            "entityId": "q",
+            "rule": "twoDistinct",
+            "path": [],
+            "stage": "validate"
+          }
+        ]
+      },
+      "schema": "distinct",
+      "records": [
+        {
+          "id": "p",
+          "kind": "vertex",
+          "attrs": {
+            "type": "P"
+          }
+        },
+        {
+          "id": "q",
+          "kind": "vertex",
+          "attrs": {
+            "type": "Q"
+          }
+        },
+        {
+          "id": "r1",
+          "kind": "edge",
+          "src": "p",
+          "dst": "q",
+          "attrs": {
+            "type": "R",
+            "score": 1
+          }
+        },
+        {
+          "id": "r2",
+          "kind": "edge",
+          "src": "p",
+          "dst": "q",
+          "attrs": {
+            "type": "R",
+            "score": 2
+          }
+        }
+      ],
+      "source": "native"
+    },
+    {
+      "id": "pair-multiplicity",
+      "op": "validate",
+      "expected": {
+        "status": "invalid",
+        "issues": [
+          {
+            "code": "CARDINALITY_VIOLATION",
+            "entityId": "q",
+            "rule": "twoEdges",
+            "path": [],
+            "stage": "validate"
+          },
+          {
+            "code": "CARDINALITY_VIOLATION",
+            "entityId": "r1",
+            "rule": "onePair",
+            "path": [],
+            "stage": "validate"
+          },
+          {
+            "code": "CARDINALITY_VIOLATION",
+            "entityId": "r2",
+            "rule": "onePair",
+            "path": [],
+            "stage": "validate"
+          },
+          {
+            "code": "CARDINALITY_VIOLATION",
+            "entityId": "r3",
+            "rule": "onePair",
+            "path": [],
+            "stage": "validate"
+          }
+        ]
+      },
+      "schema": "pair",
+      "records": [
+        {
+          "id": "p",
+          "kind": "vertex",
+          "attrs": {
+            "type": "P"
+          }
+        },
+        {
+          "id": "q",
+          "kind": "vertex",
+          "attrs": {
+            "type": "Q"
+          }
+        },
+        {
+          "id": "r1",
+          "kind": "edge",
+          "src": "p",
+          "dst": "q",
+          "attrs": {
+            "type": "R",
+            "score": 1
+          }
+        },
+        {
+          "id": "r2",
+          "kind": "edge",
+          "src": "p",
+          "dst": "q",
+          "attrs": {
+            "type": "R",
+            "score": 2
+          }
+        },
+        {
+          "id": "r3",
+          "kind": "edge",
+          "src": "p",
+          "dst": "q",
+          "attrs": {
+            "type": "R",
+            "score": 3
+          }
+        }
+      ],
+      "source": "native"
+    },
+    {
+      "id": "demo-full-native",
+      "op": "validate",
+      "expected": {
+        "status": "valid",
+        "issues": []
+      },
+      "schema": "demo",
+      "ops": [],
+      "base": "demo",
+      "source": "native"
+    },
+    {
+      "id": "demo-full-snapshot",
+      "op": "validate",
+      "expected": {
+        "status": "valid",
+        "issues": []
+      },
+      "schema": "demo",
+      "ops": [],
+      "base": "demo",
+      "source": "snapshot"
+    },
+    {
+      "id": "demo-multilingual-names",
+      "op": "validate",
+      "expected": {
+        "status": "valid",
+        "issues": []
+      },
+      "schema": "demo",
+      "ops": [
+        {
+          "op": "update",
+          "id": "P001",
+          "set": {
+            "names": {
+              "ko": "김민수",
+              "en": "Minsu Kim",
+              "ja": "キム・ミンス"
+            }
+          }
+        }
+      ],
+      "base": "demo",
+      "source": "native"
+    },
+    {
+      "id": "demo-missing-default",
+      "op": "validate",
+      "expected": {
+        "status": "invalid",
+        "issues": [
+          {
+            "code": "SCHEMA_VIOLATION",
+            "entityId": "P001",
+            "rule": "required",
+            "path": [
+              "active"
+            ],
+            "stage": "validate"
+          }
+        ]
+      },
+      "schema": "demo",
+      "ops": [
+        {
+          "op": "update",
+          "id": "P001",
+          "remove": [
+            "active"
+          ]
+        }
+      ],
+      "base": "demo",
+      "source": "native"
+    },
+    {
+      "id": "demo-standalone-singles",
+      "op": "validate",
+      "expected": {
+        "status": "invalid",
+        "issues": [
+          {
+            "code": "CARDINALITY_VIOLATION",
+            "entityId": "M003",
+            "rule": "singlesPlayers",
+            "path": [],
+            "stage": "validate"
+          },
+          {
+            "code": "CARDINALITY_VIOLATION",
+            "entityId": "M003",
+            "rule": "matchLeague",
+            "path": [],
+            "stage": "validate"
+          }
+        ]
+      },
+      "schema": "demo",
+      "ops": [
+        {
+          "op": "add",
+          "record": {
+            "id": "M003",
+            "kind": "vertex",
+            "attrs": {
+              "type": "SinglesMatch",
+              "status": "scheduled"
+            }
+          }
+        }
+      ],
+      "base": "demo",
+      "source": "native"
+    },
+    {
+      "id": "demo-wrong-edge-pair",
+      "op": "validate",
+      "expected": {
+        "status": "invalid",
+        "issues": [
+          {
+            "code": "SCHEMA_VIOLATION",
+            "entityId": "E025",
+            "rule": "endpoints",
+            "path": [],
+            "stage": "validate"
+          },
+          {
+            "code": "CARDINALITY_VIOLATION",
+            "entityId": "M002",
+            "rule": "doublesTeams",
+            "path": [],
+            "stage": "validate"
+          }
+        ]
+      },
+      "schema": "demo",
+      "ops": [
+        {
+          "op": "add",
+          "record": {
+            "id": "E025",
+            "kind": "edge",
+            "src": "P001",
+            "dst": "M002",
+            "attrs": {
+              "type": "PlayedIn"
+            }
+          }
+        }
+      ],
+      "base": "demo",
+      "source": "native"
+    },
+    {
+      "id": "demo-wrong-edge-pair-other",
+      "op": "validate",
+      "expected": {
+        "status": "invalid",
+        "issues": [
+          {
+            "code": "SCHEMA_VIOLATION",
+            "entityId": "E025",
+            "rule": "endpoints",
+            "path": [],
+            "stage": "validate"
+          },
+          {
+            "code": "CARDINALITY_VIOLATION",
+            "entityId": "M001",
+            "rule": "singlesPlayers",
+            "path": [],
+            "stage": "validate"
+          },
+          {
+            "code": "CARDINALITY_VIOLATION",
+            "entityId": "T001",
+            "rule": "teamMatch",
+            "path": [],
+            "stage": "validate"
+          }
+        ]
+      },
+      "schema": "demo",
+      "ops": [
+        {
+          "op": "add",
+          "record": {
+            "id": "E025",
+            "kind": "edge",
+            "src": "T001",
+            "dst": "M001",
+            "attrs": {
+              "type": "PlayedIn"
+            }
+          }
+        }
+      ],
+      "base": "demo",
+      "source": "native"
+    },
+    {
+      "id": "demo-parallel-different-score",
+      "op": "validate",
+      "expected": {
+        "status": "invalid",
+        "issues": [
+          {
+            "code": "CARDINALITY_VIOLATION",
+            "entityId": "E010",
+            "rule": "onePlayedInPerPair",
+            "path": [],
+            "stage": "validate"
+          },
+          {
+            "code": "CARDINALITY_VIOLATION",
+            "entityId": "E025",
+            "rule": "onePlayedInPerPair",
+            "path": [],
+            "stage": "validate"
+          }
+        ]
+      },
+      "schema": "demo",
+      "ops": [
+        {
+          "op": "add",
+          "record": {
+            "id": "E025",
+            "kind": "edge",
+            "src": "P001",
+            "dst": "M001",
+            "attrs": {
+              "type": "PlayedIn",
+              "scores": [
+                1
+              ]
+            }
+          }
+        }
+      ],
+      "base": "demo",
+      "source": "native"
+    },
+    {
+      "id": "demo-score-negative",
+      "op": "validate",
+      "expected": {
+        "status": "invalid",
+        "issues": [
+          {
+            "code": "SCHEMA_VIOLATION",
+            "entityId": "E010",
+            "rule": "min",
+            "path": [
+              "scores",
+              0
+            ],
+            "stage": "validate"
+          }
+        ]
+      },
+      "schema": "demo",
+      "ops": [
+        {
+          "op": "update",
+          "id": "E010",
+          "set": {
+            "scores": [
+              -1
+            ]
+          }
+        }
+      ],
+      "base": "demo",
+      "source": "native"
+    },
+    {
+      "id": "demo-score-fractional",
+      "op": "validate",
+      "expected": {
+        "status": "invalid",
+        "issues": [
+          {
+            "code": "SCHEMA_VIOLATION",
+            "entityId": "E010",
+            "rule": "type",
+            "path": [
+              "scores",
+              0
+            ],
+            "stage": "validate"
+          }
+        ]
+      },
+      "schema": "demo",
+      "ops": [
+        {
+          "op": "update",
+          "id": "E010",
+          "set": {
+            "scores": [
+              {
+                "$agraph": "float64",
+                "bits": "401a000000000000"
+              }
+            ]
+          }
+        }
+      ],
+      "base": "demo",
+      "source": "native"
+    },
+    {
+      "id": "demo-score-boolean",
+      "op": "validate",
+      "expected": {
+        "status": "invalid",
+        "issues": [
+          {
+            "code": "SCHEMA_VIOLATION",
+            "entityId": "E010",
+            "rule": "type",
+            "path": [
+              "scores",
+              0
+            ],
+            "stage": "validate"
+          }
+        ]
+      },
+      "schema": "demo",
+      "ops": [
+        {
+          "op": "update",
+          "id": "E010",
+          "set": {
+            "scores": [
+              true
+            ]
+          }
+        }
+      ],
+      "base": "demo",
+      "source": "native"
+    },
+    {
+      "id": "demo-score-null",
+      "op": "validate",
+      "expected": {
+        "status": "invalid",
+        "issues": [
+          {
+            "code": "SCHEMA_VIOLATION",
+            "entityId": "E010",
+            "rule": "nullable",
+            "path": [
+              "scores"
+            ],
+            "stage": "validate"
+          }
+        ]
+      },
+      "schema": "demo",
+      "ops": [
+        {
+          "op": "update",
+          "id": "E010",
+          "set": {
+            "scores": null
+          }
+        }
+      ],
+      "base": "demo",
+      "source": "native"
+    },
+    {
+      "id": "demo-score-empty",
+      "op": "validate",
+      "expected": {
+        "status": "invalid",
+        "issues": [
+          {
+            "code": "SCHEMA_VIOLATION",
+            "entityId": "E010",
+            "rule": "minItems",
+            "path": [
+              "scores"
+            ],
+            "stage": "validate"
+          }
+        ]
+      },
+      "schema": "demo",
+      "ops": [
+        {
+          "op": "update",
+          "id": "E010",
+          "set": {
+            "scores": []
+          }
+        }
+      ],
+      "base": "demo",
+      "source": "native"
+    },
+    {
+      "id": "demo-score-unsafe",
+      "op": "validate",
+      "expected": {
+        "status": "invalid",
+        "issues": [
+          {
+            "code": "SCHEMA_VIOLATION",
+            "entityId": "E010",
+            "rule": "type",
+            "path": [
+              "scores",
+              0
+            ],
+            "stage": "validate"
+          }
+        ]
+      },
+      "schema": "demo",
+      "ops": [
+        {
+          "op": "update",
+          "id": "E010",
+          "set": {
+            "scores": [
+              {
+                "$agraph": "float64",
+                "bits": "4340000000000000"
+              }
+            ]
+          }
+        }
+      ],
+      "base": "demo",
+      "source": "native"
+    },
+    {
+      "id": "demo-score-six-float",
+      "op": "validate",
+      "expected": {
+        "status": "valid",
+        "issues": []
+      },
+      "schema": "demo",
+      "ops": [
+        {
+          "op": "update",
+          "id": "E010",
+          "set": {
+            "scores": [
+              {
+                "$agraph": "float64",
+                "bits": "4018000000000000"
+              },
+              4,
+              6
+            ]
+          }
+        }
+      ],
+      "base": "demo",
+      "source": "native"
+    },
+    {
+      "id": "demo-scheduled-no-scores",
+      "op": "validate",
+      "expected": {
+        "status": "valid",
+        "issues": []
+      },
+      "schema": "demo",
+      "ops": [
+        {
+          "op": "update",
+          "id": "M001",
+          "set": {
+            "status": "scheduled"
+          }
+        },
+        {
+          "op": "update",
+          "id": "E010",
+          "remove": [
+            "scores"
+          ]
+        },
+        {
+          "op": "update",
+          "id": "E011",
+          "remove": [
+            "scores"
+          ]
+        }
+      ],
+      "base": "demo",
+      "source": "native"
+    },
+    {
+      "id": "demo-completed-no-scores-domain-not-checked",
+      "op": "validate",
+      "expected": {
+        "status": "valid",
+        "issues": []
+      },
+      "schema": "demo",
+      "ops": [
+        {
+          "op": "update",
+          "id": "E010",
+          "remove": [
+            "scores"
+          ]
+        }
+      ],
+      "base": "demo",
+      "source": "native"
+    },
+    {
+      "id": "demo-doubles-player-overlap-domain-not-checked",
+      "op": "validate",
+      "expected": {
+        "status": "valid",
+        "issues": []
+      },
+      "schema": "demo",
+      "ops": [
+        {
+          "op": "remove",
+          "id": "E020"
+        },
+        {
+          "op": "add",
+          "record": {
+            "id": "E025",
+            "kind": "edge",
+            "src": "P001",
+            "dst": "T002",
+            "attrs": {
+              "type": "MemberOf"
+            }
+          }
+        }
+      ],
+      "base": "demo",
+      "source": "native"
+    },
+    {
+      "id": "demo-team-reuse",
+      "op": "validate",
+      "expected": {
+        "status": "invalid",
+        "issues": [
+          {
+            "code": "CARDINALITY_VIOLATION",
+            "entityId": "T001",
+            "rule": "teamMatch",
+            "path": [],
+            "stage": "validate"
+          },
+          {
+            "code": "CARDINALITY_VIOLATION",
+            "entityId": "T002",
+            "rule": "teamMatch",
+            "path": [],
+            "stage": "validate"
+          }
+        ]
+      },
+      "schema": "demo",
+      "ops": [
+        {
+          "op": "add",
+          "record": {
+            "id": "M003",
+            "kind": "vertex",
+            "attrs": {
+              "type": "DoublesMatch",
+              "status": "scheduled"
+            }
+          }
+        },
+        {
+          "op": "add",
+          "record": {
+            "id": "E025",
+            "kind": "edge",
+            "src": "T001",
+            "dst": "M003",
+            "attrs": {
+              "type": "PlayedIn"
+            }
+          }
+        },
+        {
+          "op": "add",
+          "record": {
+            "id": "E026",
+            "kind": "edge",
+            "src": "T002",
+            "dst": "M003",
+            "attrs": {
+              "type": "PlayedIn"
+            }
+          }
+        },
+        {
+          "op": "add",
+          "record": {
+            "id": "E027",
+            "kind": "edge",
+            "src": "M003",
+            "dst": "L001",
+            "attrs": {
+              "type": "MatchIn"
+            }
+          }
+        }
+      ],
+      "base": "demo",
+      "source": "native"
+    },
+    {
+      "id": "demo-delete-player",
+      "op": "validate",
+      "expected": {
+        "status": "invalid",
+        "issues": [
+          {
+            "code": "CARDINALITY_VIOLATION",
+            "entityId": "M001",
+            "rule": "singlesPlayers",
+            "path": [],
+            "stage": "validate"
+          },
+          {
+            "code": "CARDINALITY_VIOLATION",
+            "entityId": "T001",
+            "rule": "doublesTeamMembers",
+            "path": [],
+            "stage": "validate"
+          }
+        ]
+      },
+      "schema": "demo",
+      "ops": [
+        {
+          "op": "remove",
+          "id": "P001"
+        }
+      ],
+      "base": "demo",
+      "source": "native"
+    },
+    {
+      "id": "demo-delete-match-alone",
+      "op": "validate",
+      "expected": {
+        "status": "invalid",
+        "issues": [
+          {
+            "code": "CARDINALITY_VIOLATION",
+            "entityId": "T001",
+            "rule": "teamMatch",
+            "path": [],
+            "stage": "validate"
+          },
+          {
+            "code": "CARDINALITY_VIOLATION",
+            "entityId": "T002",
+            "rule": "teamMatch",
+            "path": [],
+            "stage": "validate"
+          }
+        ]
+      },
+      "schema": "demo",
+      "ops": [
+        {
+          "op": "remove",
+          "id": "M002"
+        }
+      ],
+      "base": "demo",
+      "source": "native"
+    },
+    {
+      "id": "demo-delete-match-and-teams",
+      "op": "validate",
+      "expected": {
+        "status": "valid",
+        "issues": []
+      },
+      "schema": "demo",
+      "ops": [
+        {
+          "op": "remove",
+          "id": "M002"
+        },
+        {
+          "op": "remove",
+          "id": "T001"
+        },
+        {
+          "op": "remove",
+          "id": "T002"
+        }
+      ],
+      "base": "demo",
+      "source": "native"
+    },
+    {
+      "id": "demo-singles-delete",
+      "op": "validate",
+      "expected": {
+        "status": "valid",
+        "issues": []
+      },
+      "schema": "demo",
+      "ops": [
+        {
+          "op": "remove",
+          "id": "M001"
+        }
+      ],
+      "base": "demo",
+      "source": "native"
+    },
+    {
+      "id": "demo-add-singles-final-candidate",
+      "op": "validate",
+      "expected": {
+        "status": "valid",
+        "issues": []
+      },
+      "schema": "demo",
+      "ops": [
+        {
+          "op": "add",
+          "record": {
+            "id": "M003",
+            "kind": "vertex",
+            "attrs": {
+              "type": "SinglesMatch",
+              "status": "scheduled"
+            }
+          }
+        },
+        {
+          "op": "add",
+          "record": {
+            "id": "E025",
+            "kind": "edge",
+            "src": "P003",
+            "dst": "M003",
+            "attrs": {
+              "type": "PlayedIn"
+            }
+          }
+        },
+        {
+          "op": "add",
+          "record": {
+            "id": "E026",
+            "kind": "edge",
+            "src": "P004",
+            "dst": "M003",
+            "attrs": {
+              "type": "PlayedIn"
+            }
+          }
+        },
+        {
+          "op": "add",
+          "record": {
+            "id": "E027",
+            "kind": "edge",
+            "src": "M003",
+            "dst": "L001",
+            "attrs": {
+              "type": "MatchIn"
+            }
+          }
+        }
+      ],
+      "base": "demo",
+      "source": "native"
+    },
+    {
+      "id": "demo-core-exact-duplicate",
+      "op": "validate",
+      "expected": {
+        "error": "DUPLICATE_EDGE"
+      },
+      "schema": "demo",
+      "base": "demo",
+      "source": "native",
+      "ops": [
+        {
+          "op": "add",
+          "record": {
+            "id": "E025",
+            "kind": "edge",
+            "src": "P001",
+            "dst": "S001",
+            "attrs": {
+              "type": "Plays"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "demo-vertex-only-profile",
+      "op": "validate",
+      "expected": {
+        "error": "INVALID_ENDPOINT"
+      },
+      "schema": "demo",
+      "base": "demo",
+      "source": "native",
+      "profile": "vertex-only"
+    },
+    {
+      "id": "player-default",
+      "op": "defaults",
+      "expected": {
+        "attrs": {
+          "type": "Player",
+          "names": {
+            "ko": "김민수"
+          },
+          "active": true
+        }
+      },
+      "schema": "demo",
+      "kind": "vertex",
+      "attrs": {
+        "type": "Player",
+        "names": {
+          "ko": "김민수"
+        }
+      }
+    },
+    {
+      "id": "present-null-preserved",
+      "op": "defaults",
+      "expected": {
+        "attrs": {
+          "type": "Player",
+          "active": null
+        }
+      },
+      "schema": "demo",
+      "kind": "vertex",
+      "attrs": {
+        "type": "Player",
+        "active": null
+      }
+    },
+    {
+      "id": "edge-default",
+      "op": "defaults",
+      "expected": {
+        "attrs": {
+          "type": "ParticipatesIn",
+          "rankingPoint": 0
+        }
+      },
+      "schema": "demo",
+      "kind": "edge",
+      "attrs": {
+        "type": "ParticipatesIn"
+      }
+    },
+    {
+      "id": "wrong-kind-no-default",
+      "op": "defaults",
+      "expected": {
+        "attrs": {
+          "type": "Player"
+        }
+      },
+      "schema": "demo",
+      "kind": "edge",
+      "attrs": {
+        "type": "Player"
+      }
+    },
+    {
+      "id": "unknown-type-no-default",
+      "op": "defaults",
+      "expected": {
+        "attrs": {
+          "type": "Missing"
+        }
+      },
+      "schema": "demo",
+      "kind": "vertex",
+      "attrs": {
+        "type": "Missing"
+      }
+    },
+    {
+      "id": "no-type-no-default",
+      "op": "defaults",
+      "expected": {
+        "attrs": {
+          "names": {
+            "ko": "김민수"
+          }
+        }
+      },
+      "schema": "demo",
+      "kind": "vertex",
+      "attrs": {
+        "names": {
+          "ko": "김민수"
+        }
+      }
+    },
+    {
+      "id": "map-default-detached",
+      "op": "defaults",
+      "expected": {
+        "attrs": {
+          "type": "Value",
+          "requiredDefault": true,
+          "constructor": "constructor value",
+          "labels": [
+            "x"
+          ],
+          "defaultMap": {
+            "$agraph": "map",
+            "entries": [
+              [
+                "$agraph",
+                "user"
+              ],
+              [
+                "__proto__",
+                {
+                  "x": [
+                    1
+                  ]
+                }
+              ]
+            ]
+          }
+        }
+      },
+      "schema": "values",
+      "kind": "vertex",
+      "attrs": {
+        "type": "Value"
+      }
+    },
+    {
+      "id": "prototype-key-default",
+      "op": "defaults",
+      "expected": {
+        "attrs": {
+          "type": "A",
+          "__proto__": "safe"
+        }
+      },
+      "schema": "special",
+      "kind": "vertex",
+      "attrs": {
+        "type": "A"
+      }
+    },
+    {
+      "id": "registry-publication",
+      "op": "registry",
+      "expected": {
+        "same": true,
+        "conflict": "INVALID_ARGUMENT",
+        "unresolved": "UNSUPPORTED_FEATURE",
+        "version2": {
+          "id": "Registry",
+          "version": "2"
+        }
+      },
+      "schema": "registry",
+      "equivalent": {
+        "schemaFormat": "agraph-schema",
+        "schemaFormatVersion": "1.0",
+        "definition": {
+          "id": "Registry",
+          "version": "1",
+          "valueProfile": "portable-v1",
+          "typePolicy": "optional",
+          "typeChanges": "allow",
+          "types": {
+            "J": {
+              "kind": "vertex",
+              "attributes": {
+                "value": {
+                  "required": false,
+                  "value": {
+                    "type": "number",
+                    "enum": [
+                      {
+                        "$agraph": "float64",
+                        "bits": "3fe0000000000000"
+                      },
+                      {
+                        "$agraph": "float64",
+                        "bits": "3ff0000000000000"
+                      }
+                    ],
+                    "nullable": false
+                  }
+                }
+              },
+              "additionalAttributes": false
+            },
+            "K": {
+              "kind": "vertex",
+              "attributes": {},
+              "additionalAttributes": false
+            },
+            "R": {
+              "kind": "edge",
+              "attributes": {},
+              "additionalAttributes": false,
+              "endpoints": [
+                {
+                  "src": {
+                    "kind": "vertex",
+                    "type": "K"
+                  },
+                  "dst": {
+                    "kind": "vertex",
+                    "type": "J"
+                  }
+                },
+                {
+                  "src": {
+                    "kind": "vertex",
+                    "type": "J"
+                  },
+                  "dst": {
+                    "kind": "vertex",
+                    "type": "K"
+                  }
+                }
+              ]
+            }
+          },
+          "cardinality": [
+            {
+              "id": "rA",
+              "on": {
+                "kind": "vertex",
+                "type": "K"
+              },
+              "edgeType": "R",
+              "direction": "outgoing",
+              "min": 0,
+              "max": 2,
+              "count": "edges"
+            },
+            {
+              "id": "rB",
+              "on": {
+                "kind": "vertex",
+                "type": "J"
+              },
+              "edgeType": "R",
+              "direction": "incoming",
+              "min": 0,
+              "max": null,
+              "count": "edges"
+            }
+          ],
+          "pairMultiplicity": []
+        }
+      },
+      "conflict": {
+        "schemaFormat": "agraph-schema",
+        "schemaFormatVersion": "1.0",
+        "definition": {
+          "id": "Registry",
+          "version": "1",
+          "valueProfile": "portable-v1",
+          "typePolicy": "required",
+          "typeChanges": "allow",
+          "types": {
+            "J": {
+              "kind": "vertex",
+              "attributes": {
+                "value": {
+                  "required": false,
+                  "value": {
+                    "type": "number",
+                    "enum": [
+                      1,
+                      {
+                        "$agraph": "float64",
+                        "bits": "3fe0000000000000"
+                      }
+                    ]
+                  }
+                }
+              },
+              "additionalAttributes": false
+            },
+            "K": {
+              "kind": "vertex",
+              "attributes": {},
+              "additionalAttributes": false
+            },
+            "R": {
+              "kind": "edge",
+              "attributes": {},
+              "additionalAttributes": false,
+              "endpoints": [
+                {
+                  "src": {
+                    "kind": "vertex",
+                    "type": "J"
+                  },
+                  "dst": {
+                    "kind": "vertex",
+                    "type": "K"
+                  }
+                },
+                {
+                  "src": {
+                    "kind": "vertex",
+                    "type": "K"
+                  },
+                  "dst": {
+                    "kind": "vertex",
+                    "type": "J"
+                  }
+                }
+              ]
+            }
+          },
+          "cardinality": [
+            {
+              "id": "rB",
+              "on": {
+                "kind": "vertex",
+                "type": "J"
+              },
+              "edgeType": "R",
+              "direction": "incoming",
+              "min": 0,
+              "max": null
+            },
+            {
+              "id": "rA",
+              "on": {
+                "kind": "vertex",
+                "type": "K"
+              },
+              "edgeType": "R",
+              "direction": "outgoing",
+              "min": 0,
+              "max": 2
+            }
+          ]
+        }
+      },
+      "version2": {
+        "schemaFormat": "agraph-schema",
+        "schemaFormatVersion": "1.0",
+        "definition": {
+          "id": "Registry",
+          "version": "2",
+          "valueProfile": "portable-v1",
+          "typePolicy": "optional",
+          "typeChanges": "allow",
+          "types": {
+            "J": {
+              "kind": "vertex",
+              "attributes": {
+                "value": {
+                  "required": false,
+                  "value": {
+                    "type": "number",
+                    "enum": [
+                      1,
+                      {
+                        "$agraph": "float64",
+                        "bits": "3fe0000000000000"
+                      }
+                    ]
+                  }
+                }
+              },
+              "additionalAttributes": false
+            },
+            "K": {
+              "kind": "vertex",
+              "attributes": {},
+              "additionalAttributes": false
+            },
+            "R": {
+              "kind": "edge",
+              "attributes": {},
+              "additionalAttributes": false,
+              "endpoints": [
+                {
+                  "src": {
+                    "kind": "vertex",
+                    "type": "J"
+                  },
+                  "dst": {
+                    "kind": "vertex",
+                    "type": "K"
+                  }
+                },
+                {
+                  "src": {
+                    "kind": "vertex",
+                    "type": "K"
+                  },
+                  "dst": {
+                    "kind": "vertex",
+                    "type": "J"
+                  }
+                }
+              ]
+            }
+          },
+          "cardinality": [
+            {
+              "id": "rB",
+              "on": {
+                "kind": "vertex",
+                "type": "J"
+              },
+              "edgeType": "R",
+              "direction": "incoming",
+              "min": 0,
+              "max": null
+            },
+            {
+              "id": "rA",
+              "on": {
+                "kind": "vertex",
+                "type": "K"
+              },
+              "edgeType": "R",
+              "direction": "outgoing",
+              "min": 0,
+              "max": 2
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "compile-edge-rule-on-edge",
+      "op": "compile",
+      "schema": "edgeRules",
+      "expected": {
+        "ref": {
+          "id": "EdgeRules",
+          "version": "1"
+        }
+      }
+    },
+    {
+      "id": "edge-to-edge-rules-valid",
+      "op": "validate",
+      "schema": "edgeRules",
+      "source": "native",
+      "records": [
+        {
+          "id": "A",
+          "kind": "vertex",
+          "attrs": {
+            "type": "V"
+          }
+        },
+        {
+          "id": "B",
+          "kind": "vertex",
+          "attrs": {
+            "type": "V"
+          }
+        },
+        {
+          "id": "C",
+          "kind": "vertex",
+          "attrs": {
+            "type": "V"
+          }
+        },
+        {
+          "id": "L1",
+          "kind": "edge",
+          "src": "A",
+          "dst": "B",
+          "attrs": {
+            "type": "Link"
+          }
+        },
+        {
+          "id": "L2",
+          "kind": "edge",
+          "src": "B",
+          "dst": "C",
+          "attrs": {
+            "type": "Link"
+          }
+        },
+        {
+          "id": "N1",
+          "kind": "edge",
+          "src": "L1",
+          "dst": "L2",
+          "attrs": {
+            "type": "Note",
+            "label": "x"
+          }
+        },
+        {
+          "id": "N2",
+          "kind": "edge",
+          "src": "L2",
+          "dst": "L1",
+          "attrs": {
+            "type": "Note",
+            "label": "y"
+          }
+        }
+      ],
+      "ops": [],
+      "expected": {
+        "status": "valid",
+        "issues": []
+      }
+    },
+    {
+      "id": "edge-cardinality-outgoing-min",
+      "op": "validate",
+      "schema": "edgeRules",
+      "source": "native",
+      "records": [
+        {
+          "id": "A",
+          "kind": "vertex",
+          "attrs": {
+            "type": "V"
+          }
+        },
+        {
+          "id": "B",
+          "kind": "vertex",
+          "attrs": {
+            "type": "V"
+          }
+        },
+        {
+          "id": "C",
+          "kind": "vertex",
+          "attrs": {
+            "type": "V"
+          }
+        },
+        {
+          "id": "L1",
+          "kind": "edge",
+          "src": "A",
+          "dst": "B",
+          "attrs": {
+            "type": "Link"
+          }
+        },
+        {
+          "id": "L2",
+          "kind": "edge",
+          "src": "B",
+          "dst": "C",
+          "attrs": {
+            "type": "Link"
+          }
+        },
+        {
+          "id": "N1",
+          "kind": "edge",
+          "src": "L1",
+          "dst": "L2",
+          "attrs": {
+            "type": "Note",
+            "label": "x"
+          }
+        }
+      ],
+      "ops": [],
+      "expected": {
+        "status": "invalid",
+        "issues": [
+          {
+            "code": "CARDINALITY_VIOLATION",
+            "entityId": "L2",
+            "rule": "oneNote",
+            "path": [],
+            "stage": "validate"
+          }
+        ]
+      }
+    },
+    {
+      "id": "edge-to-edge-cascade",
+      "op": "validate",
+      "schema": "edgeRules",
+      "source": "native",
+      "records": [
+        {
+          "id": "A",
+          "kind": "vertex",
+          "attrs": {
+            "type": "V"
+          }
+        },
+        {
+          "id": "B",
+          "kind": "vertex",
+          "attrs": {
+            "type": "V"
+          }
+        },
+        {
+          "id": "C",
+          "kind": "vertex",
+          "attrs": {
+            "type": "V"
+          }
+        },
+        {
+          "id": "L1",
+          "kind": "edge",
+          "src": "A",
+          "dst": "B",
+          "attrs": {
+            "type": "Link"
+          }
+        },
+        {
+          "id": "L2",
+          "kind": "edge",
+          "src": "B",
+          "dst": "C",
+          "attrs": {
+            "type": "Link"
+          }
+        },
+        {
+          "id": "N1",
+          "kind": "edge",
+          "src": "L1",
+          "dst": "L2",
+          "attrs": {
+            "type": "Note",
+            "label": "x"
+          }
+        },
+        {
+          "id": "N2",
+          "kind": "edge",
+          "src": "L2",
+          "dst": "L1",
+          "attrs": {
+            "type": "Note",
+            "label": "y"
+          }
+        }
+      ],
+      "ops": [
+        {
+          "op": "remove",
+          "id": "B"
+        }
+      ],
+      "expected": {
+        "status": "valid",
+        "issues": []
+      }
+    },
+    {
+      "id": "edge-endpoints-same-existing-link",
+      "op": "validate",
+      "schema": "edgeRules",
+      "source": "native",
+      "records": [
+        {
+          "id": "A",
+          "kind": "vertex",
+          "attrs": {
+            "type": "V"
+          }
+        },
+        {
+          "id": "B",
+          "kind": "vertex",
+          "attrs": {
+            "type": "V"
+          }
+        },
+        {
+          "id": "C",
+          "kind": "vertex",
+          "attrs": {
+            "type": "V"
+          }
+        },
+        {
+          "id": "L1",
+          "kind": "edge",
+          "src": "A",
+          "dst": "B",
+          "attrs": {
+            "type": "Link"
+          }
+        },
+        {
+          "id": "L2",
+          "kind": "edge",
+          "src": "B",
+          "dst": "C",
+          "attrs": {
+            "type": "Link"
+          }
+        }
+      ],
+      "ops": [
+        {
+          "op": "add",
+          "record": {
+            "id": "N1",
+            "kind": "edge",
+            "src": "L1",
+            "dst": "L1",
+            "attrs": {
+              "type": "Note",
+              "label": "x"
+            }
+          }
+        },
+        {
+          "op": "add",
+          "record": {
+            "id": "N2",
+            "kind": "edge",
+            "src": "L2",
+            "dst": "L2",
+            "attrs": {
+              "type": "Note",
+              "label": "y"
+            }
+          }
+        }
+      ],
+      "expected": {
+        "status": "valid",
+        "issues": []
+      }
+    },
+    {
+      "id": "edge-incoming-max",
+      "op": "validate",
+      "schema": "edgeRules",
+      "source": "native",
+      "records": [
+        {
+          "id": "A",
+          "kind": "vertex",
+          "attrs": {
+            "type": "V"
+          }
+        },
+        {
+          "id": "B",
+          "kind": "vertex",
+          "attrs": {
+            "type": "V"
+          }
+        },
+        {
+          "id": "C",
+          "kind": "vertex",
+          "attrs": {
+            "type": "V"
+          }
+        },
+        {
+          "id": "L1",
+          "kind": "edge",
+          "src": "A",
+          "dst": "B",
+          "attrs": {
+            "type": "Link"
+          }
+        },
+        {
+          "id": "L2",
+          "kind": "edge",
+          "src": "B",
+          "dst": "C",
+          "attrs": {
+            "type": "Link"
+          }
+        },
+        {
+          "id": "N1",
+          "kind": "edge",
+          "src": "L1",
+          "dst": "L2",
+          "attrs": {
+            "type": "Note",
+            "label": "x"
+          }
+        },
+        {
+          "id": "N2",
+          "kind": "edge",
+          "src": "L2",
+          "dst": "L1",
+          "attrs": {
+            "type": "Note",
+            "label": "y"
+          }
+        },
+        {
+          "id": "N3",
+          "kind": "edge",
+          "src": "L1",
+          "dst": "L2",
+          "attrs": {
+            "type": "Note",
+            "label": "z"
+          }
+        }
+      ],
+      "ops": [],
+      "expected": {
+        "status": "invalid",
+        "issues": [
+          {
+            "code": "CARDINALITY_VIOLATION",
+            "entityId": "L2",
+            "rule": "atMostOneIncomingNote",
+            "path": [],
+            "stage": "validate"
+          }
+        ]
+      }
+    },
+    {
+      "id": "default-edge-note",
+      "op": "defaults",
+      "schema": "edgeRules",
+      "kind": "edge",
+      "attrs": {
+        "type": "Note"
+      },
+      "expected": {
+        "attrs": {
+          "type": "Note",
+          "label": "x"
+        }
+      }
+    },
+    {
+      "id": "default-datetime-and-large-float",
+      "op": "defaults",
+      "schema": "dateDefaults",
+      "kind": "vertex",
+      "attrs": {
+        "type": "X"
+      },
+      "expected": {
+        "attrs": {
+          "type": "X",
+          "when": {
+            "$agraph": "datetime",
+            "value": "2026-01-01T00:00:00.000Z"
+          },
+          "magnitude": {
+            "$agraph": "float64",
+            "bits": "4340000000000000"
+          }
+        }
+      }
+    }
+  ]
+}

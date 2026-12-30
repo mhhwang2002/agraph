@@ -98,6 +98,9 @@ function parse(source) {
   const result=value(0); ws(); if(p!==source.length) fail(); return result;
 }
 
+// Schema DSL parsing uses the same lexical gate, without decoding DSL maps as values.
+export function parseStrictJson(source) { return parse(source); }
+
 function encodeNative(v) {
   if(v instanceof Date) return {"$agraph":"datetime",value:v.toISOString()};
   if(typeof v === "number" || isFloat64(v)) {
@@ -263,6 +266,7 @@ export class GraphSnapshot {
     return this.entities.find(r=>r.id===id)??null;
   }
 }
+export const isGraphSnapshot = graph => snapshots.has(graph);
 export function decode(source) { return new GraphSnapshot(source); }
 export function encode(graph, {checkpoint=false}={}) {
   if(typeof checkpoint!=="boolean") fail("INVALID_ARGUMENT");

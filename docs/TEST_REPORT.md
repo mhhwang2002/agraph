@@ -2,6 +2,107 @@
 
 최신 항목을 위에 추가한다. 날짜, 브랜치 또는 커밋, 변경 범위, 재현 명령, 관찰 결과, 미검증 범위와 후속 문제를 기록한다.
 
+## RUN-009
+
+2026-12-29 · Cloud phase-4 · 기준 P4-05 `5254da0` · Linux / Python 3.12.16 / Node.js 24.24.0.
+
+```powershell
+python -B tests/phase4/run_phase4.py --output phase4-evidence
+```
+
+| Gate | Python | JavaScript |
+|---|---:|---:|
+| P1 scenarios / steps | 56/56 · 441/441 | 56/56 · 441/441 |
+| P2 fixtures / native exports / round trips per route | 84/84 · 2/2 · 24/24 | 84/84 · 2/2 · 24/24 |
+| P4-01~03 Schema | 127/127 | 127/127 |
+| P4-04 Tx scenarios / steps | 33/33 · 223/223 | 33/33 · 223/223 |
+| P4-05 migration scenarios / steps / typed wire | 28/28 · 178/178 · 24/24 | 28/28 · 178/178 · 24/24 |
+| P4-05 native exports / round trips per route | 2/2 · 6/6 | 2/2 · 6/6 |
+| P4-06 query (70 success / 43 expected errors) | 113/113 | 113/113 |
+| P4-06 native exports / round trips per route | 5/5 · 21/21 | 5/5 · 21/21 |
+
+모든 suite exit code 0 / crossLanguageGate=true, P4-07 integrated crossLanguageGate=true, sourceUnchanged=true. 숫자는 다른 suite의 서로 다른 단위이며 전체 372 source register 수와 동일하지 않다. [P4-07 report/source SHA](../tests/phase4/P4_RUN_009_REPORT.json) 및 [P4-06 report/trace SHA](../tests/query/P4_RUN_009_QUERY_REPORT.json). 기존 P1/P2/P4-01~05 fixture 및 checker 보존. 113 공통 입력의 expected 결과와 full normalized trace, 각 방향 21 성공적인 wire round trip, 실제 권위 Graph의 단일 Revision read isolation 및 native guard 검증. Synthetic GetRankPoint demo-2 full 38, singles 7, doubles 13 record exact match. 실제 Match 결과/Ranking 계산은 검증하지 않았다.
+
+**미검증:** Windows/Browser 실제 실행, SOCS, MongoDB B/C 및 DB 트랜잭션/restore, 분산 delta/sync, production authorization, history/recovery, 대규모 경로/Query 성능, 실제 업무 규칙 및 ranking. Initial reference gate이며 운영 릴리스 인증이 아니다. 다음 P5.
+
+## RUN-008
+
+2026-12-29 · Cloud mirror phase-4 · Linux / Python 3.12.16 / Node.js 24.24.0 · P4-05a~e.
+
+```sh
+python -B tests/migration/run_migration.py --output migration-evidence
+python -B tests/transaction/run_transaction.py --output transaction-regression
+python -B tests/schema/run_schema.py --output schema-regression
+python -B tests/interchange/run_interchange.py --output interchange-regression
+python -B tests/conformance/run_conformance.py --output core-regression
+```
+
+| 범위 | Python | JavaScript |
+|---|---:|---:|
+| P4-05 common scenarios / steps | 28/28 · 178/178 | 28/28 · 178/178 |
+| P4-05 typed wire cases | 24/24 | 24/24 |
+| Native typed exports / round-trips each route | 2/2 · 6/6 | 2/2 · 6/6 |
+| Native guards | PASS | PASS |
+| P4-04 Tx scenarios / steps | 33/33 · 223/223 | 33/33 · 223/223 |
+| P4-01~03 Schema | 127/127 | 127/127 |
+| P1 scenarios / steps | 56/56 · 441/441 | 56/56 · 441/441 |
+| P2 fixtures / native exports / round-trips each route | 84/84 · 2/2 · 24/24 | 84/84 · 2/2 · 24/24 |
+
+모든 명령 종료 code 0; 모든 crossLanguageGate=true. [RUN-008 source/trace SHA](../tests/migration/P4_RUN_008_REPORT.json). 기존 fixture/checker 변경 없음. ChangeType 정책/Kind/whitelist/no-default, endpoint / Edge-to-Edge / duplicate / cardinality / pair constraints, old/new mapping 및 rollback, metadata-only commit, stale tx, local contract pin, immutable schema decoder와 read-only snapshot 검증. Native GetRankPoint demo-2 38 records exact equality; retired ID 1개 추가한 checkpoint 포함. Registry reference 및 embedded payload 양방향 round-trip. Coverage는 [tests/migration/README.md](../tests/migration/README.md).
+
+**미검증:** Partial/delta, DB/분산 원자성, durable writable restore 및 registry identity trust across processes, actual Windows/Browser, domain scoring/ranking, auth, audit/recovery, bulk migration 성능. P3 SOCS 변경 없음.
+
+## RUN-007
+
+2026-12-29 · Cloud mirror phase-4 · Linux / Python 3.12.16 / Node.js 24.24.0 · P4-04a~f.
+
+```sh
+python -B tests/transaction/run_transaction.py --output transaction-evidence
+python -B tests/conformance/run_conformance.py --output p1-regression
+python -B tests/interchange/run_interchange.py --output p2-regression
+python -B tests/schema/run_schema.py --output schema-regression
+```
+
+| 범위 | Python | JavaScript |
+|---|---:|---:|
+| P4-04 공통 Transaction 사례 | 33/33 | 33/33 |
+| P4-04 단계 | 223/223 | 223/223 |
+| Native isolation/reentry guards | PASS | PASS |
+| P4-01~03 Schema | 127/127 | 127/127 |
+| P1 scenarios / steps | 56/56 · 441/441 | 56/56 · 441/441 |
+| P2 fixtures / native exports | 84/84 · 2/2 | 84/84 · 2/2 |
+| P2 양방향 roundtrip | 24/24 | 24/24 |
+
+모든 Gate true, 명령 종료 code 0. [P4-04 report 및 source/trace SHA](../tests/transaction/P4_RUN_007_REPORT.json). 후보 read isolation과 fail-fast·OCC·no-op·retired/provisional ledger, defaults/Type/activation, 직접 mutation의 atomic rejection, Singles/Doubles의 실제 최종 후보 및 demo-2 38 records를 검증했다. 새 fixture의 E008 기존 rankingPoint가 1200임을 첫 실행에서 확인하여 default-induced duplicate 입력을 E015 (0점)로 수정했고 39-3=36 생존 수의 수기 산술 오류를 정정했다. 구현 오류 코드 및 기존 fixture는 변경하지 않았다. 이후 전체 재실행 PASS. 두 native guards 및 완전 normalized trace 비교 PASS.
+
+**미검증:** explicit ChangeType/schema migration/typed interchange, Partial Query, real Windows/Browser, MongoDB, 다중 스레드 및 분산 동시성, 점수 업무 규칙/Ranking, 인가/이력/복구. [범위](../tests/transaction/README.md).
+
+## RUN-006
+
+2026-12-29 · Cloud mirror `phase-4` · 승인 P2 GitHub [eb6ba1b](https://github.com/mhhwang2002/agraph/commit/eb6ba1bcbfe87f839d81477f6b9377889596c150) · Linux, Python 3.12.16, Node.js 24.24.0.
+
+```sh
+python -B tests/schema/run_schema.py --output schema-evidence
+python -B tests/conformance/run_conformance.py --output p1-regression
+python -B tests/interchange/run_interchange.py --output p2-regression
+```
+
+| 범위 | Python | JavaScript |
+|---|---:|---:|
+| Compile (정상 및 Reject) | 53/53 | 53/53 |
+| Full validation / Core Reject | 63/63 | 63/63 |
+| Default materialization (격리 포함) | 10/10 | 10/10 |
+| Registry publication/resolve multi-step | 1/1 | 1/1 |
+| **P4 공통 사례** | **127/127** | **127/127** |
+| Direct native guards | PASS | PASS |
+| P1 전체 scenario / step | 56/56 · 441/441 | 56/56 · 441/441 |
+| P2 공통 사례 및 native exports | 84/84 · 2/2 | 84/84 · 2/2 |
+
+P4 `crossLanguageGate=true`: 원문 demo-2 Schema 14 types, 8 cardinality, 4 pair rule, 38 entities. 두 실제 target은 기대값 없이 case inputs만 받아 실행. 전체 normalized 결과와 독립 기대값을 사후 대조한다. 검증 전후 checkpoint 비교로 read-only (records, revision, ledger) 확인. 실제 Core를 사용한 독립 후보에서 Singles/Doubles, Edge-to-Edge, type/required/value/endpoint/cardinality/pair, 삭제 후 생존 constraint, default 유도 Core duplicate, UTF-8, prototype key, Unicode, nested value, exact integer/Float64/DateTime, registry conflict/resolve를 검사한다. P2 양방향 24/24 회귀 통과. P1/P2의 원본 fixture/checker는 변경하지 않았다. [결과 및 소스/증거 SHA](../tests/schema/P4_RUN_006_REPORT.json), [test scope](../tests/schema/README.md).
+
+**미검증 및 한계:** 실제 active schema, domain constraint commit 거부, atomic transaction/rollback/OCC, ChangeType/migration, typed graph interchange, partial/unknown, 도메인 점수 완전성/유효성 및 Ranking, MongoDB, Windows/Browser, 자원 성능 및 운영 보안. Invalid candidate는 별도 untyped Graph에서 검사했으므로 실제 권위 commit 거부를 입증하지 않는다. P3 후보 검증은 이전 RUN-005이며 이번 브랜치와 무관하다.
+
+
 ## RUN-004
 
 2026-12-29 · Cloud mirror `phase-2` · 실제 GitHub P1 기준 [f18549f](https://github.com/mhhwang2002/agraph/commit/f18549fd794da420650d680fa7870e76151f4c84) · Linux, Python 3.12.16, Node.js 24.24.0 · P2 변경 Push 전.

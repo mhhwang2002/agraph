@@ -1,0 +1,47 @@
+{
+  "sharedCasesPerRuntime": 127,
+  "categories": {
+    "compile": 53,
+    "validate": 63,
+    "defaults": 10,
+    "registry": 1
+  },
+  "nativeGuards": "PASS",
+  "demoEntities": 38,
+  "crossLanguageGate": true,
+  "failures": [],
+  "python": "3.12.16",
+  "node": "v24.24.0",
+  "sourceSha256": {
+    "python/schema.py": "98951d462f4babbddf975f11a9b7fc41768f65218bcb4e197eaa590dbea7f43e",
+    "javascript/schema.mjs": "66c7036881a8b16d6a4492de4a766ba51f05cb1ca665e0d413ad8f31c48f6403",
+    "python/agraph.py": "8824e35c6f5ce5ddb7fda1563cdd39230826594fb4e457246d2ade73c174cf14",
+    "javascript/agraph.mjs": "735772f8a44e5103e7304554a762d0354d3b0c9a860ed599b7afb915ffb64987",
+    "python/interchange.py": "75dcbfbf81cfa3187f9b03e0105a7a0b1b19a989999f8f26b87db0dd0c9e1ca2",
+    "javascript/interchange.mjs": "2969e15c7e79211fb2e7d2e733c27de4d9cb4c53b520d209eed7ac3f692d0480",
+    "tests/schema/fixtures.json": "8c69c78603bed1001512433e402a5a2421df04a794ae0a614a79143830e47820",
+    "tests/schema/GETRANKPOINT_DEMO2_SCHEMA.json": "feed3a9f78c2f0a18c6079c9ccef54fd05573333058172938358e55efcdd4285",
+    "tests/schema/GETRANKPOINT_DEMO2_GRAPH.json": "18d979f3de57fe9c7e6c3c3308ca435757d9067cee1a048f93c36db1faeeb277",
+    "tests/schema/python_target.py": "91ce0a22c7550f5732f149d3ba154192a7d7d21ab15c1ca14d751182917cabd9",
+    "tests/schema/js_target.mjs": "6093dc618b0f9024bf788c4e5f9a3ca3628d7c3405628457e5f71609c65fb907",
+    "tests/schema/run_schema.py": "16b88c3b401cf76bf29efe2e54fdcd768d3f40baa950775095b73d542765251e"
+  },
+  "artifactSha256": {
+    "python-actual.json": "67dd63189ca2501c287163f86d9294b6e2bac3bb16558e52125bff8827d05050",
+    "javascript-actual.json": "36074a395539980f9dfce4550a406ffc6952f364e850ad00645da0dde0e27cb1"
+  },
+  "baseRemoteCommit": "eb6ba1bcbfe87f839d81477f6b9377889596c150",
+  "p1Regression": {
+    "scenariosPerRuntime": 56,
+    "stepsPerRuntime": 441,
+    "crossLanguageGate": true,
+    "reportSha256": "3d3abbd748ce3b04f0722575d72f6d3820e283f94dfb41272f8766295cf28fa0"
+  },
+  "p2Regression": {
+    "sharedCasesPerRuntime": 84,
+    "nativeExportsPerRuntime": 2,
+    "roundTripsPerDirection": 24,
+    "crossLanguageGate": true,
+    "reportSha256": "807ca288e4ad9119fb4e2a4f1fb8611521834eeb800154eb1fd3b4989c401e73"
+  }
+}

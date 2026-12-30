@@ -1,0 +1,38 @@
+{
+  "nativeGuards": "PASS",
+  "scenarios": 28,
+  "stepsPerRuntime": 178,
+  "wireCasesPerRuntime": 24,
+  "nativeExportsPerRuntime": 2,
+  "roundTrips": {
+    "python->javascript->python": 6,
+    "javascript->python->javascript": 6
+  },
+  "crossLanguageGate": true,
+  "sourceSha256": {
+    "javascript/agraph.mjs": "96d535059e9ae6b2c6e6bdb0e579649178c8f1e38691735aa905afef279bff76",
+    "javascript/interchange.mjs": "2969e15c7e79211fb2e7d2e733c27de4d9cb4c53b520d209eed7ac3f692d0480",
+    "javascript/schema.mjs": "d543b30c9f9a8c7868f82518c8fa730016b01ddf014d7b8cbe78cb8b9687375e",
+    "javascript/transaction.mjs": "0d26e8663510ac88382a52ce6e185c6c0a346338d96b2c3c1333ded7baf225f7",
+    "javascript/typed_interchange.mjs": "89b582e4ab67dd62189645ff8e5ce3d6dc647c172167e8f7d96e09cccb745cd8",
+    "python/agraph.py": "e3a26b234e1094de881fbf51717d7cb35176e98b4d4327be85221fe2c8fd6e37",
+    "python/interchange.py": "75dcbfbf81cfa3187f9b03e0105a7a0b1b19a989999f8f26b87db0dd0c9e1ca2",
+    "python/schema.py": "98951d462f4babbddf975f11a9b7fc41768f65218bcb4e197eaa590dbea7f43e",
+    "python/transaction.py": "f3b641dd77098c88009898775360882bcc0a66629ff8fafa730ab38e07dc8191",
+    "python/typed_interchange.py": "0b3c39f0a968767db656dadc945555c79448740b67beb57b0674378dbdc13f72",
+    "tests/migration/fixtures.json": "e26072fc2e7979e48acb77f406ba8102b5c136c2e87b87124355ec5266a86b7c",
+    "tests/migration/js_target.mjs": "cd3cec22a7d10ec56b85a0bc02c6d0f633c870809b94dda59c3fb876a66a52df",
+    "tests/migration/native_guards.mjs": "c58a39adddb91de514f4b6666ae3d41bb9389d63b351cf758ccad4b06f5fd70f",
+    "tests/migration/native_guards.py": "8ad9d2ebdaf35b85be96c3aedf330bd20575d95f5d6253d6c9460ee7bab70dad",
+    "tests/migration/python_target.py": "a854ff5eabb0aee304d6bab4088f8da350f18e78c279abf513d06b73e48a1435",
+    "tests/migration/run_migration.py": "28b80402f941da37313065deb36136cc2d46b46ca871d8591511dd5a80a521e0",
+    "tests/migration/schemas.json": "15abd310772c69e6ea6db52af6e4166d148e6593049388ae22ed7d9eefd08ec7",
+    "tests/migration/wire_fixtures.json": "66de6cc562854fca92636536d07320bc520accad5087cca3fb3b16171d0b4f2c",
+    "tests/schema/GETRANKPOINT_DEMO2_GRAPH.json": "18d979f3de57fe9c7e6c3c3308ca435757d9067cee1a048f93c36db1faeeb277",
+    "tests/schema/GETRANKPOINT_DEMO2_SCHEMA.json": "feed3a9f78c2f0a18c6079c9ccef54fd05573333058172938358e55efcdd4285"
+  },
+  "traceSha256": {
+    "python": "5ecfc21ebc9d5e0e46b23ea46ab69b38314f49cf28434adbf75e447cefc28e7b",
+    "javascript": "5ecfc21ebc9d5e0e46b23ea46ab69b38314f49cf28434adbf75e447cefc28e7b"
+  }
+}

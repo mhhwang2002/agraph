@@ -1,5 +1,37 @@
 ﻿# AGraph 작업 이력
 
+## 2026-12-29 · P4-06 Partial Graph/Query/Traversal 및 P4-07 통합 Conformance
+
+- phase-4 `5254da0` 기준 구현. 신규 `python/query.py`, `javascript/query.mjs`; 양쪽 agraph filter 및 schema validation의 관측 모드, JS exact ref resolver/authority brand helper 재사용. 불변식/원래 fixture 유지.
+- Full/Partial Graph/View의 읽기 전용 representation, recursive closure와 explicit view projection, present/absent/unknown, 3값 query filter, bidirectional adjacency, hop별 traversal/path policy, scoped cardinality/partial schema report를 구현했다.
+- 신규 `tests/query/` 113 공통 사례·native guards·5 native exports·21 round trips each route, `tests/phase4/` P1/P2/P4 전체 실행 gate. [RUN-009](TEST_REPORT.md#run-009): 모든 6 gate PASS; 실제 native demo-2 commit 후 38/7/13 Entity의 full/singles/doubles 관측 결과 및 names/scores 검증.
+- [설계 선택 I-009](DESIGN_DECISIONS.md#i-009), [그림 포함 구현 검토](P4_QUERY_IMPLEMENTATION_kr.md), API/Schema/Interchange/Conformance/Implementation Plan, README 및 네 관리 문서 갱신. 기존 normative DP 변경 없음.
+- Git: phase-4 local Commit에 기록 (정확한 hash는 Git log). GitHub Push는 별도 승인 대기. P3/SOCS 변경 없음. 다음 P5 MongoDB Storage Adapter (B/C 표현, exact identity/schema/ledger/revision, DB transaction 및 durable restore).
+
+## 2026-12-29 · P4-05 ChangeType, Schema Migration 및 Typed Interchange
+
+- phase-4 `7ccfc81` 기준 구현. P3/SOCS 및 phase-2에 변경 없음. GitHub Push는 별도 승인 대기.
+- 양쪽 agraph/transaction에 explicit atomic classification change와 source-pinned activation/migration, target validation/ledger/OCC, local immutable contract history guard 추가. typed_interchange 신규 모듈은 strict P2 codec 및 P4 schema를 재사용, exact registry/embedded ref의 typed read-only full/Checkpoint 제공.
+- 신규 tests/migration fixtures, targets, native guards, runner, report. [RUN-008](TEST_REPORT.md#run-008): 28/178 + wire 24, 2 native exports 및 6 round-trip each route, 전 단계 회귀 PASS. 기존 fixture 및 checker 변경 없음.
+- README, API/Schema/Interchange 구현 주석, 관리문서, 그림 포함 [P4_MIGRATION_IMPLEMENTATION_kr.md](P4_MIGRATION_IMPLEMENTATION_kr.md) 갱신. [I-008](DESIGN_DECISIONS.md#i-008) 참조.
+- Git: 작업 종료 local Commit에 기록, 정확한 해시는 git log로 확인한다. 다음 P4-06 partial Graph/query/traversal semantics.
+
+## 2026-12-29 · P4-04a~f Transaction 및 Active Schema
+
+- phase-4의 P4-01~03 기준 `fec82ce`에서 구현. P3/SOCS, master, phase-2 변경 및 원격 Push 없음.
+- 변경: python/agraph.py, javascript/agraph.mjs (private fork integration hooks), 양 언어 transaction module, javascript/schema.mjs (trusted validation/registry brand helper), tests/transaction의 공통 fixture·targets·native guards·runner·report, README, API/Schema 구현 주석, 관리 문서 및 새 그림 포함 P4_TRANSACTION_IMPLEMENTATION_kr.md.
+- [I-007](DESIGN_DECISIONS.md#i-007), [RUN-007](TEST_REPORT.md#run-007): 33/33·223/223 각각, P1 56/441, P2 84와 양 방향 24, P4 Schema 127 각각 통과. 원본 fixture/checker와 SOCS 변경 없음.
+- Git: 작업 종료 시 phase-4 local commit에 기록; 실제 해시는 Git log로 확인한다(자기 commit hash를 파일에 넣지 않는다). Push는 사용자 승인 대기. 다음 작업 P4-05 ChangeType/Schema version migration/typed interchange.
+
+## 2026-12-29 · P3 보류 및 P4-01~03 시작
+
+- 사용자 요청대로 P3 SOCS 후보를 별도 로컬 `phase-3` commit `5736dd3`에 보존. 실제 SOCS 원격 변경 없음. P3 Review 보류. 이전 RUN-005 증거는 그 브랜치와 후보 Patch에 남겨 P4 코드에 포함하지 않았다.
+- GitHub phase-2 head [eb6ba1bcbfe87f839d81477f6b9377889596c150](https://github.com/mhhwang2002/agraph/commit/eb6ba1bcbfe87f839d81477f6b9377889596c150) 재확인, 관련 소스/명세/fixture 9개 Blob SHA 대조. Cloud mirror `phase-2` commit `51e6687`에서 `phase-4` 분기, P3 변경 미포함. P2 승인 Push는 이전 작업에 완료됨.
+- `python/schema.py`, `javascript/schema.mjs`: Compiler, local registry, default preparation, full reference validation. JS P2 codec에서 기존 strict parser/GraphSnapshot brand 공개 helper만 추가. 기존 Core 자체 변경 없음. SS-02~07/10/14, API/Implementation plan 및 README의 구현 경계 문서화. [I-006](DESIGN_DECISIONS.md#i-006).
+- 신규 `tests/schema/`: 원문 demo-2 Schema와 Graph JSON, 공통 fixture, 양쪽 actual target 및 독립 runner/report. [RUN-006](TEST_REPORT.md#run-006): 127/127씩, native guards PASS; P1 56/56 scenario·441/441 step씩, P2 84/84와 각 방향 24/24 round-trip PASS. 기존 fixture와 checker 변경 없음.
+- 작업 사본 phase-4에만 commit하고 GitHub Push 별도 승인 대기. 다음 P4-04: Graph에 Schema를 활성화하고 private transaction candidate에서 final validation 및 ledger/revision atomic publish를 연결한다. 기존 운영 GetRankPoint DB migration은 아직 시작하지 않는다.
+
+
 ## 2026-12-29 · P1 GitHub 반영 및 P2 Portable Interchange
 
 - 승인된 P1-02~05를 GitHub `phase-1`에 단일 Commit [f18549fd794da420650d680fa7870e76151f4c84](https://github.com/mhhwang2002/agraph/commit/f18549fd794da420650d680fa7870e76151f4c84)으로 반영. 기존 원격 head `ce395d4`를 확인하고 RUN-003 소스/보고서 해시와 실제 56개/441단계씩 재검증. 18개 staged Blob SHA 모두 일치; 기존 head를 parent로 하여 fast-forward 반영 후 원격 head 및 파일 18개 확인. master 변경 없음.

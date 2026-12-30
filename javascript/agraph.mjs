@@ -23,6 +23,7 @@ function identifier(value) {
 }
 export const AGraphError = GraphError;
 const refValues = new WeakMap(), floatValues = new WeakMap(), graphValues = new WeakSet();
+const transactionAuthorities = new WeakSet(), candidateToken = Symbol("private candidate");
 export class EntityRef {
   constructor(graphId, id) {
     refValues.set(this, {graphId: identifier(graphId), id: identifier(id)});
@@ -107,7 +108,7 @@ function admit(value, active = new Set()) {
   if (value === null || typeof value === "boolean" || scalar(value)) return value;
   if (typeof value === "number" && Number.isFinite(value) &&
       (!Number.isInteger(value) || Number.isSafeInteger(value))) return value;
-  if (refValues.has(value) || graphValues.has(value)) fail("LOGICAL_REFERENCE_NOT_ALLOWED");
+  if (refValues.has(value) || graphValues.has(value) || transactionAuthorities.has(value)) fail("LOGICAL_REFERENCE_NOT_ALLOWED");
   if (floatValues.has(value)) return value; // Immutable branded value.
   if (!value || typeof value !== "object" || isProxy(value)) fail("INVALID_ATTRIBUTE_VALUE");
   if (Object.getPrototypeOf(value) === Date.prototype) {
@@ -165,7 +166,7 @@ function automaticId(generator, isAllocated) {
   }
   fail("ID_ALLOCATION_FAILED");
 }
-function predicate(filter = {}) {
+function predicate(filter = {}, observation = false) {
   const f = shape(filter, ["kind", "attrsEq", "hasAttrs", "missingAttrs"]);
   if (own(f, "kind") && !["vertex", "edge"].includes(f.kind)) fail("INVALID_ARGUMENT");
   let eq;
@@ -173,10 +174,31 @@ function predicate(filter = {}) {
   catch (error) { if (error instanceof GraphError) fail("INVALID_ARGUMENT"); throw error; }
   const has = keys(own(f, "hasAttrs") ? f.hasAttrs : []);
   const missing = keys(own(f, "missingAttrs") ? f.missingAttrs : []);
-  return r => (!own(f, "kind") || r.kind === f.kind) &&
-    Object.entries(eq).every(([k, v]) => own(r.attrs, k) && equal(r.attrs[k], v)) &&
-    has.every(k => own(r.attrs, k)) && missing.every(k => !own(r.attrs, k));
+  return r => {
+    const partial=observation&&r.attrsCompleteness==="partial", a=r.attrs;
+    const tests=[!own(f,"kind")||r.kind===f.kind,
+      ...Object.entries(eq).map(([k,v])=>own(a,k)?equal(a[k],v):partial?null:false),
+      ...has.map(k=>own(a,k)?true:partial?null:false),
+      ...missing.map(k=>own(a,k)?false:partial?null:true)];
+    return tests.includes(false)?false:tests.includes(null)?null:true;
+  };
 }
+export const observationPredicate = filter => predicate(filter,true);
+export const compareEntityIds = compareIds;
+export const checkedList = (value) => dense(value,"INVALID_ARGUMENT");
+export function queryEntityKey(key,graphId) {
+  let id, owner;
+  if(refValues.has(key)) ({graphId:owner,id}=refValues.get(key));
+  else if(typeof key==="string") return identifier(key);
+  else {
+    const pair=shape(key,["graphId","id"],"INVALID_ID");
+    if(!own(pair,"graphId")||!own(pair,"id")) fail("INVALID_ID");
+    owner=identifier(pair.graphId);id=identifier(pair.id);
+  }
+  if(owner!==graphId) fail("CROSS_GRAPH_REFERENCE");
+  return id;
+}
+
 function mutationOptions(options, add = false) {
   const opts = shape(options, add ? ["id", "expectedRevision"] : ["expectedRevision"]);
   if (opts.expectedRevision !== undefined && typeof opts.expectedRevision !== "string") fail("INVALID_ARGUMENT");
@@ -208,6 +230,10 @@ export let observeAllocation; // Detached trusted test evidence, not an API oper
 // Codec helpers, not network endpoints or new authority operations.
 export const copyPortableValue = value => admit(value);
 export let captureCheckpointLedger;
+// Internal binding for the opt-in transaction authority; no raw core is exposed by its public API.
+export let createTransactionBackend;
+export const checkedOptions = (value, allowed) => shape(value, allowed);
+export const checkArity = arity;
 export const isLocalGraph = graph => graphValues.has(graph);
 
 export class AGraph {
@@ -218,13 +244,25 @@ export class AGraph {
   #ledger = new Map();
   #entityIdGenerator;
   #allocating = false;
+  #creationDefaults = null;
+  #schemaBound = false;
   static describeCapabilities() {
     arity(arguments.length, 0);
     return {apiVersion: "0.1.0", implementationVersion: "0.1.0-dev",
       profiles: [...PROFILES], valueProfiles: ["portable-v1"], features: [], operations: [...OPERATIONS]};
   }
   static create(options) { arity(arguments.length, 0, 1); return new AGraph(options); }
-  constructor(options = {}) {
+  constructor(options = {}, token) {
+    if (token === candidateToken) {
+      const source = options;
+      this.#id = source.#id;
+      this.#profile = source.#profile;
+      this.#revision = source.#revision;
+      this.#entityIdGenerator = source.#entityIdGenerator;
+      this.#records = new Map(source.#records);
+      this.#ledger = new Map(source.#ledger);
+      return;
+    }
     arity(arguments.length, 0, 1);
     const {graphId, profile = "initial-general", valueProfile = "portable-v1",
       graphIdGenerator = uuidCandidate, entityIdGenerator = uuidCandidate} =
@@ -266,6 +304,37 @@ export class AGraph {
       capabilities: AGraph.describeCapabilities(), entityCount, vertexCount: entityCount - edgeCount, edgeCount});
   }
   static {
+    createTransactionBackend = (owner, options) => {
+      const core = AGraph.create(options), candidates = new WeakSet();
+      transactionAuthorities.add(owner);
+      const sameMap = (a, b) => a.size === b.size &&
+        [...a].every(([id, value]) => b.has(id) && equal(value, b.get(id)));
+      return {
+        core,
+        fork(schema) {
+          const candidate = new AGraph(core, candidateToken);
+          candidate.#schemaBound = schema !== null;
+          candidate.#creationDefaults = schema === null ? null :
+            (kind, attrs) => schema.materializeDefaults(kind, attrs);
+          candidates.add(candidate);
+          return candidate;
+        },
+        changeType(candidate, key, target, patch, options, authorize) {
+          if (!candidates.has(candidate)) fail("INVALID_ARGUMENT");
+          return candidate.#patchAttributes(key, patch, options, target, authorize);
+        },
+        publish(candidate, baseRevision, value, schemaChanged = false) {
+          if (!candidates.has(candidate)) fail("INVALID_ARGUMENT");
+          core.#mutation(baseRevision);
+          const changed = schemaChanged || !sameMap(core.#records, candidate.#records) ||
+            !sameMap(core.#ledger, candidate.#ledger);
+          const result = core.#commit(changed ? candidate.#records : core.#records,
+            changed ? candidate.#ledger : core.#ledger, value, changed);
+          candidates.delete(candidate);
+          return result;
+        },
+      };
+    };
     observeAllocation = graph => Object.fromEntries(graph.#ledger);
     captureCheckpointLedger = graph => {
       if (!graphValues.has(graph)) fail("INVALID_ARGUMENT");
@@ -314,7 +383,8 @@ export class AGraph {
       if (!record || (this.#profile === "vertex-only" && record.kind !== "vertex")) fail("INVALID_ENDPOINT");
     }
     const kind = own(endpoints, "src") ? "edge" : "vertex";
-    const record = {id, kind, attrs: attrs(attributes), ...endpoints};
+    const admitted = attrs(attributes);
+    const record = {id, kind, attrs: this.#creationDefaults ? this.#creationDefaults(kind, admitted) : admitted, ...endpoints};
     this.#duplicate(record);
     return this.#commit(new Map(this.#records).set(id, record), new Map(this.#ledger).set(id, kind), record);
   }
@@ -322,6 +392,9 @@ export class AGraph {
   hasEntity(key) { arity(arguments.length, 1); return this.#read(this.#records.has(this.#key(key))); }
   updateAttributes(key, patch, options = {}) {
     arity(arguments.length, 2, 3);
+    return this.#patchAttributes(key, patch, options);
+  }
+  #patchAttributes(key, patch, options, targetType, authorize) {
     const {expectedRevision} = mutationOptions(options);
     const p = shape(patch, ["set", "remove"]);
     const remove = keys(own(p, "remove") ? p.remove : []);
@@ -339,7 +412,9 @@ export class AGraph {
     this.#mutation(expectedRevision);
     const old = this.#target(key), updates = attrs(setMap);
     if (remove.some(k => !own(old.attrs, k))) fail("ATTRIBUTE_NOT_FOUND");
+    if ((this.#schemaBound || authorize) && (own(updates, "type") || remove.includes("type"))) fail("SCHEMA_VIOLATION");
     const candidate = {...object(Object.entries(old.attrs).filter(([k]) => !remove.includes(k))), ...updates};
+    if (authorize) { authorize(old, targetType); candidate.type = targetType; }
     if (equal(old.attrs, candidate)) return this.#commit(this.#records, this.#ledger, old, false);
     const record = {...old, attrs: candidate};
     this.#duplicate(record, key);

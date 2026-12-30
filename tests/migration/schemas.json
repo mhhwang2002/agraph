@@ -1,0 +1,1092 @@
+{
+  "v1": {
+    "schemaFormat": "agraph-schema",
+    "schemaFormatVersion": "1.0",
+    "definition": {
+      "id": "TestDomain",
+      "version": "1",
+      "valueProfile": "portable-v1",
+      "typePolicy": "optional",
+      "typeChanges": "allow",
+      "types": {
+        "A": {
+          "kind": "vertex",
+          "additionalAttributes": true,
+          "attributes": {}
+        },
+        "B": {
+          "kind": "vertex",
+          "additionalAttributes": true,
+          "attributes": {
+            "score": {
+              "required": true,
+              "value": {
+                "type": "integer",
+                "min": 0
+              },
+              "default": 0
+            }
+          }
+        },
+        "C": {
+          "kind": "vertex",
+          "additionalAttributes": true,
+          "attributes": {}
+        },
+        "R": {
+          "kind": "edge",
+          "additionalAttributes": true,
+          "attributes": {},
+          "endpoints": [
+            {
+              "src": {
+                "kind": "vertex",
+                "type": "A"
+              },
+              "dst": {
+                "kind": "vertex",
+                "type": "A"
+              }
+            }
+          ]
+        },
+        "S": {
+          "kind": "edge",
+          "additionalAttributes": true,
+          "attributes": {},
+          "endpoints": [
+            {
+              "src": {
+                "kind": "vertex",
+                "type": "B"
+              },
+              "dst": {
+                "kind": "vertex",
+                "type": "A"
+              }
+            },
+            {
+              "src": {
+                "kind": "vertex",
+                "type": "A"
+              },
+              "dst": {
+                "kind": "vertex",
+                "type": "A"
+              }
+            }
+          ]
+        },
+        "Meta": {
+          "kind": "edge",
+          "additionalAttributes": true,
+          "attributes": {},
+          "endpoints": [
+            {
+              "src": {
+                "kind": "edge",
+                "type": "R"
+              },
+              "dst": {
+                "kind": "vertex",
+                "type": "A"
+              }
+            }
+          ]
+        },
+        "NewMeta": {
+          "kind": "edge",
+          "additionalAttributes": true,
+          "attributes": {},
+          "endpoints": [
+            {
+              "src": {
+                "kind": "edge",
+                "type": "S"
+              },
+              "dst": {
+                "kind": "vertex",
+                "type": "A"
+              }
+            }
+          ]
+        }
+      },
+      "typeTransitions": [
+        {
+          "from": "A",
+          "to": "B"
+        },
+        {
+          "from": "B",
+          "to": "A"
+        },
+        {
+          "from": null,
+          "to": "A"
+        },
+        {
+          "from": "R",
+          "to": "S"
+        },
+        {
+          "from": "Meta",
+          "to": "NewMeta"
+        }
+      ]
+    }
+  },
+  "v2": {
+    "schemaFormat": "agraph-schema",
+    "schemaFormatVersion": "1.0",
+    "definition": {
+      "id": "TestDomain",
+      "version": "2",
+      "valueProfile": "portable-v1",
+      "typePolicy": "optional",
+      "typeChanges": "allow",
+      "types": {
+        "A": {
+          "kind": "vertex",
+          "additionalAttributes": true,
+          "attributes": {}
+        },
+        "B": {
+          "kind": "vertex",
+          "additionalAttributes": true,
+          "attributes": {
+            "score": {
+              "required": true,
+              "value": {
+                "type": "integer",
+                "min": 0
+              },
+              "default": 0
+            }
+          }
+        },
+        "C": {
+          "kind": "vertex",
+          "additionalAttributes": true,
+          "attributes": {}
+        },
+        "R": {
+          "kind": "edge",
+          "additionalAttributes": true,
+          "attributes": {},
+          "endpoints": [
+            {
+              "src": {
+                "kind": "vertex",
+                "type": "A"
+              },
+              "dst": {
+                "kind": "vertex",
+                "type": "A"
+              }
+            }
+          ]
+        },
+        "S": {
+          "kind": "edge",
+          "additionalAttributes": true,
+          "attributes": {},
+          "endpoints": [
+            {
+              "src": {
+                "kind": "vertex",
+                "type": "B"
+              },
+              "dst": {
+                "kind": "vertex",
+                "type": "A"
+              }
+            },
+            {
+              "src": {
+                "kind": "vertex",
+                "type": "A"
+              },
+              "dst": {
+                "kind": "vertex",
+                "type": "A"
+              }
+            }
+          ]
+        },
+        "Meta": {
+          "kind": "edge",
+          "additionalAttributes": true,
+          "attributes": {},
+          "endpoints": [
+            {
+              "src": {
+                "kind": "edge",
+                "type": "R"
+              },
+              "dst": {
+                "kind": "vertex",
+                "type": "A"
+              }
+            }
+          ]
+        },
+        "NewMeta": {
+          "kind": "edge",
+          "additionalAttributes": true,
+          "attributes": {},
+          "endpoints": [
+            {
+              "src": {
+                "kind": "edge",
+                "type": "S"
+              },
+              "dst": {
+                "kind": "vertex",
+                "type": "A"
+              }
+            }
+          ]
+        }
+      },
+      "typeTransitions": [
+        {
+          "from": "A",
+          "to": "B"
+        },
+        {
+          "from": "B",
+          "to": "A"
+        },
+        {
+          "from": null,
+          "to": "A"
+        },
+        {
+          "from": "R",
+          "to": "S"
+        },
+        {
+          "from": "Meta",
+          "to": "NewMeta"
+        }
+      ]
+    }
+  },
+  "v3": {
+    "schemaFormat": "agraph-schema",
+    "schemaFormatVersion": "1.0",
+    "definition": {
+      "id": "TestDomain",
+      "version": "3",
+      "valueProfile": "portable-v1",
+      "typePolicy": "required",
+      "typeChanges": "forbid",
+      "types": {
+        "D": {
+          "kind": "vertex",
+          "additionalAttributes": true,
+          "attributes": {
+            "score": {
+              "required": true,
+              "value": {
+                "type": "integer",
+                "min": 0
+              },
+              "default": 0
+            }
+          }
+        },
+        "Link": {
+          "kind": "edge",
+          "additionalAttributes": true,
+          "attributes": {},
+          "endpoints": [
+            {
+              "src": {
+                "kind": "vertex",
+                "type": "D"
+              },
+              "dst": {
+                "kind": "vertex",
+                "type": "D"
+              }
+            }
+          ]
+        },
+        "MetaLink": {
+          "kind": "edge",
+          "additionalAttributes": true,
+          "attributes": {},
+          "endpoints": [
+            {
+              "src": {
+                "kind": "edge",
+                "type": "Link"
+              },
+              "dst": {
+                "kind": "vertex",
+                "type": "D"
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "forbid": {
+    "schemaFormat": "agraph-schema",
+    "schemaFormatVersion": "1.0",
+    "definition": {
+      "id": "TestDomain",
+      "version": "forbid",
+      "valueProfile": "portable-v1",
+      "typePolicy": "optional",
+      "typeChanges": "forbid",
+      "types": {
+        "A": {
+          "kind": "vertex",
+          "additionalAttributes": true,
+          "attributes": {}
+        },
+        "B": {
+          "kind": "vertex",
+          "additionalAttributes": true,
+          "attributes": {
+            "score": {
+              "required": true,
+              "value": {
+                "type": "integer",
+                "min": 0
+              },
+              "default": 0
+            }
+          }
+        },
+        "C": {
+          "kind": "vertex",
+          "additionalAttributes": true,
+          "attributes": {}
+        },
+        "R": {
+          "kind": "edge",
+          "additionalAttributes": true,
+          "attributes": {},
+          "endpoints": [
+            {
+              "src": {
+                "kind": "vertex",
+                "type": "A"
+              },
+              "dst": {
+                "kind": "vertex",
+                "type": "A"
+              }
+            }
+          ]
+        },
+        "S": {
+          "kind": "edge",
+          "additionalAttributes": true,
+          "attributes": {},
+          "endpoints": [
+            {
+              "src": {
+                "kind": "vertex",
+                "type": "B"
+              },
+              "dst": {
+                "kind": "vertex",
+                "type": "A"
+              }
+            },
+            {
+              "src": {
+                "kind": "vertex",
+                "type": "A"
+              },
+              "dst": {
+                "kind": "vertex",
+                "type": "A"
+              }
+            }
+          ]
+        },
+        "Meta": {
+          "kind": "edge",
+          "additionalAttributes": true,
+          "attributes": {},
+          "endpoints": [
+            {
+              "src": {
+                "kind": "edge",
+                "type": "R"
+              },
+              "dst": {
+                "kind": "vertex",
+                "type": "A"
+              }
+            }
+          ]
+        },
+        "NewMeta": {
+          "kind": "edge",
+          "additionalAttributes": true,
+          "attributes": {},
+          "endpoints": [
+            {
+              "src": {
+                "kind": "edge",
+                "type": "S"
+              },
+              "dst": {
+                "kind": "vertex",
+                "type": "A"
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "pair": {
+    "schemaFormat": "agraph-schema",
+    "schemaFormatVersion": "1.0",
+    "definition": {
+      "id": "TestDomain",
+      "version": "pair",
+      "valueProfile": "portable-v1",
+      "typePolicy": "optional",
+      "typeChanges": "allow",
+      "types": {
+        "A": {
+          "kind": "vertex",
+          "additionalAttributes": true,
+          "attributes": {}
+        },
+        "B": {
+          "kind": "vertex",
+          "additionalAttributes": true,
+          "attributes": {
+            "score": {
+              "required": true,
+              "value": {
+                "type": "integer",
+                "min": 0
+              },
+              "default": 0
+            }
+          }
+        },
+        "C": {
+          "kind": "vertex",
+          "additionalAttributes": true,
+          "attributes": {}
+        },
+        "R": {
+          "kind": "edge",
+          "additionalAttributes": true,
+          "attributes": {},
+          "endpoints": [
+            {
+              "src": {
+                "kind": "vertex",
+                "type": "A"
+              },
+              "dst": {
+                "kind": "vertex",
+                "type": "A"
+              }
+            }
+          ]
+        },
+        "S": {
+          "kind": "edge",
+          "additionalAttributes": true,
+          "attributes": {},
+          "endpoints": [
+            {
+              "src": {
+                "kind": "vertex",
+                "type": "B"
+              },
+              "dst": {
+                "kind": "vertex",
+                "type": "A"
+              }
+            },
+            {
+              "src": {
+                "kind": "vertex",
+                "type": "A"
+              },
+              "dst": {
+                "kind": "vertex",
+                "type": "A"
+              }
+            }
+          ]
+        },
+        "Meta": {
+          "kind": "edge",
+          "additionalAttributes": true,
+          "attributes": {},
+          "endpoints": [
+            {
+              "src": {
+                "kind": "edge",
+                "type": "R"
+              },
+              "dst": {
+                "kind": "vertex",
+                "type": "A"
+              }
+            }
+          ]
+        },
+        "NewMeta": {
+          "kind": "edge",
+          "additionalAttributes": true,
+          "attributes": {},
+          "endpoints": [
+            {
+              "src": {
+                "kind": "edge",
+                "type": "S"
+              },
+              "dst": {
+                "kind": "vertex",
+                "type": "A"
+              }
+            }
+          ]
+        }
+      },
+      "pairMultiplicity": [
+        {
+          "id": "one",
+          "edgeType": "S",
+          "max": 1
+        }
+      ],
+      "typeTransitions": [
+        {
+          "from": "R",
+          "to": "S"
+        },
+        {
+          "from": "A",
+          "to": "B"
+        }
+      ]
+    }
+  },
+  "card": {
+    "schemaFormat": "agraph-schema",
+    "schemaFormatVersion": "1.0",
+    "definition": {
+      "id": "TestDomain",
+      "version": "card",
+      "valueProfile": "portable-v1",
+      "typePolicy": "optional",
+      "typeChanges": "allow",
+      "types": {
+        "A": {
+          "kind": "vertex",
+          "additionalAttributes": true,
+          "attributes": {}
+        },
+        "B": {
+          "kind": "vertex",
+          "additionalAttributes": true,
+          "attributes": {
+            "score": {
+              "required": true,
+              "value": {
+                "type": "integer",
+                "min": 0
+              },
+              "default": 0
+            }
+          }
+        },
+        "C": {
+          "kind": "vertex",
+          "additionalAttributes": true,
+          "attributes": {}
+        },
+        "R": {
+          "kind": "edge",
+          "additionalAttributes": true,
+          "attributes": {},
+          "endpoints": [
+            {
+              "src": {
+                "kind": "vertex",
+                "type": "A"
+              },
+              "dst": {
+                "kind": "vertex",
+                "type": "A"
+              }
+            }
+          ]
+        },
+        "S": {
+          "kind": "edge",
+          "additionalAttributes": true,
+          "attributes": {},
+          "endpoints": [
+            {
+              "src": {
+                "kind": "vertex",
+                "type": "B"
+              },
+              "dst": {
+                "kind": "vertex",
+                "type": "A"
+              }
+            },
+            {
+              "src": {
+                "kind": "vertex",
+                "type": "A"
+              },
+              "dst": {
+                "kind": "vertex",
+                "type": "A"
+              }
+            }
+          ]
+        },
+        "Meta": {
+          "kind": "edge",
+          "additionalAttributes": true,
+          "attributes": {},
+          "endpoints": [
+            {
+              "src": {
+                "kind": "edge",
+                "type": "R"
+              },
+              "dst": {
+                "kind": "vertex",
+                "type": "A"
+              }
+            }
+          ]
+        },
+        "NewMeta": {
+          "kind": "edge",
+          "additionalAttributes": true,
+          "attributes": {},
+          "endpoints": [
+            {
+              "src": {
+                "kind": "edge",
+                "type": "S"
+              },
+              "dst": {
+                "kind": "vertex",
+                "type": "A"
+              }
+            }
+          ]
+        }
+      },
+      "cardinality": [
+        {
+          "id": "needed",
+          "on": {
+            "kind": "vertex",
+            "type": "B"
+          },
+          "edgeType": "S",
+          "direction": "outgoing",
+          "min": 1,
+          "max": 2
+        }
+      ],
+      "typeTransitions": [
+        {
+          "from": "A",
+          "to": "B"
+        }
+      ]
+    }
+  },
+  "conflict": {
+    "schemaFormat": "agraph-schema",
+    "schemaFormatVersion": "1.0",
+    "definition": {
+      "id": "TestDomain",
+      "version": "1",
+      "valueProfile": "portable-v1",
+      "typePolicy": "optional",
+      "typeChanges": "allow",
+      "types": {
+        "A": {
+          "kind": "vertex",
+          "additionalAttributes": false,
+          "attributes": {}
+        },
+        "B": {
+          "kind": "vertex",
+          "additionalAttributes": true,
+          "attributes": {
+            "score": {
+              "required": true,
+              "value": {
+                "type": "integer",
+                "min": 0
+              },
+              "default": 0
+            }
+          }
+        },
+        "C": {
+          "kind": "vertex",
+          "additionalAttributes": true,
+          "attributes": {}
+        },
+        "R": {
+          "kind": "edge",
+          "additionalAttributes": true,
+          "attributes": {},
+          "endpoints": [
+            {
+              "src": {
+                "kind": "vertex",
+                "type": "A"
+              },
+              "dst": {
+                "kind": "vertex",
+                "type": "A"
+              }
+            }
+          ]
+        },
+        "S": {
+          "kind": "edge",
+          "additionalAttributes": true,
+          "attributes": {},
+          "endpoints": [
+            {
+              "src": {
+                "kind": "vertex",
+                "type": "B"
+              },
+              "dst": {
+                "kind": "vertex",
+                "type": "A"
+              }
+            },
+            {
+              "src": {
+                "kind": "vertex",
+                "type": "A"
+              },
+              "dst": {
+                "kind": "vertex",
+                "type": "A"
+              }
+            }
+          ]
+        },
+        "Meta": {
+          "kind": "edge",
+          "additionalAttributes": true,
+          "attributes": {},
+          "endpoints": [
+            {
+              "src": {
+                "kind": "edge",
+                "type": "R"
+              },
+              "dst": {
+                "kind": "vertex",
+                "type": "A"
+              }
+            }
+          ]
+        },
+        "NewMeta": {
+          "kind": "edge",
+          "additionalAttributes": true,
+          "attributes": {},
+          "endpoints": [
+            {
+              "src": {
+                "kind": "edge",
+                "type": "S"
+              },
+              "dst": {
+                "kind": "vertex",
+                "type": "A"
+              }
+            }
+          ]
+        }
+      },
+      "typeTransitions": [
+        {
+          "from": "A",
+          "to": "B"
+        },
+        {
+          "from": "B",
+          "to": "A"
+        },
+        {
+          "from": null,
+          "to": "A"
+        },
+        {
+          "from": "R",
+          "to": "S"
+        },
+        {
+          "from": "Meta",
+          "to": "NewMeta"
+        }
+      ]
+    }
+  },
+  "emptyWhitelist": {
+    "schemaFormat": "agraph-schema",
+    "schemaFormatVersion": "1.0",
+    "definition": {
+      "id": "TestDomain",
+      "version": "unknown",
+      "valueProfile": "portable-v1",
+      "typePolicy": "optional",
+      "typeChanges": "allow",
+      "types": {
+        "A": {
+          "kind": "vertex",
+          "additionalAttributes": true,
+          "attributes": {}
+        },
+        "B": {
+          "kind": "vertex",
+          "additionalAttributes": true,
+          "attributes": {
+            "score": {
+              "required": true,
+              "value": {
+                "type": "integer",
+                "min": 0
+              },
+              "default": 0
+            }
+          }
+        },
+        "C": {
+          "kind": "vertex",
+          "additionalAttributes": true,
+          "attributes": {}
+        },
+        "R": {
+          "kind": "edge",
+          "additionalAttributes": true,
+          "attributes": {},
+          "endpoints": [
+            {
+              "src": {
+                "kind": "vertex",
+                "type": "A"
+              },
+              "dst": {
+                "kind": "vertex",
+                "type": "A"
+              }
+            }
+          ]
+        },
+        "S": {
+          "kind": "edge",
+          "additionalAttributes": true,
+          "attributes": {},
+          "endpoints": [
+            {
+              "src": {
+                "kind": "vertex",
+                "type": "B"
+              },
+              "dst": {
+                "kind": "vertex",
+                "type": "A"
+              }
+            },
+            {
+              "src": {
+                "kind": "vertex",
+                "type": "A"
+              },
+              "dst": {
+                "kind": "vertex",
+                "type": "A"
+              }
+            }
+          ]
+        },
+        "Meta": {
+          "kind": "edge",
+          "additionalAttributes": true,
+          "attributes": {},
+          "endpoints": [
+            {
+              "src": {
+                "kind": "edge",
+                "type": "R"
+              },
+              "dst": {
+                "kind": "vertex",
+                "type": "A"
+              }
+            }
+          ]
+        },
+        "NewMeta": {
+          "kind": "edge",
+          "additionalAttributes": true,
+          "attributes": {},
+          "endpoints": [
+            {
+              "src": {
+                "kind": "edge",
+                "type": "S"
+              },
+              "dst": {
+                "kind": "vertex",
+                "type": "A"
+              }
+            }
+          ]
+        }
+      },
+      "typeTransitions": []
+    }
+  },
+  "required": {
+    "schemaFormat": "agraph-schema",
+    "schemaFormatVersion": "1.0",
+    "definition": {
+      "id": "TestDomain",
+      "version": "required",
+      "valueProfile": "portable-v1",
+      "typePolicy": "required",
+      "typeChanges": "allow",
+      "types": {
+        "A": {
+          "kind": "vertex",
+          "additionalAttributes": true,
+          "attributes": {}
+        },
+        "B": {
+          "kind": "vertex",
+          "additionalAttributes": true,
+          "attributes": {
+            "score": {
+              "required": true,
+              "value": {
+                "type": "integer",
+                "min": 0
+              },
+              "default": 0
+            }
+          }
+        },
+        "C": {
+          "kind": "vertex",
+          "additionalAttributes": true,
+          "attributes": {}
+        },
+        "R": {
+          "kind": "edge",
+          "additionalAttributes": true,
+          "attributes": {},
+          "endpoints": [
+            {
+              "src": {
+                "kind": "vertex",
+                "type": "A"
+              },
+              "dst": {
+                "kind": "vertex",
+                "type": "A"
+              }
+            }
+          ]
+        },
+        "S": {
+          "kind": "edge",
+          "additionalAttributes": true,
+          "attributes": {},
+          "endpoints": [
+            {
+              "src": {
+                "kind": "vertex",
+                "type": "B"
+              },
+              "dst": {
+                "kind": "vertex",
+                "type": "A"
+              }
+            },
+            {
+              "src": {
+                "kind": "vertex",
+                "type": "A"
+              },
+              "dst": {
+                "kind": "vertex",
+                "type": "A"
+              }
+            }
+          ]
+        },
+        "Meta": {
+          "kind": "edge",
+          "additionalAttributes": true,
+          "attributes": {},
+          "endpoints": [
+            {
+              "src": {
+                "kind": "edge",
+                "type": "R"
+              },
+              "dst": {
+                "kind": "vertex",
+                "type": "A"
+              }
+            }
+          ]
+        },
+        "NewMeta": {
+          "kind": "edge",
+          "additionalAttributes": true,
+          "attributes": {},
+          "endpoints": [
+            {
+              "src": {
+                "kind": "edge",
+                "type": "S"
+              },
+              "dst": {
+                "kind": "vertex",
+                "type": "A"
+              }
+            }
+          ]
+        }
+      },
+      "typeTransitions": [
+        {
+          "from": "A",
+          "to": "B"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,6629 @@
+{
+  "graphs": {
+    "base": {
+      "format": "agraph-json",
+      "formatVersion": "1.0",
+      "valueProfile": "portable-v1",
+      "structuralProfile": "initial-general",
+      "graphId": "query-fixture",
+      "revision": "11",
+      "payloadKind": "fullGraph",
+      "domainSchema": null,
+      "scope": {
+        "kind": "full"
+      },
+      "entities": [
+        {
+          "id": "A",
+          "kind": "vertex",
+          "attrs": {
+            "number": 10,
+            "name": {
+              "ko": "선수 A",
+              "en": "Player A"
+            },
+            "nil": null
+          }
+        },
+        {
+          "id": "B",
+          "kind": "vertex",
+          "attrs": {}
+        },
+        {
+          "id": "C",
+          "kind": "vertex",
+          "attrs": {}
+        },
+        {
+          "id": "D",
+          "kind": "vertex",
+          "attrs": {}
+        },
+        {
+          "id": "Z",
+          "kind": "vertex",
+          "attrs": {}
+        },
+        {
+          "id": "😀",
+          "kind": "vertex",
+          "attrs": {}
+        },
+        {
+          "id": "",
+          "kind": "vertex",
+          "attrs": {}
+        },
+        {
+          "id": "e1",
+          "kind": "edge",
+          "src": "A",
+          "dst": "B",
+          "attrs": {
+            "type": "Link",
+            "weight": 1
+          }
+        },
+        {
+          "id": "e2",
+          "kind": "edge",
+          "src": "A",
+          "dst": "B",
+          "attrs": {
+            "type": "Link",
+            "weight": 2
+          }
+        },
+        {
+          "id": "e3",
+          "kind": "edge",
+          "src": "B",
+          "dst": "C",
+          "attrs": {
+            "type": "Link"
+          }
+        },
+        {
+          "id": "e4",
+          "kind": "edge",
+          "src": "C",
+          "dst": "A",
+          "attrs": {
+            "type": "Link"
+          }
+        },
+        {
+          "id": "loop",
+          "kind": "edge",
+          "src": "B",
+          "dst": "B",
+          "attrs": {
+            "type": "Loop"
+          }
+        },
+        {
+          "id": "meta",
+          "kind": "edge",
+          "src": "D",
+          "dst": "e1",
+          "attrs": {
+            "type": "Meta"
+          }
+        },
+        {
+          "id": "meta2",
+          "kind": "edge",
+          "src": "meta",
+          "dst": "C",
+          "attrs": {
+            "type": "Meta"
+          }
+        },
+        {
+          "id": "other",
+          "kind": "edge",
+          "src": "A",
+          "dst": "D",
+          "attrs": {
+            "type": "Other"
+          }
+        }
+      ]
+    },
+    "demo": {
+      "format": "agraph-json",
+      "formatVersion": "1.0",
+      "valueProfile": "portable-v1",
+      "structuralProfile": "initial-general",
+      "graphId": "SPORTS-001",
+      "revision": "26",
+      "payloadKind": "fullGraph",
+      "domainSchema": {
+        "id": "GetRankPoint",
+        "version": "demo-2"
+      },
+      "scope": {
+        "kind": "full"
+      },
+      "entities": [
+        {
+          "id": "P001",
+          "kind": "vertex",
+          "attrs": {
+            "type": "Player",
+            "names": {
+              "ko": "김민수",
+              "en": "Minsu Kim"
+            },
+            "nativeLanguage": "ko",
+            "active": true
+          }
+        },
+        {
+          "id": "P002",
+          "kind": "vertex",
+          "attrs": {
+            "type": "Player",
+            "names": {
+              "en": "Alex Lee"
+            },
+            "active": true
+          }
+        },
+        {
+          "id": "P003",
+          "kind": "vertex",
+          "attrs": {
+            "type": "Player",
+            "names": {
+              "en": "Jordan Park"
+            },
+            "active": true
+          }
+        },
+        {
+          "id": "P004",
+          "kind": "vertex",
+          "attrs": {
+            "type": "Player",
+            "names": {
+              "en": "Casey Choi"
+            },
+            "active": true
+          }
+        },
+        {
+          "id": "S001",
+          "kind": "vertex",
+          "attrs": {
+            "type": "Sport",
+            "name": "Tennis"
+          }
+        },
+        {
+          "id": "S002",
+          "kind": "vertex",
+          "attrs": {
+            "type": "Sport",
+            "name": "Pickleball"
+          }
+        },
+        {
+          "id": "C001",
+          "kind": "vertex",
+          "attrs": {
+            "type": "Club",
+            "name": "Club A"
+          }
+        },
+        {
+          "id": "C002",
+          "kind": "vertex",
+          "attrs": {
+            "type": "Club",
+            "name": "Club B"
+          }
+        },
+        {
+          "id": "L001",
+          "kind": "vertex",
+          "attrs": {
+            "type": "League",
+            "name": "Tennis League A"
+          }
+        },
+        {
+          "id": "L002",
+          "kind": "vertex",
+          "attrs": {
+            "type": "League",
+            "name": "Pickleball League B"
+          }
+        },
+        {
+          "id": "M001",
+          "kind": "vertex",
+          "attrs": {
+            "type": "SinglesMatch",
+            "status": "completed"
+          }
+        },
+        {
+          "id": "M002",
+          "kind": "vertex",
+          "attrs": {
+            "type": "DoublesMatch",
+            "status": "completed"
+          }
+        },
+        {
+          "id": "T001",
+          "kind": "vertex",
+          "attrs": {
+            "type": "DoublesTeam"
+          }
+        },
+        {
+          "id": "T002",
+          "kind": "vertex",
+          "attrs": {
+            "type": "DoublesTeam"
+          }
+        },
+        {
+          "id": "E001",
+          "kind": "edge",
+          "src": "P001",
+          "dst": "S001",
+          "attrs": {
+            "type": "Plays"
+          }
+        },
+        {
+          "id": "E002",
+          "kind": "edge",
+          "src": "P001",
+          "dst": "S002",
+          "attrs": {
+            "type": "Plays"
+          }
+        },
+        {
+          "id": "E003",
+          "kind": "edge",
+          "src": "P002",
+          "dst": "S001",
+          "attrs": {
+            "type": "Plays"
+          }
+        },
+        {
+          "id": "E004",
+          "kind": "edge",
+          "src": "C001",
+          "dst": "L001",
+          "attrs": {
+            "type": "Operates"
+          }
+        },
+        {
+          "id": "E005",
+          "kind": "edge",
+          "src": "C002",
+          "dst": "L002",
+          "attrs": {
+            "type": "Operates"
+          }
+        },
+        {
+          "id": "E006",
+          "kind": "edge",
+          "src": "L001",
+          "dst": "S001",
+          "attrs": {
+            "type": "LeagueSport"
+          }
+        },
+        {
+          "id": "E007",
+          "kind": "edge",
+          "src": "L002",
+          "dst": "S002",
+          "attrs": {
+            "type": "LeagueSport"
+          }
+        },
+        {
+          "id": "E008",
+          "kind": "edge",
+          "src": "E001",
+          "dst": "L001",
+          "attrs": {
+            "type": "ParticipatesIn",
+            "rankingPoint": 1200
+          }
+        },
+        {
+          "id": "E009",
+          "kind": "edge",
+          "src": "E002",
+          "dst": "L002",
+          "attrs": {
+            "type": "ParticipatesIn",
+            "rankingPoint": 800
+          }
+        },
+        {
+          "id": "E010",
+          "kind": "edge",
+          "src": "P001",
+          "dst": "M001",
+          "attrs": {
+            "type": "PlayedIn",
+            "scores": [
+              6,
+              4,
+              6
+            ]
+          }
+        },
+        {
+          "id": "E011",
+          "kind": "edge",
+          "src": "P002",
+          "dst": "M001",
+          "attrs": {
+            "type": "PlayedIn",
+            "scores": [
+              3,
+              6,
+              2
+            ]
+          }
+        },
+        {
+          "id": "E012",
+          "kind": "edge",
+          "src": "M001",
+          "dst": "L001",
+          "attrs": {
+            "type": "MatchIn"
+          }
+        },
+        {
+          "id": "E013",
+          "kind": "edge",
+          "src": "P003",
+          "dst": "S001",
+          "attrs": {
+            "type": "Plays"
+          }
+        },
+        {
+          "id": "E014",
+          "kind": "edge",
+          "src": "P004",
+          "dst": "S001",
+          "attrs": {
+            "type": "Plays"
+          }
+        },
+        {
+          "id": "E015",
+          "kind": "edge",
+          "src": "E003",
+          "dst": "L001",
+          "attrs": {
+            "type": "ParticipatesIn",
+            "rankingPoint": 0
+          }
+        },
+        {
+          "id": "E016",
+          "kind": "edge",
+          "src": "E013",
+          "dst": "L001",
+          "attrs": {
+            "type": "ParticipatesIn",
+            "rankingPoint": 0
+          }
+        },
+        {
+          "id": "E017",
+          "kind": "edge",
+          "src": "E014",
+          "dst": "L001",
+          "attrs": {
+            "type": "ParticipatesIn",
+            "rankingPoint": 0
+          }
+        },
+        {
+          "id": "E018",
+          "kind": "edge",
+          "src": "P001",
+          "dst": "T001",
+          "attrs": {
+            "type": "MemberOf"
+          }
+        },
+        {
+          "id": "E019",
+          "kind": "edge",
+          "src": "P002",
+          "dst": "T001",
+          "attrs": {
+            "type": "MemberOf"
+          }
+        },
+        {
+          "id": "E020",
+          "kind": "edge",
+          "src": "P003",
+          "dst": "T002",
+          "attrs": {
+            "type": "MemberOf"
+          }
+        },
+        {
+          "id": "E021",
+          "kind": "edge",
+          "src": "P004",
+          "dst": "T002",
+          "attrs": {
+            "type": "MemberOf"
+          }
+        },
+        {
+          "id": "E022",
+          "kind": "edge",
+          "src": "T001",
+          "dst": "M002",
+          "attrs": {
+            "type": "PlayedIn",
+            "scores": [
+              6,
+              6
+            ]
+          }
+        },
+        {
+          "id": "E023",
+          "kind": "edge",
+          "src": "T002",
+          "dst": "M002",
+          "attrs": {
+            "type": "PlayedIn",
+            "scores": [
+              4,
+              3
+            ]
+          }
+        },
+        {
+          "id": "E024",
+          "kind": "edge",
+          "src": "M002",
+          "dst": "L001",
+          "attrs": {
+            "type": "MatchIn"
+          }
+        }
+      ]
+    },
+    "closed": {
+      "format": "agraph-json",
+      "formatVersion": "1.0",
+      "valueProfile": "portable-v1",
+      "structuralProfile": "initial-general",
+      "graphId": "query-fixture",
+      "revision": "11",
+      "payloadKind": "partialGraph",
+      "domainSchema": null,
+      "scope": {
+        "kind": "scoped",
+        "scopeId": "test",
+        "scopeVersion": "1",
+        "coverage": "complete"
+      },
+      "entities": [
+        {
+          "id": "A",
+          "kind": "vertex",
+          "attrs": {
+            "number": 10,
+            "name": {
+              "ko": "선수 A",
+              "en": "Player A"
+            },
+            "nil": null
+          }
+        },
+        {
+          "id": "B",
+          "kind": "vertex",
+          "attrs": {}
+        },
+        {
+          "id": "e1",
+          "kind": "edge",
+          "src": "A",
+          "dst": "B",
+          "attrs": {
+            "type": "Link",
+            "weight": 1
+          }
+        }
+      ]
+    },
+    "empty": {
+      "format": "agraph-json",
+      "formatVersion": "1.0",
+      "valueProfile": "portable-v1",
+      "structuralProfile": "initial-general",
+      "graphId": "query-fixture",
+      "revision": "11",
+      "payloadKind": "partialGraph",
+      "domainSchema": null,
+      "scope": {
+        "kind": "scoped",
+        "scopeId": "test",
+        "scopeVersion": "1",
+        "coverage": "complete"
+      },
+      "entities": []
+    },
+    "incomplete": {
+      "format": "agraph-json",
+      "formatVersion": "1.0",
+      "valueProfile": "portable-v1",
+      "structuralProfile": "initial-general",
+      "graphId": "query-fixture",
+      "revision": "11",
+      "payloadKind": "partialGraph",
+      "domainSchema": null,
+      "scope": {
+        "kind": "scoped",
+        "scopeId": "test",
+        "scopeVersion": "1",
+        "coverage": "incomplete"
+      },
+      "entities": [
+        {
+          "id": "A",
+          "kind": "vertex",
+          "attrs": {
+            "number": 10,
+            "name": {
+              "ko": "선수 A",
+              "en": "Player A"
+            },
+            "nil": null
+          }
+        }
+      ]
+    },
+    "onePlayer": {
+      "format": "agraph-json",
+      "formatVersion": "1.0",
+      "valueProfile": "portable-v1",
+      "structuralProfile": "initial-general",
+      "graphId": "SPORTS-001",
+      "revision": "26",
+      "payloadKind": "partialGraph",
+      "domainSchema": {
+        "id": "GetRankPoint",
+        "version": "demo-2"
+      },
+      "scope": {
+        "kind": "scoped",
+        "scopeId": "test",
+        "scopeVersion": "1",
+        "coverage": "complete"
+      },
+      "entities": [
+        {
+          "id": "P001",
+          "kind": "vertex",
+          "attrs": {
+            "type": "Player",
+            "names": {
+              "ko": "김민수",
+              "en": "Minsu Kim"
+            },
+            "nativeLanguage": "ko",
+            "active": true
+          }
+        },
+        {
+          "id": "M001",
+          "kind": "vertex",
+          "attrs": {
+            "type": "SinglesMatch",
+            "status": "completed"
+          }
+        },
+        {
+          "id": "E010",
+          "kind": "edge",
+          "src": "P001",
+          "dst": "M001",
+          "attrs": {
+            "type": "PlayedIn",
+            "scores": [
+              6,
+              4,
+              6
+            ]
+          }
+        }
+      ]
+    },
+    "twoPlayers": {
+      "format": "agraph-json",
+      "formatVersion": "1.0",
+      "valueProfile": "portable-v1",
+      "structuralProfile": "initial-general",
+      "graphId": "SPORTS-001",
+      "revision": "26",
+      "payloadKind": "partialGraph",
+      "domainSchema": {
+        "id": "GetRankPoint",
+        "version": "demo-2"
+      },
+      "scope": {
+        "kind": "scoped",
+        "scopeId": "test",
+        "scopeVersion": "1",
+        "coverage": "complete"
+      },
+      "entities": [
+        {
+          "id": "P001",
+          "kind": "vertex",
+          "attrs": {
+            "type": "Player",
+            "names": {
+              "ko": "김민수",
+              "en": "Minsu Kim"
+            },
+            "nativeLanguage": "ko",
+            "active": true
+          }
+        },
+        {
+          "id": "P002",
+          "kind": "vertex",
+          "attrs": {
+            "type": "Player",
+            "names": {
+              "en": "Alex Lee"
+            },
+            "active": true
+          }
+        },
+        {
+          "id": "M001",
+          "kind": "vertex",
+          "attrs": {
+            "type": "SinglesMatch",
+            "status": "completed"
+          }
+        },
+        {
+          "id": "E010",
+          "kind": "edge",
+          "src": "P001",
+          "dst": "M001",
+          "attrs": {
+            "type": "PlayedIn",
+            "scores": [
+              6,
+              4,
+              6
+            ]
+          }
+        },
+        {
+          "id": "E011",
+          "kind": "edge",
+          "src": "P002",
+          "dst": "M001",
+          "attrs": {
+            "type": "PlayedIn",
+            "scores": [
+              3,
+              6,
+              2
+            ]
+          }
+        }
+      ]
+    },
+    "oneTeam": {
+      "format": "agraph-json",
+      "formatVersion": "1.0",
+      "valueProfile": "portable-v1",
+      "structuralProfile": "initial-general",
+      "graphId": "SPORTS-001",
+      "revision": "26",
+      "payloadKind": "partialGraph",
+      "domainSchema": {
+        "id": "GetRankPoint",
+        "version": "demo-2"
+      },
+      "scope": {
+        "kind": "scoped",
+        "scopeId": "test",
+        "scopeVersion": "1",
+        "coverage": "complete"
+      },
+      "entities": [
+        {
+          "id": "M002",
+          "kind": "vertex",
+          "attrs": {
+            "type": "DoublesMatch",
+            "status": "completed"
+          }
+        },
+        {
+          "id": "T001",
+          "kind": "vertex",
+          "attrs": {
+            "type": "DoublesTeam"
+          }
+        },
+        {
+          "id": "E022",
+          "kind": "edge",
+          "src": "T001",
+          "dst": "M002",
+          "attrs": {
+            "type": "PlayedIn",
+            "scores": [
+              6,
+              6
+            ]
+          }
+        }
+      ]
+    },
+    "view": {
+      "format": "agraph-json",
+      "formatVersion": "1.0",
+      "valueProfile": "portable-v1",
+      "structuralProfile": "initial-general",
+      "graphId": "query-fixture",
+      "revision": "11",
+      "payloadKind": "partialView",
+      "domainSchema": null,
+      "scope": {
+        "kind": "scoped",
+        "scopeId": "test",
+        "scopeVersion": "1",
+        "coverage": "complete"
+      },
+      "entities": [
+        {
+          "id": "A",
+          "kind": "vertex",
+          "attrs": {
+            "nil": null
+          },
+          "attrsCompleteness": "partial"
+        },
+        {
+          "id": "B",
+          "kind": "vertex",
+          "attrs": {},
+          "attrsCompleteness": "complete"
+        },
+        {
+          "id": "C",
+          "kind": "vertex",
+          "attrs": {
+            "number": 3
+          },
+          "attrsCompleteness": "partial"
+        },
+        {
+          "id": "e1",
+          "kind": "edge",
+          "attrs": {},
+          "attrsCompleteness": "partial",
+          "src": "A"
+        }
+      ]
+    },
+    "typedView": {
+      "format": "agraph-json",
+      "formatVersion": "1.0",
+      "valueProfile": "portable-v1",
+      "structuralProfile": "initial-general",
+      "graphId": "SPORTS-001",
+      "revision": "26",
+      "payloadKind": "partialView",
+      "domainSchema": {
+        "id": "GetRankPoint",
+        "version": "demo-2"
+      },
+      "scope": {
+        "kind": "scoped",
+        "scopeId": "test",
+        "scopeVersion": "1",
+        "coverage": "complete"
+      },
+      "entities": [
+        {
+          "id": "P001",
+          "kind": "vertex",
+          "attrs": {
+            "type": "Player"
+          },
+          "attrsCompleteness": "partial"
+        },
+        {
+          "id": "E010",
+          "kind": "edge",
+          "attrs": {
+            "type": "PlayedIn"
+          },
+          "attrsCompleteness": "partial",
+          "dst": "M001"
+        }
+      ]
+    },
+    "typedBadView": {
+      "format": "agraph-json",
+      "formatVersion": "1.0",
+      "valueProfile": "portable-v1",
+      "structuralProfile": "initial-general",
+      "graphId": "SPORTS-001",
+      "revision": "26",
+      "payloadKind": "partialView",
+      "domainSchema": {
+        "id": "GetRankPoint",
+        "version": "demo-2"
+      },
+      "scope": {
+        "kind": "scoped",
+        "scopeId": "test",
+        "scopeVersion": "1",
+        "coverage": "complete"
+      },
+      "entities": [
+        {
+          "id": "P001",
+          "kind": "vertex",
+          "attrs": {
+            "type": "Player",
+            "active": null
+          },
+          "attrsCompleteness": "partial"
+        }
+      ]
+    },
+    "threePlayers": {
+      "format": "agraph-json",
+      "formatVersion": "1.0",
+      "valueProfile": "portable-v1",
+      "structuralProfile": "initial-general",
+      "graphId": "SPORTS-001",
+      "revision": "26",
+      "payloadKind": "partialGraph",
+      "domainSchema": {
+        "id": "GetRankPoint",
+        "version": "demo-2"
+      },
+      "scope": {
+        "kind": "scoped",
+        "scopeId": "test",
+        "scopeVersion": "1",
+        "coverage": "complete"
+      },
+      "entities": [
+        {
+          "id": "P001",
+          "kind": "vertex",
+          "attrs": {
+            "type": "Player",
+            "names": {
+              "ko": "김민수",
+              "en": "Minsu Kim"
+            },
+            "nativeLanguage": "ko",
+            "active": true
+          }
+        },
+        {
+          "id": "P002",
+          "kind": "vertex",
+          "attrs": {
+            "type": "Player",
+            "names": {
+              "en": "Alex Lee"
+            },
+            "active": true
+          }
+        },
+        {
+          "id": "P003",
+          "kind": "vertex",
+          "attrs": {
+            "type": "Player",
+            "names": {
+              "en": "Jordan Park"
+            },
+            "active": true
+          }
+        },
+        {
+          "id": "M001",
+          "kind": "vertex",
+          "attrs": {
+            "type": "SinglesMatch",
+            "status": "completed"
+          }
+        },
+        {
+          "id": "E010",
+          "kind": "edge",
+          "src": "P001",
+          "dst": "M001",
+          "attrs": {
+            "type": "PlayedIn",
+            "scores": [
+              6,
+              4,
+              6
+            ]
+          }
+        },
+        {
+          "id": "E011",
+          "kind": "edge",
+          "src": "P002",
+          "dst": "M001",
+          "attrs": {
+            "type": "PlayedIn",
+            "scores": [
+              3,
+              6,
+              2
+            ]
+          }
+        },
+        {
+          "id": "E025",
+          "kind": "edge",
+          "src": "P003",
+          "dst": "M001",
+          "attrs": {
+            "type": "PlayedIn",
+            "scores": [
+              1,
+              2
+            ]
+          }
+        }
+      ]
+    },
+    "badAttrs": {
+      "format": "agraph-json",
+      "formatVersion": "1.0",
+      "valueProfile": "portable-v1",
+      "structuralProfile": "initial-general",
+      "graphId": "SPORTS-001",
+      "revision": "26",
+      "payloadKind": "partialGraph",
+      "domainSchema": {
+        "id": "GetRankPoint",
+        "version": "demo-2"
+      },
+      "scope": {
+        "kind": "scoped",
+        "scopeId": "test",
+        "scopeVersion": "1",
+        "coverage": "complete"
+      },
+      "entities": [
+        {
+          "id": "P001",
+          "kind": "vertex",
+          "attrs": {
+            "type": "Player",
+            "nativeLanguage": "ko",
+            "active": true
+          }
+        }
+      ]
+    },
+    "wrongEndpoints": {
+      "format": "agraph-json",
+      "formatVersion": "1.0",
+      "valueProfile": "portable-v1",
+      "structuralProfile": "initial-general",
+      "graphId": "SPORTS-001",
+      "revision": "26",
+      "payloadKind": "partialGraph",
+      "domainSchema": {
+        "id": "GetRankPoint",
+        "version": "demo-2"
+      },
+      "scope": {
+        "kind": "scoped",
+        "scopeId": "test",
+        "scopeVersion": "1",
+        "coverage": "complete"
+      },
+      "entities": [
+        {
+          "id": "C001",
+          "kind": "vertex",
+          "attrs": {
+            "type": "Club",
+            "name": "Club A"
+          }
+        },
+        {
+          "id": "M001",
+          "kind": "vertex",
+          "attrs": {
+            "type": "SinglesMatch",
+            "status": "completed"
+          }
+        },
+        {
+          "id": "bad",
+          "kind": "edge",
+          "src": "C001",
+          "dst": "M001",
+          "attrs": {
+            "type": "PlayedIn",
+            "scores": [
+              1,
+              2
+            ]
+          }
+        }
+      ]
+    },
+    "pairOver": {
+      "format": "agraph-json",
+      "formatVersion": "1.0",
+      "valueProfile": "portable-v1",
+      "structuralProfile": "initial-general",
+      "graphId": "SPORTS-001",
+      "revision": "26",
+      "payloadKind": "partialGraph",
+      "domainSchema": {
+        "id": "GetRankPoint",
+        "version": "demo-2"
+      },
+      "scope": {
+        "kind": "scoped",
+        "scopeId": "test",
+        "scopeVersion": "1",
+        "coverage": "complete"
+      },
+      "entities": [
+        {
+          "id": "P001",
+          "kind": "vertex",
+          "attrs": {
+            "type": "Player",
+            "names": {
+              "ko": "김민수",
+              "en": "Minsu Kim"
+            },
+            "nativeLanguage": "ko",
+            "active": true
+          }
+        },
+        {
+          "id": "M001",
+          "kind": "vertex",
+          "attrs": {
+            "type": "SinglesMatch",
+            "status": "completed"
+          }
+        },
+        {
+          "id": "E010",
+          "kind": "edge",
+          "src": "P001",
+          "dst": "M001",
+          "attrs": {
+            "type": "PlayedIn",
+            "scores": [
+              6,
+              4,
+              6
+            ]
+          }
+        },
+        {
+          "id": "E025",
+          "kind": "edge",
+          "src": "P001",
+          "dst": "M001",
+          "attrs": {
+            "type": "PlayedIn",
+            "scores": [
+              1,
+              2
+            ]
+          }
+        }
+      ]
+    },
+    "embedded": {
+      "format": "agraph-json",
+      "formatVersion": "1.0",
+      "valueProfile": "portable-v1",
+      "structuralProfile": "initial-general",
+      "graphId": "SPORTS-001",
+      "revision": "26",
+      "payloadKind": "partialGraph",
+      "domainSchema": {
+        "id": "GetRankPoint",
+        "version": "demo-2"
+      },
+      "scope": {
+        "kind": "scoped",
+        "scopeId": "test",
+        "scopeVersion": "1",
+        "coverage": "complete"
+      },
+      "entities": [
+        {
+          "id": "P001",
+          "kind": "vertex",
+          "attrs": {
+            "type": "Player",
+            "names": {
+              "ko": "김민수",
+              "en": "Minsu Kim"
+            },
+            "nativeLanguage": "ko",
+            "active": true
+          }
+        },
+        {
+          "id": "M001",
+          "kind": "vertex",
+          "attrs": {
+            "type": "SinglesMatch",
+            "status": "completed"
+          }
+        },
+        {
+          "id": "E010",
+          "kind": "edge",
+          "src": "P001",
+          "dst": "M001",
+          "attrs": {
+            "type": "PlayedIn",
+            "scores": [
+              6,
+              4,
+              6
+            ]
+          }
+        }
+      ],
+      "schemaDefinition": {
+        "schemaFormat": "agraph-schema",
+        "schemaFormatVersion": "1.0",
+        "definition": {
+          "id": "GetRankPoint",
+          "version": "demo-2",
+          "valueProfile": "portable-v1",
+          "typePolicy": "required",
+          "typeChanges": "allow",
+          "types": {
+            "Player": {
+              "kind": "vertex",
+              "additionalAttributes": false,
+              "attributes": {
+                "names": {
+                  "required": true,
+                  "value": {
+                    "type": "map",
+                    "values": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "minEntries": 1
+                  }
+                },
+                "nativeLanguage": {
+                  "required": false,
+                  "value": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "active": {
+                  "required": true,
+                  "value": {
+                    "type": "boolean"
+                  },
+                  "default": true
+                }
+              }
+            },
+            "Sport": {
+              "kind": "vertex",
+              "additionalAttributes": false,
+              "attributes": {
+                "name": {
+                  "required": true,
+                  "value": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            },
+            "Club": {
+              "kind": "vertex",
+              "additionalAttributes": false,
+              "attributes": {
+                "name": {
+                  "required": true,
+                  "value": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            },
+            "League": {
+              "kind": "vertex",
+              "additionalAttributes": false,
+              "attributes": {
+                "name": {
+                  "required": true,
+                  "value": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            },
+            "SinglesMatch": {
+              "kind": "vertex",
+              "additionalAttributes": false,
+              "attributes": {
+                "status": {
+                  "required": true,
+                  "value": {
+                    "type": "string",
+                    "enum": [
+                      "scheduled",
+                      "completed"
+                    ]
+                  },
+                  "default": "scheduled"
+                }
+              }
+            },
+            "DoublesMatch": {
+              "kind": "vertex",
+              "additionalAttributes": false,
+              "attributes": {
+                "status": {
+                  "required": true,
+                  "value": {
+                    "type": "string",
+                    "enum": [
+                      "scheduled",
+                      "completed"
+                    ]
+                  },
+                  "default": "scheduled"
+                }
+              }
+            },
+            "DoublesTeam": {
+              "kind": "vertex",
+              "additionalAttributes": false,
+              "attributes": {}
+            },
+            "Plays": {
+              "kind": "edge",
+              "additionalAttributes": false,
+              "attributes": {},
+              "endpoints": [
+                {
+                  "src": {
+                    "kind": "vertex",
+                    "type": "Player"
+                  },
+                  "dst": {
+                    "kind": "vertex",
+                    "type": "Sport"
+                  }
+                }
+              ]
+            },
+            "Operates": {
+              "kind": "edge",
+              "additionalAttributes": false,
+              "attributes": {},
+              "endpoints": [
+                {
+                  "src": {
+                    "kind": "vertex",
+                    "type": "Club"
+                  },
+                  "dst": {
+                    "kind": "vertex",
+                    "type": "League"
+                  }
+                }
+              ]
+            },
+            "LeagueSport": {
+              "kind": "edge",
+              "additionalAttributes": false,
+              "attributes": {},
+              "endpoints": [
+                {
+                  "src": {
+                    "kind": "vertex",
+                    "type": "League"
+                  },
+                  "dst": {
+                    "kind": "vertex",
+                    "type": "Sport"
+                  }
+                }
+              ]
+            },
+            "ParticipatesIn": {
+              "kind": "edge",
+              "additionalAttributes": false,
+              "attributes": {
+                "rankingPoint": {
+                  "required": true,
+                  "value": {
+                    "type": "integer",
+                    "min": 0
+                  },
+                  "default": 0
+                }
+              },
+              "endpoints": [
+                {
+                  "src": {
+                    "kind": "edge",
+                    "type": "Plays"
+                  },
+                  "dst": {
+                    "kind": "vertex",
+                    "type": "League"
+                  }
+                }
+              ]
+            },
+            "MemberOf": {
+              "kind": "edge",
+              "additionalAttributes": false,
+              "attributes": {},
+              "endpoints": [
+                {
+                  "src": {
+                    "kind": "vertex",
+                    "type": "Player"
+                  },
+                  "dst": {
+                    "kind": "vertex",
+                    "type": "DoublesTeam"
+                  }
+                }
+              ]
+            },
+            "PlayedIn": {
+              "kind": "edge",
+              "additionalAttributes": false,
+              "attributes": {
+                "role": {
+                  "required": false,
+                  "value": {
+                    "type": "string"
+                  }
+                },
+                "scores": {
+                  "required": false,
+                  "value": {
+                    "type": "list",
+                    "items": {
+                      "type": "integer",
+                      "min": 0
+                    },
+                    "minItems": 1
+                  }
+                }
+              },
+              "endpoints": [
+                {
+                  "src": {
+                    "kind": "vertex",
+                    "type": "Player"
+                  },
+                  "dst": {
+                    "kind": "vertex",
+                    "type": "SinglesMatch"
+                  }
+                },
+                {
+                  "src": {
+                    "kind": "vertex",
+                    "type": "DoublesTeam"
+                  },
+                  "dst": {
+                    "kind": "vertex",
+                    "type": "DoublesMatch"
+                  }
+                }
+              ]
+            },
+            "MatchIn": {
+              "kind": "edge",
+              "additionalAttributes": false,
+              "attributes": {},
+              "endpoints": [
+                {
+                  "src": {
+                    "kind": "vertex",
+                    "type": "SinglesMatch"
+                  },
+                  "dst": {
+                    "kind": "vertex",
+                    "type": "League"
+                  }
+                },
+                {
+                  "src": {
+                    "kind": "vertex",
+                    "type": "DoublesMatch"
+                  },
+                  "dst": {
+                    "kind": "vertex",
+                    "type": "League"
+                  }
+                }
+              ]
+            }
+          },
+          "cardinality": [
+            {
+              "id": "singlesPlayers",
+              "on": {
+                "kind": "vertex",
+                "type": "SinglesMatch"
+              },
+              "edgeType": "PlayedIn",
+              "direction": "incoming",
+              "min": 2,
+              "max": 2,
+              "count": "distinctEntities"
+            },
+            {
+              "id": "doublesTeams",
+              "on": {
+                "kind": "vertex",
+                "type": "DoublesMatch"
+              },
+              "edgeType": "PlayedIn",
+              "direction": "incoming",
+              "min": 2,
+              "max": 2,
+              "count": "distinctEntities"
+            },
+            {
+              "id": "doublesTeamMembers",
+              "on": {
+                "kind": "vertex",
+                "type": "DoublesTeam"
+              },
+              "edgeType": "MemberOf",
+              "direction": "incoming",
+              "min": 2,
+              "max": 2,
+              "count": "distinctEntities"
+            },
+            {
+              "id": "teamMatch",
+              "on": {
+                "kind": "vertex",
+                "type": "DoublesTeam"
+              },
+              "edgeType": "PlayedIn",
+              "direction": "outgoing",
+              "min": 1,
+              "max": 1,
+              "count": "edges"
+            },
+            {
+              "id": "matchLeague",
+              "on": {
+                "kind": "vertex",
+                "type": "SinglesMatch"
+              },
+              "edgeType": "MatchIn",
+              "direction": "outgoing",
+              "min": 1,
+              "max": 1,
+              "count": "edges"
+            },
+            {
+              "id": "doublesMatchLeague",
+              "on": {
+                "kind": "vertex",
+                "type": "DoublesMatch"
+              },
+              "edgeType": "MatchIn",
+              "direction": "outgoing",
+              "min": 1,
+              "max": 1,
+              "count": "edges"
+            },
+            {
+              "id": "leagueClub",
+              "on": {
+                "kind": "vertex",
+                "type": "League"
+              },
+              "edgeType": "Operates",
+              "direction": "incoming",
+              "min": 1,
+              "max": 1,
+              "count": "edges"
+            },
+            {
+              "id": "leagueSport",
+              "on": {
+                "kind": "vertex",
+                "type": "League"
+              },
+              "edgeType": "LeagueSport",
+              "direction": "outgoing",
+              "min": 1,
+              "max": 1,
+              "count": "edges"
+            }
+          ],
+          "pairMultiplicity": [
+            {
+              "id": "onePlaysPerSport",
+              "edgeType": "Plays",
+              "max": 1
+            },
+            {
+              "id": "onePlayedInPerPair",
+              "edgeType": "PlayedIn",
+              "max": 1
+            },
+            {
+              "id": "oneMemberOfPerPair",
+              "edgeType": "MemberOf",
+              "max": 1
+            },
+            {
+              "id": "oneParticipationPerPair",
+              "edgeType": "ParticipatesIn",
+              "max": 1
+            }
+          ]
+        }
+      }
+    },
+    "badEmbedded": {
+      "format": "agraph-json",
+      "formatVersion": "1.0",
+      "valueProfile": "portable-v1",
+      "structuralProfile": "initial-general",
+      "graphId": "SPORTS-001",
+      "revision": "26",
+      "payloadKind": "partialGraph",
+      "domainSchema": {
+        "id": "GetRankPoint",
+        "version": "demo-2"
+      },
+      "scope": {
+        "kind": "scoped",
+        "scopeId": "test",
+        "scopeVersion": "1",
+        "coverage": "complete"
+      },
+      "entities": [
+        {
+          "id": "P001",
+          "kind": "vertex",
+          "attrs": {
+            "type": "Player",
+            "names": {
+              "ko": "김민수",
+              "en": "Minsu Kim"
+            },
+            "nativeLanguage": "ko",
+            "active": true
+          }
+        },
+        {
+          "id": "M001",
+          "kind": "vertex",
+          "attrs": {
+            "type": "SinglesMatch",
+            "status": "completed"
+          }
+        },
+        {
+          "id": "E010",
+          "kind": "edge",
+          "src": "P001",
+          "dst": "M001",
+          "attrs": {
+            "type": "PlayedIn",
+            "scores": [
+              6,
+              4,
+              6
+            ]
+          }
+        }
+      ],
+      "schemaDefinition": {
+        "schemaFormat": "agraph-schema",
+        "schemaFormatVersion": "1.0",
+        "definition": {
+          "id": "GetRankPoint",
+          "version": "wrong",
+          "valueProfile": "portable-v1",
+          "typePolicy": "required",
+          "typeChanges": "allow",
+          "types": {
+            "Player": {
+              "kind": "vertex",
+              "additionalAttributes": false,
+              "attributes": {
+                "names": {
+                  "required": true,
+                  "value": {
+                    "type": "map",
+                    "values": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "minEntries": 1
+                  }
+                },
+                "nativeLanguage": {
+                  "required": false,
+                  "value": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "active": {
+                  "required": true,
+                  "value": {
+                    "type": "boolean"
+                  },
+                  "default": true
+                }
+              }
+            },
+            "Sport": {
+              "kind": "vertex",
+              "additionalAttributes": false,
+              "attributes": {
+                "name": {
+                  "required": true,
+                  "value": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            },
+            "Club": {
+              "kind": "vertex",
+              "additionalAttributes": false,
+              "attributes": {
+                "name": {
+                  "required": true,
+                  "value": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            },
+            "League": {
+              "kind": "vertex",
+              "additionalAttributes": false,
+              "attributes": {
+                "name": {
+                  "required": true,
+                  "value": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            },
+            "SinglesMatch": {
+              "kind": "vertex",
+              "additionalAttributes": false,
+              "attributes": {
+                "status": {
+                  "required": true,
+                  "value": {
+                    "type": "string",
+                    "enum": [
+                      "scheduled",
+                      "completed"
+                    ]
+                  },
+                  "default": "scheduled"
+                }
+              }
+            },
+            "DoublesMatch": {
+              "kind": "vertex",
+              "additionalAttributes": false,
+              "attributes": {
+                "status": {
+                  "required": true,
+                  "value": {
+                    "type": "string",
+                    "enum": [
+                      "scheduled",
+                      "completed"
+                    ]
+                  },
+                  "default": "scheduled"
+                }
+              }
+            },
+            "DoublesTeam": {
+              "kind": "vertex",
+              "additionalAttributes": false,
+              "attributes": {}
+            },
+            "Plays": {
+              "kind": "edge",
+              "additionalAttributes": false,
+              "attributes": {},
+              "endpoints": [
+                {
+                  "src": {
+                    "kind": "vertex",
+                    "type": "Player"
+                  },
+                  "dst": {
+                    "kind": "vertex",
+                    "type": "Sport"
+                  }
+                }
+              ]
+            },
+            "Operates": {
+              "kind": "edge",
+              "additionalAttributes": false,
+              "attributes": {},
+              "endpoints": [
+                {
+                  "src": {
+                    "kind": "vertex",
+                    "type": "Club"
+                  },
+                  "dst": {
+                    "kind": "vertex",
+                    "type": "League"
+                  }
+                }
+              ]
+            },
+            "LeagueSport": {
+              "kind": "edge",
+              "additionalAttributes": false,
+              "attributes": {},
+              "endpoints": [
+                {
+                  "src": {
+                    "kind": "vertex",
+                    "type": "League"
+                  },
+                  "dst": {
+                    "kind": "vertex",
+                    "type": "Sport"
+                  }
+                }
+              ]
+            },
+            "ParticipatesIn": {
+              "kind": "edge",
+              "additionalAttributes": false,
+              "attributes": {
+                "rankingPoint": {
+                  "required": true,
+                  "value": {
+                    "type": "integer",
+                    "min": 0
+                  },
+                  "default": 0
+                }
+              },
+              "endpoints": [
+                {
+                  "src": {
+                    "kind": "edge",
+                    "type": "Plays"
+                  },
+                  "dst": {
+                    "kind": "vertex",
+                    "type": "League"
+                  }
+                }
+              ]
+            },
+            "MemberOf": {
+              "kind": "edge",
+              "additionalAttributes": false,
+              "attributes": {},
+              "endpoints": [
+                {
+                  "src": {
+                    "kind": "vertex",
+                    "type": "Player"
+                  },
+                  "dst": {
+                    "kind": "vertex",
+                    "type": "DoublesTeam"
+                  }
+                }
+              ]
+            },
+            "PlayedIn": {
+              "kind": "edge",
+              "additionalAttributes": false,
+              "attributes": {
+                "role": {
+                  "required": false,
+                  "value": {
+                    "type": "string"
+                  }
+                },
+                "scores": {
+                  "required": false,
+                  "value": {
+                    "type": "list",
+                    "items": {
+                      "type": "integer",
+                      "min": 0
+                    },
+                    "minItems": 1
+                  }
+                }
+              },
+              "endpoints": [
+                {
+                  "src": {
+                    "kind": "vertex",
+                    "type": "Player"
+                  },
+                  "dst": {
+                    "kind": "vertex",
+                    "type": "SinglesMatch"
+                  }
+                },
+                {
+                  "src": {
+                    "kind": "vertex",
+                    "type": "DoublesTeam"
+                  },
+                  "dst": {
+                    "kind": "vertex",
+                    "type": "DoublesMatch"
+                  }
+                }
+              ]
+            },
+            "MatchIn": {
+              "kind": "edge",
+              "additionalAttributes": false,
+              "attributes": {},
+              "endpoints": [
+                {
+                  "src": {
+                    "kind": "vertex",
+                    "type": "SinglesMatch"
+                  },
+                  "dst": {
+                    "kind": "vertex",
+                    "type": "League"
+                  }
+                },
+                {
+                  "src": {
+                    "kind": "vertex",
+                    "type": "DoublesMatch"
+                  },
+                  "dst": {
+                    "kind": "vertex",
+                    "type": "League"
+                  }
+                }
+              ]
+            }
+          },
+          "cardinality": [
+            {
+              "id": "singlesPlayers",
+              "on": {
+                "kind": "vertex",
+                "type": "SinglesMatch"
+              },
+              "edgeType": "PlayedIn",
+              "direction": "incoming",
+              "min": 2,
+              "max": 2,
+              "count": "distinctEntities"
+            },
+            {
+              "id": "doublesTeams",
+              "on": {
+                "kind": "vertex",
+                "type": "DoublesMatch"
+              },
+              "edgeType": "PlayedIn",
+              "direction": "incoming",
+              "min": 2,
+              "max": 2,
+              "count": "distinctEntities"
+            },
+            {
+              "id": "doublesTeamMembers",
+              "on": {
+                "kind": "vertex",
+                "type": "DoublesTeam"
+              },
+              "edgeType": "MemberOf",
+              "direction": "incoming",
+              "min": 2,
+              "max": 2,
+              "count": "distinctEntities"
+            },
+            {
+              "id": "teamMatch",
+              "on": {
+                "kind": "vertex",
+                "type": "DoublesTeam"
+              },
+              "edgeType": "PlayedIn",
+              "direction": "outgoing",
+              "min": 1,
+              "max": 1,
+              "count": "edges"
+            },
+            {
+              "id": "matchLeague",
+              "on": {
+                "kind": "vertex",
+                "type": "SinglesMatch"
+              },
+              "edgeType": "MatchIn",
+              "direction": "outgoing",
+              "min": 1,
+              "max": 1,
+              "count": "edges"
+            },
+            {
+              "id": "doublesMatchLeague",
+              "on": {
+                "kind": "vertex",
+                "type": "DoublesMatch"
+              },
+              "edgeType": "MatchIn",
+              "direction": "outgoing",
+              "min": 1,
+              "max": 1,
+              "count": "edges"
+            },
+            {
+              "id": "leagueClub",
+              "on": {
+                "kind": "vertex",
+                "type": "League"
+              },
+              "edgeType": "Operates",
+              "direction": "incoming",
+              "min": 1,
+              "max": 1,
+              "count": "edges"
+            },
+            {
+              "id": "leagueSport",
+              "on": {
+                "kind": "vertex",
+                "type": "League"
+              },
+              "edgeType": "LeagueSport",
+              "direction": "outgoing",
+              "min": 1,
+              "max": 1,
+              "count": "edges"
+            }
+          ],
+          "pairMultiplicity": [
+            {
+              "id": "onePlaysPerSport",
+              "edgeType": "Plays",
+              "max": 1
+            },
+            {
+              "id": "onePlayedInPerPair",
+              "edgeType": "PlayedIn",
+              "max": 1
+            },
+            {
+              "id": "oneMemberOfPerPair",
+              "edgeType": "MemberOf",
+              "max": 1
+            },
+            {
+              "id": "oneParticipationPerPair",
+              "edgeType": "ParticipatesIn",
+              "max": 1
+            }
+          ]
+        }
+      }
+    },
+    "conflictEmbedded": {
+      "format": "agraph-json",
+      "formatVersion": "1.0",
+      "valueProfile": "portable-v1",
+      "structuralProfile": "initial-general",
+      "graphId": "SPORTS-001",
+      "revision": "26",
+      "payloadKind": "partialGraph",
+      "domainSchema": {
+        "id": "GetRankPoint",
+        "version": "demo-2"
+      },
+      "scope": {
+        "kind": "scoped",
+        "scopeId": "test",
+        "scopeVersion": "1",
+        "coverage": "complete"
+      },
+      "entities": [
+        {
+          "id": "P001",
+          "kind": "vertex",
+          "attrs": {
+            "type": "Player",
+            "names": {
+              "ko": "김민수",
+              "en": "Minsu Kim"
+            },
+            "nativeLanguage": "ko",
+            "active": true
+          }
+        },
+        {
+          "id": "M001",
+          "kind": "vertex",
+          "attrs": {
+            "type": "SinglesMatch",
+            "status": "completed"
+          }
+        },
+        {
+          "id": "E010",
+          "kind": "edge",
+          "src": "P001",
+          "dst": "M001",
+          "attrs": {
+            "type": "PlayedIn",
+            "scores": [
+              6,
+              4,
+              6
+            ]
+          }
+        }
+      ],
+      "schemaDefinition": {
+        "schemaFormat": "agraph-schema",
+        "schemaFormatVersion": "1.0",
+        "definition": {
+          "id": "GetRankPoint",
+          "version": "demo-2",
+          "valueProfile": "portable-v1",
+          "typePolicy": "required",
+          "typeChanges": "allow",
+          "types": {
+            "Player": {
+              "kind": "vertex",
+              "additionalAttributes": true,
+              "attributes": {
+                "names": {
+                  "required": true,
+                  "value": {
+                    "type": "map",
+                    "values": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "minEntries": 1
+                  }
+                },
+                "nativeLanguage": {
+                  "required": false,
+                  "value": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "active": {
+                  "required": true,
+                  "value": {
+                    "type": "boolean"
+                  },
+                  "default": true
+                }
+              }
+            },
+            "Sport": {
+              "kind": "vertex",
+              "additionalAttributes": false,
+              "attributes": {
+                "name": {
+                  "required": true,
+                  "value": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            },
+            "Club": {
+              "kind": "vertex",
+              "additionalAttributes": false,
+              "attributes": {
+                "name": {
+                  "required": true,
+                  "value": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            },
+            "League": {
+              "kind": "vertex",
+              "additionalAttributes": false,
+              "attributes": {
+                "name": {
+                  "required": true,
+                  "value": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            },
+            "SinglesMatch": {
+              "kind": "vertex",
+              "additionalAttributes": false,
+              "attributes": {
+                "status": {
+                  "required": true,
+                  "value": {
+                    "type": "string",
+                    "enum": [
+                      "scheduled",
+                      "completed"
+                    ]
+                  },
+                  "default": "scheduled"
+                }
+              }
+            },
+            "DoublesMatch": {
+              "kind": "vertex",
+              "additionalAttributes": false,
+              "attributes": {
+                "status": {
+                  "required": true,
+                  "value": {
+                    "type": "string",
+                    "enum": [
+                      "scheduled",
+                      "completed"
+                    ]
+                  },
+                  "default": "scheduled"
+                }
+              }
+            },
+            "DoublesTeam": {
+              "kind": "vertex",
+              "additionalAttributes": false,
+              "attributes": {}
+            },
+            "Plays": {
+              "kind": "edge",
+              "additionalAttributes": false,
+              "attributes": {},
+              "endpoints": [
+                {
+                  "src": {
+                    "kind": "vertex",
+                    "type": "Player"
+                  },
+                  "dst": {
+                    "kind": "vertex",
+                    "type": "Sport"
+                  }
+                }
+              ]
+            },
+            "Operates": {
+              "kind": "edge",
+              "additionalAttributes": false,
+              "attributes": {},
+              "endpoints": [
+                {
+                  "src": {
+                    "kind": "vertex",
+                    "type": "Club"
+                  },
+                  "dst": {
+                    "kind": "vertex",
+                    "type": "League"
+                  }
+                }
+              ]
+            },
+            "LeagueSport": {
+              "kind": "edge",
+              "additionalAttributes": false,
+              "attributes": {},
+              "endpoints": [
+                {
+                  "src": {
+                    "kind": "vertex",
+                    "type": "League"
+                  },
+                  "dst": {
+                    "kind": "vertex",
+                    "type": "Sport"
+                  }
+                }
+              ]
+            },
+            "ParticipatesIn": {
+              "kind": "edge",
+              "additionalAttributes": false,
+              "attributes": {
+                "rankingPoint": {
+                  "required": true,
+                  "value": {
+                    "type": "integer",
+                    "min": 0
+                  },
+                  "default": 0
+                }
+              },
+              "endpoints": [
+                {
+                  "src": {
+                    "kind": "edge",
+                    "type": "Plays"
+                  },
+                  "dst": {
+                    "kind": "vertex",
+                    "type": "League"
+                  }
+                }
+              ]
+            },
+            "MemberOf": {
+              "kind": "edge",
+              "additionalAttributes": false,
+              "attributes": {},
+              "endpoints": [
+                {
+                  "src": {
+                    "kind": "vertex",
+                    "type": "Player"
+                  },
+                  "dst": {
+                    "kind": "vertex",
+                    "type": "DoublesTeam"
+                  }
+                }
+              ]
+            },
+            "PlayedIn": {
+              "kind": "edge",
+              "additionalAttributes": false,
+              "attributes": {
+                "role": {
+                  "required": false,
+                  "value": {
+                    "type": "string"
+                  }
+                },
+                "scores": {
+                  "required": false,
+                  "value": {
+                    "type": "list",
+                    "items": {
+                      "type": "integer",
+                      "min": 0
+                    },
+                    "minItems": 1
+                  }
+                }
+              },
+              "endpoints": [
+                {
+                  "src": {
+                    "kind": "vertex",
+                    "type": "Player"
+                  },
+                  "dst": {
+                    "kind": "vertex",
+                    "type": "SinglesMatch"
+                  }
+                },
+                {
+                  "src": {
+                    "kind": "vertex",
+                    "type": "DoublesTeam"
+                  },
+                  "dst": {
+                    "kind": "vertex",
+                    "type": "DoublesMatch"
+                  }
+                }
+              ]
+            },
+            "MatchIn": {
+              "kind": "edge",
+              "additionalAttributes": false,
+              "attributes": {},
+              "endpoints": [
+                {
+                  "src": {
+                    "kind": "vertex",
+                    "type": "SinglesMatch"
+                  },
+                  "dst": {
+                    "kind": "vertex",
+                    "type": "League"
+                  }
+                },
+                {
+                  "src": {
+                    "kind": "vertex",
+                    "type": "DoublesMatch"
+                  },
+                  "dst": {
+                    "kind": "vertex",
+                    "type": "League"
+                  }
+                }
+              ]
+            }
+          },
+          "cardinality": [
+            {
+              "id": "singlesPlayers",
+              "on": {
+                "kind": "vertex",
+                "type": "SinglesMatch"
+              },
+              "edgeType": "PlayedIn",
+              "direction": "incoming",
+              "min": 2,
+              "max": 2,
+              "count": "distinctEntities"
+            },
+            {
+              "id": "doublesTeams",
+              "on": {
+                "kind": "vertex",
+                "type": "DoublesMatch"
+              },
+              "edgeType": "PlayedIn",
+              "direction": "incoming",
+              "min": 2,
+              "max": 2,
+              "count": "distinctEntities"
+            },
+            {
+              "id": "doublesTeamMembers",
+              "on": {
+                "kind": "vertex",
+                "type": "DoublesTeam"
+              },
+              "edgeType": "MemberOf",
+              "direction": "incoming",
+              "min": 2,
+              "max": 2,
+              "count": "distinctEntities"
+            },
+            {
+              "id": "teamMatch",
+              "on": {
+                "kind": "vertex",
+                "type": "DoublesTeam"
+              },
+              "edgeType": "PlayedIn",
+              "direction": "outgoing",
+              "min": 1,
+              "max": 1,
+              "count": "edges"
+            },
+            {
+              "id": "matchLeague",
+              "on": {
+                "kind": "vertex",
+                "type": "SinglesMatch"
+              },
+              "edgeType": "MatchIn",
+              "direction": "outgoing",
+              "min": 1,
+              "max": 1,
+              "count": "edges"
+            },
+            {
+              "id": "doublesMatchLeague",
+              "on": {
+                "kind": "vertex",
+                "type": "DoublesMatch"
+              },
+              "edgeType": "MatchIn",
+              "direction": "outgoing",
+              "min": 1,
+              "max": 1,
+              "count": "edges"
+            },
+            {
+              "id": "leagueClub",
+              "on": {
+                "kind": "vertex",
+                "type": "League"
+              },
+              "edgeType": "Operates",
+              "direction": "incoming",
+              "min": 1,
+              "max": 1,
+              "count": "edges"
+            },
+            {
+              "id": "leagueSport",
+              "on": {
+                "kind": "vertex",
+                "type": "League"
+              },
+              "edgeType": "LeagueSport",
+              "direction": "outgoing",
+              "min": 1,
+              "max": 1,
+              "count": "edges"
+            }
+          ],
+          "pairMultiplicity": [
+            {
+              "id": "onePlaysPerSport",
+              "edgeType": "Plays",
+              "max": 1
+            },
+            {
+              "id": "onePlayedInPerPair",
+              "edgeType": "PlayedIn",
+              "max": 1
+            },
+            {
+              "id": "oneMemberOfPerPair",
+              "edgeType": "MemberOf",
+              "max": 1
+            },
+            {
+              "id": "oneParticipationPerPair",
+              "edgeType": "ParticipatesIn",
+              "max": 1
+            }
+          ]
+        }
+      }
+    },
+    "badClosure": {
+      "format": "agraph-json",
+      "formatVersion": "1.0",
+      "valueProfile": "portable-v1",
+      "structuralProfile": "initial-general",
+      "graphId": "query-fixture",
+      "revision": "11",
+      "payloadKind": "partialGraph",
+      "domainSchema": null,
+      "scope": {
+        "kind": "scoped",
+        "scopeId": "test",
+        "scopeVersion": "1",
+        "coverage": "complete"
+      },
+      "entities": [
+        {
+          "id": "A",
+          "kind": "vertex",
+          "attrs": {
+            "number": 10,
+            "name": {
+              "ko": "선수 A",
+              "en": "Player A"
+            },
+            "nil": null
+          }
+        },
+        {
+          "id": "e1",
+          "kind": "edge",
+          "src": "A",
+          "dst": "B",
+          "attrs": {
+            "type": "Link",
+            "weight": 1
+          }
+        }
+      ]
+    },
+    "badScope": {
+      "format": "agraph-json",
+      "formatVersion": "1.0",
+      "valueProfile": "portable-v1",
+      "structuralProfile": "initial-general",
+      "graphId": "query-fixture",
+      "revision": "11",
+      "payloadKind": "partialGraph",
+      "domainSchema": null,
+      "scope": {
+        "kind": "full"
+      },
+      "entities": [
+        {
+          "id": "A",
+          "kind": "vertex",
+          "attrs": {
+            "number": 10,
+            "name": {
+              "ko": "선수 A",
+              "en": "Player A"
+            },
+            "nil": null
+          }
+        },
+        {
+          "id": "B",
+          "kind": "vertex",
+          "attrs": {}
+        },
+        {
+          "id": "e1",
+          "kind": "edge",
+          "src": "A",
+          "dst": "B",
+          "attrs": {
+            "type": "Link",
+            "weight": 1
+          }
+        }
+      ]
+    },
+    "badCoverage": {
+      "format": "agraph-json",
+      "formatVersion": "1.0",
+      "valueProfile": "portable-v1",
+      "structuralProfile": "initial-general",
+      "graphId": "query-fixture",
+      "revision": "11",
+      "payloadKind": "partialGraph",
+      "domainSchema": null,
+      "scope": {
+        "kind": "scoped",
+        "scopeId": "test",
+        "scopeVersion": "1",
+        "coverage": "unknown"
+      },
+      "entities": [
+        {
+          "id": "A",
+          "kind": "vertex",
+          "attrs": {
+            "number": 10,
+            "name": {
+              "ko": "선수 A",
+              "en": "Player A"
+            },
+            "nil": null
+          }
+        },
+        {
+          "id": "B",
+          "kind": "vertex",
+          "attrs": {}
+        },
+        {
+          "id": "e1",
+          "kind": "edge",
+          "src": "A",
+          "dst": "B",
+          "attrs": {
+            "type": "Link",
+            "weight": 1
+          }
+        }
+      ]
+    },
+    "wrongProfile": {
+      "format": "agraph-json",
+      "formatVersion": "1.0",
+      "valueProfile": "portable-v1",
+      "structuralProfile": "vertex-only",
+      "graphId": "query-fixture",
+      "revision": "11",
+      "payloadKind": "partialGraph",
+      "domainSchema": null,
+      "scope": {
+        "kind": "scoped",
+        "scopeId": "test",
+        "scopeVersion": "1",
+        "coverage": "complete"
+      },
+      "entities": [
+        {
+          "id": "A",
+          "kind": "vertex",
+          "attrs": {
+            "number": 10,
+            "name": {
+              "ko": "선수 A",
+              "en": "Player A"
+            },
+            "nil": null
+          }
+        },
+        {
+          "id": "B",
+          "kind": "vertex",
+          "attrs": {}
+        },
+        {
+          "id": "D",
+          "kind": "vertex",
+          "attrs": {}
+        },
+        {
+          "id": "e1",
+          "kind": "edge",
+          "src": "A",
+          "dst": "B",
+          "attrs": {
+            "type": "Link",
+            "weight": 1
+          }
+        },
+        {
+          "id": "meta",
+          "kind": "edge",
+          "src": "D",
+          "dst": "e1",
+          "attrs": {
+            "type": "Meta"
+          }
+        }
+      ]
+    },
+    "badViewKey": {
+      "format": "agraph-json",
+      "formatVersion": "1.0",
+      "valueProfile": "portable-v1",
+      "structuralProfile": "initial-general",
+      "graphId": "query-fixture",
+      "revision": "11",
+      "payloadKind": "partialView",
+      "domainSchema": null,
+      "scope": {
+        "kind": "scoped",
+        "scopeId": "test",
+        "scopeVersion": "1",
+        "coverage": "complete"
+      },
+      "entities": [
+        {
+          "id": "A",
+          "kind": "vertex",
+          "attrs": {
+            "nil": null
+          },
+          "attrsCompleteness": "partial",
+          "src": "A"
+        },
+        {
+          "id": "B",
+          "kind": "vertex",
+          "attrs": {},
+          "attrsCompleteness": "complete"
+        },
+        {
+          "id": "C",
+          "kind": "vertex",
+          "attrs": {
+            "number": 3
+          },
+          "attrsCompleteness": "partial"
+        },
+        {
+          "id": "e1",
+          "kind": "edge",
+          "attrs": {},
+          "attrsCompleteness": "partial",
+          "src": "A"
+        }
+      ]
+    },
+    "badViewEndpoint": {
+      "format": "agraph-json",
+      "formatVersion": "1.0",
+      "valueProfile": "portable-v1",
+      "structuralProfile": "initial-general",
+      "graphId": "query-fixture",
+      "revision": "11",
+      "payloadKind": "partialView",
+      "domainSchema": null,
+      "scope": {
+        "kind": "scoped",
+        "scopeId": "test",
+        "scopeVersion": "1",
+        "coverage": "complete"
+      },
+      "entities": [
+        {
+          "id": "A",
+          "kind": "vertex",
+          "attrs": {
+            "nil": null
+          },
+          "attrsCompleteness": "partial"
+        },
+        {
+          "id": "B",
+          "kind": "vertex",
+          "attrs": {},
+          "attrsCompleteness": "complete"
+        },
+        {
+          "id": "C",
+          "kind": "vertex",
+          "attrs": {
+            "number": 3
+          },
+          "attrsCompleteness": "partial"
+        },
+        {
+          "id": "e1",
+          "kind": "edge",
+          "attrs": {},
+          "attrsCompleteness": "partial",
+          "src": "A",
+          "dst": null
+        }
+      ]
+    },
+    "badViewDuplicate": {
+      "format": "agraph-json",
+      "formatVersion": "1.0",
+      "valueProfile": "portable-v1",
+      "structuralProfile": "initial-general",
+      "graphId": "query-fixture",
+      "revision": "11",
+      "payloadKind": "partialView",
+      "domainSchema": null,
+      "scope": {
+        "kind": "scoped",
+        "scopeId": "test",
+        "scopeVersion": "1",
+        "coverage": "complete"
+      },
+      "entities": [
+        {
+          "id": "A",
+          "kind": "vertex",
+          "attrs": {
+            "nil": null
+          },
+          "attrsCompleteness": "partial"
+        },
+        {
+          "id": "B",
+          "kind": "vertex",
+          "attrs": {},
+          "attrsCompleteness": "complete"
+        },
+        {
+          "id": "C",
+          "kind": "vertex",
+          "attrs": {
+            "number": 3
+          },
+          "attrsCompleteness": "partial"
+        },
+        {
+          "id": "e1",
+          "kind": "edge",
+          "attrs": {},
+          "attrsCompleteness": "partial",
+          "src": "A"
+        },
+        {
+          "id": "A",
+          "kind": "vertex",
+          "attrs": {},
+          "attrsCompleteness": "partial"
+        }
+      ]
+    },
+    "badViewCompleteness": {
+      "format": "agraph-json",
+      "formatVersion": "1.0",
+      "valueProfile": "portable-v1",
+      "structuralProfile": "initial-general",
+      "graphId": "query-fixture",
+      "revision": "11",
+      "payloadKind": "partialView",
+      "domainSchema": null,
+      "scope": {
+        "kind": "scoped",
+        "scopeId": "test",
+        "scopeVersion": "1",
+        "coverage": "complete"
+      },
+      "entities": [
+        {
+          "id": "A",
+          "kind": "vertex",
+          "attrs": {
+            "nil": null
+          },
+          "attrsCompleteness": "unknown"
+        },
+        {
+          "id": "B",
+          "kind": "vertex",
+          "attrs": {},
+          "attrsCompleteness": "complete"
+        },
+        {
+          "id": "C",
+          "kind": "vertex",
+          "attrs": {
+            "number": 3
+          },
+          "attrsCompleteness": "partial"
+        },
+        {
+          "id": "e1",
+          "kind": "edge",
+          "attrs": {},
+          "attrsCompleteness": "partial",
+          "src": "A"
+        }
+      ]
+    },
+    "knownCycle": {
+      "format": "agraph-json",
+      "formatVersion": "1.0",
+      "valueProfile": "portable-v1",
+      "structuralProfile": "initial-general",
+      "graphId": "query-fixture",
+      "revision": "11",
+      "payloadKind": "partialView",
+      "domainSchema": null,
+      "scope": {
+        "kind": "scoped",
+        "scopeId": "test",
+        "scopeVersion": "1",
+        "coverage": "complete"
+      },
+      "entities": [
+        {
+          "id": "a",
+          "kind": "edge",
+          "attrs": {},
+          "attrsCompleteness": "partial",
+          "src": "b"
+        },
+        {
+          "id": "b",
+          "kind": "edge",
+          "attrs": {},
+          "attrsCompleteness": "partial",
+          "src": "a"
+        }
+      ]
+    },
+    "duplicateKnown": {
+      "format": "agraph-json",
+      "formatVersion": "1.0",
+      "valueProfile": "portable-v1",
+      "structuralProfile": "initial-general",
+      "graphId": "query-fixture",
+      "revision": "11",
+      "payloadKind": "partialView",
+      "domainSchema": null,
+      "scope": {
+        "kind": "scoped",
+        "scopeId": "test",
+        "scopeVersion": "1",
+        "coverage": "complete"
+      },
+      "entities": [
+        {
+          "id": "e1",
+          "kind": "edge",
+          "attrs": {},
+          "attrsCompleteness": "complete",
+          "src": "A",
+          "dst": "B"
+        },
+        {
+          "id": "e2",
+          "kind": "edge",
+          "attrs": {},
+          "attrsCompleteness": "complete",
+          "src": "A",
+          "dst": "B"
+        }
+      ]
+    },
+    "badLedger": {
+      "format": "agraph-json",
+      "formatVersion": "1.0",
+      "valueProfile": "portable-v1",
+      "structuralProfile": "initial-general",
+      "graphId": "query-fixture",
+      "revision": "11",
+      "payloadKind": "partialGraph",
+      "domainSchema": null,
+      "scope": {
+        "kind": "scoped",
+        "scopeId": "test",
+        "scopeVersion": "1",
+        "coverage": "complete"
+      },
+      "entities": [
+        {
+          "id": "A",
+          "kind": "vertex",
+          "attrs": {
+            "number": 10,
+            "name": {
+              "ko": "선수 A",
+              "en": "Player A"
+            },
+            "nil": null
+          }
+        },
+        {
+          "id": "B",
+          "kind": "vertex",
+          "attrs": {}
+        },
+        {
+          "id": "e1",
+          "kind": "edge",
+          "src": "A",
+          "dst": "B",
+          "attrs": {
+            "type": "Link",
+            "weight": 1
+          }
+        }
+      ],
+      "allocationLedger": {}
+    },
+    "badSchema": {
+      "format": "agraph-json",
+      "formatVersion": "1.0",
+      "valueProfile": "portable-v1",
+      "structuralProfile": "initial-general",
+      "graphId": "query-fixture",
+      "revision": "11",
+      "payloadKind": "partialGraph",
+      "domainSchema": null,
+      "scope": {
+        "kind": "scoped",
+        "scopeId": "test",
+        "scopeVersion": "1",
+        "coverage": "complete"
+      },
+      "entities": [
+        {
+          "id": "A",
+          "kind": "vertex",
+          "attrs": {
+            "number": 10,
+            "name": {
+              "ko": "선수 A",
+              "en": "Player A"
+            },
+            "nil": null
+          }
+        },
+        {
+          "id": "B",
+          "kind": "vertex",
+          "attrs": {}
+        },
+        {
+          "id": "e1",
+          "kind": "edge",
+          "src": "A",
+          "dst": "B",
+          "attrs": {
+            "type": "Link",
+            "weight": 1
+          }
+        }
+      ],
+      "schemaDefinition": {
+        "schemaFormat": "agraph-schema",
+        "schemaFormatVersion": "1.0",
+        "definition": {
+          "id": "GetRankPoint",
+          "version": "demo-2",
+          "valueProfile": "portable-v1",
+          "typePolicy": "required",
+          "typeChanges": "allow",
+          "types": {
+            "Player": {
+              "kind": "vertex",
+              "additionalAttributes": false,
+              "attributes": {
+                "names": {
+                  "required": true,
+                  "value": {
+                    "type": "map",
+                    "values": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "minEntries": 1
+                  }
+                },
+                "nativeLanguage": {
+                  "required": false,
+                  "value": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "active": {
+                  "required": true,
+                  "value": {
+                    "type": "boolean"
+                  },
+                  "default": true
+                }
+              }
+            },
+            "Sport": {
+              "kind": "vertex",
+              "additionalAttributes": false,
+              "attributes": {
+                "name": {
+                  "required": true,
+                  "value": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            },
+            "Club": {
+              "kind": "vertex",
+              "additionalAttributes": false,
+              "attributes": {
+                "name": {
+                  "required": true,
+                  "value": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            },
+            "League": {
+              "kind": "vertex",
+              "additionalAttributes": false,
+              "attributes": {
+                "name": {
+                  "required": true,
+                  "value": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            },
+            "SinglesMatch": {
+              "kind": "vertex",
+              "additionalAttributes": false,
+              "attributes": {
+                "status": {
+                  "required": true,
+                  "value": {
+                    "type": "string",
+                    "enum": [
+                      "scheduled",
+                      "completed"
+                    ]
+                  },
+                  "default": "scheduled"
+                }
+              }
+            },
+            "DoublesMatch": {
+              "kind": "vertex",
+              "additionalAttributes": false,
+              "attributes": {
+                "status": {
+                  "required": true,
+                  "value": {
+                    "type": "string",
+                    "enum": [
+                      "scheduled",
+                      "completed"
+                    ]
+                  },
+                  "default": "scheduled"
+                }
+              }
+            },
+            "DoublesTeam": {
+              "kind": "vertex",
+              "additionalAttributes": false,
+              "attributes": {}
+            },
+            "Plays": {
+              "kind": "edge",
+              "additionalAttributes": false,
+              "attributes": {},
+              "endpoints": [
+                {
+                  "src": {
+                    "kind": "vertex",
+                    "type": "Player"
+                  },
+                  "dst": {
+                    "kind": "vertex",
+                    "type": "Sport"
+                  }
+                }
+              ]
+            },
+            "Operates": {
+              "kind": "edge",
+              "additionalAttributes": false,
+              "attributes": {},
+              "endpoints": [
+                {
+                  "src": {
+                    "kind": "vertex",
+                    "type": "Club"
+                  },
+                  "dst": {
+                    "kind": "vertex",
+                    "type": "League"
+                  }
+                }
+              ]
+            },
+            "LeagueSport": {
+              "kind": "edge",
+              "additionalAttributes": false,
+              "attributes": {},
+              "endpoints": [
+                {
+                  "src": {
+                    "kind": "vertex",
+                    "type": "League"
+                  },
+                  "dst": {
+                    "kind": "vertex",
+                    "type": "Sport"
+                  }
+                }
+              ]
+            },
+            "ParticipatesIn": {
+              "kind": "edge",
+              "additionalAttributes": false,
+              "attributes": {
+                "rankingPoint": {
+                  "required": true,
+                  "value": {
+                    "type": "integer",
+                    "min": 0
+                  },
+                  "default": 0
+                }
+              },
+              "endpoints": [
+                {
+                  "src": {
+                    "kind": "edge",
+                    "type": "Plays"
+                  },
+                  "dst": {
+                    "kind": "vertex",
+                    "type": "League"
+                  }
+                }
+              ]
+            },
+            "MemberOf": {
+              "kind": "edge",
+              "additionalAttributes": false,
+              "attributes": {},
+              "endpoints": [
+                {
+                  "src": {
+                    "kind": "vertex",
+                    "type": "Player"
+                  },
+                  "dst": {
+                    "kind": "vertex",
+                    "type": "DoublesTeam"
+                  }
+                }
+              ]
+            },
+            "PlayedIn": {
+              "kind": "edge",
+              "additionalAttributes": false,
+              "attributes": {
+                "role": {
+                  "required": false,
+                  "value": {
+                    "type": "string"
+                  }
+                },
+                "scores": {
+                  "required": false,
+                  "value": {
+                    "type": "list",
+                    "items": {
+                      "type": "integer",
+                      "min": 0
+                    },
+                    "minItems": 1
+                  }
+                }
+              },
+              "endpoints": [
+                {
+                  "src": {
+                    "kind": "vertex",
+                    "type": "Player"
+                  },
+                  "dst": {
+                    "kind": "vertex",
+                    "type": "SinglesMatch"
+                  }
+                },
+                {
+                  "src": {
+                    "kind": "vertex",
+                    "type": "DoublesTeam"
+                  },
+                  "dst": {
+                    "kind": "vertex",
+                    "type": "DoublesMatch"
+                  }
+                }
+              ]
+            },
+            "MatchIn": {
+              "kind": "edge",
+              "additionalAttributes": false,
+              "attributes": {},
+              "endpoints": [
+                {
+                  "src": {
+                    "kind": "vertex",
+                    "type": "SinglesMatch"
+                  },
+                  "dst": {
+                    "kind": "vertex",
+                    "type": "League"
+                  }
+                },
+                {
+                  "src": {
+                    "kind": "vertex",
+                    "type": "DoublesMatch"
+                  },
+                  "dst": {
+                    "kind": "vertex",
+                    "type": "League"
+                  }
+                }
+              ]
+            }
+          },
+          "cardinality": [
+            {
+              "id": "singlesPlayers",
+              "on": {
+                "kind": "vertex",
+                "type": "SinglesMatch"
+              },
+              "edgeType": "PlayedIn",
+              "direction": "incoming",
+              "min": 2,
+              "max": 2,
+              "count": "distinctEntities"
+            },
+            {
+              "id": "doublesTeams",
+              "on": {
+                "kind": "vertex",
+                "type": "DoublesMatch"
+              },
+              "edgeType": "PlayedIn",
+              "direction": "incoming",
+              "min": 2,
+              "max": 2,
+              "count": "distinctEntities"
+            },
+            {
+              "id": "doublesTeamMembers",
+              "on": {
+                "kind": "vertex",
+                "type": "DoublesTeam"
+              },
+              "edgeType": "MemberOf",
+              "direction": "incoming",
+              "min": 2,
+              "max": 2,
+              "count": "distinctEntities"
+            },
+            {
+              "id": "teamMatch",
+              "on": {
+                "kind": "vertex",
+                "type": "DoublesTeam"
+              },
+              "edgeType": "PlayedIn",
+              "direction": "outgoing",
+              "min": 1,
+              "max": 1,
+              "count": "edges"
+            },
+            {
+              "id": "matchLeague",
+              "on": {
+                "kind": "vertex",
+                "type": "SinglesMatch"
+              },
+              "edgeType": "MatchIn",
+              "direction": "outgoing",
+              "min": 1,
+              "max": 1,
+              "count": "edges"
+            },
+            {
+              "id": "doublesMatchLeague",
+              "on": {
+                "kind": "vertex",
+                "type": "DoublesMatch"
+              },
+              "edgeType": "MatchIn",
+              "direction": "outgoing",
+              "min": 1,
+              "max": 1,
+              "count": "edges"
+            },
+            {
+              "id": "leagueClub",
+              "on": {
+                "kind": "vertex",
+                "type": "League"
+              },
+              "edgeType": "Operates",
+              "direction": "incoming",
+              "min": 1,
+              "max": 1,
+              "count": "edges"
+            },
+            {
+              "id": "leagueSport",
+              "on": {
+                "kind": "vertex",
+                "type": "League"
+              },
+              "edgeType": "LeagueSport",
+              "direction": "outgoing",
+              "min": 1,
+              "max": 1,
+              "count": "edges"
+            }
+          ],
+          "pairMultiplicity": [
+            {
+              "id": "onePlaysPerSport",
+              "edgeType": "Plays",
+              "max": 1
+            },
+            {
+              "id": "onePlayedInPerPair",
+              "edgeType": "PlayedIn",
+              "max": 1
+            },
+            {
+              "id": "oneMemberOfPerPair",
+              "edgeType": "MemberOf",
+              "max": 1
+            },
+            {
+              "id": "oneParticipationPerPair",
+              "edgeType": "ParticipatesIn",
+              "max": 1
+            }
+          ]
+        }
+      }
+    },
+    "badSchemaRef": {
+      "format": "agraph-json",
+      "formatVersion": "1.0",
+      "valueProfile": "portable-v1",
+      "structuralProfile": "initial-general",
+      "graphId": "SPORTS-001",
+      "revision": "26",
+      "payloadKind": "partialGraph",
+      "domainSchema": {
+        "id": "GetRankPoint",
+        "version": "missing"
+      },
+      "scope": {
+        "kind": "scoped",
+        "scopeId": "test",
+        "scopeVersion": "1",
+        "coverage": "complete"
+      },
+      "entities": [
+        {
+          "id": "P001",
+          "kind": "vertex",
+          "attrs": {
+            "type": "Player",
+            "names": {
+              "ko": "김민수",
+              "en": "Minsu Kim"
+            },
+            "nativeLanguage": "ko",
+            "active": true
+          }
+        },
+        {
+          "id": "M001",
+          "kind": "vertex",
+          "attrs": {
+            "type": "SinglesMatch",
+            "status": "completed"
+          }
+        },
+        {
+          "id": "E010",
+          "kind": "edge",
+          "src": "P001",
+          "dst": "M001",
+          "attrs": {
+            "type": "PlayedIn",
+            "scores": [
+              6,
+              4,
+              6
+            ]
+          }
+        }
+      ]
+    },
+    "taggedView": {
+      "format": "agraph-json",
+      "formatVersion": "1.0",
+      "valueProfile": "portable-v1",
+      "structuralProfile": "initial-general",
+      "graphId": "query-fixture",
+      "revision": "11",
+      "payloadKind": "partialView",
+      "domainSchema": null,
+      "scope": {
+        "kind": "scoped",
+        "scopeId": "test",
+        "scopeVersion": "1",
+        "coverage": "complete"
+      },
+      "entities": [
+        {
+          "id": "A",
+          "kind": "vertex",
+          "attrs": {
+            "val": {
+              "$agraph": "float64",
+              "bits": "3fb999999999999a"
+            },
+            "time": {
+              "$agraph": "datetime",
+              "value": "2026-12-29T00:00:00.000Z"
+            },
+            "obj": {
+              "$agraph": "map",
+              "entries": [
+                [
+                  "$agraph",
+                  "literal"
+                ],
+                [
+                  "__proto__",
+                  {
+                    "x": 1
+                  }
+                ]
+              ]
+            }
+          },
+          "attrsCompleteness": "partial"
+        }
+      ]
+    },
+    "badTag": {
+      "format": "agraph-json",
+      "formatVersion": "1.0",
+      "valueProfile": "portable-v1",
+      "structuralProfile": "initial-general",
+      "graphId": "query-fixture",
+      "revision": "11",
+      "payloadKind": "partialView",
+      "domainSchema": null,
+      "scope": {
+        "kind": "scoped",
+        "scopeId": "test",
+        "scopeVersion": "1",
+        "coverage": "complete"
+      },
+      "entities": [
+        {
+          "id": "A",
+          "kind": "vertex",
+          "attrs": {
+            "$agraph": "float64",
+            "bits": "7ff0000000000000"
+          },
+          "attrsCompleteness": "partial"
+        }
+      ]
+    },
+    "checkpoint": {
+      "format": "agraph-json",
+      "formatVersion": "1.0",
+      "valueProfile": "portable-v1",
+      "structuralProfile": "initial-general",
+      "graphId": "query-fixture",
+      "revision": "11",
+      "payloadKind": "checkpoint",
+      "domainSchema": null,
+      "scope": {
+        "kind": "full"
+      },
+      "entities": [
+        {
+          "id": "A",
+          "kind": "vertex",
+          "attrs": {
+            "number": 10,
+            "name": {
+              "ko": "선수 A",
+              "en": "Player A"
+            },
+            "nil": null
+          }
+        },
+        {
+          "id": "B",
+          "kind": "vertex",
+          "attrs": {}
+        },
+        {
+          "id": "C",
+          "kind": "vertex",
+          "attrs": {}
+        },
+        {
+          "id": "D",
+          "kind": "vertex",
+          "attrs": {}
+        },
+        {
+          "id": "Z",
+          "kind": "vertex",
+          "attrs": {}
+        },
+        {
+          "id": "😀",
+          "kind": "vertex",
+          "attrs": {}
+        },
+        {
+          "id": "",
+          "kind": "vertex",
+          "attrs": {}
+        },
+        {
+          "id": "e1",
+          "kind": "edge",
+          "src": "A",
+          "dst": "B",
+          "attrs": {
+            "type": "Link",
+            "weight": 1
+          }
+        },
+        {
+          "id": "e2",
+          "kind": "edge",
+          "src": "A",
+          "dst": "B",
+          "attrs": {
+            "type": "Link",
+            "weight": 2
+          }
+        },
+        {
+          "id": "e3",
+          "kind": "edge",
+          "src": "B",
+          "dst": "C",
+          "attrs": {
+            "type": "Link"
+          }
+        },
+        {
+          "id": "e4",
+          "kind": "edge",
+          "src": "C",
+          "dst": "A",
+          "attrs": {
+            "type": "Link"
+          }
+        },
+        {
+          "id": "loop",
+          "kind": "edge",
+          "src": "B",
+          "dst": "B",
+          "attrs": {
+            "type": "Loop"
+          }
+        },
+        {
+          "id": "meta",
+          "kind": "edge",
+          "src": "D",
+          "dst": "e1",
+          "attrs": {
+            "type": "Meta"
+          }
+        },
+        {
+          "id": "meta2",
+          "kind": "edge",
+          "src": "meta",
+          "dst": "C",
+          "attrs": {
+            "type": "Meta"
+          }
+        },
+        {
+          "id": "other",
+          "kind": "edge",
+          "src": "A",
+          "dst": "D",
+          "attrs": {
+            "type": "Other"
+          }
+        }
+      ]
+    }
+  },
+  "cases": [
+    {
+      "id": "full-present",
+      "source": "base",
+      "op": "lookup",
+      "args": [
+        "A"
+      ],
+      "kw": {},
+      "expect": {
+        "result": {
+          "value": {
+            "status": "present",
+            "entity": {
+              "id": "A"
+            }
+          },
+          "context": {
+            "completeness": "complete",
+            "revision": "11"
+          }
+        }
+      }
+    },
+    {
+      "id": "full-absent",
+      "source": "base",
+      "op": "lookup",
+      "args": [
+        "ghost"
+      ],
+      "kw": {},
+      "expect": {
+        "result": {
+          "value": {
+            "status": "absent"
+          }
+        }
+      }
+    },
+    {
+      "id": "scoped-unknown",
+      "source": "closed",
+      "op": "lookup",
+      "args": [
+        "D"
+      ],
+      "kw": {},
+      "expect": {
+        "result": {
+          "value": {
+            "status": "unknown"
+          },
+          "context": {
+            "completeness": "incomplete",
+            "scope": {
+              "coverage": "complete"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "empty-scoped-unknown",
+      "source": "empty",
+      "op": "lookup",
+      "args": [
+        "A"
+      ],
+      "kw": {},
+      "expect": {
+        "result": {
+          "value": {
+            "status": "unknown"
+          }
+        }
+      }
+    },
+    {
+      "id": "scoped-present",
+      "source": "closed",
+      "op": "lookup",
+      "args": [
+        {
+          "graphId": "query-fixture",
+          "id": "B"
+        }
+      ],
+      "kw": {},
+      "expect": {
+        "result": {
+          "value": {
+            "status": "present",
+            "entity": {
+              "id": "B"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "foreign",
+      "source": "closed",
+      "op": "lookup",
+      "args": [
+        {
+          "graphId": "other",
+          "id": "B"
+        }
+      ],
+      "kw": {},
+      "expect": {
+        "error": "CROSS_GRAPH_REFERENCE"
+      }
+    },
+    {
+      "id": "id-empty",
+      "source": "base",
+      "op": "lookup",
+      "args": [
+        ""
+      ],
+      "kw": {},
+      "expect": {
+        "error": "INVALID_ID"
+      }
+    },
+    {
+      "id": "id-malformed",
+      "source": "base",
+      "op": "lookup",
+      "args": [
+        {
+          "id": "A"
+        }
+      ],
+      "kw": {},
+      "expect": {
+        "error": "INVALID_ID"
+      }
+    },
+    {
+      "id": "full-null",
+      "source": "base",
+      "op": "attribute",
+      "args": [
+        "A",
+        "nil"
+      ],
+      "kw": {},
+      "expect": {
+        "result": {
+          "value": {
+            "status": "present",
+            "value": null
+          }
+        }
+      }
+    },
+    {
+      "id": "full-key-absent",
+      "source": "base",
+      "op": "attribute",
+      "args": [
+        "A",
+        "unseen"
+      ],
+      "kw": {},
+      "expect": {
+        "result": {
+          "value": {
+            "status": "absent"
+          }
+        }
+      }
+    },
+    {
+      "id": "view-null",
+      "source": "view",
+      "op": "attribute",
+      "args": [
+        "A",
+        "nil"
+      ],
+      "kw": {},
+      "expect": {
+        "result": {
+          "value": {
+            "status": "present",
+            "value": null
+          }
+        }
+      }
+    },
+    {
+      "id": "view-unknown-attr",
+      "source": "view",
+      "op": "attribute",
+      "args": [
+        "A",
+        "name"
+      ],
+      "kw": {},
+      "expect": {
+        "result": {
+          "value": {
+            "status": "unknown"
+          }
+        }
+      }
+    },
+    {
+      "id": "view-complete-attr-absent",
+      "source": "view",
+      "op": "attribute",
+      "args": [
+        "B",
+        "name"
+      ],
+      "kw": {},
+      "expect": {
+        "result": {
+          "value": {
+            "status": "absent"
+          }
+        }
+      }
+    },
+    {
+      "id": "view-missing-id",
+      "source": "view",
+      "op": "attribute",
+      "args": [
+        "Z",
+        "name"
+      ],
+      "kw": {},
+      "expect": {
+        "result": {
+          "value": {
+            "status": "unknown"
+          }
+        }
+      }
+    },
+    {
+      "id": "scalar-order",
+      "source": "base",
+      "op": "select",
+      "args": [
+        {
+          "kind": "vertex"
+        }
+      ],
+      "kw": {},
+      "expect": {
+        "matchIds": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "Z",
+          "",
+          "😀"
+        ],
+        "unknownIds": []
+      }
+    },
+    {
+      "id": "typed-selection",
+      "source": "demo",
+      "op": "select",
+      "args": [
+        {
+          "kind": "vertex",
+          "attrsEq": {
+            "type": "Player"
+          }
+        }
+      ],
+      "kw": {},
+      "expect": {
+        "matchIds": [
+          "P001",
+          "P002",
+          "P003",
+          "P004"
+        ],
+        "unknownIds": []
+      }
+    },
+    {
+      "id": "number-and-map",
+      "source": "base",
+      "op": "select",
+      "args": [
+        {
+          "attrsEq": {
+            "number": 10,
+            "name": {
+              "ko": "선수 A",
+              "en": "Player A"
+            }
+          }
+        }
+      ],
+      "kw": {},
+      "expect": {
+        "matchIds": [
+          "A"
+        ],
+        "unknownIds": []
+      }
+    },
+    {
+      "id": "view-missing-condition",
+      "source": "view",
+      "op": "select",
+      "args": [
+        {
+          "missingAttrs": [
+            "nil"
+          ]
+        }
+      ],
+      "kw": {},
+      "expect": {
+        "matchIds": [
+          "B"
+        ],
+        "unknownIds": [
+          "C",
+          "e1"
+        ]
+      }
+    },
+    {
+      "id": "view-known-null",
+      "source": "view",
+      "op": "select",
+      "args": [
+        {
+          "attrsEq": {
+            "nil": null
+          }
+        }
+      ],
+      "kw": {},
+      "expect": {
+        "matchIds": [
+          "A"
+        ],
+        "unknownIds": [
+          "C",
+          "e1"
+        ]
+      }
+    },
+    {
+      "id": "view-false-dominates",
+      "source": "view",
+      "op": "select",
+      "args": [
+        {
+          "kind": "vertex",
+          "attrsEq": {
+            "number": 4
+          },
+          "hasAttrs": [
+            "x"
+          ]
+        }
+      ],
+      "kw": {},
+      "expect": {
+        "matchIds": [],
+        "unknownIds": [
+          "A"
+        ]
+      }
+    },
+    {
+      "id": "view-has",
+      "source": "view",
+      "op": "select",
+      "args": [
+        {
+          "hasAttrs": [
+            "number"
+          ]
+        }
+      ],
+      "kw": {},
+      "expect": {
+        "matchIds": [
+          "C"
+        ],
+        "unknownIds": [
+          "A",
+          "e1"
+        ]
+      }
+    },
+    {
+      "id": "view-missing-known",
+      "source": "view",
+      "op": "select",
+      "args": [
+        {
+          "kind": "vertex",
+          "missingAttrs": [
+            "number"
+          ]
+        }
+      ],
+      "kw": {},
+      "expect": {
+        "matchIds": [
+          "B"
+        ],
+        "unknownIds": [
+          "A"
+        ]
+      }
+    },
+    {
+      "id": "bad-filter",
+      "source": "base",
+      "op": "select",
+      "args": [
+        {
+          "callback": "x"
+        }
+      ],
+      "kw": {},
+      "expect": {
+        "error": "INVALID_ARGUMENT"
+      }
+    },
+    {
+      "id": "null-filter",
+      "source": "base",
+      "op": "select",
+      "args": [
+        null
+      ],
+      "kw": {},
+      "expect": {
+        "error": "INVALID_ARGUMENT"
+      }
+    },
+    {
+      "id": "parallel-neighbors",
+      "source": "base",
+      "op": "adjacency",
+      "args": [
+        "A",
+        "out"
+      ],
+      "kw": {},
+      "expect": {
+        "result": {
+          "value": {
+            "edgeIds": [
+              "e1",
+              "e2",
+              "other"
+            ],
+            "neighborIds": [
+              "B",
+              "D"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "edge-filter",
+      "source": "base",
+      "op": "adjacency",
+      "args": [
+        "A",
+        "out"
+      ],
+      "kw": {
+        "edgeFilter": {
+          "attrsEq": {
+            "type": "Link"
+          }
+        }
+      },
+      "expect": {
+        "result": {
+          "value": {
+            "edgeIds": [
+              "e1",
+              "e2"
+            ],
+            "neighborIds": [
+              "B"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "distinct-both-self",
+      "source": "base",
+      "op": "adjacency",
+      "args": [
+        "B",
+        "both"
+      ],
+      "kw": {},
+      "expect": {
+        "result": {
+          "value": {
+            "edgeIds": [
+              "e1",
+              "e2",
+              "e3",
+              "loop"
+            ],
+            "neighborIds": [
+              "A",
+              "B",
+              "C"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "edge-entity-out",
+      "source": "base",
+      "op": "adjacency",
+      "args": [
+        "e1",
+        "out"
+      ],
+      "kw": {},
+      "expect": {
+        "result": {
+          "value": {
+            "edgeIds": [],
+            "neighborIds": []
+          }
+        }
+      }
+    },
+    {
+      "id": "edge-entity-in",
+      "source": "base",
+      "op": "adjacency",
+      "args": [
+        "e1",
+        "in"
+      ],
+      "kw": {},
+      "expect": {
+        "result": {
+          "value": {
+            "edgeIds": [
+              "meta"
+            ],
+            "neighborIds": [
+              "D"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "edge-entity-target",
+      "source": "base",
+      "op": "adjacency",
+      "args": [
+        "D",
+        "out"
+      ],
+      "kw": {},
+      "expect": {
+        "result": {
+          "value": {
+            "edgeIds": [
+              "meta"
+            ],
+            "neighborIds": [
+              "e1"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "entity-filter",
+      "source": "base",
+      "op": "adjacency",
+      "args": [
+        "D",
+        "out"
+      ],
+      "kw": {
+        "entityFilter": {
+          "kind": "vertex"
+        }
+      },
+      "expect": {
+        "result": {
+          "value": {
+            "edgeIds": [],
+            "neighborIds": []
+          }
+        }
+      }
+    },
+    {
+      "id": "scoped-observed-only",
+      "source": "closed",
+      "op": "adjacency",
+      "args": [
+        "A",
+        "out"
+      ],
+      "kw": {},
+      "expect": {
+        "result": {
+          "value": {
+            "edgeIds": [
+              "e1"
+            ],
+            "neighborIds": [
+              "B"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "scoped-empty-not-absence",
+      "source": "closed",
+      "op": "adjacency",
+      "args": [
+        "B",
+        "out"
+      ],
+      "kw": {},
+      "expect": {
+        "result": {
+          "value": {
+            "edgeIds": [],
+            "neighborIds": []
+          }
+        }
+      }
+    },
+    {
+      "id": "missing-start",
+      "source": "closed",
+      "op": "adjacency",
+      "args": [
+        "Z",
+        "out"
+      ],
+      "kw": {},
+      "expect": {
+        "error": "SCOPE_INCOMPLETE"
+      }
+    },
+    {
+      "id": "missing-full-start",
+      "source": "base",
+      "op": "adjacency",
+      "args": [
+        "ghost",
+        "out"
+      ],
+      "kw": {},
+      "expect": {
+        "error": "ENTITY_NOT_FOUND"
+      }
+    },
+    {
+      "id": "bad-direction",
+      "source": "base",
+      "op": "adjacency",
+      "args": [
+        "A",
+        "up"
+      ],
+      "kw": {},
+      "expect": {
+        "error": "INVALID_ARGUMENT"
+      }
+    },
+    {
+      "id": "view-no-adjacency",
+      "source": "view",
+      "op": "adjacency",
+      "args": [
+        "A",
+        "out"
+      ],
+      "kw": {},
+      "expect": {
+        "error": "UNSUPPORTED_FEATURE"
+      }
+    },
+    {
+      "id": "view-no-traversal",
+      "source": "view",
+      "op": "traverse",
+      "args": [
+        "A",
+        [
+          {
+            "direction": "out"
+          }
+        ]
+      ],
+      "kw": {},
+      "expect": {
+        "error": "UNSUPPORTED_FEATURE"
+      }
+    },
+    {
+      "id": "view-no-inspection",
+      "source": "view",
+      "op": "inspect_endpoints",
+      "args": [
+        "e1"
+      ],
+      "kw": {},
+      "expect": {
+        "error": "UNSUPPORTED_FEATURE"
+      }
+    },
+    {
+      "id": "edge-inspect",
+      "source": "base",
+      "op": "inspect_endpoints",
+      "args": [
+        "e1"
+      ],
+      "kw": {},
+      "expect": {
+        "result": {
+          "value": {
+            "source": {
+              "id": "A"
+            },
+            "destination": {
+              "id": "B"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "vertex-inspect",
+      "source": "base",
+      "op": "inspect_endpoints",
+      "args": [
+        "A"
+      ],
+      "kw": {},
+      "expect": {
+        "error": "INVALID_ENTITY_KIND"
+      }
+    },
+    {
+      "id": "zero-hop",
+      "source": "base",
+      "op": "traverse",
+      "args": [
+        "A",
+        []
+      ],
+      "kw": {},
+      "expect": {
+        "result": {
+          "value": {
+            "paths": [
+              {
+                "entityIds": [
+                  "A"
+                ],
+                "edgeIds": [],
+                "directions": []
+              }
+            ],
+            "reachedIds": [
+              "A"
+            ],
+            "traversedEdgeIds": []
+          }
+        }
+      }
+    },
+    {
+      "id": "parallel-walk",
+      "source": "base",
+      "op": "traverse",
+      "args": [
+        "A",
+        [
+          {
+            "direction": "out",
+            "edgeFilter": {
+              "attrsEq": {
+                "type": "Link"
+              }
+            }
+          }
+        ]
+      ],
+      "kw": {},
+      "expect": {
+        "result": {
+          "value": {
+            "paths": [
+              {
+                "entityIds": [
+                  "A",
+                  "B"
+                ],
+                "edgeIds": [
+                  "e1"
+                ],
+                "directions": [
+                  "out"
+                ]
+              },
+              {
+                "entityIds": [
+                  "A",
+                  "B"
+                ],
+                "edgeIds": [
+                  "e2"
+                ],
+                "directions": [
+                  "out"
+                ]
+              }
+            ],
+            "reachedIds": [
+              "B"
+            ],
+            "traversedEdgeIds": [
+              "e1",
+              "e2"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "edge-no-auto-inspect",
+      "source": "base",
+      "op": "traverse",
+      "args": [
+        "D",
+        [
+          {
+            "direction": "out",
+            "edgeFilter": {
+              "attrsEq": {
+                "type": "Meta"
+              }
+            }
+          },
+          {
+            "direction": "out"
+          }
+        ]
+      ],
+      "kw": {},
+      "expect": {
+        "result": {
+          "value": {
+            "paths": [],
+            "reachedIds": [],
+            "traversedEdgeIds": []
+          }
+        }
+      }
+    },
+    {
+      "id": "edge-as-position",
+      "source": "base",
+      "op": "traverse",
+      "args": [
+        "D",
+        [
+          {
+            "direction": "out",
+            "edgeFilter": {
+              "attrsEq": {
+                "type": "Meta"
+              }
+            }
+          }
+        ]
+      ],
+      "kw": {},
+      "expect": {
+        "result": {
+          "value": {
+            "paths": [
+              {
+                "entityIds": [
+                  "D",
+                  "e1"
+                ],
+                "edgeIds": [
+                  "meta"
+                ],
+                "directions": [
+                  "out"
+                ]
+              }
+            ],
+            "reachedIds": [
+              "e1"
+            ],
+            "traversedEdgeIds": [
+              "meta"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "exact-cycle",
+      "source": "base",
+      "op": "traverse",
+      "args": [
+        "A",
+        [
+          {
+            "direction": "out",
+            "edgeFilter": {
+              "attrsEq": {
+                "type": "Link"
+              }
+            }
+          },
+          {
+            "direction": "out",
+            "edgeFilter": {
+              "attrsEq": {
+                "type": "Link"
+              }
+            }
+          },
+          {
+            "direction": "out",
+            "edgeFilter": {
+              "attrsEq": {
+                "type": "Link"
+              }
+            }
+          }
+        ]
+      ],
+      "kw": {},
+      "expect": {
+        "result": {
+          "value": {
+            "paths": [
+              {
+                "entityIds": [
+                  "A",
+                  "B",
+                  "C",
+                  "A"
+                ],
+                "edgeIds": [
+                  "e1",
+                  "e3",
+                  "e4"
+                ],
+                "directions": [
+                  "out",
+                  "out",
+                  "out"
+                ]
+              },
+              {
+                "entityIds": [
+                  "A",
+                  "B",
+                  "C",
+                  "A"
+                ],
+                "edgeIds": [
+                  "e2",
+                  "e3",
+                  "e4"
+                ],
+                "directions": [
+                  "out",
+                  "out",
+                  "out"
+                ]
+              }
+            ],
+            "reachedIds": [
+              "A"
+            ],
+            "traversedEdgeIds": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "simple-path-cycle",
+      "source": "base",
+      "op": "traverse",
+      "args": [
+        "A",
+        [
+          {
+            "direction": "out",
+            "edgeFilter": {
+              "attrsEq": {
+                "type": "Link"
+              }
+            }
+          },
+          {
+            "direction": "out",
+            "edgeFilter": {
+              "attrsEq": {
+                "type": "Link"
+              }
+            }
+          },
+          {
+            "direction": "out",
+            "edgeFilter": {
+              "attrsEq": {
+                "type": "Link"
+              }
+            }
+          }
+        ]
+      ],
+      "kw": {
+        "policy": "simplePath"
+      },
+      "expect": {
+        "result": {
+          "value": {
+            "paths": [],
+            "reachedIds": [],
+            "traversedEdgeIds": []
+          }
+        }
+      }
+    },
+    {
+      "id": "walk-repeat",
+      "source": "base",
+      "op": "traverse",
+      "args": [
+        "B",
+        [
+          {
+            "direction": "out",
+            "edgeFilter": {
+              "attrsEq": {
+                "type": "Loop"
+              }
+            }
+          },
+          {
+            "direction": "out",
+            "edgeFilter": {
+              "attrsEq": {
+                "type": "Loop"
+              }
+            }
+          }
+        ]
+      ],
+      "kw": {},
+      "expect": {
+        "result": {
+          "value": {
+            "paths": [
+              {
+                "entityIds": [
+                  "B",
+                  "B",
+                  "B"
+                ],
+                "edgeIds": [
+                  "loop",
+                  "loop"
+                ],
+                "directions": [
+                  "out",
+                  "out"
+                ]
+              }
+            ],
+            "reachedIds": [
+              "B"
+            ],
+            "traversedEdgeIds": [
+              "loop"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "trail-no-repeat",
+      "source": "base",
+      "op": "traverse",
+      "args": [
+        "B",
+        [
+          {
+            "direction": "out",
+            "edgeFilter": {
+              "attrsEq": {
+                "type": "Loop"
+              }
+            }
+          },
+          {
+            "direction": "out",
+            "edgeFilter": {
+              "attrsEq": {
+                "type": "Loop"
+              }
+            }
+          }
+        ]
+      ],
+      "kw": {
+        "policy": "trail"
+      },
+      "expect": {
+        "result": {
+          "value": {
+            "paths": [],
+            "reachedIds": [],
+            "traversedEdgeIds": []
+          }
+        }
+      }
+    },
+    {
+      "id": "path-no-self",
+      "source": "base",
+      "op": "traverse",
+      "args": [
+        "B",
+        [
+          {
+            "direction": "out",
+            "edgeFilter": {
+              "attrsEq": {
+                "type": "Loop"
+              }
+            }
+          }
+        ]
+      ],
+      "kw": {
+        "policy": "simplePath"
+      },
+      "expect": {
+        "result": {
+          "value": {
+            "paths": [],
+            "reachedIds": [],
+            "traversedEdgeIds": []
+          }
+        }
+      }
+    },
+    {
+      "id": "both-self-orientations",
+      "source": "base",
+      "op": "traverse",
+      "args": [
+        "B",
+        [
+          {
+            "direction": "both",
+            "edgeFilter": {
+              "attrsEq": {
+                "type": "Loop"
+              }
+            }
+          }
+        ]
+      ],
+      "kw": {},
+      "expect": {
+        "result": {
+          "value": {
+            "paths": [
+              {
+                "entityIds": [
+                  "B",
+                  "B"
+                ],
+                "edgeIds": [
+                  "loop"
+                ],
+                "directions": [
+                  "in"
+                ]
+              },
+              {
+                "entityIds": [
+                  "B",
+                  "B"
+                ],
+                "edgeIds": [
+                  "loop"
+                ],
+                "directions": [
+                  "out"
+                ]
+              }
+            ],
+            "reachedIds": [
+              "B"
+            ],
+            "traversedEdgeIds": [
+              "loop"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "within-two",
+      "source": "base",
+      "op": "traverse",
+      "args": [
+        "A",
+        [
+          {
+            "direction": "out",
+            "edgeFilter": {
+              "attrsEq": {
+                "type": "Link"
+              }
+            }
+          },
+          {
+            "direction": "out",
+            "edgeFilter": {
+              "attrsEq": {
+                "type": "Link"
+              }
+            }
+          }
+        ]
+      ],
+      "kw": {
+        "mode": "within"
+      },
+      "expect": {
+        "result": {
+          "value": {
+            "paths": [
+              {
+                "entityIds": [
+                  "A"
+                ],
+                "edgeIds": [],
+                "directions": []
+              },
+              {
+                "entityIds": [
+                  "A",
+                  "B"
+                ],
+                "edgeIds": [
+                  "e1"
+                ],
+                "directions": [
+                  "out"
+                ]
+              },
+              {
+                "entityIds": [
+                  "A",
+                  "B"
+                ],
+                "edgeIds": [
+                  "e2"
+                ],
+                "directions": [
+                  "out"
+                ]
+              },
+              {
+                "entityIds": [
+                  "A",
+                  "B",
+                  "C"
+                ],
+                "edgeIds": [
+                  "e1",
+                  "e3"
+                ],
+                "directions": [
+                  "out",
+                  "out"
+                ]
+              },
+              {
+                "entityIds": [
+                  "A",
+                  "B",
+                  "C"
+                ],
+                "edgeIds": [
+                  "e2",
+                  "e3"
+                ],
+                "directions": [
+                  "out",
+                  "out"
+                ]
+              }
+            ],
+            "reachedIds": [
+              "A",
+              "B",
+              "C"
+            ],
+            "traversedEdgeIds": [
+              "e1",
+              "e2",
+              "e3"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "partial-traversal",
+      "source": "closed",
+      "op": "traverse",
+      "args": [
+        "A",
+        [
+          {
+            "direction": "out",
+            "edgeFilter": {
+              "attrsEq": {
+                "type": "Link"
+              }
+            }
+          }
+        ]
+      ],
+      "kw": {},
+      "expect": {
+        "result": {
+          "value": {
+            "paths": [
+              {
+                "entityIds": [
+                  "A",
+                  "B"
+                ],
+                "edgeIds": [
+                  "e1"
+                ],
+                "directions": [
+                  "out"
+                ]
+              }
+            ],
+            "reachedIds": [
+              "B"
+            ],
+            "traversedEdgeIds": [
+              "e1"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "singles-opponents",
+      "source": "demo",
+      "op": "traverse",
+      "args": [
+        "P001",
+        [
+          {
+            "direction": "out",
+            "edgeFilter": {
+              "attrsEq": {
+                "type": "PlayedIn"
+              }
+            },
+            "entityFilter": {
+              "attrsEq": {
+                "type": "SinglesMatch"
+              }
+            }
+          },
+          {
+            "direction": "in",
+            "edgeFilter": {
+              "attrsEq": {
+                "type": "PlayedIn"
+              }
+            },
+            "entityFilter": {
+              "attrsEq": {
+                "type": "Player"
+              }
+            }
+          }
+        ]
+      ],
+      "kw": {},
+      "expect": {
+        "result": {
+          "value": {
+            "paths": [
+              {
+                "entityIds": [
+                  "P001",
+                  "M001",
+                  "P001"
+                ],
+                "edgeIds": [
+                  "E010",
+                  "E010"
+                ],
+                "directions": [
+                  "out",
+                  "in"
+                ]
+              },
+              {
+                "entityIds": [
+                  "P001",
+                  "M001",
+                  "P002"
+                ],
+                "edgeIds": [
+                  "E010",
+                  "E011"
+                ],
+                "directions": [
+                  "out",
+                  "in"
+                ]
+              }
+            ],
+            "reachedIds": [
+              "P001",
+              "P002"
+            ],
+            "traversedEdgeIds": [
+              "E010",
+              "E011"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "doubles-player-to-team-to-match",
+      "source": "demo",
+      "op": "traverse",
+      "args": [
+        "P001",
+        [
+          {
+            "direction": "out",
+            "edgeFilter": {
+              "attrsEq": {
+                "type": "MemberOf"
+              }
+            },
+            "entityFilter": {
+              "attrsEq": {
+                "type": "DoublesTeam"
+              }
+            }
+          },
+          {
+            "direction": "out",
+            "edgeFilter": {
+              "attrsEq": {
+                "type": "PlayedIn"
+              }
+            },
+            "entityFilter": {
+              "attrsEq": {
+                "type": "DoublesMatch"
+              }
+            }
+          }
+        ]
+      ],
+      "kw": {},
+      "expect": {
+        "result": {
+          "value": {
+            "paths": [
+              {
+                "entityIds": [
+                  "P001",
+                  "T001",
+                  "M002"
+                ],
+                "edgeIds": [
+                  "E018",
+                  "E022"
+                ],
+                "directions": [
+                  "out",
+                  "out"
+                ]
+              }
+            ],
+            "reachedIds": [
+              "M002"
+            ],
+            "traversedEdgeIds": [
+              "E018",
+              "E022"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "doubles-other-team",
+      "source": "demo",
+      "op": "traverse",
+      "args": [
+        "M002",
+        [
+          {
+            "direction": "in",
+            "edgeFilter": {
+              "attrsEq": {
+                "type": "PlayedIn"
+              }
+            },
+            "entityFilter": {
+              "attrsEq": {
+                "type": "DoublesTeam"
+              }
+            }
+          },
+          {
+            "direction": "in",
+            "edgeFilter": {
+              "attrsEq": {
+                "type": "MemberOf"
+              }
+            },
+            "entityFilter": {
+              "attrsEq": {
+                "type": "Player"
+              }
+            }
+          }
+        ]
+      ],
+      "kw": {},
+      "expect": {
+        "result": {
+          "value": {
+            "paths": [
+              {
+                "entityIds": [
+                  "M002",
+                  "T001",
+                  "P001"
+                ],
+                "edgeIds": [
+                  "E022",
+                  "E018"
+                ],
+                "directions": [
+                  "in",
+                  "in"
+                ]
+              },
+              {
+                "entityIds": [
+                  "M002",
+                  "T001",
+                  "P002"
+                ],
+                "edgeIds": [
+                  "E022",
+                  "E019"
+                ],
+                "directions": [
+                  "in",
+                  "in"
+                ]
+              },
+              {
+                "entityIds": [
+                  "M002",
+                  "T002",
+                  "P003"
+                ],
+                "edgeIds": [
+                  "E023",
+                  "E020"
+                ],
+                "directions": [
+                  "in",
+                  "in"
+                ]
+              },
+              {
+                "entityIds": [
+                  "M002",
+                  "T002",
+                  "P004"
+                ],
+                "edgeIds": [
+                  "E023",
+                  "E021"
+                ],
+                "directions": [
+                  "in",
+                  "in"
+                ]
+              }
+            ],
+            "reachedIds": [
+              "P001",
+              "P002",
+              "P003",
+              "P004"
+            ],
+            "traversedEdgeIds": [
+              "E018",
+              "E019",
+              "E020",
+              "E021",
+              "E022",
+              "E023"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "depth-cap",
+      "source": "base",
+      "op": "traverse",
+      "args": [
+        "A",
+        [
+          {
+            "direction": "out"
+          },
+          {
+            "direction": "out"
+          },
+          {
+            "direction": "out"
+          },
+          {
+            "direction": "out"
+          },
+          {
+            "direction": "out"
+          },
+          {
+            "direction": "out"
+          },
+          {
+            "direction": "out"
+          },
+          {
+            "direction": "out"
+          },
+          {
+            "direction": "out"
+          },
+          {
+            "direction": "out"
+          },
+          {
+            "direction": "out"
+          },
+          {
+            "direction": "out"
+          },
+          {
+            "direction": "out"
+          },
+          {
+            "direction": "out"
+          },
+          {
+            "direction": "out"
+          },
+          {
+            "direction": "out"
+          },
+          {
+            "direction": "out"
+          },
+          {
+            "direction": "out"
+          },
+          {
+            "direction": "out"
+          },
+          {
+            "direction": "out"
+          },
+          {
+            "direction": "out"
+          },
+          {
+            "direction": "out"
+          },
+          {
+            "direction": "out"
+          },
+          {
+            "direction": "out"
+          },
+          {
+            "direction": "out"
+          },
+          {
+            "direction": "out"
+          },
+          {
+            "direction": "out"
+          },
+          {
+            "direction": "out"
+          },
+          {
+            "direction": "out"
+          },
+          {
+            "direction": "out"
+          },
+          {
+            "direction": "out"
+          },
+          {
+            "direction": "out"
+          },
+          {
+            "direction": "out"
+          }
+        ]
+      ],
+      "kw": {},
+      "expect": {
+        "error": "UNSUPPORTED_FEATURE"
+      }
+    },
+    {
+      "id": "expansion-cap",
+      "source": "base",
+      "op": "traverse",
+      "args": [
+        "B",
+        [
+          {
+            "direction": "both",
+            "edgeFilter": {
+              "attrsEq": {
+                "type": "Loop"
+              }
+            }
+          },
+          {
+            "direction": "both",
+            "edgeFilter": {
+              "attrsEq": {
+                "type": "Loop"
+              }
+            }
+          },
+          {
+            "direction": "both",
+            "edgeFilter": {
+              "attrsEq": {
+                "type": "Loop"
+              }
+            }
+          },
+          {
+            "direction": "both",
+            "edgeFilter": {
+              "attrsEq": {
+                "type": "Loop"
+              }
+            }
+          },
+          {
+            "direction": "both",
+            "edgeFilter": {
+              "attrsEq": {
+                "type": "Loop"
+              }
+            }
+          },
+          {
+            "direction": "both",
+            "edgeFilter": {
+              "attrsEq": {
+                "type": "Loop"
+              }
+            }
+          },
+          {
+            "direction": "both",
+            "edgeFilter": {
+              "attrsEq": {
+                "type": "Loop"
+              }
+            }
+          },
+          {
+            "direction": "both",
+            "edgeFilter": {
+              "attrsEq": {
+                "type": "Loop"
+              }
+            }
+          },
+          {
+            "direction": "both",
+            "edgeFilter": {
+              "attrsEq": {
+                "type": "Loop"
+              }
+            }
+          },
+          {
+            "direction": "both",
+            "edgeFilter": {
+              "attrsEq": {
+                "type": "Loop"
+              }
+            }
+          },
+          {
+            "direction": "both",
+            "edgeFilter": {
+              "attrsEq": {
+                "type": "Loop"
+              }
+            }
+          },
+          {
+            "direction": "both",
+            "edgeFilter": {
+              "attrsEq": {
+                "type": "Loop"
+              }
+            }
+          },
+          {
+            "direction": "both",
+            "edgeFilter": {
+              "attrsEq": {
+                "type": "Loop"
+              }
+            }
+          },
+          {
+            "direction": "both",
+            "edgeFilter": {
+              "attrsEq": {
+                "type": "Loop"
+              }
+            }
+          },
+          {
+            "direction": "both",
+            "edgeFilter": {
+              "attrsEq": {
+                "type": "Loop"
+              }
+            }
+          },
+          {
+            "direction": "both",
+            "edgeFilter": {
+              "attrsEq": {
+                "type": "Loop"
+              }
+            }
+          },
+          {
+            "direction": "both",
+            "edgeFilter": {
+              "attrsEq": {
+                "type": "Loop"
+              }
+            }
+          },
+          {
+            "direction": "both",
+            "edgeFilter": {
+              "attrsEq": {
+                "type": "Loop"
+              }
+            }
+          }
+        ]
+      ],
+      "kw": {},
+      "expect": {
+        "error": "UNSUPPORTED_FEATURE"
+      }
+    },
+    {
+      "id": "bad-policy",
+      "source": "base",
+      "op": "traverse",
+      "args": [
+        "A",
+        []
+      ],
+      "kw": {
+        "policy": "magic"
+      },
+      "expect": {
+        "error": "INVALID_ARGUMENT"
+      }
+    },
+    {
+      "id": "empty-extract",
+      "source": "base",
+      "op": "extract_subgraph",
+      "args": [
+        []
+      ],
+      "kw": {
+        "scopeId": "Q",
+        "scopeVersion": "2"
+      },
+      "expect": {
+        "entityIds": [],
+        "kind": "partialGraph"
+      }
+    },
+    {
+      "id": "vertex-does-not-add-adjacent-edges",
+      "source": "base",
+      "op": "extract_subgraph",
+      "args": [
+        [
+          "A",
+          "B"
+        ]
+      ],
+      "kw": {
+        "scopeId": "Q",
+        "scopeVersion": "2"
+      },
+      "expect": {
+        "entityIds": [
+          "A",
+          "B"
+        ],
+        "kind": "partialGraph"
+      }
+    },
+    {
+      "id": "parallel-closure",
+      "source": "base",
+      "op": "extract_subgraph",
+      "args": [
+        [
+          "e1",
+          "e2"
+        ]
+      ],
+      "kw": {
+        "scopeId": "Q",
+        "scopeVersion": "2"
+      },
+      "expect": {
+        "entityIds": [
+          "A",
+          "B",
+          "e1",
+          "e2"
+        ],
+        "kind": "partialGraph"
+      }
+    },
+    {
+      "id": "recursive-edge-closure",
+      "source": "base",
+      "op": "extract_subgraph",
+      "args": [
+        [
+          "meta2"
+        ]
+      ],
+      "kw": {
+        "scopeId": "Q",
+        "scopeVersion": "2"
+      },
+      "expect": {
+        "entityIds": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "e1",
+          "meta",
+          "meta2"
+        ],
+        "kind": "partialGraph"
+      }
+    },
+    {
+      "id": "idempotent-selection",
+      "source": "base",
+      "op": "extract_subgraph",
+      "args": [
+        [
+          "A",
+          "B",
+          "e1",
+          "e1"
+        ]
+      ],
+      "kw": {
+        "scopeId": "Q",
+        "scopeVersion": "2"
+      },
+      "expect": {
+        "entityIds": [
+          "A",
+          "B",
+          "e1"
+        ],
+        "kind": "partialGraph"
+      }
+    },
+    {
+      "id": "demo-edge-to-edge-closure",
+      "source": "demo",
+      "op": "extract_subgraph",
+      "args": [
+        [
+          "E008"
+        ]
+      ],
+      "kw": {
+        "scopeId": "Q",
+        "scopeVersion": "2"
+      },
+      "expect": {
+        "entityIds": [
+          "E001",
+          "E008",
+          "L001",
+          "P001",
+          "S001"
+        ],
+        "kind": "partialGraph"
+      }
+    },
+    {
+      "id": "demo-singles-records",
+      "source": "demo",
+      "op": "extract_subgraph",
+      "args": [
+        [
+          "E010",
+          "E011",
+          "E012"
+        ]
+      ],
+      "kw": {
+        "scopeId": "Q",
+        "scopeVersion": "2"
+      },
+      "expect": {
+        "entityIds": [
+          "E010",
+          "E011",
+          "E012",
+          "L001",
+          "M001",
+          "P001",
+          "P002"
+        ],
+        "kind": "partialGraph"
+      }
+    },
+    {
+      "id": "demo-doubles-records",
+      "source": "demo",
+      "op": "extract_subgraph",
+      "args": [
+        [
+          "E018",
+          "E019",
+          "E020",
+          "E021",
+          "E022",
+          "E023"
+        ]
+      ],
+      "kw": {
+        "scopeId": "Q",
+        "scopeVersion": "2"
+      },
+      "expect": {
+        "entityIds": [
+          "E018",
+          "E019",
+          "E020",
+          "E021",
+          "E022",
+          "E023",
+          "M002",
+          "P001",
+          "P002",
+          "P003",
+          "P004",
+          "T001",
+          "T002"
+        ],
+        "kind": "partialGraph"
+      }
+    },
+    {
+      "id": "no-scope-escalation",
+      "source": "closed",
+      "op": "extract_subgraph",
+      "args": [
+        [
+          "A"
+        ]
+      ],
+      "kw": {
+        "scopeId": "X",
+        "scopeVersion": "1"
+      },
+      "expect": {
+        "error": "SCOPE_INCOMPLETE"
+      }
+    },
+    {
+      "id": "scope-invalid",
+      "source": "base",
+      "op": "extract_subgraph",
+      "args": [
+        []
+      ],
+      "kw": {
+        "scopeId": "",
+        "scopeVersion": "1"
+      },
+      "expect": {
+        "error": "INVALID_ARGUMENT"
+      }
+    },
+    {
+      "id": "missing-selected",
+      "source": "base",
+      "op": "extract_subgraph",
+      "args": [
+        [
+          "unknown"
+        ]
+      ],
+      "kw": {
+        "scopeId": "Q",
+        "scopeVersion": "2"
+      },
+      "expect": {
+        "error": "ENTITY_NOT_FOUND"
+      }
+    },
+    {
+      "id": "scope-projection",
+      "source": "base",
+      "op": "project_view",
+      "args": [
+        [
+          {
+            "key": "e1",
+            "attrs": [
+              "type"
+            ],
+            "endpoints": [
+              "src"
+            ]
+          },
+          {
+            "key": "A",
+            "attrs": [
+              "nil",
+              "nonexistent"
+            ]
+          }
+        ]
+      ],
+      "kw": {
+        "scopeId": "V",
+        "scopeVersion": "3"
+      },
+      "expect": {
+        "kind": "partialView",
+        "entityIds": [
+          "A",
+          "e1"
+        ],
+        "viewRecords": [
+          {
+            "id": "A",
+            "kind": "vertex",
+            "attrs": {
+              "nil": null
+            },
+            "attrsCompleteness": "partial"
+          },
+          {
+            "id": "e1",
+            "kind": "edge",
+            "attrs": {
+              "type": "Link"
+            },
+            "attrsCompleteness": "partial",
+            "src": "A"
+          }
+        ]
+      }
+    },
+    {
+      "id": "projection-duplicate",
+      "source": "base",
+      "op": "project_view",
+      "args": [
+        [
+          {
+            "key": "A",
+            "attrs": []
+          },
+          {
+            "key": "A",
+            "attrs": []
+          }
+        ]
+      ],
+      "kw": {
+        "scopeId": "V",
+        "scopeVersion": "3"
+      },
+      "expect": {
+        "error": "INVALID_ARGUMENT"
+      }
+    },
+    {
+      "id": "projection-no-vertex-endpoints",
+      "source": "base",
+      "op": "project_view",
+      "args": [
+        [
+          {
+            "key": "A",
+            "attrs": [],
+            "endpoints": [
+              "src"
+            ]
+          }
+        ]
+      ],
+      "kw": {
+        "scopeId": "V",
+        "scopeVersion": "3"
+      },
+      "expect": {
+        "error": "INVALID_ARGUMENT"
+      }
+    },
+    {
+      "id": "projection-no-scope-escalation",
+      "source": "closed",
+      "op": "project_view",
+      "args": [
+        []
+      ],
+      "kw": {
+        "scopeId": "V",
+        "scopeVersion": "3"
+      },
+      "expect": {
+        "error": "SCOPE_INCOMPLETE"
+      }
+    },
+    {
+      "id": "full-schema-valid",
+      "source": "demo",
+      "op": "validate_schema",
+      "args": [],
+      "kw": {},
+      "expect": {
+        "result": {
+          "status": "valid",
+          "schema": {
+            "id": "GetRankPoint",
+            "version": "demo-2"
+          }
+        },
+        "issueRules": []
+      }
+    },
+    {
+      "id": "one-player-not-invalid",
+      "source": "onePlayer",
+      "op": "validate_schema",
+      "args": [],
+      "kw": {},
+      "expect": {
+        "result": {
+          "status": "unknown",
+          "schema": {
+            "id": "GetRankPoint",
+            "version": "demo-2"
+          }
+        },
+        "bounds": [
+          {
+            "entityId": "M001",
+            "rule": "singlesPlayers",
+            "observed": 1,
+            "minStatus": "unknown",
+            "maxStatus": "unknown"
+          }
+        ],
+        "issueRules": []
+      }
+    },
+    {
+      "id": "two-player-min-proven-max-unknown",
+      "source": "twoPlayers",
+      "op": "validate_schema",
+      "args": [],
+      "kw": {},
+      "expect": {
+        "result": {
+          "status": "unknown",
+          "schema": {
+            "id": "GetRankPoint",
+            "version": "demo-2"
+          }
+        },
+        "bounds": [
+          {
+            "entityId": "M001",
+            "rule": "singlesPlayers",
+            "observed": 2,
+            "minStatus": "valid",
+            "maxStatus": "unknown"
+          }
+        ],
+        "issueRules": []
+      }
+    },
+    {
+      "id": "one-team-not-invalid",
+      "source": "oneTeam",
+      "op": "validate_schema",
+      "args": [],
+      "kw": {},
+      "expect": {
+        "result": {
+          "status": "unknown",
+          "schema": {
+            "id": "GetRankPoint",
+            "version": "demo-2"
+          }
+        },
+        "bounds": [
+          {
+            "entityId": "M002",
+            "rule": "doublesTeams",
+            "observed": 1,
+            "minStatus": "unknown",
+            "maxStatus": "unknown"
+          }
+        ],
+        "issueRules": []
+      }
+    },
+    {
+      "id": "three-player-max-invalid",
+      "source": "threePlayers",
+      "op": "validate_schema",
+      "args": [],
+      "kw": {},
+      "expect": {
+        "result": {
+          "status": "invalid",
+          "schema": {
+            "id": "GetRankPoint",
+            "version": "demo-2"
+          }
+        },
+        "bounds": [
+          {
+            "entityId": "M001",
+            "rule": "singlesPlayers",
+            "observed": 3,
+            "minStatus": "valid",
+            "maxStatus": "invalid"
+          }
+        ],
+        "issueRules": [
+          "singlesPlayers"
+        ]
+      }
+    },
+    {
+      "id": "pair-max-invalid",
+      "source": "pairOver",
+      "op": "validate_schema",
+      "args": [],
+      "kw": {},
+      "expect": {
+        "result": {
+          "status": "invalid",
+          "schema": {
+            "id": "GetRankPoint",
+            "version": "demo-2"
+          }
+        },
+        "issueRules": [
+          "onePlayedInPerPair"
+        ]
+      }
+    },
+    {
+      "id": "full-attrs-required-invalid",
+      "source": "badAttrs",
+      "op": "validate_schema",
+      "args": [],
+      "kw": {},
+      "expect": {
+        "result": {
+          "status": "invalid",
+          "schema": {
+            "id": "GetRankPoint",
+            "version": "demo-2"
+          }
+        },
+        "issueRules": [
+          "required"
+        ]
+      }
+    },
+    {
+      "id": "known-wrong-endpoints",
+      "source": "wrongEndpoints",
+      "op": "validate_schema",
+      "args": [],
+      "kw": {},
+      "expect": {
+        "result": {
+          "status": "invalid",
+          "schema": {
+            "id": "GetRankPoint",
+            "version": "demo-2"
+          }
+        },
+        "issueRules": [
+          "endpoints"
+        ]
+      }
+    },
+    {
+      "id": "view-required-unknown",
+      "source": "typedView",
+      "op": "validate_schema",
+      "args": [],
+      "kw": {},
+      "expect": {
+        "result": {
+          "status": "unknown",
+          "schema": {
+            "id": "GetRankPoint",
+            "version": "demo-2"
+          }
+        },
+        "issueRules": []
+      }
+    },
+    {
+      "id": "view-known-null-invalid",
+      "source": "typedBadView",
+      "op": "validate_schema",
+      "args": [],
+      "kw": {},
+      "expect": {
+        "result": {
+          "status": "invalid",
+          "schema": {
+            "id": "GetRankPoint",
+            "version": "demo-2"
+          }
+        },
+        "issueRules": [
+          "nullable"
+        ]
+      }
+    },
+    {
+      "id": "untyped-schema-unavailable",
+      "source": "closed",
+      "op": "validate_schema",
+      "args": [],
+      "kw": {},
+      "expect": {
+        "error": "UNSUPPORTED_FEATURE"
+      }
+    },
+    {
+      "id": "wire-badClosure",
+      "source": "badClosure",
+      "op": "decode",
+      "args": [],
+      "kw": {},
+      "expect": {
+        "error": "INVALID_ENDPOINT"
+      }
+    },
+    {
+      "id": "wire-badScope",
+      "source": "badScope",
+      "op": "decode",
+      "args": [],
+      "kw": {},
+      "expect": {
+        "error": "INVALID_PAYLOAD"
+      }
+    },
+    {
+      "id": "wire-badCoverage",
+      "source": "badCoverage",
+      "op": "decode",
+      "args": [],
+      "kw": {},
+      "expect": {
+        "error": "INVALID_PAYLOAD"
+      }
+    },
+    {
+      "id": "wire-wrongProfile",
+      "source": "wrongProfile",
+      "op": "decode",
+      "args": [],
+      "kw": {},
+      "expect": {
+        "error": "INVALID_ENDPOINT"
+      }
+    },
+    {
+      "id": "wire-badViewKey",
+      "source": "badViewKey",
+      "op": "decode",
+      "args": [],
+      "kw": {},
+      "expect": {
+        "error": "INVALID_PAYLOAD"
+      }
+    },
+    {
+      "id": "wire-badViewEndpoint",
+      "source": "badViewEndpoint",
+      "op": "decode",
+      "args": [],
+      "kw": {},
+      "expect": {
+        "error": "INVALID_PAYLOAD"
+      }
+    },
+    {
+      "id": "wire-badViewDuplicate",
+      "source": "badViewDuplicate",
+      "op": "decode",
+      "args": [],
+      "kw": {},
+      "expect": {
+        "error": "INVALID_PAYLOAD"
+      }
+    },
+    {
+      "id": "wire-badViewCompleteness",
+      "source": "badViewCompleteness",
+      "op": "decode",
+      "args": [],
+      "kw": {},
+      "expect": {
+        "error": "INVALID_PAYLOAD"
+      }
+    },
+    {
+      "id": "wire-knownCycle",
+      "source": "knownCycle",
+      "op": "decode",
+      "args": [],
+      "kw": {},
+      "expect": {
+        "error": "UNSUPPORTED_FEATURE"
+      }
+    },
+    {
+      "id": "wire-duplicateKnown",
+      "source": "duplicateKnown",
+      "op": "decode",
+      "args": [],
+      "kw": {},
+      "expect": {
+        "error": "DUPLICATE_EDGE"
+      }
+    },
+    {
+      "id": "wire-badLedger",
+      "source": "badLedger",
+      "op": "decode",
+      "args": [],
+      "kw": {},
+      "expect": {
+        "error": "INVALID_PAYLOAD"
+      }
+    },
+    {
+      "id": "wire-badSchema",
+      "source": "badSchema",
+      "op": "decode",
+      "args": [],
+      "kw": {},
+      "expect": {
+        "error": "INVALID_PAYLOAD"
+      }
+    },
+    {
+      "id": "wire-badSchemaRef",
+      "source": "badSchemaRef",
+      "op": "decode",
+      "args": [],
+      "kw": {},
+      "expect": {
+        "error": "UNSUPPORTED_FEATURE"
+      }
+    },
+    {
+      "id": "wire-badEmbedded",
+      "source": "badEmbedded",
+      "op": "decode",
+      "args": [],
+      "kw": {},
+      "expect": {
+        "error": "SCHEMA_VERSION_CONFLICT"
+      }
+    },
+    {
+      "id": "wire-conflictEmbedded",
+      "source": "conflictEmbedded",
+      "op": "decode",
+      "args": [],
+      "kw": {},
+      "expect": {
+        "error": "SCHEMA_VERSION_CONFLICT"
+      }
+    },
+    {
+      "id": "wire-badTag",
+      "source": "badTag",
+      "op": "decode",
+      "args": [],
+      "kw": {},
+      "expect": {
+        "error": "INVALID_ATTRIBUTE_VALUE"
+      }
+    },
+    {
+      "id": "wire-checkpoint",
+      "source": "checkpoint",
+      "op": "decode",
+      "args": [],
+      "kw": {},
+      "expect": {
+        "error": "UNSUPPORTED_FEATURE"
+      }
+    },
+    {
+      "id": "wire-closed",
+      "source": "closed",
+      "op": "decode",
+      "args": [],
+      "kw": {},
+      "expect": {
+        "entityIds": [
+          "A",
+          "B",
+          "e1"
+        ],
+        "kind": "partialGraph"
+      }
+    },
+    {
+      "id": "wire-empty",
+      "source": "empty",
+      "op": "decode",
+      "args": [],
+      "kw": {},
+      "expect": {
+        "entityIds": [],
+        "kind": "partialGraph"
+      }
+    },
+    {
+      "id": "wire-view",
+      "source": "view",
+      "op": "decode",
+      "args": [],
+      "kw": {},
+      "expect": {
+        "entityIds": [
+          "A",
+          "B",
+          "C",
+          "e1"
+        ],
+        "kind": "partialView"
+      }
+    },
+    {
+      "id": "wire-incomplete",
+      "source": "incomplete",
+      "op": "decode",
+      "args": [],
+      "kw": {},
+      "expect": {
+        "entityIds": [
+          "A"
+        ],
+        "kind": "partialGraph"
+      }
+    },
+    {
+      "id": "wire-onePlayer",
+      "source": "onePlayer",
+      "op": "decode",
+      "args": [],
+      "kw": {},
+      "expect": {
+        "entityIds": [
+          "E010",
+          "M001",
+          "P001"
+        ],
+        "kind": "partialGraph"
+      }
+    },
+    {
+      "id": "wire-taggedView",
+      "source": "taggedView",
+      "op": "decode",
+      "args": [],
+      "kw": {},
+      "expect": {
+        "entityIds": [
+          "A"
+        ],
+        "kind": "partialView"
+      }
+    },
+    {
+      "id": "wire-embedded-trusted",
+      "source": "embedded",
+      "op": "decode",
+      "args": [],
+      "kw": {},
+      "registry": false,
+      "trustedEmbedded": true,
+      "expect": {
+        "entityIds": [
+          "E010",
+          "M001",
+          "P001"
+        ],
+        "kind": "partialGraph"
+      }
+    },
+    {
+      "id": "wire-embedded-untrusted",
+      "source": "embedded",
+      "op": "decode",
+      "args": [],
+      "kw": {},
+      "registry": false,
+      "expect": {
+        "error": "UNSUPPORTED_FEATURE"
+      }
+    },
+    {
+      "id": "wire-unresolved",
+      "source": "onePlayer",
+      "op": "decode",
+      "args": [],
+      "kw": {},
+      "registry": false,
+      "expect": {
+        "error": "UNSUPPORTED_FEATURE"
+      }
+    },
+    {
+      "id": "wire-duplicate-key",
+      "source": "base",
+      "op": "decode",
+      "args": [],
+      "kw": {},
+      "raw": "{\"format\":\"agraph-json\",\"format\":\"other\"}",
+      "expect": {
+        "error": "INVALID_PAYLOAD"
+      }
+    },
+    {
+      "id": "wire-bom",
+      "source": "base",
+      "op": "decode",
+      "args": [],
+      "kw": {},
+      "raw": "﻿{}",
+      "expect": {
+        "error": "INVALID_PAYLOAD"
+      }
+    }
+  ]
+}

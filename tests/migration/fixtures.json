@@ -1,0 +1,2214 @@
+[
+  {
+    "id": "untyped_change_rejected",
+    "steps": [
+      {
+        "op": "add_vertex",
+        "args": [
+          "a",
+          {
+            "type": "A"
+          }
+        ],
+        "expect": {
+          "rev": "1"
+        }
+      },
+      {
+        "op": "change_type",
+        "args": [
+          "a",
+          "B"
+        ],
+        "expect": {
+          "error": "UNSUPPORTED_FEATURE"
+        }
+      },
+      {
+        "op": "encode",
+        "expect": {
+          "error": "UNSUPPORTED_FEATURE"
+        }
+      }
+    ]
+  },
+  {
+    "id": "explicit_no_defaults",
+    "steps": [
+      {
+        "op": "activate",
+        "reg": "v1",
+        "expect": {
+          "rev": "1"
+        }
+      },
+      {
+        "op": "add_vertex",
+        "args": [
+          "a",
+          {
+            "type": "A"
+          }
+        ],
+        "expect": {
+          "rev": "2"
+        }
+      },
+      {
+        "op": "change_type",
+        "args": [
+          "a",
+          "B"
+        ],
+        "expect": {
+          "error": "SCHEMA_VIOLATION"
+        }
+      },
+      {
+        "op": "change_type",
+        "args": [
+          "a",
+          "B",
+          {
+            "set": {
+              "score": 4
+            }
+          }
+        ],
+        "expect": {
+          "rev": "3",
+          "record": {
+            "id": "a",
+            "attrs": {
+              "type": "B",
+              "score": 4
+            }
+          }
+        }
+      },
+      {
+        "op": "change_type",
+        "args": [
+          "a",
+          "B"
+        ],
+        "expect": {
+          "rev": "3",
+          "result": {
+            "changed": false
+          }
+        }
+      },
+      {
+        "op": "change_type",
+        "args": [
+          "a",
+          "B",
+          {
+            "set": {
+              "score": 5
+            }
+          }
+        ],
+        "expect": {
+          "rev": "4"
+        }
+      },
+      {
+        "op": "change_type",
+        "args": [
+          "a",
+          "A",
+          {
+            "remove": [
+              "score"
+            ]
+          }
+        ],
+        "expect": {
+          "rev": "5",
+          "record": {
+            "id": "a",
+            "attrs": {
+              "type": "A"
+            }
+          }
+        }
+      },
+      {
+        "op": "update_attributes",
+        "args": [
+          "a",
+          {
+            "set": {
+              "type": "B"
+            }
+          }
+        ],
+        "expect": {
+          "error": "SCHEMA_VIOLATION"
+        }
+      }
+    ]
+  },
+  {
+    "id": "whitelist_and_kind",
+    "steps": [
+      {
+        "op": "activate",
+        "reg": "v1",
+        "expect": {
+          "rev": "1"
+        }
+      },
+      {
+        "op": "add_vertex",
+        "args": [
+          "a",
+          {
+            "type": "A"
+          }
+        ],
+        "expect": {}
+      },
+      {
+        "op": "change_type",
+        "args": [
+          "a",
+          "C"
+        ],
+        "expect": {
+          "error": "SCHEMA_VIOLATION"
+        }
+      },
+      {
+        "op": "change_type",
+        "args": [
+          "a",
+          "R"
+        ],
+        "expect": {
+          "error": "SCHEMA_VIOLATION"
+        }
+      },
+      {
+        "op": "change_type",
+        "args": [
+          "a",
+          "NoSuch"
+        ],
+        "expect": {
+          "error": "SCHEMA_VIOLATION"
+        }
+      },
+      {
+        "op": "change_type",
+        "args": [
+          "a",
+          null
+        ],
+        "expect": {
+          "error": "SCHEMA_VIOLATION"
+        }
+      },
+      {
+        "op": "change_type",
+        "args": [
+          "a",
+          "B",
+          {
+            "set": {
+              "type": "A",
+              "score": 2
+            }
+          }
+        ],
+        "expect": {
+          "error": "SCHEMA_VIOLATION"
+        }
+      },
+      {
+        "op": "change_type",
+        "args": [
+          "a",
+          "B",
+          {
+            "remove": [
+              "type"
+            ]
+          }
+        ],
+        "expect": {
+          "error": "SCHEMA_VIOLATION"
+        }
+      },
+      {
+        "op": "change_type",
+        "args": [
+          "missing",
+          "A"
+        ],
+        "expect": {
+          "error": "ENTITY_NOT_FOUND"
+        }
+      },
+      {
+        "op": "change_type",
+        "args": [
+          {
+            "id": "a",
+            "graphId": "foreign"
+          },
+          "A"
+        ],
+        "expect": {
+          "error": "CROSS_GRAPH_REFERENCE"
+        }
+      }
+    ]
+  },
+  {
+    "id": "forbid_noop_allowed",
+    "steps": [
+      {
+        "op": "activate",
+        "reg": "forbid",
+        "expect": {
+          "rev": "1"
+        }
+      },
+      {
+        "op": "add_vertex",
+        "args": [
+          "a",
+          {
+            "type": "A"
+          }
+        ],
+        "expect": {}
+      },
+      {
+        "op": "change_type",
+        "args": [
+          "a",
+          "B",
+          {
+            "set": {
+              "score": 1
+            }
+          }
+        ],
+        "expect": {
+          "error": "SCHEMA_VIOLATION"
+        }
+      },
+      {
+        "op": "change_type",
+        "args": [
+          "a",
+          "A"
+        ],
+        "expect": {
+          "rev": "2",
+          "result": {
+            "changed": false
+          }
+        }
+      },
+      {
+        "op": "change_type",
+        "args": [
+          "a",
+          "A",
+          {
+            "set": {
+              "name": "김"
+            }
+          }
+        ],
+        "expect": {
+          "rev": "3"
+        }
+      }
+    ]
+  },
+  {
+    "id": "empty_whitelist",
+    "steps": [
+      {
+        "op": "activate",
+        "reg": "emptyWhitelist",
+        "expect": {
+          "rev": "1"
+        }
+      },
+      {
+        "op": "add_vertex",
+        "args": [
+          "a",
+          {
+            "type": "A"
+          }
+        ],
+        "expect": {}
+      },
+      {
+        "op": "change_type",
+        "args": [
+          "a",
+          "B",
+          {
+            "set": {
+              "score": 1
+            }
+          }
+        ],
+        "expect": {
+          "error": "SCHEMA_VIOLATION"
+        }
+      },
+      {
+        "op": "change_type",
+        "args": [
+          "a",
+          "A"
+        ],
+        "expect": {
+          "rev": "2",
+          "result": {
+            "changed": false
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "optional_classification",
+    "steps": [
+      {
+        "op": "activate",
+        "reg": "v1",
+        "expect": {
+          "rev": "1"
+        }
+      },
+      {
+        "op": "add_vertex",
+        "args": [
+          "a",
+          {}
+        ],
+        "expect": {
+          "rev": "2"
+        }
+      },
+      {
+        "op": "change_type",
+        "args": [
+          "a",
+          "A"
+        ],
+        "expect": {
+          "rev": "3",
+          "record": {
+            "id": "a",
+            "attrs": {
+              "type": "A"
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "staged_repair",
+    "steps": [
+      {
+        "op": "activate",
+        "reg": "v1",
+        "expect": {
+          "rev": "1"
+        }
+      },
+      {
+        "op": "add_vertex",
+        "args": [
+          "a",
+          {
+            "type": "A"
+          }
+        ],
+        "expect": {}
+      },
+      {
+        "op": "add_vertex",
+        "args": [
+          "b",
+          {
+            "type": "A"
+          }
+        ],
+        "expect": {}
+      },
+      {
+        "op": "add_edge",
+        "args": [
+          "r",
+          "a",
+          "b",
+          {
+            "type": "R"
+          }
+        ],
+        "expect": {}
+      },
+      {
+        "op": "change_type",
+        "args": [
+          "a",
+          "B",
+          {
+            "set": {
+              "score": 1
+            }
+          }
+        ],
+        "expect": {
+          "error": "SCHEMA_VIOLATION"
+        }
+      },
+      {
+        "op": "begin",
+        "handle": "t",
+        "expect": {}
+      },
+      {
+        "op": "change_type",
+        "args": [
+          "a",
+          "B",
+          {
+            "set": {
+              "score": 1
+            }
+          }
+        ],
+        "tx": "t",
+        "expect": {
+          "result": {
+            "status": "staged"
+          }
+        }
+      },
+      {
+        "op": "change_type",
+        "args": [
+          "r",
+          "S"
+        ],
+        "tx": "t",
+        "expect": {}
+      },
+      {
+        "op": "commit",
+        "tx": "t",
+        "expect": {
+          "rev": "5",
+          "state": {
+            "t": "closed"
+          },
+          "record": {
+            "id": "a",
+            "attrs": {
+              "type": "B",
+              "score": 1
+            }
+          }
+        }
+      },
+      {
+        "op": "read",
+        "args": [
+          "r"
+        ],
+        "expect": {
+          "result": {
+            "value": {
+              "id": "r",
+              "src": "a",
+              "dst": "b",
+              "attrs": {
+                "type": "S"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "edge_to_edge_reclassify",
+    "steps": [
+      {
+        "op": "activate",
+        "reg": "v1",
+        "expect": {
+          "rev": "1"
+        }
+      },
+      {
+        "op": "add_vertex",
+        "args": [
+          "a",
+          {
+            "type": "A"
+          }
+        ],
+        "expect": {}
+      },
+      {
+        "op": "add_vertex",
+        "args": [
+          "b",
+          {
+            "type": "A"
+          }
+        ],
+        "expect": {}
+      },
+      {
+        "op": "add_edge",
+        "args": [
+          "r",
+          "a",
+          "b",
+          {
+            "type": "R"
+          }
+        ],
+        "expect": {}
+      },
+      {
+        "op": "add_edge",
+        "args": [
+          "m",
+          "r",
+          "a",
+          {
+            "type": "Meta"
+          }
+        ],
+        "expect": {}
+      },
+      {
+        "op": "change_type",
+        "args": [
+          "r",
+          "S"
+        ],
+        "expect": {
+          "error": "SCHEMA_VIOLATION"
+        }
+      },
+      {
+        "op": "begin",
+        "handle": "t",
+        "expect": {}
+      },
+      {
+        "op": "change_type",
+        "args": [
+          "r",
+          "S"
+        ],
+        "tx": "t",
+        "expect": {}
+      },
+      {
+        "op": "change_type",
+        "args": [
+          "m",
+          "NewMeta"
+        ],
+        "tx": "t",
+        "expect": {}
+      },
+      {
+        "op": "commit",
+        "tx": "t",
+        "expect": {
+          "rev": "6"
+        }
+      },
+      {
+        "op": "read",
+        "args": [
+          "m"
+        ],
+        "expect": {
+          "result": {
+            "value": {
+              "src": "r",
+              "dst": "a",
+              "attrs": {
+                "type": "NewMeta"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "duplicate_on_change",
+    "steps": [
+      {
+        "op": "activate",
+        "reg": "v1",
+        "expect": {
+          "rev": "1"
+        }
+      },
+      {
+        "op": "add_vertex",
+        "args": [
+          "a",
+          {
+            "type": "A"
+          }
+        ],
+        "expect": {}
+      },
+      {
+        "op": "add_vertex",
+        "args": [
+          "b",
+          {
+            "type": "A"
+          }
+        ],
+        "expect": {}
+      },
+      {
+        "op": "add_edge",
+        "args": [
+          "r",
+          "a",
+          "b",
+          {
+            "type": "R"
+          }
+        ],
+        "expect": {}
+      },
+      {
+        "op": "add_edge",
+        "args": [
+          "s",
+          "a",
+          "b",
+          {
+            "type": "S"
+          }
+        ],
+        "expect": {}
+      },
+      {
+        "op": "change_type",
+        "args": [
+          "r",
+          "S"
+        ],
+        "expect": {
+          "error": "DUPLICATE_EDGE"
+        }
+      },
+      {
+        "op": "begin",
+        "handle": "t",
+        "expect": {}
+      },
+      {
+        "op": "change_type",
+        "args": [
+          "r",
+          "S"
+        ],
+        "tx": "t",
+        "expect": {
+          "error": "DUPLICATE_EDGE",
+          "state": {
+            "t": "aborted"
+          }
+        }
+      },
+      {
+        "op": "commit",
+        "tx": "t",
+        "expect": {
+          "error": "TRANSACTION_ABORTED"
+        }
+      }
+    ]
+  },
+  {
+    "id": "pair_multiplicity",
+    "steps": [
+      {
+        "op": "activate",
+        "reg": "pair",
+        "expect": {
+          "rev": "1"
+        }
+      },
+      {
+        "op": "add_vertex",
+        "args": [
+          "a",
+          {
+            "type": "A"
+          }
+        ],
+        "expect": {}
+      },
+      {
+        "op": "add_vertex",
+        "args": [
+          "b",
+          {
+            "type": "A"
+          }
+        ],
+        "expect": {}
+      },
+      {
+        "op": "add_edge",
+        "args": [
+          "r",
+          "a",
+          "b",
+          {
+            "type": "R",
+            "n": 1
+          }
+        ],
+        "expect": {}
+      },
+      {
+        "op": "add_edge",
+        "args": [
+          "s",
+          "a",
+          "b",
+          {
+            "type": "S",
+            "n": 2
+          }
+        ],
+        "expect": {}
+      },
+      {
+        "op": "change_type",
+        "args": [
+          "r",
+          "S"
+        ],
+        "expect": {
+          "error": "CARDINALITY_VIOLATION"
+        }
+      }
+    ]
+  },
+  {
+    "id": "cardinality_on_change",
+    "steps": [
+      {
+        "op": "activate",
+        "reg": "card",
+        "expect": {
+          "rev": "1"
+        }
+      },
+      {
+        "op": "add_vertex",
+        "args": [
+          "a",
+          {
+            "type": "A"
+          }
+        ],
+        "expect": {}
+      },
+      {
+        "op": "add_vertex",
+        "args": [
+          "b",
+          {
+            "type": "A"
+          }
+        ],
+        "expect": {}
+      },
+      {
+        "op": "change_type",
+        "args": [
+          "a",
+          "B",
+          {
+            "set": {
+              "score": 1
+            }
+          }
+        ],
+        "expect": {
+          "error": "CARDINALITY_VIOLATION"
+        }
+      },
+      {
+        "op": "begin",
+        "handle": "t",
+        "expect": {}
+      },
+      {
+        "op": "change_type",
+        "args": [
+          "a",
+          "B",
+          {
+            "set": {
+              "score": 1
+            }
+          }
+        ],
+        "tx": "t",
+        "expect": {}
+      },
+      {
+        "op": "add_edge",
+        "args": [
+          "s",
+          "a",
+          "b",
+          {
+            "type": "S"
+          }
+        ],
+        "tx": "t",
+        "expect": {}
+      },
+      {
+        "op": "commit",
+        "tx": "t",
+        "expect": {
+          "rev": "4"
+        }
+      }
+    ]
+  },
+  {
+    "id": "staged_change_fail_fast",
+    "steps": [
+      {
+        "op": "activate",
+        "reg": "v1",
+        "expect": {
+          "rev": "1"
+        }
+      },
+      {
+        "op": "add_vertex",
+        "args": [
+          "a",
+          {
+            "type": "A"
+          }
+        ],
+        "expect": {}
+      },
+      {
+        "op": "begin",
+        "handle": "t",
+        "expect": {}
+      },
+      {
+        "op": "change_type",
+        "args": [
+          "a",
+          "C"
+        ],
+        "tx": "t",
+        "expect": {
+          "error": "SCHEMA_VIOLATION",
+          "state": {
+            "t": "aborted"
+          }
+        }
+      },
+      {
+        "op": "commit",
+        "tx": "t",
+        "expect": {
+          "error": "TRANSACTION_ABORTED"
+        }
+      }
+    ]
+  },
+  {
+    "id": "revision_switch",
+    "steps": [
+      {
+        "op": "activate",
+        "reg": "v1",
+        "expect": {
+          "rev": "1"
+        }
+      },
+      {
+        "op": "add_vertex",
+        "args": [
+          "a",
+          {
+            "type": "A"
+          }
+        ],
+        "expect": {}
+      },
+      {
+        "op": "begin",
+        "handle": "t",
+        "expect": {}
+      },
+      {
+        "op": "activate",
+        "reg": "v2",
+        "kw": {
+          "source_ref": {
+            "id": "TestDomain",
+            "version": "1"
+          }
+        },
+        "expect": {
+          "rev": "3",
+          "schema": {
+            "id": "TestDomain",
+            "version": "2"
+          }
+        }
+      },
+      {
+        "op": "commit",
+        "tx": "t",
+        "expect": {
+          "error": "REVISION_CONFLICT"
+        }
+      },
+      {
+        "op": "activate",
+        "reg": "v2",
+        "kw": {
+          "source_ref": {
+            "id": "TestDomain",
+            "version": "2"
+          }
+        },
+        "expect": {
+          "rev": "3",
+          "result": {
+            "changed": false
+          }
+        }
+      },
+      {
+        "op": "activate",
+        "reg": "v1",
+        "kw": {
+          "source_ref": {
+            "id": "TestDomain",
+            "version": "1"
+          }
+        },
+        "expect": {
+          "error": "SCHEMA_VERSION_CONFLICT",
+          "rev": "3"
+        }
+      },
+      {
+        "op": "activate",
+        "reg": "conflict",
+        "kw": {
+          "source_ref": {
+            "id": "TestDomain",
+            "version": "2"
+          }
+        },
+        "expect": {
+          "error": "SCHEMA_VERSION_CONFLICT",
+          "rev": "3"
+        }
+      },
+      {
+        "op": "activate",
+        "reg": "v1",
+        "kw": {
+          "source_ref": {
+            "id": "TestDomain",
+            "version": "2"
+          }
+        },
+        "expect": {
+          "rev": "4",
+          "schema": {
+            "id": "TestDomain",
+            "version": "1"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "explicit_activation_no_backfill",
+    "steps": [
+      {
+        "op": "activate",
+        "reg": "v1",
+        "expect": {
+          "rev": "1"
+        }
+      },
+      {
+        "op": "add_vertex",
+        "args": [
+          "a",
+          {
+            "type": "A"
+          }
+        ],
+        "expect": {}
+      },
+      {
+        "op": "activate",
+        "reg": "v3",
+        "kw": {
+          "source_ref": {
+            "id": "TestDomain",
+            "version": "1"
+          }
+        },
+        "expect": {
+          "error": "SCHEMA_VIOLATION",
+          "rev": "2"
+        }
+      }
+    ]
+  },
+  {
+    "id": "migration_renames",
+    "steps": [
+      {
+        "op": "activate",
+        "reg": "v1",
+        "expect": {
+          "rev": "1"
+        }
+      },
+      {
+        "op": "add_vertex",
+        "args": [
+          "a",
+          {
+            "type": "A"
+          }
+        ],
+        "expect": {}
+      },
+      {
+        "op": "add_vertex",
+        "args": [
+          "b",
+          {
+            "type": "A"
+          }
+        ],
+        "expect": {}
+      },
+      {
+        "op": "add_edge",
+        "args": [
+          "r",
+          "a",
+          "b",
+          {
+            "type": "R"
+          }
+        ],
+        "expect": {}
+      },
+      {
+        "op": "add_edge",
+        "args": [
+          "meta",
+          "r",
+          "a",
+          {
+            "type": "Meta"
+          }
+        ],
+        "expect": {}
+      },
+      {
+        "op": "migration",
+        "handle": "m",
+        "reg": "v3",
+        "kw": {
+          "source_ref": {
+            "id": "TestDomain",
+            "version": "1"
+          },
+          "type_mapping": [
+            {
+              "from": "A",
+              "to": "D"
+            },
+            {
+              "from": "R",
+              "to": "Link"
+            },
+            {
+              "from": "Meta",
+              "to": "MetaLink"
+            }
+          ]
+        },
+        "expect": {}
+      },
+      {
+        "op": "map_type",
+        "args": [
+          "a",
+          "D",
+          {
+            "set": {
+              "score": 1
+            }
+          }
+        ],
+        "tx": "m",
+        "expect": {}
+      },
+      {
+        "op": "map_type",
+        "args": [
+          "b",
+          "D",
+          {
+            "set": {
+              "score": 2
+            }
+          }
+        ],
+        "tx": "m",
+        "expect": {}
+      },
+      {
+        "op": "map_type",
+        "args": [
+          "r",
+          "Link"
+        ],
+        "tx": "m",
+        "expect": {}
+      },
+      {
+        "op": "map_type",
+        "args": [
+          "meta",
+          "MetaLink"
+        ],
+        "tx": "m",
+        "expect": {}
+      },
+      {
+        "op": "read",
+        "args": [
+          "a"
+        ],
+        "expect": {
+          "result": {
+            "value": {
+              "attrs": {
+                "type": "A"
+              }
+            }
+          }
+        }
+      },
+      {
+        "op": "commit",
+        "tx": "m",
+        "expect": {
+          "rev": "6",
+          "state": {
+            "m": "closed"
+          },
+          "record": {
+            "id": "a",
+            "attrs": {
+              "type": "D",
+              "score": 1
+            }
+          },
+          "schema": {
+            "id": "TestDomain",
+            "version": "3"
+          }
+        }
+      },
+      {
+        "op": "read",
+        "args": [
+          "meta"
+        ],
+        "expect": {
+          "result": {
+            "value": {
+              "src": "r",
+              "dst": "a",
+              "attrs": {
+                "type": "MetaLink"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "migration_failed_final",
+    "steps": [
+      {
+        "op": "activate",
+        "reg": "v1",
+        "expect": {
+          "rev": "1"
+        }
+      },
+      {
+        "op": "add_vertex",
+        "args": [
+          "a",
+          {
+            "type": "A"
+          }
+        ],
+        "expect": {}
+      },
+      {
+        "op": "migration",
+        "handle": "m",
+        "reg": "v3",
+        "kw": {
+          "source_ref": {
+            "id": "TestDomain",
+            "version": "1"
+          },
+          "type_mapping": [
+            {
+              "from": "A",
+              "to": "D"
+            }
+          ]
+        },
+        "expect": {}
+      },
+      {
+        "op": "map_type",
+        "args": [
+          "a",
+          "D"
+        ],
+        "tx": "m",
+        "expect": {}
+      },
+      {
+        "op": "commit",
+        "tx": "m",
+        "expect": {
+          "error": "SCHEMA_VIOLATION",
+          "rev": "2",
+          "state": {
+            "m": "aborted"
+          }
+        }
+      },
+      {
+        "op": "read",
+        "args": [
+          "a"
+        ],
+        "expect": {
+          "result": {
+            "value": {
+              "attrs": {
+                "type": "A"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "migration_mapping_required",
+    "steps": [
+      {
+        "op": "activate",
+        "reg": "v1",
+        "expect": {
+          "rev": "1"
+        }
+      },
+      {
+        "op": "add_vertex",
+        "args": [
+          "a",
+          {
+            "type": "A"
+          }
+        ],
+        "expect": {}
+      },
+      {
+        "op": "migration",
+        "handle": "m",
+        "reg": "v3",
+        "kw": {
+          "source_ref": {
+            "id": "TestDomain",
+            "version": "1"
+          },
+          "type_mapping": []
+        },
+        "expect": {}
+      },
+      {
+        "op": "map_type",
+        "args": [
+          "a",
+          "D",
+          {
+            "set": {
+              "score": 1
+            }
+          }
+        ],
+        "tx": "m",
+        "expect": {
+          "error": "SCHEMA_VIOLATION",
+          "state": {
+            "m": "aborted"
+          }
+        }
+      },
+      {
+        "op": "commit",
+        "tx": "m",
+        "expect": {
+          "error": "TRANSACTION_ABORTED"
+        }
+      }
+    ]
+  },
+  {
+    "id": "migration_reject_bad_plan",
+    "steps": [
+      {
+        "op": "activate",
+        "reg": "v1",
+        "expect": {
+          "rev": "1"
+        }
+      },
+      {
+        "op": "migration",
+        "handle": "m",
+        "reg": "v3",
+        "kw": {
+          "source_ref": {
+            "id": "TestDomain",
+            "version": "1"
+          },
+          "type_mapping": [
+            {
+              "from": "A",
+              "to": "Link"
+            }
+          ]
+        },
+        "expect": {
+          "error": "SCHEMA_VIOLATION"
+        }
+      },
+      {
+        "op": "migration",
+        "handle": "m",
+        "reg": "v3",
+        "kw": {
+          "source_ref": {
+            "id": "TestDomain",
+            "version": "1"
+          },
+          "type_mapping": [
+            {
+              "from": "A",
+              "to": "NoSuch"
+            }
+          ]
+        },
+        "expect": {
+          "error": "SCHEMA_VIOLATION"
+        }
+      },
+      {
+        "op": "migration",
+        "handle": "m",
+        "reg": "v3",
+        "kw": {
+          "source_ref": {
+            "id": "TestDomain",
+            "version": "1"
+          },
+          "type_mapping": [
+            {
+              "from": "A",
+              "to": "D"
+            },
+            {
+              "from": "A",
+              "to": "D"
+            }
+          ]
+        },
+        "expect": {
+          "error": "INVALID_ARGUMENT"
+        }
+      },
+      {
+        "op": "migration",
+        "handle": "m",
+        "reg": "v3",
+        "kw": {
+          "source_ref": {
+            "id": "TestDomain",
+            "version": "2"
+          },
+          "type_mapping": []
+        },
+        "expect": {
+          "error": "SCHEMA_VERSION_CONFLICT"
+        }
+      }
+    ]
+  },
+  {
+    "id": "migration_rollback_new_retired",
+    "steps": [
+      {
+        "op": "activate",
+        "reg": "v1",
+        "expect": {
+          "rev": "1"
+        }
+      },
+      {
+        "op": "add_vertex",
+        "args": [
+          "a",
+          {
+            "type": "A"
+          }
+        ],
+        "expect": {}
+      },
+      {
+        "op": "migration",
+        "handle": "m",
+        "reg": "v3",
+        "kw": {
+          "source_ref": {
+            "id": "TestDomain",
+            "version": "1"
+          },
+          "type_mapping": [
+            {
+              "from": "A",
+              "to": "D"
+            }
+          ]
+        },
+        "expect": {}
+      },
+      {
+        "op": "map_type",
+        "args": [
+          "a",
+          "D",
+          {
+            "set": {
+              "score": 1
+            }
+          }
+        ],
+        "tx": "m",
+        "expect": {}
+      },
+      {
+        "op": "add_vertex",
+        "args": [
+          "temporary",
+          {
+            "type": "D"
+          }
+        ],
+        "tx": "m",
+        "expect": {}
+      },
+      {
+        "op": "remove_entity",
+        "args": [
+          "temporary"
+        ],
+        "tx": "m",
+        "expect": {}
+      },
+      {
+        "op": "rollback",
+        "tx": "m",
+        "expect": {
+          "rev": "2"
+        }
+      },
+      {
+        "op": "add_vertex",
+        "args": [
+          "temporary",
+          {
+            "type": "A"
+          }
+        ],
+        "expect": {
+          "rev": "3"
+        }
+      }
+    ]
+  },
+  {
+    "id": "migration_occ",
+    "steps": [
+      {
+        "op": "activate",
+        "reg": "v1",
+        "expect": {
+          "rev": "1"
+        }
+      },
+      {
+        "op": "add_vertex",
+        "args": [
+          "a",
+          {
+            "type": "A"
+          }
+        ],
+        "expect": {}
+      },
+      {
+        "op": "migration",
+        "handle": "m",
+        "reg": "v3",
+        "kw": {
+          "source_ref": {
+            "id": "TestDomain",
+            "version": "1"
+          },
+          "type_mapping": [
+            {
+              "from": "A",
+              "to": "D"
+            }
+          ]
+        },
+        "expect": {}
+      },
+      {
+        "op": "map_type",
+        "args": [
+          "a",
+          "D",
+          {
+            "set": {
+              "score": 1
+            }
+          }
+        ],
+        "tx": "m",
+        "expect": {}
+      },
+      {
+        "op": "add_vertex",
+        "args": [
+          "other",
+          {
+            "type": "A"
+          }
+        ],
+        "expect": {
+          "rev": "3"
+        }
+      },
+      {
+        "op": "commit",
+        "tx": "m",
+        "expect": {
+          "error": "REVISION_CONFLICT",
+          "rev": "3",
+          "state": {
+            "m": "aborted"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "migration_new_and_retired_ledger",
+    "steps": [
+      {
+        "op": "activate",
+        "reg": "v1",
+        "expect": {
+          "rev": "1"
+        }
+      },
+      {
+        "op": "add_vertex",
+        "args": [
+          "a",
+          {
+            "type": "A"
+          }
+        ],
+        "expect": {}
+      },
+      {
+        "op": "migration",
+        "handle": "m",
+        "reg": "v3",
+        "kw": {
+          "source_ref": {
+            "id": "TestDomain",
+            "version": "1"
+          },
+          "type_mapping": [
+            {
+              "from": "A",
+              "to": "D"
+            }
+          ]
+        },
+        "expect": {}
+      },
+      {
+        "op": "map_type",
+        "args": [
+          "a",
+          "D",
+          {
+            "set": {
+              "score": 1
+            }
+          }
+        ],
+        "tx": "m",
+        "expect": {}
+      },
+      {
+        "op": "add_vertex",
+        "args": [
+          "temporary",
+          {
+            "type": "D"
+          }
+        ],
+        "tx": "m",
+        "expect": {}
+      },
+      {
+        "op": "remove_entity",
+        "args": [
+          "temporary"
+        ],
+        "tx": "m",
+        "expect": {}
+      },
+      {
+        "op": "commit",
+        "tx": "m",
+        "expect": {
+          "rev": "3",
+          "schema": {
+            "id": "TestDomain",
+            "version": "3"
+          },
+          "allocated": 2,
+          "live": 1
+        }
+      },
+      {
+        "op": "add_vertex",
+        "args": [
+          "temporary",
+          {
+            "type": "D"
+          }
+        ],
+        "expect": {
+          "error": "ENTITY_ID_REUSED"
+        }
+      }
+    ]
+  },
+  {
+    "id": "map_cannot_escape",
+    "steps": [
+      {
+        "op": "activate",
+        "reg": "v1",
+        "expect": {
+          "rev": "1"
+        }
+      },
+      {
+        "op": "add_vertex",
+        "args": [
+          "a",
+          {
+            "type": "A"
+          }
+        ],
+        "expect": {}
+      },
+      {
+        "op": "begin",
+        "handle": "t",
+        "expect": {}
+      },
+      {
+        "op": "map_type",
+        "args": [
+          "a",
+          "D"
+        ],
+        "tx": "t",
+        "expect": {
+          "error": "UNSUPPORTED_FEATURE",
+          "state": {
+            "t": "aborted"
+          }
+        }
+      },
+      {
+        "op": "migration",
+        "handle": "m",
+        "reg": "v3",
+        "kw": {
+          "source_ref": {
+            "id": "TestDomain",
+            "version": "1"
+          },
+          "type_mapping": [
+            {
+              "from": "A",
+              "to": "D"
+            }
+          ]
+        },
+        "expect": {}
+      },
+      {
+        "op": "change_type",
+        "args": [
+          "a",
+          "D"
+        ],
+        "tx": "m",
+        "expect": {
+          "error": "UNSUPPORTED_FEATURE",
+          "state": {
+            "m": "aborted"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "migration_optional_to_required",
+    "steps": [
+      {
+        "op": "activate",
+        "reg": "v1",
+        "expect": {
+          "rev": "1"
+        }
+      },
+      {
+        "op": "add_vertex",
+        "args": [
+          "a",
+          {}
+        ],
+        "expect": {}
+      },
+      {
+        "op": "migration",
+        "handle": "m",
+        "reg": "v3",
+        "kw": {
+          "source_ref": {
+            "id": "TestDomain",
+            "version": "1"
+          },
+          "type_mapping": [
+            {
+              "from": null,
+              "to": "D"
+            }
+          ]
+        },
+        "expect": {}
+      },
+      {
+        "op": "map_type",
+        "args": [
+          "a",
+          "D",
+          {
+            "set": {
+              "score": 3
+            }
+          }
+        ],
+        "tx": "m",
+        "expect": {}
+      },
+      {
+        "op": "commit",
+        "tx": "m",
+        "expect": {
+          "rev": "3",
+          "record": {
+            "id": "a",
+            "attrs": {
+              "type": "D",
+              "score": 3
+            }
+          },
+          "schema": {
+            "id": "TestDomain",
+            "version": "3"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "migration_no_map_new_record",
+    "steps": [
+      {
+        "op": "activate",
+        "reg": "v1",
+        "expect": {
+          "rev": "1"
+        }
+      },
+      {
+        "op": "migration",
+        "handle": "m",
+        "reg": "v3",
+        "kw": {
+          "source_ref": {
+            "id": "TestDomain",
+            "version": "1"
+          },
+          "type_mapping": [
+            {
+              "from": "A",
+              "to": "D"
+            }
+          ]
+        },
+        "expect": {}
+      },
+      {
+        "op": "add_vertex",
+        "args": [
+          "new",
+          {
+            "type": "D"
+          }
+        ],
+        "tx": "m",
+        "expect": {}
+      },
+      {
+        "op": "map_type",
+        "args": [
+          "new",
+          "D"
+        ],
+        "tx": "m",
+        "expect": {
+          "error": "SCHEMA_VIOLATION",
+          "state": {
+            "m": "aborted"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "migration_double_map",
+    "steps": [
+      {
+        "op": "activate",
+        "reg": "v1",
+        "expect": {
+          "rev": "1"
+        }
+      },
+      {
+        "op": "add_vertex",
+        "args": [
+          "a",
+          {
+            "type": "A"
+          }
+        ],
+        "expect": {}
+      },
+      {
+        "op": "migration",
+        "handle": "m",
+        "reg": "v3",
+        "kw": {
+          "source_ref": {
+            "id": "TestDomain",
+            "version": "1"
+          },
+          "type_mapping": [
+            {
+              "from": "A",
+              "to": "D"
+            }
+          ]
+        },
+        "expect": {}
+      },
+      {
+        "op": "map_type",
+        "args": [
+          "a",
+          "D",
+          {
+            "set": {
+              "score": 1
+            }
+          }
+        ],
+        "tx": "m",
+        "expect": {}
+      },
+      {
+        "op": "map_type",
+        "args": [
+          "a",
+          "D"
+        ],
+        "tx": "m",
+        "expect": {
+          "error": "SCHEMA_VIOLATION",
+          "state": {
+            "m": "aborted"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "change_stale_revision",
+    "steps": [
+      {
+        "op": "activate",
+        "reg": "v1",
+        "expect": {
+          "rev": "1"
+        }
+      },
+      {
+        "op": "add_vertex",
+        "args": [
+          "a",
+          {
+            "type": "A"
+          }
+        ],
+        "expect": {}
+      },
+      {
+        "op": "change_type",
+        "args": [
+          "a",
+          "B",
+          {
+            "set": {
+              "score": 1
+            }
+          }
+        ],
+        "kw": {
+          "expected_revision": "0"
+        },
+        "expect": {
+          "error": "REVISION_CONFLICT",
+          "rev": "2"
+        }
+      }
+    ]
+  },
+  {
+    "id": "migration_metadata_only",
+    "steps": [
+      {
+        "op": "activate",
+        "reg": "v1",
+        "expect": {
+          "rev": "1"
+        }
+      },
+      {
+        "op": "migration",
+        "handle": "m",
+        "reg": "v2",
+        "kw": {
+          "source_ref": {
+            "id": "TestDomain",
+            "version": "1"
+          },
+          "type_mapping": []
+        },
+        "expect": {}
+      },
+      {
+        "op": "commit",
+        "tx": "m",
+        "expect": {
+          "rev": "2",
+          "result": {
+            "changed": true
+          },
+          "schema": {
+            "id": "TestDomain",
+            "version": "2"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "typed_commit_only_export",
+    "steps": [
+      {
+        "op": "activate",
+        "reg": "v1",
+        "expect": {
+          "rev": "1"
+        }
+      },
+      {
+        "op": "add_vertex",
+        "args": [
+          "a",
+          {
+            "type": "A"
+          }
+        ],
+        "expect": {}
+      },
+      {
+        "op": "begin",
+        "handle": "t",
+        "expect": {}
+      },
+      {
+        "op": "change_type",
+        "args": [
+          "a",
+          "B",
+          {
+            "set": {
+              "score": 1
+            }
+          }
+        ],
+        "tx": "t",
+        "expect": {}
+      },
+      {
+        "op": "encode",
+        "kw": {
+          "embed_schema": true
+        },
+        "expect": {
+          "result": {
+            "domainSchema": {
+              "id": "TestDomain",
+              "version": "1"
+            },
+            "revision": "2",
+            "entities": [
+              {
+                "id": "a",
+                "kind": "vertex",
+                "attrs": {
+                  "type": "A"
+                }
+              }
+            ]
+          }
+        }
+      },
+      {
+        "op": "commit",
+        "tx": "t",
+        "expect": {
+          "rev": "3"
+        }
+      },
+      {
+        "op": "encode",
+        "kw": {
+          "checkpoint": true,
+          "embed_schema": true
+        },
+        "expect": {
+          "result": {
+            "domainSchema": {
+              "id": "TestDomain",
+              "version": "1"
+            },
+            "revision": "3",
+            "payloadKind": "checkpoint"
+          }
+        }
+      }
+    ]
+  }
+]

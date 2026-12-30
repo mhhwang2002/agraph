@@ -495,7 +495,10 @@ flowchart TD
 
 ### 7.2. Validation and migration
 
-초기 P2 decoder의 필수 범위는 untyped `domainSchema:null`이다. Schema가 있는 payload는 지원 선언과 해석이 가능한 경우만 정상 Graph로 decode한다. 단순 metadata inspector는 해석하지 못한 파일을 자료로 보여줄 수 있지만 이를 유효한 Graph, writable checkpoint 또는 validated result로 선언할 수 없다.
+초기 P2 decoder의 필수 범위는 untyped `domainSchema:null`이다.
+
+**P4-05 구현 주석 (2026-12-29):** [typed_interchange 구현](P4_MIGRATION_IMPLEMENTATION_kr.md#6-typed-interchange)은 opt-in module로 exact registry reference 또는 명시 trusted embedded definition을 resolve하고 Core 및 전체 Domain 검증을 수행한다. Typed read-only Full Graph/Checkpoint을 지원하되 Registry 자동 publication, 자동 migration, partial/delta 및 authority restore는 미지원이다. P2 legacy codec의 untyped 제한은 그대로 유지한다.
+ Schema가 있는 payload는 지원 선언과 해석이 가능한 경우만 정상 Graph로 decode한다. 단순 metadata inspector는 해석하지 못한 파일을 자료로 보여줄 수 있지만 이를 유효한 Graph, writable checkpoint 또는 validated result로 선언할 수 없다.
 
 Partial Graph/View의 Domain constraint는 원본 전체를 검증할 수 없는 경우 Unknown이다. 단지 일부 Constraint가 참이라는 이유로 전체 valid라고 주장하지 않는다. Schema 버전 전환은 명시적 Domain Migration이며 기존 payload를 읽을 때 자동 변환하지 않는다. Schema가 변경된 target은 v1 Delta의 동일-schema 조건에서 벗어나므로 새 snapshot 또는 checkpoint를 사용한다.
 
@@ -585,6 +588,8 @@ Partial Graph/View scope의 exact shape:
 ```
 
 `scopeId` 및 `scopeVersion`은 권위 있는 조회 계약 및 권한 문맥을 식별하는 non-empty opaque String이다. `coverage`는 `complete` 또는 `incomplete`이다. complete는 해당 scope의 열거 범위가 다 포함되었다는 권위 발행자의 주장이지 전체 원본 Graph 존재/부재의 증명은 아니다. Partial View는 열거 coverage가 complete여도 individual fields가 unknown일 수 있다. scope descriptor는 권한 token 또는 인증 수단이 아니며, 내부 정책/금지된 Entity ID를 노출할 필요가 없다. Scope 조건이 같은 이름으로 바뀌어도 version을 변경하며 권한 철회는 graph Revision과 별개로 작동한다.
+
+**P4-06 구현 주석:** [query codec](P4_QUERY_IMPLEMENTATION_kr.md#sec-closure)은 Full Graph, Partial Graph 및 Partial View의 exact grammar, structural gate, typed registry resolution을 지원한다. 기존 P2 및 P4-05 codec의 지원 범위는 유지한다. scoped decode는 권위 등록이나 checkpoint/restore가 아니며 Domain 위반 및 Unknown은 별도 report에서 확인한다.
 
 ### 9.2. Partial Graph closure
 

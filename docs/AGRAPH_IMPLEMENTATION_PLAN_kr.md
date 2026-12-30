@@ -252,6 +252,10 @@ agraph/
 | P6 — GetRankPoint Pilot + Sync | 실제 SQL Schema/자료/Ranking 코드 분석, player/club/league/match 관계 Mapping, authoritative migration and ranking regression, REST 및 Revision-based OCC, scope, Request ID, Snapshot/Delta | C-129/130/138~150/199/210~212 및 기존 경기·랭킹·통계 결과. 동일 선수를 여러 Club/League에 중복 저장하지 않음; 권위 revision, duplicate request, stale update 처리 |
 | P7 — Authorization, History, Recovery | DP-37 보호 Query/Mutation/권한 일관성·조회 폐쇄성, DP-38 committed History/Audit/Recovery; GetRankPoint 배포 전에 필수 업무 권한과 복구 gate | C-151~176/203~207/208~212 적용 항목. shared Player에 대한 Club 소유권·scope, cascade 권한, recovery/identity 보장 및 외부 효과 중복 방지 검증 |
 
+**2026-12-29 사용자 결정:** GetRankPoint 개발을 우선한다. P3 SOCS 통합은 별도 후보 브랜치에 보존하고 보류하며, P4는 승인된 P2 branch에서 직접 분기한다. P3는 P4/P5/P6의 필수 선행 조건이 아니다. P3 실제 SOCS 적용 및 Review는 추후 재개 시 진행한다. P4 개발 순서는 P4-01 Entity/Schema(compile/registry), P4-02 Value/Defaults, P4-03 Endpoints/Cardinality(Pair), P4-04 Atomic Transaction/활성 schema, P4-05 ChangeType/Version/Migration, P4-06 Partial/Traversal 및 P4-07 공통 검증으로 작업을 추적한다. 공통 검증은 각 작업에 즉시 적용한다.
+
+**P4-07 상태 (2026-12-29):** 초기 reference 구현 및 여섯 gate 통합 검증을 완료했다. [RUN-009](TEST_REPORT.md#run-009) 및 [구현 검토](P4_QUERY_IMPLEMENTATION_kr.md). 다음 P5는 MongoDB Storage Adapter, Layout B/C와 durable authority 복원/동시성 검증이다. P3/SOCS는 보류하며 실제 GetRankPoint 운영 개발·Ranking 및 마이그레이션은 P6에서 진행한다.
+
 P6/P7의 순서는 격리된 개발/검증용 pilot 기준이다. 실제 이용자 데이터 또는 외부 공개 전에 Authorization, 운영 복구 보장 및 보안 검토가 선행되어야 한다. Request ID 보장과 ID allocation history는 각각 선언된 synchronization 및 모든 정상 Core/지속성에서 필수이며 선택적 Audit 완료까지 미뤄선 안 된다. P0에서 212개 scenario 전체를 traceability register로 옮기고 단계별 계획된 capability와 연동한다. 위 표는 대표 연결이지 212개의 완전한 매핑 또는 실행 결과가 아니다.
 
 ### 7.1. 공통 Fixture 예 (후속 사양 후보)

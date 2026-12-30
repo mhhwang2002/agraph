@@ -1,0 +1,2763 @@
+[
+  {
+    "id": "isolation",
+    "steps": [
+      {
+        "op": "begin",
+        "name": "t",
+        "kwargs": {
+          "base_revision": "0"
+        },
+        "expect": {
+          "result": {
+            "state": "open"
+          }
+        }
+      },
+      {
+        "op": "add_vertex",
+        "args": [
+          {
+            "n": 1
+          }
+        ],
+        "tx": "t",
+        "kwargs": {
+          "id": "a"
+        },
+        "expect": {
+          "result": {
+            "status": "staged",
+            "baseRevision": "0",
+            "changed": true,
+            "value": {
+              "id": "a"
+            }
+          },
+          "revision": "0",
+          "live": 0,
+          "allocated": 0
+        }
+      },
+      {
+        "op": "get_entity",
+        "args": [
+          "a"
+        ],
+        "expect": {
+          "result": {
+            "value": null
+          }
+        }
+      },
+      {
+        "op": "get_entity",
+        "args": [
+          "a"
+        ],
+        "tx": "t",
+        "expect": {
+          "result": {
+            "status": "staged",
+            "value": {
+              "attrs": {
+                "n": 1
+              }
+            },
+            "context": {
+              "baseRevision": "0",
+              "staged": true
+            }
+          }
+        }
+      },
+      {
+        "op": "add_vertex",
+        "args": [
+          {}
+        ],
+        "tx": "t",
+        "kwargs": {
+          "id": "b"
+        },
+        "expect": {}
+      },
+      {
+        "op": "add_edge",
+        "args": [
+          "a",
+          "b",
+          {}
+        ],
+        "tx": "t",
+        "kwargs": {
+          "id": "edge"
+        },
+        "expect": {}
+      },
+      {
+        "op": "out_edges",
+        "args": [
+          "a"
+        ],
+        "tx": "t",
+        "expect": {
+          "result": {
+            "status": "staged",
+            "value": [
+              {
+                "id": "edge",
+                "src": "a",
+                "dst": "b"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "op": "inspect_endpoints",
+        "args": [
+          "edge"
+        ],
+        "tx": "t",
+        "expect": {
+          "result": {
+            "status": "staged",
+            "value": {
+              "source": {
+                "id": "a"
+              },
+              "destination": {
+                "id": "b"
+              }
+            }
+          }
+        }
+      },
+      {
+        "op": "commit",
+        "tx": "t",
+        "expect": {
+          "result": {
+            "changed": true,
+            "baseRevision": "0",
+            "revision": "1"
+          },
+          "revision": "1",
+          "live": 3,
+          "allocated": 3,
+          "ids": [
+            "a",
+            "b",
+            "edge"
+          ],
+          "handles": {
+            "t": "closed"
+          }
+        }
+      },
+      {
+        "op": "get_entity",
+        "args": [
+          "a"
+        ],
+        "expect": {
+          "result": {
+            "context": {
+              "revision": "1"
+            }
+          }
+        }
+      },
+      {
+        "op": "commit",
+        "tx": "t",
+        "expect": {
+          "error": "TRANSACTION_CLOSED"
+        }
+      },
+      {
+        "op": "rollback",
+        "tx": "t",
+        "expect": {
+          "error": "TRANSACTION_CLOSED"
+        }
+      },
+      {
+        "op": "add_vertex",
+        "args": [
+          {}
+        ],
+        "tx": "t",
+        "kwargs": {
+          "id": "c"
+        },
+        "expect": {
+          "error": "TRANSACTION_CLOSED"
+        }
+      }
+    ]
+  },
+  {
+    "id": "abort_structural",
+    "steps": [
+      {
+        "op": "add_vertex",
+        "args": [
+          {}
+        ],
+        "kwargs": {
+          "id": "a"
+        },
+        "expect": {
+          "revision": "1"
+        }
+      },
+      {
+        "op": "begin",
+        "name": "t",
+        "expect": {}
+      },
+      {
+        "op": "add_vertex",
+        "args": [
+          {}
+        ],
+        "tx": "t",
+        "kwargs": {
+          "id": "b"
+        },
+        "expect": {}
+      },
+      {
+        "op": "add_edge",
+        "args": [
+          "a",
+          "missing",
+          {}
+        ],
+        "tx": "t",
+        "kwargs": {
+          "id": "x"
+        },
+        "expect": {
+          "error": "INVALID_ENDPOINT",
+          "handles": {
+            "t": "aborted"
+          }
+        }
+      },
+      {
+        "op": "commit",
+        "tx": "t",
+        "expect": {
+          "error": "TRANSACTION_ABORTED"
+        }
+      },
+      {
+        "op": "get_entity",
+        "args": [
+          "b"
+        ],
+        "tx": "t",
+        "expect": {
+          "error": "TRANSACTION_ABORTED"
+        }
+      },
+      {
+        "op": "rollback",
+        "tx": "t",
+        "expect": {
+          "error": "TRANSACTION_ABORTED"
+        }
+      },
+      {
+        "op": "add_vertex",
+        "args": [
+          {}
+        ],
+        "kwargs": {
+          "id": "b"
+        },
+        "expect": {
+          "revision": "2",
+          "allocated": 2
+        }
+      }
+    ]
+  },
+  {
+    "id": "rollback_reuse",
+    "steps": [
+      {
+        "op": "begin",
+        "name": "t",
+        "expect": {}
+      },
+      {
+        "op": "add_vertex",
+        "args": [
+          {}
+        ],
+        "tx": "t",
+        "kwargs": {
+          "id": "a"
+        },
+        "expect": {}
+      },
+      {
+        "op": "rollback",
+        "tx": "t",
+        "expect": {
+          "result": {
+            "status": "rolledBack"
+          },
+          "revision": "0",
+          "allocated": 0,
+          "handles": {
+            "t": "closed"
+          }
+        }
+      },
+      {
+        "op": "add_vertex",
+        "args": [
+          {}
+        ],
+        "kwargs": {
+          "id": "a"
+        },
+        "expect": {
+          "revision": "1",
+          "allocated": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "retired",
+    "steps": [
+      {
+        "op": "begin",
+        "name": "t",
+        "expect": {}
+      },
+      {
+        "op": "add_vertex",
+        "args": [
+          {}
+        ],
+        "tx": "t",
+        "kwargs": {
+          "id": "a"
+        },
+        "expect": {}
+      },
+      {
+        "op": "remove_entity",
+        "args": [
+          "a"
+        ],
+        "tx": "t",
+        "expect": {}
+      },
+      {
+        "op": "commit",
+        "tx": "t",
+        "expect": {
+          "result": {
+            "changed": true
+          },
+          "revision": "1",
+          "live": 0,
+          "allocated": 1
+        }
+      },
+      {
+        "op": "add_vertex",
+        "args": [
+          {}
+        ],
+        "kwargs": {
+          "id": "a"
+        },
+        "expect": {
+          "error": "ENTITY_ID_REUSED"
+        }
+      },
+      {
+        "op": "begin",
+        "name": "u",
+        "expect": {}
+      },
+      {
+        "op": "add_vertex",
+        "args": [
+          {}
+        ],
+        "tx": "u",
+        "kwargs": {
+          "id": "a"
+        },
+        "expect": {
+          "error": "ENTITY_ID_REUSED",
+          "handles": {
+            "u": "aborted"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "no_op",
+    "steps": [
+      {
+        "op": "add_vertex",
+        "args": [
+          {
+            "n": 1
+          }
+        ],
+        "kwargs": {
+          "id": "a"
+        },
+        "expect": {
+          "revision": "1"
+        }
+      },
+      {
+        "op": "begin",
+        "name": "t",
+        "expect": {}
+      },
+      {
+        "op": "set_attribute",
+        "args": [
+          "a",
+          "n",
+          2
+        ],
+        "tx": "t",
+        "expect": {}
+      },
+      {
+        "op": "set_attribute",
+        "args": [
+          "a",
+          "n",
+          1
+        ],
+        "tx": "t",
+        "expect": {}
+      },
+      {
+        "op": "commit",
+        "tx": "t",
+        "expect": {
+          "result": {
+            "changed": false
+          },
+          "revision": "1",
+          "live": 1,
+          "allocated": 1
+        }
+      },
+      {
+        "op": "begin",
+        "name": "u",
+        "expect": {}
+      },
+      {
+        "op": "commit",
+        "tx": "u",
+        "expect": {
+          "result": {
+            "changed": false
+          },
+          "revision": "1"
+        }
+      }
+    ]
+  },
+  {
+    "id": "optimistic_conflict",
+    "steps": [
+      {
+        "op": "begin",
+        "name": "a",
+        "kwargs": {
+          "base_revision": "0"
+        },
+        "expect": {}
+      },
+      {
+        "op": "begin",
+        "name": "b",
+        "kwargs": {
+          "base_revision": "0"
+        },
+        "expect": {}
+      },
+      {
+        "op": "add_vertex",
+        "args": [
+          {}
+        ],
+        "tx": "a",
+        "kwargs": {
+          "id": "x"
+        },
+        "expect": {}
+      },
+      {
+        "op": "add_vertex",
+        "args": [
+          {}
+        ],
+        "tx": "b",
+        "kwargs": {
+          "id": "y"
+        },
+        "expect": {}
+      },
+      {
+        "op": "commit",
+        "tx": "a",
+        "expect": {
+          "revision": "1",
+          "ids": [
+            "x"
+          ]
+        }
+      },
+      {
+        "op": "commit",
+        "tx": "b",
+        "expect": {
+          "error": "REVISION_CONFLICT",
+          "handles": {
+            "b": "aborted"
+          }
+        }
+      },
+      {
+        "op": "add_vertex",
+        "args": [
+          {}
+        ],
+        "kwargs": {
+          "id": "y"
+        },
+        "expect": {
+          "revision": "2",
+          "ids": [
+            "x",
+            "y"
+          ]
+        }
+      },
+      {
+        "op": "begin",
+        "name": "stale",
+        "kwargs": {
+          "base_revision": "0"
+        },
+        "expect": {
+          "error": "REVISION_CONFLICT"
+        }
+      }
+    ]
+  },
+  {
+    "id": "stale_read_only",
+    "steps": [
+      {
+        "op": "begin",
+        "name": "t",
+        "expect": {}
+      },
+      {
+        "op": "add_vertex",
+        "args": [
+          {}
+        ],
+        "kwargs": {
+          "id": "a"
+        },
+        "expect": {
+          "revision": "1"
+        }
+      },
+      {
+        "op": "commit",
+        "tx": "t",
+        "expect": {
+          "error": "REVISION_CONFLICT"
+        }
+      },
+      {
+        "op": "begin",
+        "name": "u",
+        "kwargs": {
+          "base_revision": "1"
+        },
+        "expect": {}
+      },
+      {
+        "op": "commit",
+        "tx": "u",
+        "expect": {
+          "result": {
+            "changed": false
+          },
+          "revision": "1"
+        }
+      }
+    ]
+  },
+  {
+    "id": "auto_collision",
+    "steps": [
+      {
+        "op": "add_vertex",
+        "args": [
+          {}
+        ],
+        "kwargs": {
+          "id": "live"
+        },
+        "expect": {
+          "revision": "1"
+        }
+      },
+      {
+        "op": "add_vertex",
+        "args": [
+          {}
+        ],
+        "kwargs": {
+          "id": "retired"
+        },
+        "expect": {
+          "revision": "2"
+        }
+      },
+      {
+        "op": "remove_entity",
+        "args": [
+          "retired"
+        ],
+        "expect": {
+          "revision": "3"
+        }
+      },
+      {
+        "op": "begin",
+        "name": "t",
+        "expect": {}
+      },
+      {
+        "op": "add_vertex",
+        "args": [
+          {}
+        ],
+        "tx": "t",
+        "expect": {
+          "result": {
+            "status": "staged",
+            "value": {
+              "id": "fresh"
+            }
+          }
+        }
+      },
+      {
+        "op": "rollback",
+        "tx": "t",
+        "expect": {
+          "revision": "3",
+          "allocated": 2
+        }
+      },
+      {
+        "op": "add_vertex",
+        "args": [
+          {}
+        ],
+        "expect": {
+          "result": {
+            "value": {
+              "id": "fresh"
+            }
+          },
+          "revision": "4",
+          "allocated": 3
+        }
+      }
+    ],
+    "generated": [
+      "live",
+      "retired",
+      "fresh",
+      "fresh"
+    ]
+  },
+  {
+    "id": "generator_failure",
+    "steps": [
+      {
+        "op": "add_vertex",
+        "args": [
+          {}
+        ],
+        "kwargs": {
+          "id": "a"
+        },
+        "expect": {
+          "revision": "1"
+        }
+      },
+      {
+        "op": "begin",
+        "name": "t",
+        "expect": {}
+      },
+      {
+        "op": "add_vertex",
+        "args": [
+          {}
+        ],
+        "tx": "t",
+        "expect": {
+          "error": "ID_ALLOCATION_FAILED",
+          "handles": {
+            "t": "aborted"
+          }
+        }
+      },
+      {
+        "op": "commit",
+        "tx": "t",
+        "expect": {
+          "error": "TRANSACTION_ABORTED"
+        }
+      }
+    ],
+    "generated": [
+      "a",
+      "a",
+      "a",
+      "a",
+      "a",
+      "a",
+      "a",
+      "a",
+      "a",
+      "a",
+      "a",
+      "a",
+      "a",
+      "a",
+      "a",
+      "a"
+    ]
+  },
+  {
+    "id": "staged_query_error",
+    "steps": [
+      {
+        "op": "begin",
+        "name": "t",
+        "expect": {}
+      },
+      {
+        "op": "add_vertex",
+        "args": [
+          {}
+        ],
+        "tx": "t",
+        "kwargs": {
+          "id": "a"
+        },
+        "expect": {}
+      },
+      {
+        "op": "out_edges",
+        "args": [
+          "missing"
+        ],
+        "tx": "t",
+        "expect": {
+          "error": "ENTITY_NOT_FOUND",
+          "handles": {
+            "t": "aborted"
+          }
+        }
+      },
+      {
+        "op": "commit",
+        "tx": "t",
+        "expect": {
+          "error": "TRANSACTION_ABORTED"
+        }
+      }
+    ]
+  },
+  {
+    "id": "staged_revision_forbidden",
+    "steps": [
+      {
+        "op": "begin",
+        "name": "t",
+        "expect": {}
+      },
+      {
+        "op": "add_vertex",
+        "args": [
+          {}
+        ],
+        "tx": "t",
+        "kwargs": {
+          "id": "a",
+          "expected_revision": "0"
+        },
+        "expect": {
+          "error": "INVALID_ARGUMENT",
+          "handles": {
+            "t": "aborted"
+          }
+        }
+      },
+      {
+        "op": "commit",
+        "tx": "t",
+        "expect": {
+          "error": "TRANSACTION_ABORTED"
+        }
+      }
+    ]
+  },
+  {
+    "id": "revision_order",
+    "steps": [
+      {
+        "op": "add_vertex",
+        "args": [
+          {}
+        ],
+        "kwargs": {
+          "id": "a"
+        },
+        "expect": {
+          "revision": "1"
+        }
+      },
+      {
+        "op": "add_vertex",
+        "args": [
+          {}
+        ],
+        "kwargs": {
+          "id": "a",
+          "expected_revision": "0"
+        },
+        "expect": {
+          "error": "REVISION_CONFLICT"
+        }
+      },
+      {
+        "op": "add_vertex",
+        "args": [
+          {}
+        ],
+        "kwargs": {
+          "id": "",
+          "expected_revision": "0"
+        },
+        "expect": {
+          "error": "INVALID_ID"
+        }
+      }
+    ]
+  },
+  {
+    "id": "cross_graph",
+    "steps": [
+      {
+        "op": "add_vertex",
+        "args": [
+          {}
+        ],
+        "kwargs": {
+          "id": "a"
+        },
+        "expect": {}
+      },
+      {
+        "op": "begin",
+        "name": "t",
+        "expect": {}
+      },
+      {
+        "op": "add_edge",
+        "args": [
+          {
+            "graphId": "other",
+            "id": "a"
+          },
+          "a",
+          {}
+        ],
+        "tx": "t",
+        "kwargs": {
+          "id": "e"
+        },
+        "expect": {
+          "error": "CROSS_GRAPH_REFERENCE"
+        }
+      },
+      {
+        "op": "commit",
+        "tx": "t",
+        "expect": {
+          "error": "TRANSACTION_ABORTED"
+        }
+      }
+    ]
+  },
+  {
+    "id": "vertex_only",
+    "steps": [
+      {
+        "op": "add_vertex",
+        "args": [
+          {}
+        ],
+        "kwargs": {
+          "id": "a"
+        },
+        "expect": {}
+      },
+      {
+        "op": "add_vertex",
+        "args": [
+          {}
+        ],
+        "kwargs": {
+          "id": "b"
+        },
+        "expect": {}
+      },
+      {
+        "op": "add_edge",
+        "args": [
+          "a",
+          "b",
+          {}
+        ],
+        "kwargs": {
+          "id": "ab"
+        },
+        "expect": {}
+      },
+      {
+        "op": "begin",
+        "name": "t",
+        "expect": {}
+      },
+      {
+        "op": "add_edge",
+        "args": [
+          "ab",
+          "b",
+          {}
+        ],
+        "tx": "t",
+        "kwargs": {
+          "id": "meta"
+        },
+        "expect": {
+          "error": "INVALID_ENDPOINT"
+        }
+      },
+      {
+        "op": "commit",
+        "tx": "t",
+        "expect": {
+          "error": "TRANSACTION_ABORTED"
+        }
+      }
+    ],
+    "profile": "vertex-only"
+  },
+  {
+    "id": "cascade",
+    "steps": [
+      {
+        "op": "add_vertex",
+        "args": [
+          {}
+        ],
+        "kwargs": {
+          "id": "a"
+        },
+        "expect": {}
+      },
+      {
+        "op": "add_vertex",
+        "args": [
+          {}
+        ],
+        "kwargs": {
+          "id": "b"
+        },
+        "expect": {}
+      },
+      {
+        "op": "add_edge",
+        "args": [
+          "a",
+          "b",
+          {}
+        ],
+        "kwargs": {
+          "id": "ab"
+        },
+        "expect": {}
+      },
+      {
+        "op": "add_edge",
+        "args": [
+          "ab",
+          "b",
+          {}
+        ],
+        "kwargs": {
+          "id": "meta"
+        },
+        "expect": {}
+      },
+      {
+        "op": "begin",
+        "name": "t",
+        "expect": {}
+      },
+      {
+        "op": "remove_entity",
+        "args": [
+          "a"
+        ],
+        "tx": "t",
+        "expect": {
+          "result": {
+            "status": "staged",
+            "value": {
+              "deletedIds": [
+                "a",
+                "ab",
+                "meta"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "op": "commit",
+        "tx": "t",
+        "expect": {
+          "revision": "5",
+          "allocated": 4,
+          "ids": [
+            "b"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "activation",
+    "steps": [
+      {
+        "op": "activate",
+        "expect": {
+          "result": {
+            "changed": true,
+            "value": {
+              "schema": {
+                "id": "GetRankPoint",
+                "version": "demo-2"
+              }
+            }
+          },
+          "revision": "1",
+          "live": 0,
+          "allocated": 0
+        }
+      },
+      {
+        "op": "activate",
+        "registry": "same",
+        "expect": {
+          "result": {
+            "changed": false
+          },
+          "revision": "1"
+        }
+      },
+      {
+        "op": "activate",
+        "registry": "conflict",
+        "expect": {
+          "error": "SCHEMA_VERSION_CONFLICT"
+        }
+      },
+      {
+        "op": "activate",
+        "registry": "v2",
+        "expect": {
+          "error": "UNSUPPORTED_FEATURE"
+        }
+      },
+      {
+        "op": "activate",
+        "ref": {
+          "id": "GetRankPoint",
+          "version": "missing"
+        },
+        "expect": {
+          "error": "UNSUPPORTED_FEATURE"
+        }
+      },
+      {
+        "op": "activate",
+        "kwargs": {
+          "expected_revision": "0"
+        },
+        "expect": {
+          "error": "REVISION_CONFLICT"
+        }
+      },
+      {
+        "op": "encode",
+        "expect": {
+          "error": "INVALID_ARGUMENT"
+        }
+      }
+    ]
+  },
+  {
+    "id": "activation_invalid_existing",
+    "steps": [
+      {
+        "op": "add_vertex",
+        "args": [
+          {
+            "type": "Player",
+            "names": {
+              "en": "A"
+            }
+          }
+        ],
+        "kwargs": {
+          "id": "a"
+        },
+        "expect": {
+          "revision": "1"
+        }
+      },
+      {
+        "op": "activate",
+        "expect": {
+          "error": "SCHEMA_VIOLATION",
+          "issue": {
+            "entityId": "a",
+            "stage": "activate"
+          }
+        }
+      },
+      {
+        "op": "set_attribute",
+        "args": [
+          "a",
+          "active",
+          true
+        ],
+        "expect": {
+          "revision": "2"
+        }
+      },
+      {
+        "op": "activate",
+        "expect": {
+          "result": {
+            "changed": true
+          },
+          "revision": "3"
+        }
+      },
+      {
+        "op": "get_entity",
+        "args": [
+          "a"
+        ],
+        "expect": {
+          "result": {
+            "value": {
+              "attrs": {
+                "active": true
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "activation_stales_tx",
+    "steps": [
+      {
+        "op": "begin",
+        "name": "t",
+        "expect": {}
+      },
+      {
+        "op": "add_vertex",
+        "args": [
+          {}
+        ],
+        "tx": "t",
+        "kwargs": {
+          "id": "a"
+        },
+        "expect": {}
+      },
+      {
+        "op": "activate",
+        "expect": {
+          "result": {
+            "changed": true,
+            "value": {
+              "schema": {
+                "id": "GetRankPoint",
+                "version": "demo-2"
+              }
+            }
+          },
+          "revision": "1",
+          "live": 0,
+          "allocated": 0
+        }
+      },
+      {
+        "op": "commit",
+        "tx": "t",
+        "expect": {
+          "error": "REVISION_CONFLICT"
+        }
+      },
+      {
+        "op": "add_vertex",
+        "args": [
+          {
+            "type": "Player",
+            "names": {
+              "ko": "김",
+              "en": "Player 김"
+            }
+          }
+        ],
+        "kwargs": {
+          "id": "a"
+        },
+        "expect": {
+          "revision": "2"
+        }
+      }
+    ]
+  },
+  {
+    "id": "active_defaults",
+    "steps": [
+      {
+        "op": "activate",
+        "expect": {
+          "result": {
+            "changed": true,
+            "value": {
+              "schema": {
+                "id": "GetRankPoint",
+                "version": "demo-2"
+              }
+            }
+          },
+          "revision": "1",
+          "live": 0,
+          "allocated": 0
+        }
+      },
+      {
+        "op": "add_vertex",
+        "args": [
+          {
+            "type": "Player",
+            "names": {
+              "ko": "김",
+              "en": "Player 김"
+            }
+          }
+        ],
+        "kwargs": {
+          "id": "p"
+        },
+        "expect": {
+          "result": {
+            "value": {
+              "attrs": {
+                "active": true,
+                "names": {
+                  "ko": "김",
+                  "en": "Player 김"
+                }
+              }
+            }
+          },
+          "revision": "2"
+        }
+      },
+      {
+        "op": "add_vertex",
+        "args": [
+          {
+            "type": "Player",
+            "names": {
+              "en": "Q"
+            },
+            "active": false
+          }
+        ],
+        "kwargs": {
+          "id": "q"
+        },
+        "expect": {
+          "result": {
+            "value": {
+              "attrs": {
+                "active": false
+              }
+            }
+          },
+          "revision": "3"
+        }
+      },
+      {
+        "op": "add_vertex",
+        "args": [
+          {
+            "type": "Player"
+          }
+        ],
+        "kwargs": {
+          "id": "invalid"
+        },
+        "expect": {
+          "error": "SCHEMA_VIOLATION"
+        }
+      },
+      {
+        "op": "add_vertex",
+        "args": [
+          {
+            "type": "Player",
+            "names": {
+              "ko": "수",
+              "en": "Player 수"
+            }
+          }
+        ],
+        "kwargs": {
+          "id": "invalid"
+        },
+        "expect": {
+          "revision": "4",
+          "allocated": 3
+        }
+      },
+      {
+        "op": "validate",
+        "expect": {
+          "result": {
+            "value": {
+              "status": "valid",
+              "schemaIssues": []
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "type_immutable",
+    "steps": [
+      {
+        "op": "activate",
+        "expect": {
+          "result": {
+            "changed": true,
+            "value": {
+              "schema": {
+                "id": "GetRankPoint",
+                "version": "demo-2"
+              }
+            }
+          },
+          "revision": "1",
+          "live": 0,
+          "allocated": 0
+        }
+      },
+      {
+        "op": "add_vertex",
+        "args": [
+          {
+            "type": "Player",
+            "names": {
+              "ko": "김",
+              "en": "Player 김"
+            }
+          }
+        ],
+        "kwargs": {
+          "id": "p"
+        },
+        "expect": {
+          "revision": "2"
+        }
+      },
+      {
+        "op": "set_attribute",
+        "args": [
+          "p",
+          "type",
+          "Player"
+        ],
+        "expect": {
+          "error": "SCHEMA_VIOLATION"
+        }
+      },
+      {
+        "op": "set_attribute",
+        "args": [
+          "p",
+          "type",
+          "Sport"
+        ],
+        "expect": {
+          "error": "SCHEMA_VIOLATION"
+        }
+      },
+      {
+        "op": "remove_attribute",
+        "args": [
+          "p",
+          "type"
+        ],
+        "expect": {
+          "error": "SCHEMA_VIOLATION"
+        }
+      },
+      {
+        "op": "begin",
+        "name": "t",
+        "expect": {}
+      },
+      {
+        "op": "set_attribute",
+        "args": [
+          "p",
+          "type",
+          "Player"
+        ],
+        "tx": "t",
+        "expect": {
+          "error": "SCHEMA_VIOLATION",
+          "handles": {
+            "t": "aborted"
+          }
+        }
+      },
+      {
+        "op": "commit",
+        "tx": "t",
+        "expect": {
+          "error": "TRANSACTION_ABORTED"
+        }
+      }
+    ]
+  },
+  {
+    "id": "repair_attribute_before_commit",
+    "steps": [
+      {
+        "op": "activate",
+        "expect": {
+          "result": {
+            "changed": true,
+            "value": {
+              "schema": {
+                "id": "GetRankPoint",
+                "version": "demo-2"
+              }
+            }
+          },
+          "revision": "1",
+          "live": 0,
+          "allocated": 0
+        }
+      },
+      {
+        "op": "begin",
+        "name": "t",
+        "expect": {}
+      },
+      {
+        "op": "add_vertex",
+        "args": [
+          {
+            "type": "Player"
+          }
+        ],
+        "tx": "t",
+        "kwargs": {
+          "id": "p"
+        },
+        "expect": {
+          "result": {
+            "status": "staged",
+            "value": {
+              "attrs": {
+                "active": true
+              }
+            }
+          }
+        }
+      },
+      {
+        "op": "set_attribute",
+        "args": [
+          "p",
+          "names",
+          {
+            "en": "A"
+          }
+        ],
+        "tx": "t",
+        "expect": {}
+      },
+      {
+        "op": "commit",
+        "tx": "t",
+        "expect": {
+          "revision": "2",
+          "allocated": 1,
+          "ids": [
+            "p"
+          ]
+        }
+      },
+      {
+        "op": "begin",
+        "name": "u",
+        "expect": {}
+      },
+      {
+        "op": "set_attribute",
+        "args": [
+          "p",
+          "active",
+          "yes"
+        ],
+        "tx": "u",
+        "expect": {}
+      },
+      {
+        "op": "commit",
+        "tx": "u",
+        "expect": {
+          "error": "SCHEMA_VIOLATION",
+          "issue": {
+            "entityId": "p",
+            "stage": "commit"
+          }
+        }
+      },
+      {
+        "op": "get_entity",
+        "args": [
+          "p"
+        ],
+        "expect": {
+          "result": {
+            "value": {
+              "attrs": {
+                "active": true
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "unknown_type",
+    "steps": [
+      {
+        "op": "activate",
+        "expect": {
+          "result": {
+            "changed": true,
+            "value": {
+              "schema": {
+                "id": "GetRankPoint",
+                "version": "demo-2"
+              }
+            }
+          },
+          "revision": "1",
+          "live": 0,
+          "allocated": 0
+        }
+      },
+      {
+        "op": "begin",
+        "name": "t",
+        "expect": {}
+      },
+      {
+        "op": "add_vertex",
+        "args": [
+          {
+            "type": "Unknown"
+          }
+        ],
+        "tx": "t",
+        "kwargs": {
+          "id": "p"
+        },
+        "expect": {}
+      },
+      {
+        "op": "commit",
+        "tx": "t",
+        "expect": {
+          "error": "SCHEMA_VIOLATION",
+          "issue": {
+            "entityId": "p",
+            "rule": "entityType",
+            "stage": "commit"
+          }
+        }
+      },
+      {
+        "op": "add_vertex",
+        "args": [
+          {
+            "type": "Player",
+            "names": {
+              "ko": "김",
+              "en": "Player 김"
+            }
+          }
+        ],
+        "kwargs": {
+          "id": "p"
+        },
+        "expect": {
+          "revision": "2"
+        }
+      }
+    ]
+  },
+  {
+    "id": "cardinality_direct_and_rollback",
+    "steps": [
+      {
+        "op": "activate",
+        "expect": {
+          "result": {
+            "changed": true,
+            "value": {
+              "schema": {
+                "id": "GetRankPoint",
+                "version": "demo-2"
+              }
+            }
+          },
+          "revision": "1",
+          "live": 0,
+          "allocated": 0
+        }
+      },
+      {
+        "op": "add_vertex",
+        "args": [
+          {
+            "type": "SinglesMatch"
+          }
+        ],
+        "kwargs": {
+          "id": "m"
+        },
+        "expect": {
+          "error": "CARDINALITY_VIOLATION"
+        }
+      },
+      {
+        "op": "begin",
+        "name": "t",
+        "expect": {}
+      },
+      {
+        "op": "add_vertex",
+        "args": [
+          {
+            "type": "SinglesMatch"
+          }
+        ],
+        "tx": "t",
+        "kwargs": {
+          "id": "m"
+        },
+        "expect": {
+          "result": {
+            "status": "staged",
+            "value": {
+              "attrs": {
+                "status": "scheduled"
+              }
+            }
+          }
+        }
+      },
+      {
+        "op": "commit",
+        "tx": "t",
+        "expect": {
+          "error": "CARDINALITY_VIOLATION",
+          "issue": {
+            "entityId": "m",
+            "rule": "singlesPlayers",
+            "stage": "commit"
+          }
+        }
+      },
+      {
+        "op": "begin",
+        "name": "u",
+        "expect": {}
+      },
+      {
+        "op": "add_vertex",
+        "args": [
+          {
+            "type": "SinglesMatch"
+          }
+        ],
+        "tx": "u",
+        "kwargs": {
+          "id": "m"
+        },
+        "expect": {}
+      },
+      {
+        "op": "rollback",
+        "tx": "u",
+        "expect": {
+          "allocated": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "schema_priority",
+    "steps": [
+      {
+        "op": "activate",
+        "expect": {
+          "result": {
+            "changed": true,
+            "value": {
+              "schema": {
+                "id": "GetRankPoint",
+                "version": "demo-2"
+              }
+            }
+          },
+          "revision": "1",
+          "live": 0,
+          "allocated": 0
+        }
+      },
+      {
+        "op": "begin",
+        "name": "t",
+        "expect": {}
+      },
+      {
+        "op": "add_vertex",
+        "args": [
+          {
+            "type": "SinglesMatch"
+          }
+        ],
+        "tx": "t",
+        "kwargs": {
+          "id": "m"
+        },
+        "expect": {}
+      },
+      {
+        "op": "add_vertex",
+        "args": [
+          {
+            "type": "Player"
+          }
+        ],
+        "tx": "t",
+        "kwargs": {
+          "id": "p"
+        },
+        "expect": {}
+      },
+      {
+        "op": "commit",
+        "tx": "t",
+        "expect": {
+          "error": "SCHEMA_VIOLATION",
+          "issue": {
+            "entityId": "p",
+            "stage": "commit"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "demo_full",
+    "steps": [
+      {
+        "op": "activate",
+        "expect": {
+          "result": {
+            "changed": true,
+            "value": {
+              "schema": {
+                "id": "GetRankPoint",
+                "version": "demo-2"
+              }
+            }
+          },
+          "revision": "1",
+          "live": 0,
+          "allocated": 0
+        }
+      },
+      {
+        "op": "begin",
+        "name": "t",
+        "expect": {}
+      },
+      {
+        "op": "load_demo",
+        "tx": "t",
+        "expect": {
+          "result": {
+            "loaded": 38
+          }
+        }
+      },
+      {
+        "op": "commit",
+        "tx": "t",
+        "expect": {
+          "result": {
+            "changed": true
+          },
+          "revision": "2",
+          "live": 38,
+          "allocated": 38,
+          "handles": {
+            "t": "closed"
+          }
+        }
+      },
+      {
+        "op": "validate",
+        "expect": {
+          "result": {
+            "value": {
+              "status": "valid",
+              "schemaIssues": []
+            }
+          }
+        }
+      },
+      {
+        "op": "get_entity",
+        "args": [
+          "P001"
+        ],
+        "expect": {
+          "result": {
+            "value": {
+              "attrs": {
+                "names": {
+                  "ko": "김민수",
+                  "en": "Minsu Kim"
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "op": "encode",
+        "expect": {
+          "error": "INVALID_ARGUMENT"
+        }
+      }
+    ]
+  },
+  {
+    "id": "singles_atomic",
+    "steps": [
+      {
+        "op": "activate",
+        "expect": {
+          "result": {
+            "changed": true,
+            "value": {
+              "schema": {
+                "id": "GetRankPoint",
+                "version": "demo-2"
+              }
+            }
+          },
+          "revision": "1",
+          "live": 0,
+          "allocated": 0
+        }
+      },
+      {
+        "op": "begin",
+        "name": "t",
+        "expect": {}
+      },
+      {
+        "op": "load_demo",
+        "tx": "t",
+        "expect": {
+          "result": {
+            "loaded": 38
+          }
+        }
+      },
+      {
+        "op": "commit",
+        "tx": "t",
+        "expect": {
+          "result": {
+            "changed": true
+          },
+          "revision": "2",
+          "live": 38,
+          "allocated": 38,
+          "handles": {
+            "t": "closed"
+          }
+        }
+      },
+      {
+        "op": "add_vertex",
+        "args": [
+          {
+            "type": "SinglesMatch"
+          }
+        ],
+        "kwargs": {
+          "id": "M003"
+        },
+        "expect": {
+          "error": "CARDINALITY_VIOLATION"
+        }
+      },
+      {
+        "op": "begin",
+        "name": "match",
+        "expect": {}
+      },
+      {
+        "op": "add_vertex",
+        "args": [
+          {
+            "type": "SinglesMatch"
+          }
+        ],
+        "tx": "match",
+        "kwargs": {
+          "id": "M003"
+        },
+        "expect": {}
+      },
+      {
+        "op": "add_edge",
+        "args": [
+          "P001",
+          "M003",
+          {
+            "type": "PlayedIn"
+          }
+        ],
+        "tx": "match",
+        "kwargs": {
+          "id": "s1"
+        },
+        "expect": {}
+      },
+      {
+        "op": "add_edge",
+        "args": [
+          "P002",
+          "M003",
+          {
+            "type": "PlayedIn"
+          }
+        ],
+        "tx": "match",
+        "kwargs": {
+          "id": "s2"
+        },
+        "expect": {}
+      },
+      {
+        "op": "add_edge",
+        "args": [
+          "M003",
+          "L001",
+          {
+            "type": "MatchIn"
+          }
+        ],
+        "tx": "match",
+        "kwargs": {
+          "id": "s3"
+        },
+        "expect": {}
+      },
+      {
+        "op": "commit",
+        "tx": "match",
+        "expect": {
+          "revision": "3",
+          "live": 42,
+          "allocated": 42
+        }
+      },
+      {
+        "op": "remove_entity",
+        "args": [
+          "s1"
+        ],
+        "expect": {
+          "error": "CARDINALITY_VIOLATION"
+        }
+      },
+      {
+        "op": "remove_entity",
+        "args": [
+          "M003"
+        ],
+        "expect": {
+          "result": {
+            "value": {
+              "deletedIds": [
+                "M003",
+                "s1",
+                "s2",
+                "s3"
+              ]
+            }
+          },
+          "revision": "4",
+          "live": 38,
+          "allocated": 42
+        }
+      },
+      {
+        "op": "add_vertex",
+        "args": [
+          {
+            "type": "SinglesMatch"
+          }
+        ],
+        "kwargs": {
+          "id": "M003"
+        },
+        "expect": {
+          "error": "ENTITY_ID_REUSED"
+        }
+      }
+    ]
+  },
+  {
+    "id": "doubles_delete",
+    "steps": [
+      {
+        "op": "activate",
+        "expect": {
+          "result": {
+            "changed": true,
+            "value": {
+              "schema": {
+                "id": "GetRankPoint",
+                "version": "demo-2"
+              }
+            }
+          },
+          "revision": "1",
+          "live": 0,
+          "allocated": 0
+        }
+      },
+      {
+        "op": "begin",
+        "name": "t",
+        "expect": {}
+      },
+      {
+        "op": "load_demo",
+        "tx": "t",
+        "expect": {
+          "result": {
+            "loaded": 38
+          }
+        }
+      },
+      {
+        "op": "commit",
+        "tx": "t",
+        "expect": {
+          "result": {
+            "changed": true
+          },
+          "revision": "2",
+          "live": 38,
+          "allocated": 38,
+          "handles": {
+            "t": "closed"
+          }
+        }
+      },
+      {
+        "op": "remove_entity",
+        "args": [
+          "M002"
+        ],
+        "expect": {
+          "error": "CARDINALITY_VIOLATION",
+          "issue": {
+            "entityId": "T001",
+            "rule": "teamMatch",
+            "stage": "commit"
+          }
+        }
+      },
+      {
+        "op": "begin",
+        "name": "del",
+        "expect": {}
+      },
+      {
+        "op": "remove_entity",
+        "args": [
+          "M002"
+        ],
+        "tx": "del",
+        "expect": {}
+      },
+      {
+        "op": "remove_entity",
+        "args": [
+          "T001"
+        ],
+        "tx": "del",
+        "expect": {}
+      },
+      {
+        "op": "remove_entity",
+        "args": [
+          "T002"
+        ],
+        "tx": "del",
+        "expect": {}
+      },
+      {
+        "op": "commit",
+        "tx": "del",
+        "expect": {
+          "revision": "3",
+          "live": 28,
+          "allocated": 38
+        }
+      },
+      {
+        "op": "get_entity",
+        "args": [
+          "P001"
+        ],
+        "expect": {
+          "result": {
+            "value": {
+              "id": "P001"
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "player_delete_reject",
+    "steps": [
+      {
+        "op": "activate",
+        "expect": {
+          "result": {
+            "changed": true,
+            "value": {
+              "schema": {
+                "id": "GetRankPoint",
+                "version": "demo-2"
+              }
+            }
+          },
+          "revision": "1",
+          "live": 0,
+          "allocated": 0
+        }
+      },
+      {
+        "op": "begin",
+        "name": "t",
+        "expect": {}
+      },
+      {
+        "op": "load_demo",
+        "tx": "t",
+        "expect": {
+          "result": {
+            "loaded": 38
+          }
+        }
+      },
+      {
+        "op": "commit",
+        "tx": "t",
+        "expect": {
+          "result": {
+            "changed": true
+          },
+          "revision": "2",
+          "live": 38,
+          "allocated": 38,
+          "handles": {
+            "t": "closed"
+          }
+        }
+      },
+      {
+        "op": "remove_entity",
+        "args": [
+          "P001"
+        ],
+        "expect": {
+          "error": "CARDINALITY_VIOLATION"
+        }
+      },
+      {
+        "op": "get_entity",
+        "args": [
+          "E008"
+        ],
+        "expect": {
+          "result": {
+            "value": {
+              "id": "E008"
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "edge_to_edge_defaults_and_duplicate",
+    "steps": [
+      {
+        "op": "activate",
+        "expect": {
+          "result": {
+            "changed": true,
+            "value": {
+              "schema": {
+                "id": "GetRankPoint",
+                "version": "demo-2"
+              }
+            }
+          },
+          "revision": "1",
+          "live": 0,
+          "allocated": 0
+        }
+      },
+      {
+        "op": "begin",
+        "name": "t",
+        "expect": {}
+      },
+      {
+        "op": "load_demo",
+        "tx": "t",
+        "expect": {
+          "result": {
+            "loaded": 38
+          }
+        }
+      },
+      {
+        "op": "commit",
+        "tx": "t",
+        "expect": {
+          "result": {
+            "changed": true
+          },
+          "revision": "2",
+          "live": 38,
+          "allocated": 38,
+          "handles": {
+            "t": "closed"
+          }
+        }
+      },
+      {
+        "op": "add_edge",
+        "args": [
+          "E003",
+          "L001",
+          {
+            "type": "ParticipatesIn"
+          }
+        ],
+        "kwargs": {
+          "id": "other"
+        },
+        "expect": {
+          "error": "DUPLICATE_EDGE"
+        }
+      },
+      {
+        "op": "begin",
+        "name": "dup",
+        "expect": {}
+      },
+      {
+        "op": "add_edge",
+        "args": [
+          "E001",
+          "L001",
+          {
+            "type": "ParticipatesIn",
+            "rankingPoint": 1
+          }
+        ],
+        "tx": "dup",
+        "kwargs": {
+          "id": "diff"
+        },
+        "expect": {}
+      },
+      {
+        "op": "commit",
+        "tx": "dup",
+        "expect": {
+          "error": "CARDINALITY_VIOLATION"
+        }
+      },
+      {
+        "op": "add_edge",
+        "args": [
+          "E002",
+          "L001",
+          {
+            "type": "ParticipatesIn"
+          }
+        ],
+        "kwargs": {
+          "id": "new"
+        },
+        "expect": {
+          "result": {
+            "value": {
+              "attrs": {
+                "rankingPoint": 0
+              }
+            }
+          },
+          "revision": "3",
+          "allocated": 39
+        }
+      },
+      {
+        "op": "remove_entity",
+        "args": [
+          "E002"
+        ],
+        "expect": {
+          "result": {
+            "value": {
+              "deletedIds": [
+                "E002",
+                "E009",
+                "new"
+              ]
+            }
+          },
+          "revision": "4",
+          "live": 36,
+          "allocated": 39
+        }
+      }
+    ]
+  },
+  {
+    "id": "invalid_endpoint_domain",
+    "steps": [
+      {
+        "op": "activate",
+        "expect": {
+          "result": {
+            "changed": true,
+            "value": {
+              "schema": {
+                "id": "GetRankPoint",
+                "version": "demo-2"
+              }
+            }
+          },
+          "revision": "1",
+          "live": 0,
+          "allocated": 0
+        }
+      },
+      {
+        "op": "begin",
+        "name": "t",
+        "expect": {}
+      },
+      {
+        "op": "load_demo",
+        "tx": "t",
+        "expect": {
+          "result": {
+            "loaded": 38
+          }
+        }
+      },
+      {
+        "op": "commit",
+        "tx": "t",
+        "expect": {
+          "result": {
+            "changed": true
+          },
+          "revision": "2",
+          "live": 38,
+          "allocated": 38,
+          "handles": {
+            "t": "closed"
+          }
+        }
+      },
+      {
+        "op": "begin",
+        "name": "bad",
+        "expect": {}
+      },
+      {
+        "op": "add_edge",
+        "args": [
+          "P001",
+          "L001",
+          {
+            "type": "Plays"
+          }
+        ],
+        "tx": "bad",
+        "kwargs": {
+          "id": "bad"
+        },
+        "expect": {}
+      },
+      {
+        "op": "commit",
+        "tx": "bad",
+        "expect": {
+          "error": "SCHEMA_VIOLATION",
+          "issue": {
+            "entityId": "bad",
+            "rule": "endpoints",
+            "stage": "commit"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "duplicate_within_tx",
+    "steps": [
+      {
+        "op": "activate",
+        "expect": {
+          "result": {
+            "changed": true,
+            "value": {
+              "schema": {
+                "id": "GetRankPoint",
+                "version": "demo-2"
+              }
+            }
+          },
+          "revision": "1",
+          "live": 0,
+          "allocated": 0
+        }
+      },
+      {
+        "op": "begin",
+        "name": "t",
+        "expect": {}
+      },
+      {
+        "op": "load_demo",
+        "tx": "t",
+        "expect": {
+          "result": {
+            "loaded": 38
+          }
+        }
+      },
+      {
+        "op": "commit",
+        "tx": "t",
+        "expect": {
+          "result": {
+            "changed": true
+          },
+          "revision": "2",
+          "live": 38,
+          "allocated": 38,
+          "handles": {
+            "t": "closed"
+          }
+        }
+      },
+      {
+        "op": "begin",
+        "name": "dup",
+        "expect": {}
+      },
+      {
+        "op": "add_edge",
+        "args": [
+          "P002",
+          "S002",
+          {
+            "type": "Plays"
+          }
+        ],
+        "tx": "dup",
+        "kwargs": {
+          "id": "p1"
+        },
+        "expect": {}
+      },
+      {
+        "op": "add_edge",
+        "args": [
+          "P002",
+          "S002",
+          {
+            "type": "Plays"
+          }
+        ],
+        "tx": "dup",
+        "kwargs": {
+          "id": "p2"
+        },
+        "expect": {
+          "error": "DUPLICATE_EDGE"
+        }
+      },
+      {
+        "op": "commit",
+        "tx": "dup",
+        "expect": {
+          "error": "TRANSACTION_ABORTED"
+        }
+      },
+      {
+        "op": "add_edge",
+        "args": [
+          "P002",
+          "S002",
+          {
+            "type": "Plays"
+          }
+        ],
+        "kwargs": {
+          "id": "p1"
+        },
+        "expect": {
+          "revision": "3",
+          "allocated": 39
+        }
+      }
+    ]
+  },
+  {
+    "id": "remove_required_default",
+    "steps": [
+      {
+        "op": "activate",
+        "expect": {
+          "result": {
+            "changed": true,
+            "value": {
+              "schema": {
+                "id": "GetRankPoint",
+                "version": "demo-2"
+              }
+            }
+          },
+          "revision": "1",
+          "live": 0,
+          "allocated": 0
+        }
+      },
+      {
+        "op": "add_vertex",
+        "args": [
+          {
+            "type": "Player",
+            "names": {
+              "ko": "김",
+              "en": "Player 김"
+            }
+          }
+        ],
+        "kwargs": {
+          "id": "p"
+        },
+        "expect": {
+          "revision": "2"
+        }
+      },
+      {
+        "op": "remove_attribute",
+        "args": [
+          "p",
+          "active"
+        ],
+        "expect": {
+          "error": "SCHEMA_VIOLATION"
+        }
+      },
+      {
+        "op": "get_entity",
+        "args": [
+          "p"
+        ],
+        "expect": {
+          "result": {
+            "value": {
+              "attrs": {
+                "active": true
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "same_identity_multiple_transactions",
+    "steps": [
+      {
+        "op": "begin",
+        "name": "x",
+        "expect": {}
+      },
+      {
+        "op": "begin",
+        "name": "y",
+        "expect": {}
+      },
+      {
+        "op": "add_vertex",
+        "args": [
+          {}
+        ],
+        "tx": "x",
+        "kwargs": {
+          "id": "id"
+        },
+        "expect": {}
+      },
+      {
+        "op": "add_vertex",
+        "args": [
+          {}
+        ],
+        "tx": "y",
+        "kwargs": {
+          "id": "id"
+        },
+        "expect": {}
+      },
+      {
+        "op": "commit",
+        "tx": "x",
+        "expect": {
+          "revision": "1",
+          "allocated": 1
+        }
+      },
+      {
+        "op": "commit",
+        "tx": "y",
+        "expect": {
+          "error": "REVISION_CONFLICT"
+        }
+      },
+      {
+        "op": "add_vertex",
+        "args": [
+          {}
+        ],
+        "kwargs": {
+          "id": "id"
+        },
+        "expect": {
+          "error": "DUPLICATE_ENTITY_ID"
+        }
+      }
+    ]
+  }
+]

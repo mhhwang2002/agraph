@@ -5,7 +5,7 @@
 **Status:** 사용자 검토용 초안. SS-01~SS-14는 권장 설계안이며 사용자 승인·구현 완료를 뜻하지 않는다. 15장은 합의된 SinglesMatch/DoublesMatch 참가·점수 모델을 반영한 개정안이다.  
 **Date:** 2026-12-28  
 **Design baseline:** Formal Model v1.0.1; DP-01-38; API Contract v0.1.0; Interchange Format v0.1.0-draft.1.  
-**Target:** Phase 4의 Domain Schema와 Transaction (Phase 1-3 선행).
+**Target:** Phase 4의 Domain Schema와 Transaction (Phase 1–2 선행; P3 SOCS 통합은 독립적으로 보류 가능).
 
 **목표.** 하나의 Domain Schema에서 Entity Type, Attribute, 관계, 제약을 선언한다. Python Server, JavaScript Client, MongoDB Persistence는 동일한 계약을 해석한다. Runtime Schema Engine을 중심으로 하고, Python Class / JavaScript·TypeScript binding / DB metadata 등은 선택적으로 생성한다. AGraph Core는 도메인과 DB에 독립적이다.
 
@@ -737,6 +737,8 @@ flowchart TD
 
 Projected attrs에서 required key 미관측도 unknown이다. 완전 Record에서 key가 빠졌으면 invalid. 확인된 present null은 실제 값이므로 nullable 제약을 검사할 수 있다. type 미관측이면 적용 Type rule 자체가 Unknown일 수 있다.
 
+**P4-06 구현 주석:** [부분 정보 Schema 검사](P4_QUERY_IMPLEMENTATION_kr.md#sec-validation)는 관측된 최소 count 및 알려진 위반을 평가하고, scoped 전체 status는 valid를 주장하지 않는다. 초기에는 incidence completeness 증명을 지원하지 않으며 scope 열거 complete와 이를 구분한다. Partial View의 누락 attrs는 Unknown이고 관측된 값은 검증한다.
+
 ### 11.2. Server authority and UI
 
 Client는 같은 Schema로 입력 안내 및 local preview check를 한다. Generated Client class나 Client validation 성공이 쓰기 권한을 부여하지 않는다. Server가 최신 Graph의 revision/schema ref, 권한, Core 및 Domain 제약을 최종 확인한다(DP-36/37). Derived UI label/help text/search projection은 별도 config로 두고 초기 DSL에 임의 field를 추가하지 않는다. Form metadata만으로 완성된 업무 UI가 생성된다고 가정하지 않는다.
@@ -1409,6 +1411,28 @@ flowchart TD
 
 <a id="ss-16"></a>
 ## 16. Conformance and implementation plan
+
+> **P4-01~03 구현 주석 · 2026-12-29.** P2 기반 별도 phase-4 브랜치에서 [Python/JS reference compiler 및 validator](../tests/schema/README.md)를 구현했다. 이는 SS-02~07 및 SS-10의 local publication 부분의 실제 검증이며, Graph 활성 Schema, 권위 mutation/transaction, ChangeType, migration, partial 및 typed interchange는 아직 지원하지 않는다. SS-05의 생성용 default materialization은 현재 명시적인 준비 helper; 기존 Core AddVertex/AddEdge가 자동 호출하지 않는다. Default 포함 후보는 Core의 기존 의미 중복 검사를 받는다. 해당 결정은 P4-04에서 통합할 때 유지한다.
+
+> **P4-04 구현 주석 · 2026-12-29.** [TransactionalGraph](P4_TRANSACTION_IMPLEMENTATION_kr.md)에서 exact ref의 최초 활성화, creation default, staged 후보와 commit-only Domain validation, direct mutation atomic rejection, 일반 type patch 금지, revision/ledger 포함 OCC를 구현하고 검증했다. ChangeType/migration/typed interchange는 P4-04 당시 대기 항목이었다. 기존 Core 단독과 reference validator의 의미는 보존한다.
+
+> **P4-05 구현 주석 · 2026-12-29.** SS-09 explicit ChangeType 및 SS-10의 source/current ref, target version, approved old/new mapping, OCC와 final domain validation에 따른 atomic activation/migration을 [구현 및 설명](P4_MIGRATION_IMPLEMENTATION_kr.md)했다. Runtime-local contract pin은 이전에 활성화한 ref의 정의 충돌도 차단한다. Typed full/checkpoint codec은 검증된 Registry/embedded definition만 해석한다. Trust/권한 및 durable registry/restore는 후속 단계.
+>
+> Compile 입력은 UTF-8 bytes 또는 JSON text만 받으며 P2 strict JSON gate를 그대로 사용한다. Normalized definition도 4 MiB/64 container levels 한도를 만족해야 한다. Local immutable registry는 semantic normalized structural equality로 발행하며, compile 결과 및 반환 ref/definition은 별칭을 공유하지 않는다. 진단은 Entity별 첫 Attribute 위반, 적용되는 endpoint와 cardinality/pair 위반을 포함한다. Full validation은 선택된 Schema ref 및 읽은 revision/scope에 묶이며 기존 Graph state 또는 default를 변경하지 않는다. 미지원 partial scope를 valid로 표시하지 않는다.
+>
+> [RUN-006](TEST_REPORT.md#run-006): 양 언어 127/127 공통 사례, 실제 GetRankPoint demo-2 38 entities(설명용 데이터); 원본 P1/P2 회귀 gate 유지. 두 검증 계약의 status를 전체 P4 완료로 해석하지 않는다.
+
+```mermaid
+flowchart LR
+    D["Schema JSON"] --> C["Strict compile"]
+    C --> R["Immutable local registry"]
+    G["Full Core graph or P2 snapshot"] --> V["Read-only domain validator"]
+    R --> V
+    V --> O["Status + diagnostics + revision"]
+    V -. "P4-04 next" .-> T["Private candidate / atomic commit"]
+```
+
+**그림 23-a.** 구현된 검사 경로와 아직 구현하지 않은 권위 commit 경계를 구분한다.
 
 ### 16.1. Required reference implementation and optional generation
 

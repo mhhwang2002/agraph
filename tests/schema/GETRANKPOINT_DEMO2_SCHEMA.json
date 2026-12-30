@@ -1,0 +1,408 @@
+{
+  "schemaFormat": "agraph-schema",
+  "schemaFormatVersion": "1.0",
+  "definition": {
+    "id": "GetRankPoint",
+    "version": "demo-2",
+    "valueProfile": "portable-v1",
+    "typePolicy": "required",
+    "typeChanges": "allow",
+    "types": {
+      "Player": {
+        "kind": "vertex",
+        "additionalAttributes": false,
+        "attributes": {
+          "names": {
+            "required": true,
+            "value": {
+              "type": "map",
+              "values": {
+                "type": "string",
+                "minLength": 1
+              },
+              "minEntries": 1
+            }
+          },
+          "nativeLanguage": {
+            "required": false,
+            "value": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "active": {
+            "required": true,
+            "value": {
+              "type": "boolean"
+            },
+            "default": true
+          }
+        }
+      },
+      "Sport": {
+        "kind": "vertex",
+        "additionalAttributes": false,
+        "attributes": {
+          "name": {
+            "required": true,
+            "value": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      },
+      "Club": {
+        "kind": "vertex",
+        "additionalAttributes": false,
+        "attributes": {
+          "name": {
+            "required": true,
+            "value": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      },
+      "League": {
+        "kind": "vertex",
+        "additionalAttributes": false,
+        "attributes": {
+          "name": {
+            "required": true,
+            "value": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      },
+      "SinglesMatch": {
+        "kind": "vertex",
+        "additionalAttributes": false,
+        "attributes": {
+          "status": {
+            "required": true,
+            "value": {
+              "type": "string",
+              "enum": [
+                "scheduled",
+                "completed"
+              ]
+            },
+            "default": "scheduled"
+          }
+        }
+      },
+      "DoublesMatch": {
+        "kind": "vertex",
+        "additionalAttributes": false,
+        "attributes": {
+          "status": {
+            "required": true,
+            "value": {
+              "type": "string",
+              "enum": [
+                "scheduled",
+                "completed"
+              ]
+            },
+            "default": "scheduled"
+          }
+        }
+      },
+      "DoublesTeam": {
+        "kind": "vertex",
+        "additionalAttributes": false,
+        "attributes": {}
+      },
+      "Plays": {
+        "kind": "edge",
+        "additionalAttributes": false,
+        "attributes": {},
+        "endpoints": [
+          {
+            "src": {
+              "kind": "vertex",
+              "type": "Player"
+            },
+            "dst": {
+              "kind": "vertex",
+              "type": "Sport"
+            }
+          }
+        ]
+      },
+      "Operates": {
+        "kind": "edge",
+        "additionalAttributes": false,
+        "attributes": {},
+        "endpoints": [
+          {
+            "src": {
+              "kind": "vertex",
+              "type": "Club"
+            },
+            "dst": {
+              "kind": "vertex",
+              "type": "League"
+            }
+          }
+        ]
+      },
+      "LeagueSport": {
+        "kind": "edge",
+        "additionalAttributes": false,
+        "attributes": {},
+        "endpoints": [
+          {
+            "src": {
+              "kind": "vertex",
+              "type": "League"
+            },
+            "dst": {
+              "kind": "vertex",
+              "type": "Sport"
+            }
+          }
+        ]
+      },
+      "ParticipatesIn": {
+        "kind": "edge",
+        "additionalAttributes": false,
+        "attributes": {
+          "rankingPoint": {
+            "required": true,
+            "value": {
+              "type": "integer",
+              "min": 0
+            },
+            "default": 0
+          }
+        },
+        "endpoints": [
+          {
+            "src": {
+              "kind": "edge",
+              "type": "Plays"
+            },
+            "dst": {
+              "kind": "vertex",
+              "type": "League"
+            }
+          }
+        ]
+      },
+      "MemberOf": {
+        "kind": "edge",
+        "additionalAttributes": false,
+        "attributes": {},
+        "endpoints": [
+          {
+            "src": {
+              "kind": "vertex",
+              "type": "Player"
+            },
+            "dst": {
+              "kind": "vertex",
+              "type": "DoublesTeam"
+            }
+          }
+        ]
+      },
+      "PlayedIn": {
+        "kind": "edge",
+        "additionalAttributes": false,
+        "attributes": {
+          "role": {
+            "required": false,
+            "value": {
+              "type": "string"
+            }
+          },
+          "scores": {
+            "required": false,
+            "value": {
+              "type": "list",
+              "items": {
+                "type": "integer",
+                "min": 0
+              },
+              "minItems": 1
+            }
+          }
+        },
+        "endpoints": [
+          {
+            "src": {
+              "kind": "vertex",
+              "type": "Player"
+            },
+            "dst": {
+              "kind": "vertex",
+              "type": "SinglesMatch"
+            }
+          },
+          {
+            "src": {
+              "kind": "vertex",
+              "type": "DoublesTeam"
+            },
+            "dst": {
+              "kind": "vertex",
+              "type": "DoublesMatch"
+            }
+          }
+        ]
+      },
+      "MatchIn": {
+        "kind": "edge",
+        "additionalAttributes": false,
+        "attributes": {},
+        "endpoints": [
+          {
+            "src": {
+              "kind": "vertex",
+              "type": "SinglesMatch"
+            },
+            "dst": {
+              "kind": "vertex",
+              "type": "League"
+            }
+          },
+          {
+            "src": {
+              "kind": "vertex",
+              "type": "DoublesMatch"
+            },
+            "dst": {
+              "kind": "vertex",
+              "type": "League"
+            }
+          }
+        ]
+      }
+    },
+    "cardinality": [
+      {
+        "id": "singlesPlayers",
+        "on": {
+          "kind": "vertex",
+          "type": "SinglesMatch"
+        },
+        "edgeType": "PlayedIn",
+        "direction": "incoming",
+        "min": 2,
+        "max": 2,
+        "count": "distinctEntities"
+      },
+      {
+        "id": "doublesTeams",
+        "on": {
+          "kind": "vertex",
+          "type": "DoublesMatch"
+        },
+        "edgeType": "PlayedIn",
+        "direction": "incoming",
+        "min": 2,
+        "max": 2,
+        "count": "distinctEntities"
+      },
+      {
+        "id": "doublesTeamMembers",
+        "on": {
+          "kind": "vertex",
+          "type": "DoublesTeam"
+        },
+        "edgeType": "MemberOf",
+        "direction": "incoming",
+        "min": 2,
+        "max": 2,
+        "count": "distinctEntities"
+      },
+      {
+        "id": "teamMatch",
+        "on": {
+          "kind": "vertex",
+          "type": "DoublesTeam"
+        },
+        "edgeType": "PlayedIn",
+        "direction": "outgoing",
+        "min": 1,
+        "max": 1,
+        "count": "edges"
+      },
+      {
+        "id": "matchLeague",
+        "on": {
+          "kind": "vertex",
+          "type": "SinglesMatch"
+        },
+        "edgeType": "MatchIn",
+        "direction": "outgoing",
+        "min": 1,
+        "max": 1,
+        "count": "edges"
+      },
+      {
+        "id": "doublesMatchLeague",
+        "on": {
+          "kind": "vertex",
+          "type": "DoublesMatch"
+        },
+        "edgeType": "MatchIn",
+        "direction": "outgoing",
+        "min": 1,
+        "max": 1,
+        "count": "edges"
+      },
+      {
+        "id": "leagueClub",
+        "on": {
+          "kind": "vertex",
+          "type": "League"
+        },
+        "edgeType": "Operates",
+        "direction": "incoming",
+        "min": 1,
+        "max": 1,
+        "count": "edges"
+      },
+      {
+        "id": "leagueSport",
+        "on": {
+          "kind": "vertex",
+          "type": "League"
+        },
+        "edgeType": "LeagueSport",
+        "direction": "outgoing",
+        "min": 1,
+        "max": 1,
+        "count": "edges"
+      }
+    ],
+    "pairMultiplicity": [
+      {
+        "id": "onePlaysPerSport",
+        "edgeType": "Plays",
+        "max": 1
+      },
+      {
+        "id": "onePlayedInPerPair",
+        "edgeType": "PlayedIn",
+        "max": 1
+      },
+      {
+        "id": "oneMemberOfPerPair",
+        "edgeType": "MemberOf",
+        "max": 1
+      },
+      {
+        "id": "oneParticipationPerPair",
+        "edgeType": "ParticipatesIn",
+        "max": 1
+      }
+    ]
+  }
+}

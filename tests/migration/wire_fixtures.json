@@ -1,0 +1,370 @@
+[
+  {
+    "id": "reference",
+    "source": "{\"format\":\"agraph-json\",\"formatVersion\":\"1.0\",\"valueProfile\":\"portable-v1\",\"structuralProfile\":\"initial-general\",\"graphId\":\"wire-test\",\"revision\":\"7\",\"payloadKind\":\"fullGraph\",\"domainSchema\":{\"id\":\"TestDomain\",\"version\":\"1\"},\"scope\":{\"kind\":\"full\"},\"entities\":[{\"id\":\"a\",\"kind\":\"vertex\",\"attrs\":{\"type\":\"A\",\"names\":{\"ko\":\"김\",\"en\":\"Kim\"},\"num\":{\"$agraph\":\"float64\",\"bits\":\"3ff8000000000000\"},\"time\":{\"$agraph\":\"datetime\",\"value\":\"2026-12-29T13:00:00.000Z\"},\"escaped\":{\"$agraph\":\"map\",\"entries\":[[\"$agraph\",\"literal\"]]}}}]}",
+    "registry": "v1",
+    "trusted_embedded": false,
+    "expected": {
+      "format": "agraph-json",
+      "formatVersion": "1.0",
+      "valueProfile": "portable-v1",
+      "structuralProfile": "initial-general",
+      "graphId": "wire-test",
+      "revision": "7",
+      "payloadKind": "fullGraph",
+      "domainSchema": {
+        "id": "TestDomain",
+        "version": "1"
+      },
+      "scope": {
+        "kind": "full"
+      },
+      "entities": [
+        {
+          "id": "a",
+          "kind": "vertex",
+          "attrs": {
+            "type": "A",
+            "names": {
+              "ko": "김",
+              "en": "Kim"
+            },
+            "num": {
+              "$agraph": "float64",
+              "bits": "3ff8000000000000"
+            },
+            "time": {
+              "$agraph": "datetime",
+              "value": "2026-12-29T13:00:00.000Z"
+            },
+            "escaped": {
+              "$agraph": "map",
+              "entries": [
+                [
+                  "$agraph",
+                  "literal"
+                ]
+              ]
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "embedded_registry",
+    "source": "{\"format\":\"agraph-json\",\"formatVersion\":\"1.0\",\"valueProfile\":\"portable-v1\",\"structuralProfile\":\"initial-general\",\"graphId\":\"wire-test\",\"revision\":\"7\",\"payloadKind\":\"fullGraph\",\"domainSchema\":{\"id\":\"TestDomain\",\"version\":\"1\"},\"scope\":{\"kind\":\"full\"},\"entities\":[{\"id\":\"a\",\"kind\":\"vertex\",\"attrs\":{\"type\":\"A\",\"names\":{\"ko\":\"김\",\"en\":\"Kim\"},\"num\":{\"$agraph\":\"float64\",\"bits\":\"3ff8000000000000\"},\"time\":{\"$agraph\":\"datetime\",\"value\":\"2026-12-29T13:00:00.000Z\"},\"escaped\":{\"$agraph\":\"map\",\"entries\":[[\"$agraph\",\"literal\"]]}}}],\"schemaDefinition\":{\"schemaFormat\":\"agraph-schema\",\"schemaFormatVersion\":\"1.0\",\"definition\":{\"id\":\"TestDomain\",\"version\":\"1\",\"valueProfile\":\"portable-v1\",\"typePolicy\":\"optional\",\"typeChanges\":\"allow\",\"types\":{\"A\":{\"kind\":\"vertex\",\"additionalAttributes\":true,\"attributes\":{}},\"B\":{\"kind\":\"vertex\",\"additionalAttributes\":true,\"attributes\":{\"score\":{\"required\":true,\"value\":{\"type\":\"integer\",\"min\":0},\"default\":0}}},\"C\":{\"kind\":\"vertex\",\"additionalAttributes\":true,\"attributes\":{}},\"R\":{\"kind\":\"edge\",\"additionalAttributes\":true,\"attributes\":{},\"endpoints\":[{\"src\":{\"kind\":\"vertex\",\"type\":\"A\"},\"dst\":{\"kind\":\"vertex\",\"type\":\"A\"}}]},\"S\":{\"kind\":\"edge\",\"additionalAttributes\":true,\"attributes\":{},\"endpoints\":[{\"src\":{\"kind\":\"vertex\",\"type\":\"B\"},\"dst\":{\"kind\":\"vertex\",\"type\":\"A\"}},{\"src\":{\"kind\":\"vertex\",\"type\":\"A\"},\"dst\":{\"kind\":\"vertex\",\"type\":\"A\"}}]},\"Meta\":{\"kind\":\"edge\",\"additionalAttributes\":true,\"attributes\":{},\"endpoints\":[{\"src\":{\"kind\":\"edge\",\"type\":\"R\"},\"dst\":{\"kind\":\"vertex\",\"type\":\"A\"}}]},\"NewMeta\":{\"kind\":\"edge\",\"additionalAttributes\":true,\"attributes\":{},\"endpoints\":[{\"src\":{\"kind\":\"edge\",\"type\":\"S\"},\"dst\":{\"kind\":\"vertex\",\"type\":\"A\"}}]}},\"typeTransitions\":[{\"from\":\"A\",\"to\":\"B\"},{\"from\":\"B\",\"to\":\"A\"},{\"from\":null,\"to\":\"A\"},{\"from\":\"R\",\"to\":\"S\"},{\"from\":\"Meta\",\"to\":\"NewMeta\"}]}}}",
+    "registry": "v1",
+    "trusted_embedded": false,
+    "expected": {
+      "format": "agraph-json",
+      "formatVersion": "1.0",
+      "valueProfile": "portable-v1",
+      "structuralProfile": "initial-general",
+      "graphId": "wire-test",
+      "revision": "7",
+      "payloadKind": "fullGraph",
+      "domainSchema": {
+        "id": "TestDomain",
+        "version": "1"
+      },
+      "scope": {
+        "kind": "full"
+      },
+      "entities": [
+        {
+          "id": "a",
+          "kind": "vertex",
+          "attrs": {
+            "type": "A",
+            "names": {
+              "ko": "김",
+              "en": "Kim"
+            },
+            "num": {
+              "$agraph": "float64",
+              "bits": "3ff8000000000000"
+            },
+            "time": {
+              "$agraph": "datetime",
+              "value": "2026-12-29T13:00:00.000Z"
+            },
+            "escaped": {
+              "$agraph": "map",
+              "entries": [
+                [
+                  "$agraph",
+                  "literal"
+                ]
+              ]
+            }
+          }
+        }
+      ],
+      "schemaDefinitionPresent": true
+    }
+  },
+  {
+    "id": "embedded_trusted",
+    "source": "{\"format\":\"agraph-json\",\"formatVersion\":\"1.0\",\"valueProfile\":\"portable-v1\",\"structuralProfile\":\"initial-general\",\"graphId\":\"wire-test\",\"revision\":\"7\",\"payloadKind\":\"fullGraph\",\"domainSchema\":{\"id\":\"TestDomain\",\"version\":\"1\"},\"scope\":{\"kind\":\"full\"},\"entities\":[{\"id\":\"a\",\"kind\":\"vertex\",\"attrs\":{\"type\":\"A\",\"names\":{\"ko\":\"김\",\"en\":\"Kim\"},\"num\":{\"$agraph\":\"float64\",\"bits\":\"3ff8000000000000\"},\"time\":{\"$agraph\":\"datetime\",\"value\":\"2026-12-29T13:00:00.000Z\"},\"escaped\":{\"$agraph\":\"map\",\"entries\":[[\"$agraph\",\"literal\"]]}}}],\"schemaDefinition\":{\"schemaFormat\":\"agraph-schema\",\"schemaFormatVersion\":\"1.0\",\"definition\":{\"id\":\"TestDomain\",\"version\":\"1\",\"valueProfile\":\"portable-v1\",\"typePolicy\":\"optional\",\"typeChanges\":\"allow\",\"types\":{\"A\":{\"kind\":\"vertex\",\"additionalAttributes\":true,\"attributes\":{}},\"B\":{\"kind\":\"vertex\",\"additionalAttributes\":true,\"attributes\":{\"score\":{\"required\":true,\"value\":{\"type\":\"integer\",\"min\":0},\"default\":0}}},\"C\":{\"kind\":\"vertex\",\"additionalAttributes\":true,\"attributes\":{}},\"R\":{\"kind\":\"edge\",\"additionalAttributes\":true,\"attributes\":{},\"endpoints\":[{\"src\":{\"kind\":\"vertex\",\"type\":\"A\"},\"dst\":{\"kind\":\"vertex\",\"type\":\"A\"}}]},\"S\":{\"kind\":\"edge\",\"additionalAttributes\":true,\"attributes\":{},\"endpoints\":[{\"src\":{\"kind\":\"vertex\",\"type\":\"B\"},\"dst\":{\"kind\":\"vertex\",\"type\":\"A\"}},{\"src\":{\"kind\":\"vertex\",\"type\":\"A\"},\"dst\":{\"kind\":\"vertex\",\"type\":\"A\"}}]},\"Meta\":{\"kind\":\"edge\",\"additionalAttributes\":true,\"attributes\":{},\"endpoints\":[{\"src\":{\"kind\":\"edge\",\"type\":\"R\"},\"dst\":{\"kind\":\"vertex\",\"type\":\"A\"}}]},\"NewMeta\":{\"kind\":\"edge\",\"additionalAttributes\":true,\"attributes\":{},\"endpoints\":[{\"src\":{\"kind\":\"edge\",\"type\":\"S\"},\"dst\":{\"kind\":\"vertex\",\"type\":\"A\"}}]}},\"typeTransitions\":[{\"from\":\"A\",\"to\":\"B\"},{\"from\":\"B\",\"to\":\"A\"},{\"from\":null,\"to\":\"A\"},{\"from\":\"R\",\"to\":\"S\"},{\"from\":\"Meta\",\"to\":\"NewMeta\"}]}}}",
+    "registry": null,
+    "trusted_embedded": true,
+    "expected": {
+      "format": "agraph-json",
+      "formatVersion": "1.0",
+      "valueProfile": "portable-v1",
+      "structuralProfile": "initial-general",
+      "graphId": "wire-test",
+      "revision": "7",
+      "payloadKind": "fullGraph",
+      "domainSchema": {
+        "id": "TestDomain",
+        "version": "1"
+      },
+      "scope": {
+        "kind": "full"
+      },
+      "entities": [
+        {
+          "id": "a",
+          "kind": "vertex",
+          "attrs": {
+            "type": "A",
+            "names": {
+              "ko": "김",
+              "en": "Kim"
+            },
+            "num": {
+              "$agraph": "float64",
+              "bits": "3ff8000000000000"
+            },
+            "time": {
+              "$agraph": "datetime",
+              "value": "2026-12-29T13:00:00.000Z"
+            },
+            "escaped": {
+              "$agraph": "map",
+              "entries": [
+                [
+                  "$agraph",
+                  "literal"
+                ]
+              ]
+            }
+          }
+        }
+      ],
+      "schemaDefinitionPresent": true
+    }
+  },
+  {
+    "id": "embedded_untrusted",
+    "source": "{\"format\":\"agraph-json\",\"formatVersion\":\"1.0\",\"valueProfile\":\"portable-v1\",\"structuralProfile\":\"initial-general\",\"graphId\":\"wire-test\",\"revision\":\"7\",\"payloadKind\":\"fullGraph\",\"domainSchema\":{\"id\":\"TestDomain\",\"version\":\"1\"},\"scope\":{\"kind\":\"full\"},\"entities\":[{\"id\":\"a\",\"kind\":\"vertex\",\"attrs\":{\"type\":\"A\",\"names\":{\"ko\":\"김\",\"en\":\"Kim\"},\"num\":{\"$agraph\":\"float64\",\"bits\":\"3ff8000000000000\"},\"time\":{\"$agraph\":\"datetime\",\"value\":\"2026-12-29T13:00:00.000Z\"},\"escaped\":{\"$agraph\":\"map\",\"entries\":[[\"$agraph\",\"literal\"]]}}}],\"schemaDefinition\":{\"schemaFormat\":\"agraph-schema\",\"schemaFormatVersion\":\"1.0\",\"definition\":{\"id\":\"TestDomain\",\"version\":\"1\",\"valueProfile\":\"portable-v1\",\"typePolicy\":\"optional\",\"typeChanges\":\"allow\",\"types\":{\"A\":{\"kind\":\"vertex\",\"additionalAttributes\":true,\"attributes\":{}},\"B\":{\"kind\":\"vertex\",\"additionalAttributes\":true,\"attributes\":{\"score\":{\"required\":true,\"value\":{\"type\":\"integer\",\"min\":0},\"default\":0}}},\"C\":{\"kind\":\"vertex\",\"additionalAttributes\":true,\"attributes\":{}},\"R\":{\"kind\":\"edge\",\"additionalAttributes\":true,\"attributes\":{},\"endpoints\":[{\"src\":{\"kind\":\"vertex\",\"type\":\"A\"},\"dst\":{\"kind\":\"vertex\",\"type\":\"A\"}}]},\"S\":{\"kind\":\"edge\",\"additionalAttributes\":true,\"attributes\":{},\"endpoints\":[{\"src\":{\"kind\":\"vertex\",\"type\":\"B\"},\"dst\":{\"kind\":\"vertex\",\"type\":\"A\"}},{\"src\":{\"kind\":\"vertex\",\"type\":\"A\"},\"dst\":{\"kind\":\"vertex\",\"type\":\"A\"}}]},\"Meta\":{\"kind\":\"edge\",\"additionalAttributes\":true,\"attributes\":{},\"endpoints\":[{\"src\":{\"kind\":\"edge\",\"type\":\"R\"},\"dst\":{\"kind\":\"vertex\",\"type\":\"A\"}}]},\"NewMeta\":{\"kind\":\"edge\",\"additionalAttributes\":true,\"attributes\":{},\"endpoints\":[{\"src\":{\"kind\":\"edge\",\"type\":\"S\"},\"dst\":{\"kind\":\"vertex\",\"type\":\"A\"}}]}},\"typeTransitions\":[{\"from\":\"A\",\"to\":\"B\"},{\"from\":\"B\",\"to\":\"A\"},{\"from\":null,\"to\":\"A\"},{\"from\":\"R\",\"to\":\"S\"},{\"from\":\"Meta\",\"to\":\"NewMeta\"}]}}}",
+    "registry": null,
+    "trusted_embedded": false,
+    "error": "UNSUPPORTED_FEATURE"
+  },
+  {
+    "id": "unresolved",
+    "source": "{\"format\":\"agraph-json\",\"formatVersion\":\"1.0\",\"valueProfile\":\"portable-v1\",\"structuralProfile\":\"initial-general\",\"graphId\":\"wire-test\",\"revision\":\"7\",\"payloadKind\":\"fullGraph\",\"domainSchema\":{\"id\":\"TestDomain\",\"version\":\"1\"},\"scope\":{\"kind\":\"full\"},\"entities\":[{\"id\":\"a\",\"kind\":\"vertex\",\"attrs\":{\"type\":\"A\",\"names\":{\"ko\":\"김\",\"en\":\"Kim\"},\"num\":{\"$agraph\":\"float64\",\"bits\":\"3ff8000000000000\"},\"time\":{\"$agraph\":\"datetime\",\"value\":\"2026-12-29T13:00:00.000Z\"},\"escaped\":{\"$agraph\":\"map\",\"entries\":[[\"$agraph\",\"literal\"]]}}}]}",
+    "registry": "v2",
+    "trusted_embedded": false,
+    "error": "UNSUPPORTED_FEATURE"
+  },
+  {
+    "id": "reference_no_registry",
+    "source": "{\"format\":\"agraph-json\",\"formatVersion\":\"1.0\",\"valueProfile\":\"portable-v1\",\"structuralProfile\":\"initial-general\",\"graphId\":\"wire-test\",\"revision\":\"7\",\"payloadKind\":\"fullGraph\",\"domainSchema\":{\"id\":\"TestDomain\",\"version\":\"1\"},\"scope\":{\"kind\":\"full\"},\"entities\":[{\"id\":\"a\",\"kind\":\"vertex\",\"attrs\":{\"type\":\"A\",\"names\":{\"ko\":\"김\",\"en\":\"Kim\"},\"num\":{\"$agraph\":\"float64\",\"bits\":\"3ff8000000000000\"},\"time\":{\"$agraph\":\"datetime\",\"value\":\"2026-12-29T13:00:00.000Z\"},\"escaped\":{\"$agraph\":\"map\",\"entries\":[[\"$agraph\",\"literal\"]]}}}]}",
+    "registry": null,
+    "trusted_embedded": true,
+    "error": "UNSUPPORTED_FEATURE"
+  },
+  {
+    "id": "embedded_wrong_ref",
+    "source": "{\"format\":\"agraph-json\",\"formatVersion\":\"1.0\",\"valueProfile\":\"portable-v1\",\"structuralProfile\":\"initial-general\",\"graphId\":\"wire-test\",\"revision\":\"7\",\"payloadKind\":\"fullGraph\",\"domainSchema\":{\"id\":\"TestDomain\",\"version\":\"1\"},\"scope\":{\"kind\":\"full\"},\"entities\":[{\"id\":\"a\",\"kind\":\"vertex\",\"attrs\":{\"type\":\"A\",\"names\":{\"ko\":\"김\",\"en\":\"Kim\"},\"num\":{\"$agraph\":\"float64\",\"bits\":\"3ff8000000000000\"},\"time\":{\"$agraph\":\"datetime\",\"value\":\"2026-12-29T13:00:00.000Z\"},\"escaped\":{\"$agraph\":\"map\",\"entries\":[[\"$agraph\",\"literal\"]]}}}],\"schemaDefinition\":{\"schemaFormat\":\"agraph-schema\",\"schemaFormatVersion\":\"1.0\",\"definition\":{\"id\":\"TestDomain\",\"version\":\"2\",\"valueProfile\":\"portable-v1\",\"typePolicy\":\"optional\",\"typeChanges\":\"allow\",\"types\":{\"A\":{\"kind\":\"vertex\",\"additionalAttributes\":true,\"attributes\":{}},\"B\":{\"kind\":\"vertex\",\"additionalAttributes\":true,\"attributes\":{\"score\":{\"required\":true,\"value\":{\"type\":\"integer\",\"min\":0},\"default\":0}}},\"C\":{\"kind\":\"vertex\",\"additionalAttributes\":true,\"attributes\":{}},\"R\":{\"kind\":\"edge\",\"additionalAttributes\":true,\"attributes\":{},\"endpoints\":[{\"src\":{\"kind\":\"vertex\",\"type\":\"A\"},\"dst\":{\"kind\":\"vertex\",\"type\":\"A\"}}]},\"S\":{\"kind\":\"edge\",\"additionalAttributes\":true,\"attributes\":{},\"endpoints\":[{\"src\":{\"kind\":\"vertex\",\"type\":\"B\"},\"dst\":{\"kind\":\"vertex\",\"type\":\"A\"}},{\"src\":{\"kind\":\"vertex\",\"type\":\"A\"},\"dst\":{\"kind\":\"vertex\",\"type\":\"A\"}}]},\"Meta\":{\"kind\":\"edge\",\"additionalAttributes\":true,\"attributes\":{},\"endpoints\":[{\"src\":{\"kind\":\"edge\",\"type\":\"R\"},\"dst\":{\"kind\":\"vertex\",\"type\":\"A\"}}]},\"NewMeta\":{\"kind\":\"edge\",\"additionalAttributes\":true,\"attributes\":{},\"endpoints\":[{\"src\":{\"kind\":\"edge\",\"type\":\"S\"},\"dst\":{\"kind\":\"vertex\",\"type\":\"A\"}}]}},\"typeTransitions\":[{\"from\":\"A\",\"to\":\"B\"},{\"from\":\"B\",\"to\":\"A\"},{\"from\":null,\"to\":\"A\"},{\"from\":\"R\",\"to\":\"S\"},{\"from\":\"Meta\",\"to\":\"NewMeta\"}]}}}",
+    "registry": "v1",
+    "trusted_embedded": false,
+    "error": "SCHEMA_VERSION_CONFLICT"
+  },
+  {
+    "id": "embedded_conflict",
+    "source": "{\"format\":\"agraph-json\",\"formatVersion\":\"1.0\",\"valueProfile\":\"portable-v1\",\"structuralProfile\":\"initial-general\",\"graphId\":\"wire-test\",\"revision\":\"7\",\"payloadKind\":\"fullGraph\",\"domainSchema\":{\"id\":\"TestDomain\",\"version\":\"1\"},\"scope\":{\"kind\":\"full\"},\"entities\":[{\"id\":\"a\",\"kind\":\"vertex\",\"attrs\":{\"type\":\"A\",\"names\":{\"ko\":\"김\",\"en\":\"Kim\"},\"num\":{\"$agraph\":\"float64\",\"bits\":\"3ff8000000000000\"},\"time\":{\"$agraph\":\"datetime\",\"value\":\"2026-12-29T13:00:00.000Z\"},\"escaped\":{\"$agraph\":\"map\",\"entries\":[[\"$agraph\",\"literal\"]]}}}],\"schemaDefinition\":{\"schemaFormat\":\"agraph-schema\",\"schemaFormatVersion\":\"1.0\",\"definition\":{\"id\":\"TestDomain\",\"version\":\"1\",\"valueProfile\":\"portable-v1\",\"typePolicy\":\"optional\",\"typeChanges\":\"allow\",\"types\":{\"A\":{\"kind\":\"vertex\",\"additionalAttributes\":false,\"attributes\":{}},\"B\":{\"kind\":\"vertex\",\"additionalAttributes\":true,\"attributes\":{\"score\":{\"required\":true,\"value\":{\"type\":\"integer\",\"min\":0},\"default\":0}}},\"C\":{\"kind\":\"vertex\",\"additionalAttributes\":true,\"attributes\":{}},\"R\":{\"kind\":\"edge\",\"additionalAttributes\":true,\"attributes\":{},\"endpoints\":[{\"src\":{\"kind\":\"vertex\",\"type\":\"A\"},\"dst\":{\"kind\":\"vertex\",\"type\":\"A\"}}]},\"S\":{\"kind\":\"edge\",\"additionalAttributes\":true,\"attributes\":{},\"endpoints\":[{\"src\":{\"kind\":\"vertex\",\"type\":\"B\"},\"dst\":{\"kind\":\"vertex\",\"type\":\"A\"}},{\"src\":{\"kind\":\"vertex\",\"type\":\"A\"},\"dst\":{\"kind\":\"vertex\",\"type\":\"A\"}}]},\"Meta\":{\"kind\":\"edge\",\"additionalAttributes\":true,\"attributes\":{},\"endpoints\":[{\"src\":{\"kind\":\"edge\",\"type\":\"R\"},\"dst\":{\"kind\":\"vertex\",\"type\":\"A\"}}]},\"NewMeta\":{\"kind\":\"edge\",\"additionalAttributes\":true,\"attributes\":{},\"endpoints\":[{\"src\":{\"kind\":\"edge\",\"type\":\"S\"},\"dst\":{\"kind\":\"vertex\",\"type\":\"A\"}}]}},\"typeTransitions\":[{\"from\":\"A\",\"to\":\"B\"},{\"from\":\"B\",\"to\":\"A\"},{\"from\":null,\"to\":\"A\"},{\"from\":\"R\",\"to\":\"S\"},{\"from\":\"Meta\",\"to\":\"NewMeta\"}]}}}",
+    "registry": "v1",
+    "trusted_embedded": false,
+    "error": "SCHEMA_VERSION_CONFLICT"
+  },
+  {
+    "id": "registry_conflict",
+    "source": "{\"format\":\"agraph-json\",\"formatVersion\":\"1.0\",\"valueProfile\":\"portable-v1\",\"structuralProfile\":\"initial-general\",\"graphId\":\"wire-test\",\"revision\":\"7\",\"payloadKind\":\"fullGraph\",\"domainSchema\":{\"id\":\"TestDomain\",\"version\":\"1\"},\"scope\":{\"kind\":\"full\"},\"entities\":[{\"id\":\"a\",\"kind\":\"vertex\",\"attrs\":{\"type\":\"A\",\"names\":{\"ko\":\"김\",\"en\":\"Kim\"},\"num\":{\"$agraph\":\"float64\",\"bits\":\"3ff8000000000000\"},\"time\":{\"$agraph\":\"datetime\",\"value\":\"2026-12-29T13:00:00.000Z\"},\"escaped\":{\"$agraph\":\"map\",\"entries\":[[\"$agraph\",\"literal\"]]}}}],\"schemaDefinition\":{\"schemaFormat\":\"agraph-schema\",\"schemaFormatVersion\":\"1.0\",\"definition\":{\"id\":\"TestDomain\",\"version\":\"1\",\"valueProfile\":\"portable-v1\",\"typePolicy\":\"optional\",\"typeChanges\":\"allow\",\"types\":{\"A\":{\"kind\":\"vertex\",\"additionalAttributes\":true,\"attributes\":{}},\"B\":{\"kind\":\"vertex\",\"additionalAttributes\":true,\"attributes\":{\"score\":{\"required\":true,\"value\":{\"type\":\"integer\",\"min\":0},\"default\":0}}},\"C\":{\"kind\":\"vertex\",\"additionalAttributes\":true,\"attributes\":{}},\"R\":{\"kind\":\"edge\",\"additionalAttributes\":true,\"attributes\":{},\"endpoints\":[{\"src\":{\"kind\":\"vertex\",\"type\":\"A\"},\"dst\":{\"kind\":\"vertex\",\"type\":\"A\"}}]},\"S\":{\"kind\":\"edge\",\"additionalAttributes\":true,\"attributes\":{},\"endpoints\":[{\"src\":{\"kind\":\"vertex\",\"type\":\"B\"},\"dst\":{\"kind\":\"vertex\",\"type\":\"A\"}},{\"src\":{\"kind\":\"vertex\",\"type\":\"A\"},\"dst\":{\"kind\":\"vertex\",\"type\":\"A\"}}]},\"Meta\":{\"kind\":\"edge\",\"additionalAttributes\":true,\"attributes\":{},\"endpoints\":[{\"src\":{\"kind\":\"edge\",\"type\":\"R\"},\"dst\":{\"kind\":\"vertex\",\"type\":\"A\"}}]},\"NewMeta\":{\"kind\":\"edge\",\"additionalAttributes\":true,\"attributes\":{},\"endpoints\":[{\"src\":{\"kind\":\"edge\",\"type\":\"S\"},\"dst\":{\"kind\":\"vertex\",\"type\":\"A\"}}]}},\"typeTransitions\":[{\"from\":\"A\",\"to\":\"B\"},{\"from\":\"B\",\"to\":\"A\"},{\"from\":null,\"to\":\"A\"},{\"from\":\"R\",\"to\":\"S\"},{\"from\":\"Meta\",\"to\":\"NewMeta\"}]}}}",
+    "registry": "conflict",
+    "trusted_embedded": false,
+    "error": "SCHEMA_VERSION_CONFLICT"
+  },
+  {
+    "id": "bad_embedded",
+    "source": "{\"format\":\"agraph-json\",\"formatVersion\":\"1.0\",\"valueProfile\":\"portable-v1\",\"structuralProfile\":\"initial-general\",\"graphId\":\"wire-test\",\"revision\":\"7\",\"payloadKind\":\"fullGraph\",\"domainSchema\":{\"id\":\"TestDomain\",\"version\":\"1\"},\"scope\":{\"kind\":\"full\"},\"entities\":[{\"id\":\"a\",\"kind\":\"vertex\",\"attrs\":{\"type\":\"A\",\"names\":{\"ko\":\"김\",\"en\":\"Kim\"},\"num\":{\"$agraph\":\"float64\",\"bits\":\"3ff8000000000000\"},\"time\":{\"$agraph\":\"datetime\",\"value\":\"2026-12-29T13:00:00.000Z\"},\"escaped\":{\"$agraph\":\"map\",\"entries\":[[\"$agraph\",\"literal\"]]}}}],\"schemaDefinition\":{}}",
+    "registry": "v1",
+    "trusted_embedded": false,
+    "error": "INVALID_PAYLOAD"
+  },
+  {
+    "id": "unsupported_dsl",
+    "source": "{\"format\":\"agraph-json\",\"formatVersion\":\"1.0\",\"valueProfile\":\"portable-v1\",\"structuralProfile\":\"initial-general\",\"graphId\":\"wire-test\",\"revision\":\"7\",\"payloadKind\":\"fullGraph\",\"domainSchema\":{\"id\":\"TestDomain\",\"version\":\"1\"},\"scope\":{\"kind\":\"full\"},\"entities\":[{\"id\":\"a\",\"kind\":\"vertex\",\"attrs\":{\"type\":\"A\",\"names\":{\"ko\":\"김\",\"en\":\"Kim\"},\"num\":{\"$agraph\":\"float64\",\"bits\":\"3ff8000000000000\"},\"time\":{\"$agraph\":\"datetime\",\"value\":\"2026-12-29T13:00:00.000Z\"},\"escaped\":{\"$agraph\":\"map\",\"entries\":[[\"$agraph\",\"literal\"]]}}}],\"schemaDefinition\":{\"schemaFormat\":\"agraph-schema\",\"schemaFormatVersion\":\"99\",\"definition\":{\"id\":\"TestDomain\",\"version\":\"1\",\"valueProfile\":\"portable-v1\",\"typePolicy\":\"optional\",\"typeChanges\":\"allow\",\"types\":{\"A\":{\"kind\":\"vertex\",\"additionalAttributes\":true,\"attributes\":{}},\"B\":{\"kind\":\"vertex\",\"additionalAttributes\":true,\"attributes\":{\"score\":{\"required\":true,\"value\":{\"type\":\"integer\",\"min\":0},\"default\":0}}},\"C\":{\"kind\":\"vertex\",\"additionalAttributes\":true,\"attributes\":{}},\"R\":{\"kind\":\"edge\",\"additionalAttributes\":true,\"attributes\":{},\"endpoints\":[{\"src\":{\"kind\":\"vertex\",\"type\":\"A\"},\"dst\":{\"kind\":\"vertex\",\"type\":\"A\"}}]},\"S\":{\"kind\":\"edge\",\"additionalAttributes\":true,\"attributes\":{},\"endpoints\":[{\"src\":{\"kind\":\"vertex\",\"type\":\"B\"},\"dst\":{\"kind\":\"vertex\",\"type\":\"A\"}},{\"src\":{\"kind\":\"vertex\",\"type\":\"A\"},\"dst\":{\"kind\":\"vertex\",\"type\":\"A\"}}]},\"Meta\":{\"kind\":\"edge\",\"additionalAttributes\":true,\"attributes\":{},\"endpoints\":[{\"src\":{\"kind\":\"edge\",\"type\":\"R\"},\"dst\":{\"kind\":\"vertex\",\"type\":\"A\"}}]},\"NewMeta\":{\"kind\":\"edge\",\"additionalAttributes\":true,\"attributes\":{},\"endpoints\":[{\"src\":{\"kind\":\"edge\",\"type\":\"S\"},\"dst\":{\"kind\":\"vertex\",\"type\":\"A\"}}]}},\"typeTransitions\":[{\"from\":\"A\",\"to\":\"B\"},{\"from\":\"B\",\"to\":\"A\"},{\"from\":null,\"to\":\"A\"},{\"from\":\"R\",\"to\":\"S\"},{\"from\":\"Meta\",\"to\":\"NewMeta\"}]}}}",
+    "registry": "v1",
+    "trusted_embedded": false,
+    "error": "UNSUPPORTED_FEATURE"
+  },
+  {
+    "id": "unknown_type",
+    "source": "{\"format\":\"agraph-json\",\"formatVersion\":\"1.0\",\"valueProfile\":\"portable-v1\",\"structuralProfile\":\"initial-general\",\"graphId\":\"wire-test\",\"revision\":\"7\",\"payloadKind\":\"fullGraph\",\"domainSchema\":{\"id\":\"TestDomain\",\"version\":\"1\"},\"scope\":{\"kind\":\"full\"},\"entities\":[{\"id\":\"a\",\"kind\":\"vertex\",\"attrs\":{\"type\":\"Unknown\",\"names\":{\"ko\":\"김\",\"en\":\"Kim\"},\"num\":{\"$agraph\":\"float64\",\"bits\":\"3ff8000000000000\"},\"time\":{\"$agraph\":\"datetime\",\"value\":\"2026-12-29T13:00:00.000Z\"},\"escaped\":{\"$agraph\":\"map\",\"entries\":[[\"$agraph\",\"literal\"]]}}}]}",
+    "registry": "v1",
+    "trusted_embedded": false,
+    "error": "SCHEMA_VIOLATION"
+  },
+  {
+    "id": "default_missing",
+    "source": "{\"format\":\"agraph-json\",\"formatVersion\":\"1.0\",\"valueProfile\":\"portable-v1\",\"structuralProfile\":\"initial-general\",\"graphId\":\"wire-test\",\"revision\":\"7\",\"payloadKind\":\"fullGraph\",\"domainSchema\":{\"id\":\"TestDomain\",\"version\":\"1\"},\"scope\":{\"kind\":\"full\"},\"entities\":[{\"id\":\"a\",\"kind\":\"vertex\",\"attrs\":{\"type\":\"B\",\"names\":{\"ko\":\"김\",\"en\":\"Kim\"},\"num\":{\"$agraph\":\"float64\",\"bits\":\"3ff8000000000000\"},\"time\":{\"$agraph\":\"datetime\",\"value\":\"2026-12-29T13:00:00.000Z\"},\"escaped\":{\"$agraph\":\"map\",\"entries\":[[\"$agraph\",\"literal\"]]}}}]}",
+    "registry": "v1",
+    "trusted_embedded": false,
+    "error": "SCHEMA_VIOLATION"
+  },
+  {
+    "id": "untyped",
+    "source": "{\"format\":\"agraph-json\",\"formatVersion\":\"1.0\",\"valueProfile\":\"portable-v1\",\"structuralProfile\":\"initial-general\",\"graphId\":\"wire-test\",\"revision\":\"7\",\"payloadKind\":\"fullGraph\",\"domainSchema\":null,\"scope\":{\"kind\":\"full\"},\"entities\":[{\"id\":\"a\",\"kind\":\"vertex\",\"attrs\":{\"type\":\"A\",\"names\":{\"ko\":\"김\",\"en\":\"Kim\"},\"num\":{\"$agraph\":\"float64\",\"bits\":\"3ff8000000000000\"},\"time\":{\"$agraph\":\"datetime\",\"value\":\"2026-12-29T13:00:00.000Z\"},\"escaped\":{\"$agraph\":\"map\",\"entries\":[[\"$agraph\",\"literal\"]]}}}]}",
+    "registry": "v1",
+    "trusted_embedded": false,
+    "error": "UNSUPPORTED_FEATURE"
+  },
+  {
+    "id": "untyped_embedded",
+    "source": "{\"format\":\"agraph-json\",\"formatVersion\":\"1.0\",\"valueProfile\":\"portable-v1\",\"structuralProfile\":\"initial-general\",\"graphId\":\"wire-test\",\"revision\":\"7\",\"payloadKind\":\"fullGraph\",\"domainSchema\":null,\"scope\":{\"kind\":\"full\"},\"entities\":[{\"id\":\"a\",\"kind\":\"vertex\",\"attrs\":{\"type\":\"A\",\"names\":{\"ko\":\"김\",\"en\":\"Kim\"},\"num\":{\"$agraph\":\"float64\",\"bits\":\"3ff8000000000000\"},\"time\":{\"$agraph\":\"datetime\",\"value\":\"2026-12-29T13:00:00.000Z\"},\"escaped\":{\"$agraph\":\"map\",\"entries\":[[\"$agraph\",\"literal\"]]}}}],\"schemaDefinition\":{\"schemaFormat\":\"agraph-schema\",\"schemaFormatVersion\":\"1.0\",\"definition\":{\"id\":\"TestDomain\",\"version\":\"1\",\"valueProfile\":\"portable-v1\",\"typePolicy\":\"optional\",\"typeChanges\":\"allow\",\"types\":{\"A\":{\"kind\":\"vertex\",\"additionalAttributes\":true,\"attributes\":{}},\"B\":{\"kind\":\"vertex\",\"additionalAttributes\":true,\"attributes\":{\"score\":{\"required\":true,\"value\":{\"type\":\"integer\",\"min\":0},\"default\":0}}},\"C\":{\"kind\":\"vertex\",\"additionalAttributes\":true,\"attributes\":{}},\"R\":{\"kind\":\"edge\",\"additionalAttributes\":true,\"attributes\":{},\"endpoints\":[{\"src\":{\"kind\":\"vertex\",\"type\":\"A\"},\"dst\":{\"kind\":\"vertex\",\"type\":\"A\"}}]},\"S\":{\"kind\":\"edge\",\"additionalAttributes\":true,\"attributes\":{},\"endpoints\":[{\"src\":{\"kind\":\"vertex\",\"type\":\"B\"},\"dst\":{\"kind\":\"vertex\",\"type\":\"A\"}},{\"src\":{\"kind\":\"vertex\",\"type\":\"A\"},\"dst\":{\"kind\":\"vertex\",\"type\":\"A\"}}]},\"Meta\":{\"kind\":\"edge\",\"additionalAttributes\":true,\"attributes\":{},\"endpoints\":[{\"src\":{\"kind\":\"edge\",\"type\":\"R\"},\"dst\":{\"kind\":\"vertex\",\"type\":\"A\"}}]},\"NewMeta\":{\"kind\":\"edge\",\"additionalAttributes\":true,\"attributes\":{},\"endpoints\":[{\"src\":{\"kind\":\"edge\",\"type\":\"S\"},\"dst\":{\"kind\":\"vertex\",\"type\":\"A\"}}]}},\"typeTransitions\":[{\"from\":\"A\",\"to\":\"B\"},{\"from\":\"B\",\"to\":\"A\"},{\"from\":null,\"to\":\"A\"},{\"from\":\"R\",\"to\":\"S\"},{\"from\":\"Meta\",\"to\":\"NewMeta\"}]}}}",
+    "registry": "v1",
+    "trusted_embedded": false,
+    "error": "INVALID_PAYLOAD"
+  },
+  {
+    "id": "malformed_ref",
+    "source": "{\"format\":\"agraph-json\",\"formatVersion\":\"1.0\",\"valueProfile\":\"portable-v1\",\"structuralProfile\":\"initial-general\",\"graphId\":\"wire-test\",\"revision\":\"7\",\"payloadKind\":\"fullGraph\",\"domainSchema\":{\"id\":\"TestDomain\",\"version\":\"1\",\"extra\":1},\"scope\":{\"kind\":\"full\"},\"entities\":[{\"id\":\"a\",\"kind\":\"vertex\",\"attrs\":{\"type\":\"A\",\"names\":{\"ko\":\"김\",\"en\":\"Kim\"},\"num\":{\"$agraph\":\"float64\",\"bits\":\"3ff8000000000000\"},\"time\":{\"$agraph\":\"datetime\",\"value\":\"2026-12-29T13:00:00.000Z\"},\"escaped\":{\"$agraph\":\"map\",\"entries\":[[\"$agraph\",\"literal\"]]}}}]}",
+    "registry": "v1",
+    "trusted_embedded": false,
+    "error": "INVALID_PAYLOAD"
+  },
+  {
+    "id": "unknown_envelope_field",
+    "source": "{\"format\":\"agraph-json\",\"formatVersion\":\"1.0\",\"valueProfile\":\"portable-v1\",\"structuralProfile\":\"initial-general\",\"graphId\":\"wire-test\",\"revision\":\"7\",\"payloadKind\":\"fullGraph\",\"domainSchema\":{\"id\":\"TestDomain\",\"version\":\"1\"},\"scope\":{\"kind\":\"full\"},\"entities\":[{\"id\":\"a\",\"kind\":\"vertex\",\"attrs\":{\"type\":\"A\",\"names\":{\"ko\":\"김\",\"en\":\"Kim\"},\"num\":{\"$agraph\":\"float64\",\"bits\":\"3ff8000000000000\"},\"time\":{\"$agraph\":\"datetime\",\"value\":\"2026-12-29T13:00:00.000Z\"},\"escaped\":{\"$agraph\":\"map\",\"entries\":[[\"$agraph\",\"literal\"]]}}}],\"extra\":1}",
+    "registry": "v1",
+    "trusted_embedded": false,
+    "error": "INVALID_PAYLOAD"
+  },
+  {
+    "id": "bad_endpoint",
+    "source": "{\"format\":\"agraph-json\",\"formatVersion\":\"1.0\",\"valueProfile\":\"portable-v1\",\"structuralProfile\":\"initial-general\",\"graphId\":\"wire-test\",\"revision\":\"7\",\"payloadKind\":\"fullGraph\",\"domainSchema\":{\"id\":\"TestDomain\",\"version\":\"1\"},\"scope\":{\"kind\":\"full\"},\"entities\":[{\"id\":\"a\",\"kind\":\"vertex\",\"attrs\":{\"type\":\"A\",\"names\":{\"ko\":\"김\",\"en\":\"Kim\"},\"num\":{\"$agraph\":\"float64\",\"bits\":\"3ff8000000000000\"},\"time\":{\"$agraph\":\"datetime\",\"value\":\"2026-12-29T13:00:00.000Z\"},\"escaped\":{\"$agraph\":\"map\",\"entries\":[[\"$agraph\",\"literal\"]]}}},{\"id\":\"r\",\"kind\":\"edge\",\"src\":\"a\",\"dst\":\"missing\",\"attrs\":{\"type\":\"R\"}}]}",
+    "registry": "v1",
+    "trusted_embedded": false,
+    "error": "INVALID_ENDPOINT"
+  },
+  {
+    "id": "partial_unsupported",
+    "source": "{\"format\":\"agraph-json\",\"formatVersion\":\"1.0\",\"valueProfile\":\"portable-v1\",\"structuralProfile\":\"initial-general\",\"graphId\":\"wire-test\",\"revision\":\"7\",\"payloadKind\":\"partialGraph\",\"domainSchema\":{\"id\":\"TestDomain\",\"version\":\"1\"},\"scope\":{\"kind\":\"full\"},\"entities\":[{\"id\":\"a\",\"kind\":\"vertex\",\"attrs\":{\"type\":\"A\",\"names\":{\"ko\":\"김\",\"en\":\"Kim\"},\"num\":{\"$agraph\":\"float64\",\"bits\":\"3ff8000000000000\"},\"time\":{\"$agraph\":\"datetime\",\"value\":\"2026-12-29T13:00:00.000Z\"},\"escaped\":{\"$agraph\":\"map\",\"entries\":[[\"$agraph\",\"literal\"]]}}}]}",
+    "registry": "v1",
+    "trusted_embedded": false,
+    "error": "UNSUPPORTED_FEATURE"
+  },
+  {
+    "id": "checkpoint",
+    "source": "{\"format\":\"agraph-json\",\"formatVersion\":\"1.0\",\"valueProfile\":\"portable-v1\",\"structuralProfile\":\"initial-general\",\"graphId\":\"wire-test\",\"revision\":\"7\",\"payloadKind\":\"checkpoint\",\"domainSchema\":{\"id\":\"TestDomain\",\"version\":\"1\"},\"scope\":{\"kind\":\"full\"},\"entities\":[{\"id\":\"a\",\"kind\":\"vertex\",\"attrs\":{\"type\":\"A\",\"names\":{\"ko\":\"김\",\"en\":\"Kim\"},\"num\":{\"$agraph\":\"float64\",\"bits\":\"3ff8000000000000\"},\"time\":{\"$agraph\":\"datetime\",\"value\":\"2026-12-29T13:00:00.000Z\"},\"escaped\":{\"$agraph\":\"map\",\"entries\":[[\"$agraph\",\"literal\"]]}}}],\"allocationLedger\":{\"strategy\":\"explicit-v1\",\"entries\":[{\"id\":\"a\",\"kind\":\"vertex\"},{\"id\":\"retired\",\"kind\":\"edge\"}]},\"revisionIssuer\":{\"strategy\":\"local-counter-v1\",\"next\":\"8\"},\"capabilities\":[]}",
+    "registry": "v1",
+    "trusted_embedded": false,
+    "expected": {
+      "format": "agraph-json",
+      "formatVersion": "1.0",
+      "valueProfile": "portable-v1",
+      "structuralProfile": "initial-general",
+      "graphId": "wire-test",
+      "revision": "7",
+      "payloadKind": "checkpoint",
+      "domainSchema": {
+        "id": "TestDomain",
+        "version": "1"
+      },
+      "scope": {
+        "kind": "full"
+      },
+      "entities": [
+        {
+          "id": "a",
+          "kind": "vertex",
+          "attrs": {
+            "type": "A",
+            "names": {
+              "ko": "김",
+              "en": "Kim"
+            },
+            "num": {
+              "$agraph": "float64",
+              "bits": "3ff8000000000000"
+            },
+            "time": {
+              "$agraph": "datetime",
+              "value": "2026-12-29T13:00:00.000Z"
+            },
+            "escaped": {
+              "$agraph": "map",
+              "entries": [
+                [
+                  "$agraph",
+                  "literal"
+                ]
+              ]
+            }
+          }
+        }
+      ],
+      "allocationLedger": {
+        "strategy": "explicit-v1",
+        "entries": [
+          {
+            "id": "a",
+            "kind": "vertex"
+          },
+          {
+            "id": "retired",
+            "kind": "edge"
+          }
+        ]
+      },
+      "revisionIssuer": {
+        "strategy": "local-counter-v1",
+        "next": "8"
+      },
+      "capabilities": []
+    }
+  },
+  {
+    "id": "bad_checkpoint",
+    "source": "{\"format\":\"agraph-json\",\"formatVersion\":\"1.0\",\"valueProfile\":\"portable-v1\",\"structuralProfile\":\"initial-general\",\"graphId\":\"wire-test\",\"revision\":\"7\",\"payloadKind\":\"checkpoint\",\"domainSchema\":{\"id\":\"TestDomain\",\"version\":\"1\"},\"scope\":{\"kind\":\"full\"},\"entities\":[{\"id\":\"a\",\"kind\":\"vertex\",\"attrs\":{\"type\":\"A\",\"names\":{\"ko\":\"김\",\"en\":\"Kim\"},\"num\":{\"$agraph\":\"float64\",\"bits\":\"3ff8000000000000\"},\"time\":{\"$agraph\":\"datetime\",\"value\":\"2026-12-29T13:00:00.000Z\"},\"escaped\":{\"$agraph\":\"map\",\"entries\":[[\"$agraph\",\"literal\"]]}}}],\"allocationLedger\":{\"strategy\":\"explicit-v1\",\"entries\":[]},\"revisionIssuer\":{\"strategy\":\"local-counter-v1\",\"next\":\"8\"},\"capabilities\":[]}",
+    "registry": "v1",
+    "trusted_embedded": false,
+    "error": "INVALID_PAYLOAD"
+  },
+  {
+    "id": "cardinality_wire",
+    "source": "{\"format\":\"agraph-json\",\"formatVersion\":\"1.0\",\"valueProfile\":\"portable-v1\",\"structuralProfile\":\"initial-general\",\"graphId\":\"wire-test\",\"revision\":\"7\",\"payloadKind\":\"fullGraph\",\"domainSchema\":{\"id\":\"TestDomain\",\"version\":\"card\"},\"scope\":{\"kind\":\"full\"},\"entities\":[{\"id\":\"a\",\"kind\":\"vertex\",\"attrs\":{\"type\":\"B\",\"names\":{\"ko\":\"김\",\"en\":\"Kim\"},\"num\":{\"$agraph\":\"float64\",\"bits\":\"3ff8000000000000\"},\"time\":{\"$agraph\":\"datetime\",\"value\":\"2026-12-29T13:00:00.000Z\"},\"escaped\":{\"$agraph\":\"map\",\"entries\":[[\"$agraph\",\"literal\"]]},\"score\":1}}]}",
+    "registry": "card",
+    "trusted_embedded": false,
+    "error": "CARDINALITY_VIOLATION"
+  },
+  {
+    "id": "exact_version",
+    "source": "{\"format\":\"agraph-json\",\"formatVersion\":\"1.0\",\"valueProfile\":\"portable-v1\",\"structuralProfile\":\"initial-general\",\"graphId\":\"wire-test\",\"revision\":\"7\",\"payloadKind\":\"fullGraph\",\"domainSchema\":{\"id\":\"TestDomain\",\"version\":\"2\"},\"scope\":{\"kind\":\"full\"},\"entities\":[{\"id\":\"a\",\"kind\":\"vertex\",\"attrs\":{\"type\":\"A\",\"names\":{\"ko\":\"김\",\"en\":\"Kim\"},\"num\":{\"$agraph\":\"float64\",\"bits\":\"3ff8000000000000\"},\"time\":{\"$agraph\":\"datetime\",\"value\":\"2026-12-29T13:00:00.000Z\"},\"escaped\":{\"$agraph\":\"map\",\"entries\":[[\"$agraph\",\"literal\"]]}}}]}",
+    "registry": "v1",
+    "trusted_embedded": false,
+    "error": "UNSUPPORTED_FEATURE"
+  },
+  {
+    "id": "duplicate_key",
+    "source": "{\"domainSchema\":null,\"domainSchema\":null}",
+    "registry": "v1",
+    "trusted_embedded": false,
+    "error": "INVALID_PAYLOAD"
+  }
+]

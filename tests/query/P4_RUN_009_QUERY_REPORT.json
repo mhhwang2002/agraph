@@ -1,0 +1,37 @@
+{
+  "sharedCasesPerRuntime": 113,
+  "validCases": 70,
+  "errorCases": 43,
+  "nativeExportsPerRuntime": 5,
+  "nativeGuards": "PASS",
+  "roundTrips": {
+    "python->javascript->python": 21,
+    "javascript->python->javascript": 21
+  },
+  "crossLanguageGate": true,
+  "sourceSha256": {
+    "javascript/agraph.mjs": "fc86da7d6acb24dc198ada64fa08bca735b0dc1dad68cb9c4fe47fede72a17d0",
+    "javascript/interchange.mjs": "2969e15c7e79211fb2e7d2e733c27de4d9cb4c53b520d209eed7ac3f692d0480",
+    "javascript/query.mjs": "96c310a9fcb545702b46c137ed6db9ebe1373223bdecb12af944a788cc6312bc",
+    "javascript/schema.mjs": "455e2f5cd913ff950ec2573dde1f90a099b6fa83140c7575484876ebad8e56db",
+    "javascript/transaction.mjs": "ea12d2af5853d205e089cf4b4d1ce6dc3d8233980f57816dbf25d3bf8520b773",
+    "javascript/typed_interchange.mjs": "b620461b7b631b50ce8c71e80c53ab92052eb0bf31a58c52541db5fec8e166c4",
+    "python/agraph.py": "85a6780f402f93eb7774e30ef4b56baacbc7779d95460ecb0203c6b738c9e04e",
+    "python/interchange.py": "75dcbfbf81cfa3187f9b03e0105a7a0b1b19a989999f8f26b87db0dd0c9e1ca2",
+    "python/query.py": "f1ca6b88744dce3b8d827f8e3d607a8e10e9472e6ac6d3e505356bd70729f20f",
+    "python/schema.py": "e62d5c3d85de0477a3769159d034c2d8cc87976c0575055643b8798ea5de7bfa",
+    "python/transaction.py": "f3b641dd77098c88009898775360882bcc0a66629ff8fafa730ab38e07dc8191",
+    "python/typed_interchange.py": "0b3c39f0a968767db656dadc945555c79448740b67beb57b0674378dbdc13f72",
+    "tests/query/fixtures.json": "08afde222d420d5efc895d2710c15230a1139cc8b3f493a2d538c99225ab7d70",
+    "tests/query/js_target.mjs": "d88d159c5ac37375c301eac96efb09e6ec6faacbf9b21c7ac2bec6cece97805f",
+    "tests/query/python_target.py": "4b233de1765f5f21b5bb0ffe99248f0fba00fec9bb98b6ed8e5aecc32cbfc277",
+    "tests/query/run_query.py": "d87a4b51f7241f5d5bc1d2766792fda9f736d805021a839b70aeb015d46b0465",
+    "tests/schema/GETRANKPOINT_DEMO2_GRAPH.json": "18d979f3de57fe9c7e6c3c3308ca435757d9067cee1a048f93c36db1faeeb277",
+    "tests/schema/GETRANKPOINT_DEMO2_SCHEMA.json": "feed3a9f78c2f0a18c6079c9ccef54fd05573333058172938358e55efcdd4285"
+  },
+  "artifactSha256": {
+    "javascript.json": "2285ae274682eb2e0b1304fef4c828aece82a074172a00d5b6b0f68c1f1ba9f0",
+    "python.json": "2285ae274682eb2e0b1304fef4c828aece82a074172a00d5b6b0f68c1f1ba9f0",
+    "roundtrips.json": "d8442bfeccb295fbf4b349d4675329500f65f101743c7395603566dc43534a4a"
+  }
+}

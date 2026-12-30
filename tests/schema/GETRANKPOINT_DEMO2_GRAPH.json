@@ -1,0 +1,381 @@
+{
+  "format": "agraph-json",
+  "formatVersion": "1.0",
+  "valueProfile": "portable-v1",
+  "structuralProfile": "initial-general",
+  "graphId": "SPORTS-001",
+  "revision": "26",
+  "payloadKind": "fullGraph",
+  "domainSchema": {
+    "id": "GetRankPoint",
+    "version": "demo-2"
+  },
+  "scope": {
+    "kind": "full"
+  },
+  "entities": [
+    {
+      "id": "P001",
+      "kind": "vertex",
+      "attrs": {
+        "type": "Player",
+        "names": {
+          "ko": "김민수",
+          "en": "Minsu Kim"
+        },
+        "nativeLanguage": "ko",
+        "active": true
+      }
+    },
+    {
+      "id": "P002",
+      "kind": "vertex",
+      "attrs": {
+        "type": "Player",
+        "names": {
+          "en": "Alex Lee"
+        },
+        "active": true
+      }
+    },
+    {
+      "id": "P003",
+      "kind": "vertex",
+      "attrs": {
+        "type": "Player",
+        "names": {
+          "en": "Jordan Park"
+        },
+        "active": true
+      }
+    },
+    {
+      "id": "P004",
+      "kind": "vertex",
+      "attrs": {
+        "type": "Player",
+        "names": {
+          "en": "Casey Choi"
+        },
+        "active": true
+      }
+    },
+    {
+      "id": "S001",
+      "kind": "vertex",
+      "attrs": {
+        "type": "Sport",
+        "name": "Tennis"
+      }
+    },
+    {
+      "id": "S002",
+      "kind": "vertex",
+      "attrs": {
+        "type": "Sport",
+        "name": "Pickleball"
+      }
+    },
+    {
+      "id": "C001",
+      "kind": "vertex",
+      "attrs": {
+        "type": "Club",
+        "name": "Club A"
+      }
+    },
+    {
+      "id": "C002",
+      "kind": "vertex",
+      "attrs": {
+        "type": "Club",
+        "name": "Club B"
+      }
+    },
+    {
+      "id": "L001",
+      "kind": "vertex",
+      "attrs": {
+        "type": "League",
+        "name": "Tennis League A"
+      }
+    },
+    {
+      "id": "L002",
+      "kind": "vertex",
+      "attrs": {
+        "type": "League",
+        "name": "Pickleball League B"
+      }
+    },
+    {
+      "id": "M001",
+      "kind": "vertex",
+      "attrs": {
+        "type": "SinglesMatch",
+        "status": "completed"
+      }
+    },
+    {
+      "id": "M002",
+      "kind": "vertex",
+      "attrs": {
+        "type": "DoublesMatch",
+        "status": "completed"
+      }
+    },
+    {
+      "id": "T001",
+      "kind": "vertex",
+      "attrs": {
+        "type": "DoublesTeam"
+      }
+    },
+    {
+      "id": "T002",
+      "kind": "vertex",
+      "attrs": {
+        "type": "DoublesTeam"
+      }
+    },
+    {
+      "id": "E001",
+      "kind": "edge",
+      "src": "P001",
+      "dst": "S001",
+      "attrs": {
+        "type": "Plays"
+      }
+    },
+    {
+      "id": "E002",
+      "kind": "edge",
+      "src": "P001",
+      "dst": "S002",
+      "attrs": {
+        "type": "Plays"
+      }
+    },
+    {
+      "id": "E003",
+      "kind": "edge",
+      "src": "P002",
+      "dst": "S001",
+      "attrs": {
+        "type": "Plays"
+      }
+    },
+    {
+      "id": "E004",
+      "kind": "edge",
+      "src": "C001",
+      "dst": "L001",
+      "attrs": {
+        "type": "Operates"
+      }
+    },
+    {
+      "id": "E005",
+      "kind": "edge",
+      "src": "C002",
+      "dst": "L002",
+      "attrs": {
+        "type": "Operates"
+      }
+    },
+    {
+      "id": "E006",
+      "kind": "edge",
+      "src": "L001",
+      "dst": "S001",
+      "attrs": {
+        "type": "LeagueSport"
+      }
+    },
+    {
+      "id": "E007",
+      "kind": "edge",
+      "src": "L002",
+      "dst": "S002",
+      "attrs": {
+        "type": "LeagueSport"
+      }
+    },
+    {
+      "id": "E008",
+      "kind": "edge",
+      "src": "E001",
+      "dst": "L001",
+      "attrs": {
+        "type": "ParticipatesIn",
+        "rankingPoint": 1200
+      }
+    },
+    {
+      "id": "E009",
+      "kind": "edge",
+      "src": "E002",
+      "dst": "L002",
+      "attrs": {
+        "type": "ParticipatesIn",
+        "rankingPoint": 800
+      }
+    },
+    {
+      "id": "E010",
+      "kind": "edge",
+      "src": "P001",
+      "dst": "M001",
+      "attrs": {
+        "type": "PlayedIn",
+        "scores": [
+          6,
+          4,
+          6
+        ]
+      }
+    },
+    {
+      "id": "E011",
+      "kind": "edge",
+      "src": "P002",
+      "dst": "M001",
+      "attrs": {
+        "type": "PlayedIn",
+        "scores": [
+          3,
+          6,
+          2
+        ]
+      }
+    },
+    {
+      "id": "E012",
+      "kind": "edge",
+      "src": "M001",
+      "dst": "L001",
+      "attrs": {
+        "type": "MatchIn"
+      }
+    },
+    {
+      "id": "E013",
+      "kind": "edge",
+      "src": "P003",
+      "dst": "S001",
+      "attrs": {
+        "type": "Plays"
+      }
+    },
+    {
+      "id": "E014",
+      "kind": "edge",
+      "src": "P004",
+      "dst": "S001",
+      "attrs": {
+        "type": "Plays"
+      }
+    },
+    {
+      "id": "E015",
+      "kind": "edge",
+      "src": "E003",
+      "dst": "L001",
+      "attrs": {
+        "type": "ParticipatesIn",
+        "rankingPoint": 0
+      }
+    },
+    {
+      "id": "E016",
+      "kind": "edge",
+      "src": "E013",
+      "dst": "L001",
+      "attrs": {
+        "type": "ParticipatesIn",
+        "rankingPoint": 0
+      }
+    },
+    {
+      "id": "E017",
+      "kind": "edge",
+      "src": "E014",
+      "dst": "L001",
+      "attrs": {
+        "type": "ParticipatesIn",
+        "rankingPoint": 0
+      }
+    },
+    {
+      "id": "E018",
+      "kind": "edge",
+      "src": "P001",
+      "dst": "T001",
+      "attrs": {
+        "type": "MemberOf"
+      }
+    },
+    {
+      "id": "E019",
+      "kind": "edge",
+      "src": "P002",
+      "dst": "T001",
+      "attrs": {
+        "type": "MemberOf"
+      }
+    },
+    {
+      "id": "E020",
+      "kind": "edge",
+      "src": "P003",
+      "dst": "T002",
+      "attrs": {
+        "type": "MemberOf"
+      }
+    },
+    {
+      "id": "E021",
+      "kind": "edge",
+      "src": "P004",
+      "dst": "T002",
+      "attrs": {
+        "type": "MemberOf"
+      }
+    },
+    {
+      "id": "E022",
+      "kind": "edge",
+      "src": "T001",
+      "dst": "M002",
+      "attrs": {
+        "type": "PlayedIn",
+        "scores": [
+          6,
+          6
+        ]
+      }
+    },
+    {
+      "id": "E023",
+      "kind": "edge",
+      "src": "T002",
+      "dst": "M002",
+      "attrs": {
+        "type": "PlayedIn",
+        "scores": [
+          4,
+          3
+        ]
+      }
+    },
+    {
+      "id": "E024",
+      "kind": "edge",
+      "src": "M002",
+      "dst": "L001",
+      "attrs": {
+        "type": "MatchIn"
+      }
+    }
+  ]
+}

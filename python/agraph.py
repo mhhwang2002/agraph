@@ -11,6 +11,7 @@ from zoneinfo import ZoneInfo
 
 _DEFAULT = object()
 _graph_ids = set()
+_graph_reference_types = set()
 _MAX_ID_CANDIDATES = 16
 _SAFE = 2**53 - 1
 _PROFILES = ("initial-general", "vertex-only")
@@ -109,7 +110,7 @@ def date_time(iso):
 def _value(value, active=None):
     """Admit and detach a portable tree; never call arbitrary conversions."""
     t = type(value)
-    if t is EntityRef or t is AGraph:
+    if t is EntityRef or t is AGraph or any(t is cls for cls in _graph_reference_types):
         raise GraphError("LOGICAL_REFERENCE_NOT_ALLOWED")
     if value is None or t is bool:
         return value
@@ -169,7 +170,7 @@ def _shape(value, allowed):
     return value
 
 
-def _filter(value):
+def _filter(value, *, observation=False):
     if value is _DEFAULT:
         value = {}
     f = _shape(value, {"kind", "attrsEq", "hasAttrs", "missingAttrs"})
@@ -181,10 +182,16 @@ def _filter(value):
         raise GraphError("INVALID_ARGUMENT") from exc
     has = _keys(f.get("hasAttrs", []))
     missing = _keys(f.get("missingAttrs", []))
-    return lambda r: (("kind" not in f or r["kind"] == f["kind"])
-                      and all(k in r["attrs"] and _equal(r["attrs"][k], v) for k, v in eq.items())
-                      and all(k in r["attrs"] for k in has)
-                      and all(k not in r["attrs"] for k in missing))
+    def predicate(r):
+        attrs = r["attrs"]
+        partial = observation and r.get("attrsCompleteness") == "partial"
+        tests = [("kind" not in f or r["kind"] == f["kind"])]
+        tests.extend(_equal(attrs[k], v) if k in attrs else (None if partial else False)
+                     for k, v in eq.items())
+        tests.extend(True if k in attrs else (None if partial else False) for k in has)
+        tests.extend(False if k in attrs else (None if partial else True) for k in missing)
+        return False if False in tests else (None if None in tests else True)
+    return predicate
 
 
 def _order(order):
@@ -222,6 +229,8 @@ class AGraph:
         self._profile = profile
         self._entity_id_generator = entity_id_generator
         self._allocating = False
+        self._creation_defaults = None
+        self._schema_bound = False
         self._records = {}
         self._ledger = {}
         self._revision = "0"
@@ -322,7 +331,10 @@ class AGraph:
             if not record or (self._profile == "vertex-only" and record["kind"] != "vertex"):
                 raise GraphError("INVALID_ENDPOINT")
         kind = "edge" if endpoints else "vertex"
-        record = dict(id=key, kind=kind, attrs=_attrs({} if attrs is _DEFAULT else attrs), **endpoints)
+        admitted = _attrs({} if attrs is _DEFAULT else attrs)
+        if self._creation_defaults is not None:
+            admitted = self._creation_defaults(kind, admitted)
+        record = dict(id=key, kind=kind, attrs=admitted, **endpoints)
         self._check_duplicate(record)
         return self._commit(self._records | {key: record}, self._ledger | {key: kind}, record)
 
@@ -336,6 +348,9 @@ class AGraph:
 
     @_binding
     def update_attributes(self, key, patch, *, expected_revision=_DEFAULT):
+        return self._patch_attributes(key, patch, expected_revision)
+
+    def _patch_attributes(self, key, patch, expected_revision, target_type=_DEFAULT, authorize=None):
         self._expected(expected_revision)
         patch = _shape(patch, {"set", "remove"})
         remove = _keys(patch.get("remove", []))
@@ -352,7 +367,12 @@ class AGraph:
         attrs = _attrs(set_map)
         if any(k not in old["attrs"] for k in remove):
             raise GraphError("ATTRIBUTE_NOT_FOUND")
+        if (self._schema_bound or target_type is not _DEFAULT) and ("type" in attrs or "type" in remove):
+            raise GraphError("SCHEMA_VIOLATION")
         candidate = {k: v for k, v in old["attrs"].items() if k not in remove} | attrs
+        if target_type is not _DEFAULT:
+            authorize(old, target_type)
+            candidate["type"] = target_type
         if _equal(old["attrs"], candidate):
             return self._commit(self._records, self._ledger, old, changed=False)
         record = old | {"attrs": candidate}

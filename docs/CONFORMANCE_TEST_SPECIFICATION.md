@@ -580,6 +580,9 @@ CI는 source commit, fixture/version, 구현 언어 및 버전, 실제 capabilit
 | P7 | Authorization, privacy scope, audit/history/recovery, public deployment gate |
 | Optional | 필요에 따라 merge, general cycle, isomorphism, atomic batch, reconnect |
 
+**P4-07 실행 주석:** [통합 reference gate](../tests/phase4/README.md)는 P1/P2 및 P4의 실제 공통 suite를 연속 실행하고, 각 결과·기대 건수·source SHA를 검증한다. [RUN-009](TEST_REPORT.md#run-009)는 실행 증거이며 모든 372개 source register 또는 실제 Domain/Storage/Authorization 구현의 인증을 뜻하지 않는다.
+
+
 Demo-2 Schema 및 Full Graph JSON의 원 예제를 P4 시작 데이터로 kit에 포함하였다. 이 데이터는 아직 P4 실행 Fixture/Codec 통과 evidence가 아니다. SinglesMatch는 2 distinct Player, DoublesMatch는 2 distinct Team 및 각각 2 distinct Player, scores는 PlayedIn Edge Attribute이다. 경기 전체 4명의 중복 여부나 완료 scoring은 업무 검증이다. Match와 양 Team의 원자 생성/삭제 및 team minimum violation은 SS-T41~54로 확장한다.
 
 <a id="ct-11"></a>

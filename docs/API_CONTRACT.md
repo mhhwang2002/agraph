@@ -1318,7 +1318,15 @@ flowchart LR
 
 **AC-13 — Explicit transaction boundary (위임 확정).** Phase 4의 초기 Transaction은 단일 Graph를 대상으로 하는 private candidate, read-your-staged-writes, fail-fast, no savepoint/부분 commit으로 제한한다. Tx 내부의 모든 성공은 staged이며 적용되는 Core 조건을 매 연산에서 유지한다. 최종 Domain 조건은 commit에서 검사한다. Tx 생성 시 base Revision을 기록하고 commit에서 권위 있는 최신 Revision과 원자적으로 비교한다. 명시 Rollback은 후보를 종료한다. 실패한 tx는 aborted, 이후 stage/commit은 `TRANSACTION_ABORTED`; 성공한 commit 또는 명시 rollback 이후에는 closed이며 재사용은 `TRANSACTION_CLOSED`이다. 실제 Transaction 지원이 선언되지 않은 P1에서는 `UNSUPPORTED_FEATURE`이다. 개별 데이터 API의 staged 결과와 확정 R/M wrapper를 혼동하지 않으며 구체 Tx wrapper와 언어별 handle은 P4의 사양에서 정의한다.
 
+**P4-01~03 구현 주석 (2026-12-29):** P2에서 분기하여 [local compiler, registry, default preparation, full reference validator](../tests/schema/README.md)를 구현했다. P1 Core API와 capability는 바꾸지 않았고 활성 schema 및 Transaction은 아직 UNSUPPORTED_FEATURE 범위이다. 위 AC-13의 권위 후보, commit/rollback/OCC 경계를 다음 P4-04에서 연결한다. 후보의 독립 Read-only Validation을 권위 승인 또는 atomic transaction으로 간주하지 않는다.
+
+**P4-04 구현 주석 (2026-12-29):** opt-in `TransactionalGraph`가 AC-13을 구현한다. [구체 binding, 결과 형식, 초기 Schema 활성화, 상태기계, 테스트 및 그림](P4_TRANSACTION_IMPLEMENTATION_kr.md). 기존 P1 AGraph는 여전히 untyped 및 UNSUPPORTED_FEATURE를 유지한다. ChangeType/schema migration/typed interchange는 P4-05 이후이며 P4-04 당시의 지원 범위에 포함하지 않았다.
+
+**P4-05 구현 주석 (2026-12-29):** [explicit ChangeType, source-ref pinned activation, explicit migration mapping 및 Typed Interchange](P4_MIGRATION_IMPLEMENTATION_kr.md)를 구현·검증했다. AC-13 원자 commit 및 기존 untyped codec의 계약은 유지한다. Partial/delta, distributed authority/restore는 후속 범위.
+
 ### 12.2. API 확장 register (AC-12 decided)
+
+**P4-06 구현 주석 (2026-12-29):** [QuerySnapshot binding 및 scope/Unknown/Traversal 의미](P4_QUERY_IMPLEMENTATION_kr.md)를 구현했다. 별도 read-only 모듈에서 Full/Partial Graph와 Partial View를 구별한다. 기존 P1 API의 full authority 및 AC-08/09를 변경하지 않는다. 부분 Scope를 Full로 승격하거나 쓰기 권한을 발급하지 않는다.
 
 **AC-12 — Phase 1 scope and deferred extensions (위임 확정).** P1은 OP-01~18과 초기 Profile/Value, 공통 Error 및 결과 계약을 필수 구현 범위로 고정한다. OP-19 Reconnect는 의미 계약만 확정하고 실제 사용처가 있을 때 활성화한다. Merge, Atomic Batch, General circular dependency, Isomorphism, Schema/Type, Partial Graph, 장기 History 등은 명세의 의미를 유지하되 Core 구현을 비대하게 만들지 않도록 명시된 Phase 또는 실제 사용처까지 연기한다. 미지원 연산은 성공처럼 흉내내거나 축소 변환하지 않고 명시 Reject한다.
 

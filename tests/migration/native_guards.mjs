@@ -1,0 +1,30 @@
+// JavaScript-specific guard cases for trusted-local P4-05 API.
+import assert from "node:assert/strict";
+import {readFileSync} from "node:fs";
+import {GraphError} from "../../javascript/agraph.mjs";
+import {SchemaRegistry} from "../../javascript/schema.mjs";
+import {TransactionalGraph} from "../../javascript/transaction.mjs";
+import {encode} from "../../javascript/interchange.mjs";
+import {decodeTyped,encodeTyped} from "../../javascript/typed_interchange.mjs";
+const reject=(code,f)=>assert.throws(f,e=>e instanceof GraphError&&e.code===code);
+const d=JSON.parse(readFileSync(new URL("./schemas.json",import.meta.url),"utf8")),r=new SchemaRegistry(),
+v1=r.publish(JSON.stringify(d.v1)),v3=r.publish(JSON.stringify(d.v3)),g=TransactionalGraph.create({graphId:"native-guard"});
+g.activateSchema(r,v1.ref);g.addVertex({type:"A"},{id:"a"});
+let hits=0;
+const malicious=[{get from(){hits++;return "A";},to:"D"}];
+reject("INVALID_ARGUMENT",()=>g.beginMigration(r,v3.ref,{sourceRef:v1.ref,typeMapping:malicious}));
+reject("INVALID_ARGUMENT",()=>g.activateSchema(r,v3.ref,{get sourceRef(){hits++;return v1.ref;}}));
+assert.equal(hits,0);
+const plan=[{from:"A",to:"D"}],m=g.beginMigration(r,v3.ref,{sourceRef:v1.ref,typeMapping:plan});plan.length=0;
+m.mapType("a","D",{set:{score:3}});m.commit();
+const wire=encodeTyped(g,{embedSchema:true}),snap=decodeTyped(wire,{registry:r});
+reject("INVALID_ARGUMENT",()=>encode(snap));
+reject("UNSUPPORTED_FEATURE",()=>encodeTyped(snap,{checkpoint:true}));
+reject("INVALID_ARGUMENT",()=>decodeTyped(wire,{trustedEmbedded:1}));
+reject("INVALID_ARGUMENT",()=>decodeTyped(wire,{registry:new Proxy(r,{getPrototypeOf(){hits++;return SchemaRegistry.prototype;}})}));
+reject("INVALID_ARGUMENT",()=>decodeTyped(wire,{get trustedEmbedded(){hits++;return true;}}));
+assert.equal(hits,0);
+const ref=snap.domainSchema;ref.version="wrong";assert.equal(snap.domainSchema.version,"3");
+const schema=snap.schemaDefinition;schema.definition.version="wrong";assert.equal(snap.schemaDefinition.definition.version,"3");
+const t=g.beginTransaction();reject("INVALID_ARGUMENT",()=>t.changeType());assert.equal(t.state,"aborted");
+console.log("JavaScript P4-05 native guards PASS");

@@ -2,6 +2,47 @@
 
 새 항목은 위에 추가한다. 결정 번호와 날짜, 상태, 근거, 결정 내용, 영향받는 명세 절과 버전, 구현·테스트 반영 여부를 남긴다. 기존 결정을 바꾸면 이전 번호를 연결한다.
 
+<a id="i-009"></a>
+
+## I-009 · 2026-12-29 · 구현 선택 · P4-06/07 query and scoped gate
+
+- DP-30/31, AC-08/09, IF-09, SS-11의 의미에 따라 `QuerySnapshot`을 별도 읽기 전용 계층으로 구현. AGraph/TransactionalGraph의 committed full authority만 capture; open Tx, partial → full, checkpoint/delta, writable promotion은 비지원. Graph ID / Revision / schema / scope context 보존. Full codec의 P2 및 P4-05 외부 계약은 그대로 유지한다.
+- Recursive minimal endpoint closure는 full snapshot의 명시적 선택 Edge와 필수 endpoint만 포함한다. Partial View는 명시 top-level field/endpoint projection이며 attrsCompleteness=partial을 보수적으로 발행한다. Scope complete는 선택 목록의 enumeration이 완전함을 뜻하며 arbitrary query/전체 Graph의 completeness, 권위 또는 인가를 주장하지 않는다. 새로운 scope 발행은 Full Graph에 제한. Projection은 trusted local helper이지 ACL 강제가 아니다.
+- Lookup 및 Attribute의 present/absent/unknown, 3값 AND filter, P1 portable equality 재사용. Edge/neighbor ID set은 deduplicate, hop별 out/in/both, edge/entity filter 및 exact/within, walk/trail/simplePath은 Edge ID와 방향 보존. both loop의 두 실제 방향을 경로로 구별. 최대 32 hop/100,000 matching expansion 제한, 초과 시 UNSUPPORTED_FEATURE. Partial View traversal/adjacency는 명시 비지원.
+- Scoped Schema는 exact 계약을 resolve하고 알려진 위반을 진단한다. 관측된 distinct/edge count의 lower bound, 최소 만족/최대 초과 증거를 보존한다. 별도 incidence completeness proof 없이 finite max의 만족 또는 min 미달의 실패를 추론하지 않는다. 전체 원본 status는 invalid 또는 unknown. Full typed gate 유지. Partial wire의 structural contradiction은 decode Reject; Domain 위반은 별도 validation report.
+- P4-07 integrated gate: P1/P2/P4 6 suite의 actual target, 독립 기대값, normalized parity/round-trip, native guards 및 source hash를 새 run에서 검사. 기존 fixture/checker 변경 없음. [RUN-009](TEST_REPORT.md#run-009), [구현과 그림](P4_QUERY_IMPLEMENTATION_kr.md). P4 초기 reference scope 완료; DP 의미 변경 없음. SOCS, MongoDB, 분산, 실제 순위/점수 업무 규칙, 운영 인가는 별도 gate.
+
+<a id="i-008"></a>
+
+## I-008 · 2026-12-29 · 구현 선택 · P4-05 explicit migration and typed wire
+
+- SS-09 ChangeType: core patch를 동일 record의 원자적 classification 변경에 재사용, ID/Kind/endpoints/ledger 보존. Actual transition은 allow/whitelist, 동일 Type no-op/patch 허용, missing Type only optional. Target defaults 자동 backfill 금지. Core duplicate / final Domain validation.
+- SS-10 direct activation은 source_ref/sourceRef를 명시한 contract change에서만 활성화(이전 P4-04의 암묵 변경 reject 유지). OCC 및 exact ref, process-local successful contract pins; 동일 ref 정의 충돌 reject. Source/current ref mismatch SCHEMA_VERSION_CONFLICT.
+- Explicit begin_migration/beginMigration은 pinned source 및 target, 승인된 exact old/new mapping, private candidate, commit-only target Domain 검사. map_type/mapType은 original Entity에 한 번만 적용, 같은 Kind 및 explicit pair 검사. ordinary ChangeType을 migration bypass로 사용하지 못한다. Source/target metadata 및 data atomic commit, rollback/abort/OCC는 기존 정책. 이 동기 trusted-local plan은 P7 authorization을 대신하지 않는다.
+- IF-07 opt-in typed_interchange module: strict P2 Core codec 내부 재사용, trusted exact Registry 또는 명시 trusted embedded resolution, compiled definition equality, full schema validation. Typed snapshot/Checkpoint는 detached read-only, writable restore 미지원. Legacy P2 codec의 untyped 범위/Reject behavior 유지.
+- [구체 binding 및 그림](P4_MIGRATION_IMPLEMENTATION_kr.md), [RUN-008](TEST_REPORT.md#run-008) 참조. DP 의미 변경 없음. 다음 P4-06.
+
+<a id="i-007"></a>
+
+## I-007 · 2026-12-29 · 구현 선택 · P4-04 atomic authority
+
+- AC-13 및 SS-05/08/09/10에 대한 opt-in `TransactionalGraph`를 도입한다. 기존 AGraph는 untyped P1/P2 권위로 유지하며 capabilities를 변경하지 않는다. 내부 candidate는 같은 Graph ID/ledger의 copy-on-write 기록이며 등록되지 않은 별도 쓰기 권위가 아니다.
+- Tx 상태 open/aborted/closed, 단계별 Core 및 최종 Domain 제약, authoritative OCC 비교 및 ledger 포함 no-op, callback reentry 금지. 실패 후보 전체 폐기, 생성 후 삭제한 확정 ID는 retired. Tx stage에는 authoritative revision이 없고 baseRevision만 제공한다. Open tx rollback은 closed, aborted handle rollback도 TRANSACTION_ABORTED.
+- 최초 exact published schema ref 활성화는 전체 Graph를 검증하고 ref를 포함한 atomic publish. 동등 ref/정의 no-op; ref 충돌 SCHEMA_VERSION_CONFLICT; 타 버전 변경은 P4-05까지 UNSUPPORTED_FEATURE. Creation default는 Core duplicate 전에 적용한다. 기존 Entity에는 default backfill 금지. Typed generic type set/remove는 SCHEMA_VIOLATION으로 거부한다.
+- Direct mutation은 동일한 private candidate의 단일 연산과 final validation 후 확정한다. P1의 기존 group ordering을 Core 연산에서 유지한다. Explicit Tx commit은 stale base 검사를 먼저 한다. P2 codec은 확장 권위 입력을 거부하며 typed wire/restore를 주장하지 않는다.
+- [구현 명세·그림·binding](P4_TRANSACTION_IMPLEMENTATION_kr.md) 및 [RUN-007](TEST_REPORT.md#run-007) 참조. DP의 규범 의미는 변경하지 않는다. 동기 local Full Graph 한정; thread/DB/distributed atomicity와 security sandbox가 아니다. P3는 보류.
+
+<a id="i-006"></a>
+
+## I-006 · 2026-12-29 · 사용자 결정 및 구현 선택 · P3 보류 / P4 reference schema
+
+- 사용자 결정: GetRankPoint 우선. P3 독립 후보는 phase-3 및 보존 Patch에 유지하며 P4는 원격 승인 P2 `eb6ba1b`의 사본에서 분기한다. 실제 SOCS 통합/Review는 추후 재개 시 진행한다. P4가 P3에 의존하지 않는다.
+- SS-02~07/10/14의 초기 reference 구현. Strict JSON text/bytes, P2 parser의 4 MiB/64 container levels(정규화 정의 포함), exact fields/Type reference, canonical logical value/default/enum/recursive constraints, immutable normalized definition; registry는 id/version 정확히 일치하는 local in-memory publication. Cardinality/pair, enum, endpoint pairs 및 transitions는 SS-10의 정규화 규칙을 따르며 추가적인 논리 동치 증명은 하지 않는다.
+- 공개 Python `compile_schema`, `SchemaRegistry.publish/resolve`, `CompiledSchema.materialize_defaults`, `validate_graph`; JS 대응 camelCase. Full AGraph 또는 P2 GraphSnapshot에 선택 계약을 검사하며 read-only 결과는 context 및 schema ref를 포함한다. Default helper만 구현; Core mutation에 자동 주입하거나 active schema를 선언하지 않는다. 일반 Runtime/authorization/typed wire 기능을 확대하지 않는다.
+- 참조 값 비교는 기존 P1/P2 논리 의미를 재사용한다. endpoint pair OR, edge/distinct count 및 pair limit은 동일 Core의 정확한 duplicate rejection과 구별한다. 진단 rule/path/stage를 공유하되 Entity당 첫 Attribute 위반만 반환할 수 있다.
+- P4-04에서 AC-13/DP-29 atomicity 및 active schema를 연결할 때 final candidate validation/ledger/Revision을 한 번에 publish하고 기존 Core의 standalone untyped API와 capability 기대값을 유지할 방법을 설계한다. P4-05 이후 explicit ChangeType/activation/migration 및 typed wire, P4-06 partial/unknown, P4-07 전체 공통 검증을 남긴다. 이번 결과는 P4 전체 완료가 아니다. [RUN-006](TEST_REPORT.md#run-006).
+
+
 <a id="i-004"></a>
 
 ## I-004 · 2026-12-29 · 구현 선택 · P2 strict portable codec
