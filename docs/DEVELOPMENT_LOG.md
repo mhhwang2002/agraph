@@ -1,5 +1,11 @@
 ﻿# AGraph 작업 이력
 
+## 2026-12-30 · P5 GitHub 승인 반영 및 P6 분기
+
+- 사용자 승인 후 원격 phase-4/phase-5 기준 1208506e62df68537589fe871a9dea3733383aa1에서 Cloud phase-5 4d247ac의 차이 25파일을 반영했다. 기존 변경 대상 Blob SHA 7개 기준선 일치, 새/변경 Blob SHA 25개 일치, compare 25파일 및 fast-forward 검증.
+- GitHub phase-5 승인 commit 4e38087d7b1034101e47aae6a7578c111bd3bcbb 확인. 동일 commit에서 phase-6 생성 및 head 검증. master, P3, SOCS, 별도 GetRankPoint repo 변경 없음.
+- 과거 2026-12-29 기록의 Push 대기는 당시 상태였으며 이 승인 반영으로 해소되었다. 운영 인증 및 P7 보안 gate는 여전히 별도.
+
 ## 2026-12-29 · P5-05 Query Pushdown
 
 - 기준 1c6e1c1. `query_mode="indexed"` 명시 선택에서 point/closure/adjacency 및 kind/string type 후보 pushdown; default verified, full checkpoint/write 검증 유지. C graph_kind index 추가. [I-013](DESIGN_DECISIONS.md#i-013).

@@ -1,10 +1,10 @@
 # AGraph 최신 상태
 
-2026-12-29 · P1/P2/P4 GitHub 반영 완료 · P3 보류 · phase-5 P5-04 실제 통합·crash/restart PASS 및 P5-05 초기 B/C benchmark 및 Query Pushdown 완료
+2026-12-30 · P1/P2/P4/P5 GitHub 반영 완료 · P3 보류 · phase-5 P5-04 실제 통합·crash/restart PASS 및 P5-05 초기 B/C benchmark 및 Query Pushdown 완료
 
 **P1 원격 승인 반영:** [f18549f](https://github.com/mhhwang2002/agraph/commit/f18549fd794da420650d680fa7870e76151f4c84), branch `phase-1`. 원격 Commit 및 18개 변경 파일을 반영 후 확인했다.
 
-P2 초기 필수 범위는 [RUN-004](TEST_REPORT.md#run-004)에서 양쪽 84/84 fixture 및 양방향 각각 24/24 round-trip을 통과했다. Full Graph와 Checkpoint의 decode는 읽기 전용이다. 권위 재개는 저장소의 최신성과 배타 권위를 검증해야 하므로 P5에 남긴다. P2 승인 반영 완료: [eb6ba1b](https://github.com/mhhwang2002/agraph/commit/eb6ba1bcbfe87f839d81477f6b9377889596c150), GitHub `phase-2`. P4는 이 기준의 Cloud mirror에서 직접 분기했다. P4 승인 반영: [1208506](https://github.com/mhhwang2002/agraph/commit/1208506e62df68537589fe871a9dea3733383aa1), GitHub phase-4 및 phase-5 기준선 확인. 원격 P4의 P2 대비 변경 59파일을 확인했다. P5 새 코드는 Cloud 작업 사본에서 개발 중이며 아직 원격에 Push하지 않았다.
+P2 초기 필수 범위는 [RUN-004](TEST_REPORT.md#run-004)에서 양쪽 84/84 fixture 및 양방향 각각 24/24 round-trip을 통과했다. Full Graph와 Checkpoint의 decode는 읽기 전용이다. 권위 재개는 저장소의 최신성과 배타 권위를 검증해야 하므로 P5에 남긴다. P2 승인 반영 완료: [eb6ba1b](https://github.com/mhhwang2002/agraph/commit/eb6ba1bcbfe87f839d81477f6b9377889596c150), GitHub `phase-2`. P4는 이 기준의 Cloud mirror에서 직접 분기했다. P4 승인 반영: [1208506](https://github.com/mhhwang2002/agraph/commit/1208506e62df68537589fe871a9dea3733383aa1), GitHub phase-4 및 phase-5 기준선 확인. 원격 P4의 P2 대비 변경 59파일을 확인했다. P5 승인 반영: [4e38087](https://github.com/mhhwang2002/agraph/commit/4e38087d7b1034101e47aae6a7578c111bd3bcbb), GitHub phase-5. 원격 P4 대비 25개 파일 및 Blob SHA를 확인했다. phase-6를 동일 원격 commit을 기준으로 생성했다.
 
 
 ## Phase 5 초기 구현
